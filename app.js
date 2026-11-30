@@ -1734,9 +1734,26 @@ const resolveSeoKeywordCategory = (item = {}) => {
 };
 
 /* count 생략 시 전체 10개(meta keywords용), 지정 시 앞에서부터 그만큼(화면 캡션용) 반환 */
+/* 매물 소재지가 파주 밖(고양·연천 등)이면 "파주…/운정…" 키워드를 그 지역명으로 바꾼다.
+   주소에 시·군 이름이 없으면(예: "파주읍 봉암리") 파주 매물로 보고 그대로 둔다.
+   scripts/build-listing-pages.mjs의 regionalizeKeywords()와 같은 규칙. */
+const regionalizeSeoKeywords = (pool, item = {}) => {
+  const address = [item.displayAddress, item.publicAddress, item.address].find(v => v && String(v).trim()) || '';
+  const m = String(address).match(/([가-힣]{1,4})(?:시|군)(?=\s|$)/);
+  const city = m ? m[1] : '';
+  if (!city || city === '파주') return pool;
+  const out = [];
+  pool.forEach(kw => {
+    if (/더운정$/.test(kw)) return; // 특정 단지명은 다른 지역 매물에 붙이지 않는다
+    const next = kw.replace(/^(파주|운정)/, city);
+    if (!out.includes(next)) out.push(next);
+  });
+  return out;
+};
+
 const getSeoKeywords = (item, count) => {
   const cat = resolveSeoKeywordCategory(item);
-  const pool = SEO_KEYWORD_POOLS[cat] || [];
+  const pool = regionalizeSeoKeywords(SEO_KEYWORD_POOLS[cat] || [], item);
   return count ? pool.slice(0, count) : pool.slice();
 };
 

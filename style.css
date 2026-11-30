@@ -7299,6 +7299,43 @@ body[data-page="listing-detail"] .static-listing-seo p {
   font-size: 14px;
   line-height: 1.7;
 }
+body[data-page="listing-detail"] .static-listing-details { margin-top: 14px; }
+body[data-page="listing-detail"] .static-listing-details[hidden] { display: none; }
+body[data-page="listing-detail"] .static-listing-details h2 {
+  margin: 16px 0 8px;
+  font-size: 16px;
+  color: #0A1F5C;
+}
+body[data-page="listing-detail"] .static-listing-photo {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 4px;
+}
+body[data-page="listing-detail"] .static-listing-spec {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 6px 16px;
+  margin: 0;
+}
+body[data-page="listing-detail"] .static-listing-spec div {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+body[data-page="listing-detail"] .static-listing-spec dt { min-width: 76px; color: #64748b; }
+body[data-page="listing-detail"] .static-listing-spec dd { margin: 0; color: #1e293b; font-weight: 600; }
+body[data-page="listing-detail"] .static-listing-desc {
+  margin: 0;
+  padding-left: 18px;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.8;
+}
+body[data-page="listing-detail"] .static-listing-contact { margin-top: 12px !important; font-weight: 600; }
 body[data-page="listing-detail"] .detail-back {
   display: inline-flex;
   align-items: center;
