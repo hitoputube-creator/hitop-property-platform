@@ -8,10 +8,10 @@
   root.className = 'hitop-chat';
   root.innerHTML = `
     <button class="hc-launch" type="button" aria-label="하이탑 매물 상담 도우미 열기" aria-expanded="false" aria-controls="hc-panel">
-      <img src="assets/chatbot/hitop-helper.png" alt="" width="74" height="74"><span>매물 상담</span>
+      <img src="/assets/chatbot/hitop-helper.png?v=20261203b" alt="" width="74" height="74"><span>매물 상담</span>
     </button>
     <section class="hc-panel" id="hc-panel" role="dialog" aria-modal="false" aria-label="하이탑 매물 상담 도우미" hidden>
-      <header class="hc-header"><img src="assets/chatbot/hitop-helper.png" alt="" width="45" height="45"><div><strong>하이탑 매물 도우미</strong><span>공개 매물 찾기 · 상담 연결</span></div><button class="hc-close" type="button" aria-label="닫기">×</button></header>
+      <header class="hc-header"><img src="/assets/chatbot/hitop-helper.png?v=20261203b" alt="" width="45" height="45"><div><strong>하이탑 매물 도우미</strong><span>공개 매물 찾기 · 상담 연결</span></div><button class="hc-close" type="button" aria-label="닫기">×</button></header>
       <div class="hc-feed" role="log" aria-live="polite"></div>
       <div class="hc-actions" aria-label="빠른 메뉴"></div>
       <form class="hc-input"><label class="hc-sr" for="hc-message">문의 내용</label><input id="hc-message" type="text" maxlength="120" placeholder="예: 운정역 근처 상가 월세" autocomplete="off"><button type="submit" aria-label="질문 보내기">보내기</button></form>

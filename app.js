@@ -4828,7 +4828,7 @@ document.addEventListener('DOMContentLoaded', () => {
     chatbotStyle.href = '/assets/chatbot/chatbot.css?v=20261203';
     document.head.append(chatbotStyle);
     const chatbotScript = document.createElement('script');
-    chatbotScript.src = '/assets/chatbot/chatbot.js?v=20261203';
+    chatbotScript.src = '/assets/chatbot/chatbot.js?v=20261203b';
     chatbotScript.defer = true;
     document.body.append(chatbotScript);
   }
