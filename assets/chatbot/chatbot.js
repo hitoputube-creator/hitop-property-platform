@@ -12,7 +12,7 @@
     </button>
     <section class="hc-panel" id="hc-panel" role="dialog" aria-modal="false" aria-label="하이탑 매물 상담 도우미" hidden>
       <header class="hc-header"><div><strong>Hi-Top</strong><span>하이탑부동산 상담 도우미</span></div><button class="hc-close" type="button" aria-label="닫기">×</button></header>
-      <div class="hc-scene" aria-hidden="true"><div class="hc-mascot"><img src="/assets/chatbot/hitop-helper.png?v=20261203c" alt=""><span class="hc-platform"></span></div></div>
+      <div class="hc-scene" aria-hidden="true"><span class="hc-beam"></span><span class="hc-platform"></span><div class="hc-mascot"><img class="hc-body" src="/assets/chatbot/hitop-helper.png?v=20261203c" alt=""><img class="hc-wave" src="/assets/chatbot/hitop-helper.png?v=20261203c" alt=""></div></div>
       <div class="hc-feed" role="log" aria-live="polite"></div>
       <div class="hc-actions" aria-label="빠른 메뉴"></div>
       <form class="hc-input"><label class="hc-sr" for="hc-message">문의 내용</label><input id="hc-message" type="text" maxlength="120" placeholder="예: 운정역 근처 상가 월세" autocomplete="off"><button type="submit" aria-label="질문 보내기">보내기</button></form>
