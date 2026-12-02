@@ -4825,10 +4825,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!/^(admin|login|print-listing)/.test(location.pathname.split('/').pop())) {
     const chatbotStyle = document.createElement('link');
     chatbotStyle.rel = 'stylesheet';
-    chatbotStyle.href = '/assets/chatbot/chatbot.css?v=20261203e';
+    chatbotStyle.href = '/assets/chatbot/chatbot.css?v=20261203f';
     document.head.append(chatbotStyle);
     const chatbotScript = document.createElement('script');
-    chatbotScript.src = '/assets/chatbot/chatbot.js?v=20261203e';
+    chatbotScript.src = '/assets/chatbot/chatbot.js?v=20261203f';
     chatbotScript.defer = true;
     document.body.append(chatbotScript);
   }
