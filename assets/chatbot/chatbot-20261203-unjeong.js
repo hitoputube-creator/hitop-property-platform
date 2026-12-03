@@ -137,9 +137,23 @@
   const publicText = (...values) => values.map(v => String(v ?? '').trim()).find(Boolean) || '';
   const publicNumber = (...values) => values.map(v => Number(String(v ?? '').replace(/,/g,''))).find(v => Number.isFinite(v) && v > 0) || null;
   function publicCard(row) {
-    const py = publicNumber(row.listed_exclusiveareapy,row.area_py,row.listed_areapy,row.listed_area_py,row.listed_buildingareapy,row.listed_landareapy,row.listed_supplyareapy);
-    const m2 = publicNumber(row.listed_exclusiveaream2,row.listed_exclusivearea,row.area_m2,row.listed_aream2,row.listed_area_m2,row.listed_area,row.listed_buildingaream2,row.listed_buildingarea,row.listed_landaream2,row.listed_landarea,row.listed_supplyaream2,row.listed_supplyarea,row.listed_contractarea);
-    return {...row, display_address:publicText(row.listed_publicaddress,row.listed_public_address,row.display_address,row.listed_displayaddress,row.listed_display_address), deal_type:publicText(row.deal_type,row.listed_dealtype,row.listed_deal_type), sale_price:publicText(row.sale_price,row.listed_saleprice), deposit:publicText(row.deposit,row.listed_deposit), monthly_rent:publicText(row.monthly_rent,row.listed_monthlyrent), area_py:py || (m2 ? Math.round(m2 / 3.305785 * 100)/100 : null), area_m2:m2};
+    const category = [row.category1, row.category2].filter(Boolean).join(' ');
+    const strictExclusive = /상가|사무실|주거|아파트|오피스텔|빌라|주택/.test(category) && !/토지|공장|창고|건물|빌딩/.test(String(row.category1 || ''));
+    const pair = (py, m2) => ({py: py || (m2 ? Math.round(m2 / 3.305785 * 100) / 100 : null), m2: m2 || (py ? Math.round(py * 3.305785 * 100) / 100 : null)});
+    const exclusive = pair(publicNumber(row.listed_exclusiveareapy), publicNumber(row.listed_exclusiveaream2,row.listed_exclusivearea));
+    let size = exclusive;
+    let areaLabel = '전용';
+    if (/토지/.test(category)) {
+      size = pair(publicNumber(row.listed_landareapy), publicNumber(row.listed_landaream2,row.listed_landarea));
+      areaLabel = '토지';
+    } else if (!strictExclusive && !exclusive.py) {
+      size = pair(publicNumber(row.listed_buildingareapy), publicNumber(row.listed_buildingaream2,row.listed_buildingarea));
+      areaLabel = '건물';
+    }
+    if (!strictExclusive && !size.py) {
+      size = pair(publicNumber(row.area_py,row.listed_areapy,row.listed_area_py), publicNumber(row.area_m2,row.listed_aream2,row.listed_area_m2,row.listed_area));
+    }
+    return {...row, display_address:publicText(row.listed_publicaddress,row.listed_public_address,row.display_address,row.listed_displayaddress,row.listed_display_address), deal_type:publicText(row.deal_type,row.listed_dealtype,row.listed_deal_type), sale_price:publicText(row.sale_price,row.listed_saleprice), deposit:publicText(row.deposit,row.listed_deposit), monthly_rent:publicText(row.monthly_rent,row.listed_monthlyrent), area_py:size.py, area_m2:size.m2, area_label:areaLabel};
   }
   // Search by the public neighborhood name. This is not a parcel-boundary check.
   const inUnjeong = item => {
@@ -175,7 +189,7 @@
         title.textContent = item.title || '매물 상세보기';
         const details = document.createElement('span');
         const size = item.area_py ? `${Number(item.area_py).toLocaleString('ko-KR')}평` : item.area_m2 ? `${Number(item.area_m2).toLocaleString('ko-KR')}㎡` : '';
-        details.textContent = [item.display_address, size, price(item)].filter(Boolean).join(' · ');
+        details.textContent = [item.display_address, size ? `${item.area_label} ${size}` : `${item.area_label}면적 미확인`, price(item)].filter(Boolean).join(' · ');
         card.append(title, details, link('매물 자세히 보기', `/listing-detail.html?id=${encodeURIComponent(item.id)}`));
         feed.append(card);
       });
@@ -196,7 +210,7 @@
     say('운정신도시 공개 매물을 찾아드려요. 조건을 비워두면 전체 매물을 보여드려요.');
     const form = document.createElement('form');
     form.className = 'hc-search';
-    form.innerHTML = `<label>매물 종류<select name="category"><option value="">전체</option><option>상가</option><option>사무실</option><option>공장</option><option>창고</option><option>토지</option><option>아파트</option><option>오피스텔</option></select></label><label>거래 방식<select name="deal"><option value="">전체</option><option>매매</option><option>전세</option><option>월세</option></select></label><fieldset class="hc-search-wide hc-range"><legend>희망 평수 <small>(선택)</small></legend><div class="hc-range-row"><span aria-hidden="true">약</span><input name="minPy" aria-label="최소 평수" type="number" min="0.01" step="any" inputmode="decimal" placeholder="20" aria-describedby="hc-range-error"><span aria-hidden="true">~</span><input name="maxPy" aria-label="최대 평수" type="number" min="0.01" step="any" inputmode="decimal" placeholder="30" aria-describedby="hc-range-error"><span aria-hidden="true">평</span></div><p class="hc-range-error" id="hc-range-error" role="alert" hidden></p></fieldset><button type="submit">공개 매물 찾기</button>`;
+    form.innerHTML = `<label>매물 종류<select name="category"><option value="">전체</option><option>상가</option><option>사무실</option><option>공장</option><option>창고</option><option>토지</option><option>아파트</option><option>오피스텔</option></select></label><label>거래 방식<select name="deal"><option value="">전체</option><option>매매</option><option>전세</option><option>월세</option></select></label><fieldset class="hc-search-wide hc-range"><legend>희망 면적 <small>(전용면적 기준 · 선택)</small></legend><div class="hc-range-row"><span aria-hidden="true">약</span><input name="minPy" aria-label="최소 평수 (전용면적 기준)" type="number" min="0.01" step="any" inputmode="decimal" placeholder="20" aria-describedby="hc-range-error"><span aria-hidden="true">~</span><input name="maxPy" aria-label="최대 평수 (전용면적 기준)" type="number" min="0.01" step="any" inputmode="decimal" placeholder="30" aria-describedby="hc-range-error"><span aria-hidden="true">평</span></div><p class="hc-range-error" id="hc-range-error" role="alert" hidden></p></fieldset><button type="submit">공개 매물 찾기</button>`;
     for (const name of ['category', 'deal', 'minPy', 'maxPy']) form.elements.namedItem(name).value = previous[name] ?? '';
     const minField = form.elements.namedItem('minPy');
     const maxField = form.elements.namedItem('maxPy');
