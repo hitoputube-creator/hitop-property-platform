@@ -34,7 +34,15 @@
     const bubble = document.createElement('div');
     bubble.className = `hc-bubble ${visitor ? 'hc-visitor' : 'hc-bot'}`;
     bubble.textContent = message;
-    feed.append(bubble);
+    const scene = root.querySelector('.hc-scene');
+    if (!visitor && !feed.children.length && scene) {
+      const greeting = document.createElement('div');
+      greeting.className = 'hc-greeting';
+      greeting.append(bubble, scene);
+      feed.append(greeting);
+    } else {
+      feed.append(bubble);
+    }
     feed.scrollTop = feed.scrollHeight;
     return bubble;
   }
