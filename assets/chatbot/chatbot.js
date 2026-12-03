@@ -55,6 +55,12 @@
       button.addEventListener('click', action);
       actions.append(button);
     });
+    const greeting = feed.firstElementChild;
+    if (feed.children.length === 1 && greeting?.classList.contains('hc-greeting')) {
+      greeting.append(actions);
+    } else {
+      feed.append(actions);
+    }
   }
   function contact(kind = 'buy', context = '') {
     const box = say('담당 공인중개사에게 바로 문의할 수 있어요. 아래 방법을 선택해 주세요.');
@@ -162,8 +168,8 @@
     buttons([['처음으로', welcome]]);
   }
   function welcome() {
-    say('안녕하세요! 하이탑부동산 매물 도우미예요. 무엇을 도와드릴까요?');
-    buttons([['매물 찾기', searchForm], ['매도·임대 의뢰', () => contact('sell')], ['상담 남기기', () => contact('buy')], ['오시는 길·영업시간', () => {
+    say('안녕하세요!\n무엇을 도와드릴까요?');
+    buttons([['매물 찾기', searchForm], ['매도·임대 의뢰', () => contact('sell')], ['상담 남기기', () => contact('buy')], ['오시는 길', () => {
       say('경기도 파주시 책향기로 830, 1층입니다. 평일 10:00~19:00에 전화 상담이 가능해요. 방문 전 연락해 주세요.');
       buttons([['전화하기', () => { location.href = 'tel:031-949-8969'; }], ['처음으로', welcome]]);
     }]]);
