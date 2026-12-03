@@ -22,6 +22,6 @@
 @media(prefers-reduced-motion:reduce){.hc-launch img,.hc-mascot,.hc-wave,.hc-platform,.hc-beam,.hc-input:focus-within input{animation:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hc-panel{background:#eaf1f7}}
 /* A short eyelid sweep keeps the small mascot expression lively without constant motion. */
-.hc-eyelid{position:absolute;z-index:3;top:59px;width:12px;height:12px;border-bottom:2px solid #394159;border-radius:0 0 50% 50%;background:#f6e7db;opacity:0;pointer-events:none;animation:hc-blink 5.4s linear infinite}.hc-eye-left{left:58px}.hc-eye-right{left:83px}
-@keyframes hc-blink{0%,43%,47%,100%{opacity:0}44%,46%{opacity:1}}
+.hc-eyelid{position:absolute;z-index:3;top:53px;width:9px;height:10px;border-bottom:2px solid #394159;border-radius:48% 48% 55% 55%;background:radial-gradient(ellipse at 50% 35%,#fff3e8,#f4e4da);opacity:0;transform:scaleY(.2);transform-origin:50% 22%;pointer-events:none;animation:hc-blink 4.4s ease-in-out infinite}.hc-eye-left{left:52px}.hc-eye-right{left:75px;top:55px}
+@keyframes hc-blink{0%,62%,72%,77%,87%,100%{opacity:0;transform:scaleY(.2)}65%,69%,80%,84%{opacity:1;transform:scaleY(1)}}}
 @media(prefers-reduced-motion:reduce){.hc-eyelid{animation:none}}
