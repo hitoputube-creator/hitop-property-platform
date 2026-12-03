@@ -1487,24 +1487,15 @@ const getComparablePriceManwon = (item = {}) => {
 };
 
 const getComparableAreaPy = (item = {}) => {
-  const pyCandidates = [
-    item.exclusiveAreaPy,
-    item.areaPy,
-    item.buildingAreaPy,
-    item.landAreaPy,
-    item.supplyAreaPy,
-  ];
-  const py = pyCandidates.map(Number).find(v => Number.isFinite(v) && v > 0);
-  if (py) return py;
-  const m2Candidates = [
-    item.exclusiveAreaM2 ?? item.exclusiveArea,
-    item.areaM2 ?? item.area,
-    item.buildingAreaM2 ?? item.buildingArea,
-    item.landAreaM2 ?? item.landArea,
-    item.supplyAreaM2 ?? item.supplyArea ?? item.contractArea,
-  ];
-  const m2 = m2Candidates.map(Number).find(v => Number.isFinite(v) && v > 0);
-  return m2 ? m2 / M2_PER_PY : null;
+  const positive = (...values) => values.map(v => Number(String(v ?? '').replace(/,/g, ''))).find(v => Number.isFinite(v) && v > 0) || null;
+  const pair = (py, m2) => py || (m2 ? m2 / M2_PER_PY : null);
+  const exclusive = pair(positive(item.exclusiveAreaPy), positive(item.exclusiveAreaM2, item.exclusiveArea, item.privateArea, item.areaExclusive));
+  const category = [item.category1, item.category2, item.propertyType, item.type].filter(Boolean).join(' ');
+  // 상가·사무실·주거: 분양/공급/계약면적 또는 의미가 불명확한 일반면적을 대체 사용하지 않는다.
+  if (/상가|사무실|주거|아파트|오피스텔|빌라|주택/.test(category) && !/토지|공장|창고|건물|빌딩/.test(String(item.category1 || ''))) return exclusive;
+  if (/토지|land/i.test(category)) return pair(positive(item.landAreaPy), positive(item.landAreaM2, item.landArea)) || pair(positive(item.areaPy), positive(item.areaM2, item.area));
+  if (exclusive) return exclusive;
+  return pair(positive(item.buildingAreaPy), positive(item.buildingAreaM2, item.buildingArea)) || pair(positive(item.areaPy), positive(item.areaM2, item.area)) || pair(positive(item.landAreaPy), positive(item.landAreaM2, item.landArea));
 };
 
 const getDealBadgeHTML = (dealType) => {
@@ -3246,11 +3237,7 @@ const setupListingsPage = () => {
     if (deal === '전세') return big(i.deposit ?? i.price);
     return big(i.salePrice ?? i.price ?? i.presalePrice);
   };
-  const _areaKey = (i) => {
-    const m2 = Number(i.exclusiveAreaM2 ?? i.exclusiveArea ?? i.buildingAreaM2 ?? i.buildingArea ?? i.areaM2 ?? i.landAreaM2 ?? i.landArea ?? i.area ?? 0);
-    const py = Number(i.exclusiveAreaPy ?? i.buildingAreaPy ?? i.areaPy ?? 0);
-    return m2 || py * 3.305785 || 0;
-  };
+  const _areaKey = (i) => (getComparableAreaPy(i) || 0) * M2_PER_PY;
 
   const renderSpecialPanels = () => {
     const lpPanel = document.getElementById('lpPanel');
@@ -4828,7 +4815,7 @@ document.addEventListener('DOMContentLoaded', () => {
     chatbotStyle.href = '/assets/chatbot/chatbot-20261203-intake1.css';
     document.head.append(chatbotStyle);
     const chatbotScript = document.createElement('script');
-    chatbotScript.src = '/assets/chatbot/chatbot-20261203-unjeong.js';
+    chatbotScript.src = '/assets/chatbot/chatbot-20261203-exclusive1.js';
     chatbotScript.defer = true;
     document.body.append(chatbotScript);
   }
