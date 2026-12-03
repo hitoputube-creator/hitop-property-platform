@@ -21,3 +21,7 @@
 @media(max-width:600px){.hitop-chat{right:12px;bottom:12px}.hc-launch img{width:65px;height:65px}.hc-panel{bottom:78px;height:min(640px,calc(100dvh - 100px))}.hc-scene{right:0}}
 @media(prefers-reduced-motion:reduce){.hc-launch img,.hc-mascot,.hc-wave,.hc-platform,.hc-beam,.hc-input:focus-within input{animation:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hc-panel{background:#eaf1f7}}
+/* A short eyelid sweep keeps the small mascot expression lively without constant motion. */
+.hc-eyelid{position:absolute;z-index:3;top:59px;width:12px;height:12px;border-bottom:2px solid #394159;border-radius:0 0 50% 50%;background:#f6e7db;opacity:0;pointer-events:none;animation:hc-blink 5.4s linear infinite}.hc-eye-left{left:58px}.hc-eye-right{left:83px}
+@keyframes hc-blink{0%,43%,47%,100%{opacity:0}44%,46%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hc-eyelid{animation:none}}
