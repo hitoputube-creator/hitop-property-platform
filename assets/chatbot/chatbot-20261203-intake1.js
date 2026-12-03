@@ -95,8 +95,10 @@
       status.textContent = '상담을 접수하고 있어요.';
       try {
         const {supabase} = await import('/supabase-config.js');
-        const {error} = await supabase.from('consultations').insert({inquiry_type:kind === 'sell' ? '매도·임대 의뢰' : '기타 문의',title:'채팅 상담',name,phone,message,source:'write-consult',status:'접수'});
-        if (error) throw error;
+        const anon = supabase.supabaseKey;
+        const endpoint = new URL('/rest/v1/consultations',supabase.supabaseUrl);
+        const response = await fetch(endpoint, {method:'POST',headers:{apikey:anon,Authorization:'Bearer '+anon,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({inquiry_type:kind === 'sell' ? '매도·임대 의뢰' : '기타 문의',title:'채팅 상담',name,phone,message,source:'write-consult',status:'접수',agree_privacy:true})});
+        if (!response.ok) throw new Error('Consultation not stored');
       } catch {
         status.textContent = '접수하지 못했어요. 다시 시도하거나 031-949-8969로 연락해 주세요.';
         button.disabled = false;
