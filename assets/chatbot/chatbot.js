@@ -73,7 +73,17 @@
     if (/전세/.test(deal) && deposit) return `전세 ${deposit}`;
     return sale ? `매매 ${sale}` : [deposit, rent].filter(Boolean).join(' / ') || '가격 문의';
   }
-  async function findListings({category, deal, area}) {
+  const pyeongText = ({minPy, maxPy}) => minPy != null && maxPy != null ? `약 ${minPy} ~ ${maxPy}평` : minPy != null ? `${minPy}평 이상` : maxPy != null ? `${maxPy}평 이하` : '';
+  const conditionText = query => [query.area, query.category, query.deal, pyeongText(query)].filter(Boolean);
+  const inSizeRange = (item, minPy, maxPy) => {
+    if (minPy == null && maxPy == null) return true;
+    const py = Number(item.area_py);
+    const m2 = Number(item.area_m2);
+    const size = Number.isFinite(py) && py > 0 ? py : Number.isFinite(m2) && m2 > 0 ? Math.round(m2 * 0.3025 * 100) / 100 : null;
+    return size != null && (minPy == null || size >= minPy) && (maxPy == null || size <= maxPy);
+  };
+  async function findListings(query) {
+    const { category, deal, area, minPy, maxPy } = query;
     const result = say('공개 매물을 확인하고 있어요.');
     try {
       const { supabase } = await import('../../supabase-config.js');
@@ -84,7 +94,7 @@
       const matches = (data || []).filter(item => {
         const cat = `${item.category1 || ''} ${item.category2 || ''} ${item.title || ''}`;
         const location = `${item.display_address || ''} ${item.title || ''}`;
-        return (!category || cat.includes(category)) && (!deal || (item.deal_type || '').includes(deal)) && (!area || location.includes(area)) && !/완료|거래중지/.test(item.status || '');
+        return (!category || cat.includes(category)) && (!deal || (item.deal_type || '').includes(deal)) && (!area || location.includes(area)) && !/완료|거래중지/.test(item.status || '') && inSizeRange(item, minPy, maxPy);
       });
       result.textContent = matches.length ? `조건에 맞는 공개 매물 ${matches.length}건을 찾았어요. 최근 등록 순으로 보여드릴게요.` : '현재 공개된 매물 중 조건에 맞는 것이 없어요. 원하시는 조건을 남기시면 직접 찾아드릴게요.';
       matches.slice(0, 3).forEach(item => {
@@ -99,7 +109,7 @@
         feed.append(card);
       });
       if (matches.length > 3) feed.append(link('전체 매물 보기', '/listings.html'));
-      buttons([['조건 다시 찾기', searchForm], ['직접 상담받기', () => contact('buy', [area, category, deal].filter(Boolean).join(' '))], ['처음으로', welcome]]);
+      buttons([['조건 다시 찾기', () => searchForm(query)], ['직접 상담받기', () => contact('buy', conditionText(query).join(' · '))], ['처음으로', welcome]]);
     } catch (error) {
       console.error('Public listing guide error', error);
       result.textContent = '매물 목록을 잠시 불러오지 못했어요. 매물보기나 상담의뢰를 이용해 주세요.';
@@ -107,21 +117,36 @@
       row.className = 'hc-links';
       row.append(link('매물보기', '/listings.html'), link('상담의뢰', '/write-consult.html'));
       result.append(row);
-      buttons([['다시 시도', searchForm], ['처음으로', welcome]]);
+      buttons([['다시 시도', () => searchForm(query)], ['처음으로', welcome]]);
     }
     feed.scrollTop = feed.scrollHeight;
   }
-  function searchForm() {
+  function searchForm(previous = {}) {
+    feed.querySelector('.hc-search')?.remove();
     say('어떤 매물을 찾으세요? 지역은 동네나 역 이름으로 적어 주세요.');
     const form = document.createElement('form');
     form.className = 'hc-search';
-    form.innerHTML = `<label>매물 종류<select name="category"><option value="">전체</option><option>상가</option><option>사무실</option><option>공장</option><option>창고</option><option>토지</option><option>아파트</option><option>오피스텔</option></select></label><label>거래 방식<select name="deal"><option value="">전체</option><option>매매</option><option>전세</option><option>월세</option></select></label><label class="hc-search-wide">희망 지역<input name="area" maxlength="30" placeholder="예: 운정, 야당역, 탄현면"></label><button type="submit">공개 매물 찾기</button>`;
+    form.innerHTML = `<label>매물 종류<select name="category"><option value="">전체</option><option>상가</option><option>사무실</option><option>공장</option><option>창고</option><option>토지</option><option>아파트</option><option>오피스텔</option></select></label><label>거래 방식<select name="deal"><option value="">전체</option><option>매매</option><option>전세</option><option>월세</option></select></label><label class="hc-search-wide">희망 지역<input name="area" maxlength="30" placeholder="예: 운정, 야당역, 탄현면"></label><fieldset class="hc-search-wide hc-range"><legend>희망 평수 <small>(선택)</small></legend><div class="hc-range-row"><span aria-hidden="true">약</span><input name="minPy" aria-label="최소 평수" type="number" min="0.01" step="any" inputmode="decimal" placeholder="20" aria-describedby="hc-range-error"><span aria-hidden="true">~</span><input name="maxPy" aria-label="최대 평수" type="number" min="0.01" step="any" inputmode="decimal" placeholder="30" aria-describedby="hc-range-error"><span aria-hidden="true">평</span></div><p class="hc-range-error" id="hc-range-error" role="alert" hidden></p></fieldset><button type="submit">공개 매물 찾기</button>`;
+    for (const name of ['category', 'deal', 'area', 'minPy', 'maxPy']) form.elements.namedItem(name).value = previous[name] ?? '';
+    const minField = form.elements.namedItem('minPy');
+    const maxField = form.elements.namedItem('maxPy');
+    const rangeError = form.querySelector('.hc-range-error');
+    form.addEventListener('input', () => { rangeError.hidden = true; rangeError.textContent = ''; maxField.removeAttribute('aria-invalid'); });
     form.addEventListener('submit', e => {
       e.preventDefault();
       const values = new FormData(form);
-      const query = { category: values.get('category'), deal: values.get('deal'), area: String(values.get('area') || '').trim() };
+      const minPy = minField.value === '' ? null : minField.valueAsNumber;
+      const maxPy = maxField.value === '' ? null : maxField.valueAsNumber;
+      if (minPy != null && maxPy != null && minPy > maxPy) {
+        rangeError.hidden = false;
+        rangeError.textContent = '최대 평수를 최소 평수 이상으로 입력해 주세요.';
+        maxField.setAttribute('aria-invalid', 'true');
+        maxField.focus();
+        return;
+      }
+      const query = { category: values.get('category'), deal: values.get('deal'), area: String(values.get('area') || '').trim(), minPy, maxPy };
       form.remove();
-      say([query.area, query.category, query.deal].filter(Boolean).join(' · ') || '전체 매물', true);
+      say(conditionText(query).join(' · ') || '전체 매물', true);
       findListings(query);
     });
     feed.append(form);

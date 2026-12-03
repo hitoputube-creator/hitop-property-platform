@@ -25,3 +25,15 @@
 .hc-eyelid{position:absolute;z-index:3;top:53px;width:9px;height:10px;border-bottom:2px solid #394159;border-radius:48% 48% 55% 55%;background:radial-gradient(ellipse at 50% 35%,#fff3e8,#f4e4da);opacity:0;transform:scaleY(.2);transform-origin:50% 22%;pointer-events:none;animation:hc-blink 4.4s ease-in-out infinite}.hc-eye-left{left:52px}.hc-eye-right{left:75px;top:55px}
 @keyframes hc-blink{0%,62%,72%,77%,87%,100%{opacity:0;transform:scaleY(.2)}65%,69%,80%,84%{opacity:1;transform:scaleY(1)}}}
 @media(prefers-reduced-motion:reduce){.hc-eyelid{animation:none}}
+
+.hc-search{flex:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hc-range{min-width:0;margin:0;padding:0;border:0}
+.hc-range legend{margin:0 0 4px;padding:0;font-size:13px;font-weight:700}
+.hc-range legend small{font-size:11px;font-weight:500;opacity:.68}
+.hc-range-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;align-items:center;font-size:13px}
+.hc-range-row input{width:100%;box-sizing:border-box;appearance:textfield;-moz-appearance:textfield}
+.hc-range-row input::-webkit-inner-spin-button,.hc-range-row input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.hc-range-error{margin:3px 0 0;font-size:12px}
+.hc-range-error[hidden]{display:none}
+
+.hc-panel:has(.hc-search) .hc-scene{display:none}
