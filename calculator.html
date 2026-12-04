@@ -216,6 +216,9 @@
         .calc-cta-btns { width:100%; flex-direction:column; }
         .calc-cta-btns a { width:100%; text-align:center; box-sizing:border-box; }
       }
+      .raise-help { margin-top:16px; color:var(--mut); font-size:13px; }
+      .raise-help summary { cursor:pointer; font-weight:600; color:var(--nv); }
+      .raise-help p { margin:10px 0 0; line-height:1.7; }
     </style>
   </head>
   <body>
@@ -333,11 +336,16 @@
                 <div><label>현재 보증금</label><div class="f-in"><input data-k="r_dep" inputmode="numeric" placeholder="예: 5000"><span>만원</span></div></div>
                 <div><label>현재 월세</label><div class="f-in"><input data-k="r_rent" inputmode="numeric" placeholder="예: 100"><span>만원</span></div></div>
               </div>
-              <div class="f-row two">
-                <div><label>변경 보증금 <em>그대로면 비움</em></label><div class="f-in"><input data-k="r_newDep" inputmode="numeric" placeholder="현재와 같음"><span>만원</span></div></div>
-                <div><label>인상률</label><div class="f-in"><input data-k="r_pct" inputmode="decimal" value="5"><span>%</span></div></div>
+              <div class="f-row"><label for="raiseNewDeposit">변경 보증금 <em>그대로면 비움</em></label><div class="f-in"><input id="raiseNewDeposit" data-k="r_newDep" inputmode="numeric" placeholder="현재와 같음"><span>만원</span></div></div>
+              <div class="fold">
+                <span class="fold-tab">임대료 인상</span>
+                <div class="f-row"><label for="raisePercent">인상 적용률 <em>최대 5%</em></label><div class="f-in"><input id="raisePercent" data-k="r_pct" inputmode="decimal" value="5" aria-describedby="raisePercentHelp"><span>%</span></div><small class="f-hint" id="raisePercentHelp">기존 임대료를 올리는 비율입니다. 이 계산기는 5% 인상 한도를 기준으로 계산합니다.</small></div>
               </div>
-              <div class="f-row"><label>적용 전환율</label><div class="f-in"><input data-k="r_conv" inputmode="decimal"><span>%</span></div><small class="f-hint" id="r_convHint"></small></div>
+              <div class="fold">
+                <span class="fold-tab">보증금·월세 환산</span>
+                <div class="f-row"><label for="raiseConversion">보증금·월세 전환율</label><div class="f-in"><input id="raiseConversion" data-k="r_conv" inputmode="decimal" aria-describedby="raiseConversionHelp r_convHint"><span>%</span></div><small class="f-hint" id="raiseConversionHelp">보증금과 월세를 서로 환산할 때 사용하는 비율입니다. <b>임대료 인상률이 아닙니다.</b></small><small class="f-hint" id="r_convHint"></small></div>
+              </div>
+              <details class="raise-help"><summary>계산 기준 자세히 보기</summary><p class="f-hint">이 계산기는 보증금과 월세를 합친 환산보증금에 인상 적용률을 적용한 뒤, 변경 보증금을 제외해 최대 월세를 계산합니다. 따라서 월세만 비교한 인상률은 입력한 인상 적용률과 다를 수 있습니다. 계약갱신 여부·임대 유형·계약 내용에 따라 실제 적용 기준은 달라질 수 있습니다.</p></details>
             </div>
             <div class="calc-result">
               <div class="r-main"><span>인상 후 최대 월세</span><b id="r_out_main">-</b><div class="r-chips" id="r_chips"></div></div>
@@ -631,7 +639,7 @@
         set('r_out_max', man(max));
         set('r_out_dep', man(newDep));
         set('r_out_diff', (newRent - rent >= 0 ? '+' : '') + won((newRent - rent) * 10000));
-        chips('r_chips', [`인상률 ${pct}%`, `전환율 ${conv}%`, isHouse ? '주택임대차보호법' : '상가임대차보호법']);
+        chips('r_chips', [`인상 적용률 ${pct}%`, `보증금·월세 전환율 ${conv}%`, isHouse ? '주택임대차보호법' : '상가임대차보호법']);
       }
 
       /* 3. 전월세 전환 */
