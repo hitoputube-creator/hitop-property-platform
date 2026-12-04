@@ -78,10 +78,15 @@
     <section class="info-page-hero">
       <div class="container">
         <h1>파주 부동산 정보</h1>
-        <p>공장·창고, 상가·사무실, 토지, 오피스텔을 검토할 때 꼭 필요한 실전 정보를 정리했습니다.</p>
+        <p>파주·운정의 최신 소식과 국내외 부동산 동향, 계약 전 필요한 실전 정보를 한곳에서 확인하세요.</p>
       </div>
     </section>
 
+<section class="container" style="margin:28px auto 36px">
+<style>.news-hub{border:1px solid #e1e7ef;border-radius:16px;padding:24px;background:#fff}.news-hub h2{color:#0a1f5c;margin:0 0 6px;font-size:24px}.news-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.news-tabs button{border:1px solid #d9e2ef;background:#fff;padding:8px 14px;border-radius:8px;color:#263f65;cursor:pointer}.news-tabs button[aria-pressed=true]{background:#0a1f5c;color:#fff}.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.news-grid a{display:block;border:1px solid #e1e7ef;border-radius:10px;padding:14px;text-decoration:none;color:#132e53}.news-grid a:hover{border-color:#6685b0}.news-grid small{display:block;color:#68778b;margin-bottom:5px}.news-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.news-links a{padding:8px 12px;border:1px solid #d9e2ef;border-radius:7px;color:#17355f;text-decoration:none}@media(max-width:650px){.news-grid{grid-template-columns:1fr}.news-hub{padding:16px}}</style>
+<div class="news-hub"><h2>국내외 부동산 최신 소식</h2><p style="color:#627087">파주·운정의 개발, 공급, 시장 소식과 해외 부동산 동향을 원문 링크로 확인하세요.</p><div class="news-tabs" id="publicNewsTabs"></div><p id="publicNewsStatus" role="status" style="color:#627087">최신 자료 확인 중입니다.</p><div class="news-grid" id="publicNewsGrid"></div><button id="publicNewsMore" hidden type="button" style="margin-top:12px;padding:8px 16px">더 보기</button><h3 style="margin-top:25px;color:#0a1f5c">공식 부동산 정보 조회</h3><div class="news-links"><a href="https://www.paju.go.kr/" target="_blank" rel="noopener noreferrer">파주시청</a><a href="https://apply.lh.or.kr/" target="_blank" rel="noopener noreferrer">LH 공급정보</a><a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer">실거래가</a><a href="https://www.eum.go.kr/" target="_blank" rel="noopener noreferrer">토지이용계획</a><a href="https://www.applyhome.co.kr/" target="_blank" rel="noopener noreferrer">청약홈</a><a href="https://www.reb.or.kr/r-one/" target="_blank" rel="noopener noreferrer">부동산 통계</a><a href="https://www.factoryon.go.kr/" target="_blank" rel="noopener noreferrer">공장설립 정보</a></div><p style="font-size:12px;color:#68778b;margin-top:15px">외부 기사 제목과 출처를 제공하며, 기사 내용은 원문에서 확인해 주세요. 하이탑의 자체 분석이나 투자 권유가 아닙니다.</p></div></section>
+<script>(function(){const tabs=document.getElementById('publicNewsTabs'),grid=document.getElementById('publicNewsGrid'),status=document.getElementById('publicNewsStatus'),more=document.getElementById('publicNewsMore');let rows=[],cat='전체',limit=8;const groups=['전체','파주·운정','분양·공급','공장·창고','상가·사무실','정책·시장','해외 부동산','해외 프롭테크'];function draw(){grid.replaceChildren();const filtered=rows.filter(x=>cat==='전체'||x.category===cat);for(const x of filtered.slice(0,limit)){if(typeof x.url!=='string'||!x.url.startsWith('https://'))continue;const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';const m=document.createElement('small');m.textContent=x.category+' · '+x.source+' · '+(x.date?new Date(x.date).toLocaleDateString('ko-KR'):'날짜 미확인');const t=document.createElement('strong');t.textContent=x.title;a.append(m,t);grid.append(a)}more.hidden=filtered.length<=limit;if(!filtered.length&&rows.length)grid.textContent='현재 분류에 수집된 소식이 없습니다.'}for(const g of groups){const b=document.createElement('button');b.type='button';b.textContent=g;b.setAttribute('aria-pressed',String(g===cat));b.onclick=()=>{cat=g;limit=8;for(const n of tabs.children)n.setAttribute('aria-pressed',String(n===b));draw()};tabs.append(b)}more.onclick=()=>{limit+=8;draw()};fetch('https://hitoputube-creator.github.io/hitop-content-studio/data/property-news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{rows=Array.isArray(d.items)?d.items:[];status.textContent='최근 수집: '+new Date(d.updated).toLocaleString('ko-KR')+(d.errors?.length?' · 일부 정보원 연결 지연':'');draw()}).catch(()=>{status.textContent='현재 최신 소식을 불러올 수 없습니다. 아래 공식 정보 조회 서비스를 이용해 주세요.'})})();</script>
+    <div class="container" style="margin:24px auto 10px"><h2 style="color:#0a1f5c">하이탑 부동산 실무 가이드</h2></div>
     <div class="info-category-bar">
       <div class="container">
         <button class="info-cat-btn active" data-cat="전체">전체</button>
@@ -170,7 +175,7 @@
         return text.split(/\n{2,}/)
           .map(para => para.trim())
           .filter(Boolean)
-          .map(para => `<p>${para.replace(/\n/g, '<br>')}</p>`)
+          .map(para => `<p>${esc(para).replace(/\n/g, '<br>')}</p>`)
           .join('');
       }
 
