@@ -1,0 +1,48 @@
+/* Industrial intelligence — page-specific design */
+.park-wrap{max-width:1440px;padding:24px 28px 48px;font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif}
+body{background:#f0f4f9}
+.park-hero{position:relative;isolation:isolate;overflow:hidden;min-height:310px;border-radius:22px;padding:36px 42px 60px;background:radial-gradient(ellipse at 85% 20%,#286c99 0,transparent 50%),linear-gradient(112deg,#081a39 5%,#123560 60%,#1c5677);box-shadow:0 20px 45px #173a6026}
+.park-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#081a39 0%,#081a39dd 36%,#081a3930 85%),url('images/industrial-illustration.svg') right center/auto 100% no-repeat;pointer-events:none}
+.park-hero .back{display:inline-block;color:#c7d8ed;text-decoration:none;font-size:13px;margin-bottom:21px}
+.park-hero .eyebrow{color:#f9cf78;font-size:12px;letter-spacing:.18em;font-weight:750;display:flex;align-items:center;gap:10px}
+.park-hero .eyebrow:before{content:"";width:30px;height:2px;background:#f9cf78}
+.park-hero h1{font-size:clamp(30px,4vw,52px);line-height:1.18;letter-spacing:-.045em;margin:12px 0;color:white;font-weight:800}
+.park-hero h1 em{font-style:normal;color:#f8d68b}
+.park-hero p{color:#d7e6f6;font-size:17px;margin:0 0 23px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.hero-actions a{display:inline-flex;align-items:center;gap:12px;padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:750;border:1px solid #ffffff70;color:white}
+.hero-actions a:first-child{background:linear-gradient(110deg,#ffe7a4,#eeb650);color:#102643;border-color:#f7d58d}
+.stats{position:relative;z-index:1;margin:-30px 18px 20px;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stats>div{display:flex;align-items:center;gap:15px;background:white;border:1px solid #e2e9f3;box-shadow:0 7px 23px #1c41651a;padding:18px 20px;border-radius:14px}
+.stats>div>span{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:12px;background:#e9f2ff;color:#245fc5}.stats>div:nth-child(2)>span{background:#e1f6ee;color:#087e64}.stats>div:nth-child(3)>span{background:#fff2d8;color:#a56a18}
+.stats svg,.section-mark svg,.park-symbol svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.stats .metric-label{color:#53677f;font-size:13px}.stats b{font-size:26px;color:#142e61;letter-spacing:-.035em}.stats>div:nth-child(2) b{color:#087e64}
+.source-note{font-size:12px;color:#63758a;margin:0 18px 24px}
+.park-tools{background:#112b50;color:white;border:1px solid #25466e;border-radius:13px;padding:14px;align-items:center;gap:12px;margin:18px 0}
+.park-tools strong{padding:0 10px;font-size:15px;white-space:nowrap}.park-tools input,.park-tools select{height:43px;border:0;background:#fff;border-radius:8px;padding:0 14px;min-width:0}.park-tools input{flex:1;min-width:170px}
+.park-tools select{max-width:280px}.section-heading{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px}.section-heading h2{font-size:23px;color:#102a50;margin:0;letter-spacing:-.035em;display:flex;align-items:center;gap:10px}.section-heading h2:before{content:"";display:block;width:5px;height:23px;background:#e5af48;border-radius:2px;transform:skew(-12deg)}
+#parkCount{font-size:13px;color:#60728a;margin:0}
+.parks{gap:16px;align-items:start}
+.parks article{position:relative;overflow:hidden;padding:21px;border:1px solid #dce5ef;border-radius:16px;box-shadow:0 5px 18px #20395e0a;transition:transform .2s,box-shadow .2s,border-color .2s;background:#fff}
+.parks article:hover{transform:translateY(-3px);box-shadow:0 12px 30px #17365c15;border-color:#a9c3e5}
+.parks article:before{content:"";height:4px;position:absolute;top:0;left:0;right:0;background:linear-gradient(90deg,#286bce,#5ca9e7)}
+.parks article[data-state="추진 중"]:before,.parks article[data-state="계획 중"]:before{background:linear-gradient(90deg,#d59a36,#ffd77d)}
+.park-card-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}.park-symbol{display:grid;place-items:center;flex:none;width:58px;height:58px;border-radius:13px;background:linear-gradient(145deg,#e5f0ff,#f3f7fd);color:#2869c8}
+.parks article[data-state="추진 중"] .park-symbol,.parks article[data-state="계획 중"] .park-symbol{background:#fff2dc;color:#aa6c10}
+.parks .park-card-top h2{margin:4px 0 0;font-size:19px;letter-spacing:-.04em;line-height:1.3}
+.parks .park-card-top small{display:inline-block;background:#e9f2fc;color:#225caa;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:700}
+.parks article[data-state="추진 중"] .park-card-top small,.parks article[data-state="계획 중"] .park-card-top small{background:#fff2d8;color:#9b620e}
+.area{font-size:26px;letter-spacing:-.035em;color:#173e70}
+.parks article>p{font-size:13px;margin:5px 0 15px}
+.links a,.official-links a{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:650;background:#f6f9fd;border-color:#dbe6f2;padding:8px 10px;transition:background .2s}
+.links a:hover,.official-links a:hover{background:#e6f0ff;color:#1e61b9}
+.parks details{background:#f7f9fc;border:1px solid #e8eef5;border-radius:9px;padding:10px 12px;margin-top:8px!important;font-size:13px}
+.parks summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.parks summary::-webkit-details-marker{display:none}.parks summary:after{content:"+";color:#3172b9;font-size:18px;line-height:1}.parks details[open] summary:after{content:"−"}
+.parks details p{line-height:1.7}.company-list{margin-top:8px}
+.official{padding:24px;border-radius:16px;box-shadow:0 5px 20px #20395e0a}.official h2{font-size:21px;margin:0 0 14px;color:#16365d}.official h2:not(:first-child){margin-top:24px}
+#parkNews p{margin:0;padding:13px 4px;border-bottom:1px solid #e6edf5;font-size:14px;color:#60738c}#parkNews a{font-weight:650;color:#183f71;text-decoration:none}
+.park-consult{margin-top:26px;background:linear-gradient(110deg,#102a50,#205779);padding:24px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-radius:16px;color:white}.park-consult h2{margin:0 0 4px;color:white;font-size:22px}.park-consult p{margin:0;color:#d5e5f4}.park-consult a{background:#f5cb78;color:#142e50;font-weight:800;padding:12px 20px;border-radius:9px;text-decoration:none}
+.park-wrap a:focus-visible,.park-wrap summary:focus-visible,.park-wrap input:focus-visible,.park-wrap select:focus-visible{outline:3px solid #579ee8;outline-offset:3px}
+@media(max-width:900px){.park-wrap{padding:16px 18px 32px}.park-hero{padding:30px 28px 55px}.stats{margin-left:10px;margin-right:10px}.stats>div{padding:13px;gap:8px}.stats>div>span{width:38px;height:38px}.stats b{font-size:21px}.parks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.park-wrap{padding:12px 12px 26px}.park-hero{padding:24px 18px 48px;min-height:0}.park-hero::after{opacity:.65;background-size:auto 75%;background-position:right bottom}.park-hero p{font-size:14px}.stats{margin:-20px 4px 14px;gap:6px}.stats>div{flex-direction:column;align-items:flex-start;padding:10px;gap:6px}.stats>div>span{width:32px;height:32px}.stats svg{width:20px;height:20px}.stats b{font-size:16px;white-space:nowrap}.stats .metric-label{font-size:10px}.source-note{margin:0 4px 18px}.park-tools{padding:10px;gap:8px}.park-tools strong{width:100%}.park-tools input,.park-tools select{width:100%;max-width:none;flex:auto}.parks{grid-template-columns:1fr;gap:12px}.section-heading h2{font-size:19px}.park-consult{padding:20px}.park-consult h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.parks article,.links a,.official-links a{transition:none}.parks article:hover{transform:none}}
