@@ -348,6 +348,39 @@
         background: #fdf6e2;
         color: #8b6512;
       }
+      .news-cat-pill.lh {
+        background: #e8f5ee;
+        color: #166534;
+      }
+      .lh-direct-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+        padding: 12px 15px;
+        border-radius: 12px;
+        background: #f0f9f4;
+        border: 1px solid #bbf7d0;
+        color: #14532d;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .lh-direct-bar a {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 13px;
+        border-radius: 9px;
+        background: #166534;
+        color: #fff;
+        font-size: 12.5px;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .lh-direct-bar a:hover { background: #14532d; }
       .news-title {
         font-size: 14.5px;
         font-weight: 700;
@@ -685,6 +718,10 @@
         </div>
 
         <div class="news-tabs-v2" id="publicNewsTabs" role="group" aria-label="뉴스 카테고리"></div>
+        <div id="lhDirectBar" class="lh-direct-bar" hidden>
+          <span>🏛️ 경기도권 LH 토지공고 · 원문 공고문은 LH 청약플러스에서 바로 확인할 수 있습니다.</span>
+          <a href="https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026" target="_blank" rel="noopener noreferrer">LH 토지공고 바로가기 ↗</a>
+        </div>
         <div class="news-grid-v2" id="publicNewsGrid"></div>
         <button id="publicNewsMore" class="news-more-btn" type="button" hidden>더 보기</button>
         <p class="news-disclaimer">외부 언론사 기사 제목과 원문 링크를 제공하며, 투자 권유가 아닙니다.</p>
@@ -799,12 +836,13 @@
     <script>
       (function () {
         const tabsEl = document.getElementById('publicNewsTabs');
+        const lhBarEl = document.getElementById('lhDirectBar');
         const gridEl = document.getElementById('publicNewsGrid');
         const statusEl = document.getElementById('publicNewsStatus');
         const moreBtn = document.getElementById('publicNewsMore');
 
-        const GROUPS = ['전체', '파주 소식', '시장·거래 동향', '정책·금융'];
-        const BLOCK_WORDS = ['성폭행', '성추행', '살인', '마약', '폭행', '음주운전', '화학산업', '파주페이', '연예', '드라마', '아이돌', '부고'];
+        const GROUPS = ['전체', '파주 소식', 'LH 토지공고 (경기)', '시장·거래 동향', '정책·금융'];
+        const BLOCK_WORDS = ['성폭행', '성추행', '살인', '마약', '폭행', '음주운전', '불륜', '이혼', '열애', '홍서범', '화학산업', '파주페이', '연예', '드라마', '아이돌', '부고'];
 
         let rows = [];
         let activeCat = '전체';
@@ -817,6 +855,7 @@
             t = t.replace(new RegExp('\\s*[-–—|]\\s*' + esc + '\\s*$', 'i'), '').trim();
           }
           t = t.replace(/\s*[-–—|]\s*(?:www\.)?[a-z0-9.-]+\.[a-z]{2,}\s*$/i, '').trim();
+          t = t.replace(/\s*[|·\-–—]+\s*$/, '').trim();
           return t;
         }
 
@@ -824,9 +863,11 @@
           const c = String(item.category || '').trim();
           if (GROUPS.includes(c) && c !== '전체') return c;
           const title = String(item.title || '');
+          if (/(LH|한국토지주택공사)/i.test(title) && /(토지|용지|택지|공급|분양|공고|입찰)/.test(title) && /(경기|파주|운정|고양|양주|남양주|하남|화성|동탄|평택|고덕|용인|성남|수원|오산|시흥|김포|부천|광명|안산)/.test(title)) {
+            return 'LH 토지공고 (경기)';
+          }
           if (c === '파주·운정' || /파주|운정|문산|금촌|교하|탄현|법원산단|GTX/i.test(title)) return '파주 소식';
           if (c === '정책·시장' && /정책|국토부|국토교통부|대출|금리|DSR|취득세|양도세|종부세|규제|재초환|공급/.test(title)) return '정책·금융';
-          if (c === '분양·공급' || c === '공장·창고' || c === '상가·사무실' || c === '정책·시장') return '시장·거래 동향';
           return '시장·거래 동향';
         }
 
@@ -882,6 +923,7 @@
         }
 
         function renderGrid() {
+          lhBarEl.hidden = activeCat !== 'LH 토지공고 (경기)';
           gridEl.replaceChildren();
           const filtered = activeCat === '전체' ? rows : rows.filter(x => x.category === activeCat);
           if (!filtered.length) {
@@ -904,7 +946,7 @@
             meta.className = 'news-meta';
 
             const pill = document.createElement('span');
-            pill.className = 'news-cat-pill' + (x.category === '파주 소식' ? ' paju' : '');
+            pill.className = 'news-cat-pill' + (x.category === '파주 소식' ? ' paju' : x.category === 'LH 토지공고 (경기)' ? ' lh' : '');
             pill.textContent = x.category;
 
             const info = document.createElement('span');
