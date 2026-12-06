@@ -352,6 +352,14 @@
         background: #e8f5ee;
         color: #166534;
       }
+      .news-cat-pill.tax {
+        background: #fef2f2;
+        color: #b91c1c;
+      }
+      .news-cat-pill.law {
+        background: #f3e8ff;
+        color: #6b21a8;
+      }
       .lh-direct-bar {
         display: flex;
         align-items: center;
@@ -841,8 +849,10 @@
         const statusEl = document.getElementById('publicNewsStatus');
         const moreBtn = document.getElementById('publicNewsMore');
 
-        const GROUPS = ['전체', '파주 소식', 'LH 토지공고 (경기)', '시장·거래 동향', '정책·금융'];
+        const GROUPS = ['전체', '파주 소식', 'LH 토지공고 (경기)', '시장·거래 동향', '정책·금융', '세금', '법률'];
         const BLOCK_WORDS = ['성폭행', '성추행', '살인', '마약', '폭행', '음주운전', '불륜', '이혼', '열애', '홍서범', '화학산업', '파주페이', '연예', '드라마', '아이돌', '부고'];
+        const TAX_RE = /세금|취득세|양도세|양도소득세|종부세|종합부동산세|재산세|보유세|증여세|상속세|부가세|부가가치세|비과세|세제|절세|세법|양도차익|다주택\s*중과/;
+        const LAW_RE = /판례|대법원|판결|소송|명도|권리금|임대차보호법|공인중개사법|중개사법|계약\s*분쟁|전세사기|계약해제|유치권|원상복구|갱신청구권|법률|법령|대항력|우선변제/;
 
         let rows = [];
         let activeCat = '전체';
@@ -861,13 +871,16 @@
 
         function mapCategory(item) {
           const c = String(item.category || '').trim();
-          if (GROUPS.includes(c) && c !== '전체') return c;
           const title = String(item.title || '');
+          if (c === '세금' || c === '법률' || c === 'LH 토지공고 (경기)' || c === '파주 소식') return c;
+          if (TAX_RE.test(title)) return '세금';
+          if (LAW_RE.test(title)) return '법률';
+          if (GROUPS.includes(c) && c !== '전체') return c;
           if (/(LH|한국토지주택공사)/i.test(title) && /(토지|용지|택지|공급|분양|공고|입찰)/.test(title) && /(경기|파주|운정|고양|양주|남양주|하남|화성|동탄|평택|고덕|용인|성남|수원|오산|시흥|김포|부천|광명|안산)/.test(title)) {
             return 'LH 토지공고 (경기)';
           }
           if (c === '파주·운정' || /파주|운정|문산|금촌|교하|탄현|법원산단|GTX/i.test(title)) return '파주 소식';
-          if (c === '정책·시장' && /정책|국토부|국토교통부|대출|금리|DSR|취득세|양도세|종부세|규제|재초환|공급/.test(title)) return '정책·금융';
+          if (c === '정책·시장' && /정책|국토부|국토교통부|대출|금리|DSR|규제|재초환|공급/.test(title)) return '정책·금융';
           return '시장·거래 동향';
         }
 
@@ -946,7 +959,11 @@
             meta.className = 'news-meta';
 
             const pill = document.createElement('span');
-            pill.className = 'news-cat-pill' + (x.category === '파주 소식' ? ' paju' : x.category === 'LH 토지공고 (경기)' ? ' lh' : '');
+            const catCls = x.category === '파주 소식' ? ' paju'
+              : x.category === 'LH 토지공고 (경기)' ? ' lh'
+              : x.category === '세금' ? ' tax'
+              : x.category === '법률' ? ' law' : '';
+            pill.className = 'news-cat-pill' + catCls;
             pill.textContent = x.category;
 
             const info = document.createElement('span');
