@@ -172,6 +172,11 @@
   font-weight: 600;
 }
 
+.unj3-map-image[hidden],
+.unj3-map-error[hidden] {
+  display: none;
+}
+
 /* ── 블록 배지 ── */
 
 .unj3-badges {
