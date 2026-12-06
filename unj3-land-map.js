@@ -288,6 +288,9 @@
   }
 
   viewport.addEventListener("pointerdown", function (e) {
+    if (e.target && e.target.closest && e.target.closest(".unj3-block-badge")) {
+      return;
+    }
     viewport.setPointerCapture(e.pointerId);
     pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
     var ids = Object.keys(pointers);
