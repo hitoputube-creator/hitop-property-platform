@@ -20,11 +20,11 @@ for row in reader:
     date=(row.get('데이터기준일자') or '').strip()
     if date:dates.append(date)
     if not (row.get('산업단지명') or '').strip():continue
-    items.append(dict(park=row['산업단지명'],name=row['회사명'],industry=row['업종명'],code=row.get('업종번호',''),product=row.get('생산품명',''),address=row.get('도로명주소') or row.get('지번주소','')))
+    items.append(dict(park=row['산업단지명'],name=row['회사명'],industry=row['업종명'],address=row.get('도로명주소') or row.get('지번주소','')))
 if len(items)<100 or not dates: raise SystemExit('Incomplete dataset; retain previous data')
 date=max(dates)
 p=pathlib.Path('data/park-companies.json')
-if p.exists() and re.sub(r'\D','',str(json.loads(p.read_text()).get('date','')))>re.sub(r'\D','',date): raise SystemExit('Older source; retain newer data')
+if p.exists() and re.sub(r'\D','',str(json.loads(p.read_text()).get('date','')))>=re.sub(r'\D','',date): raise SystemExit(0)  # Keep the verified snapshot if the source date is not newer.
 p.parent.mkdir(exist_ok=True)
 p.write_text(json.dumps(dict(date=date,items=items),ensure_ascii=False))
 print(len(items),date)
