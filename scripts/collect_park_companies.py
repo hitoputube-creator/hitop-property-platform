@@ -15,8 +15,9 @@ else: raise SystemExit('Unknown CSV encoding')
 reader=csv.DictReader(io.StringIO(txt))
 required={'회사명','산업단지명','업종명','데이터기준일자'}
 if not required.issubset(set(reader.fieldnames or [])): raise SystemExit('Unexpected CSV schema; retain previous data')
-items=[];dates=[]
+items=[];dates=[];source_total=0
 for row in reader:
+    source_total+=1
     date=(row.get('데이터기준일자') or '').strip()
     if date:dates.append(date)
     if not (row.get('산업단지명') or '').strip():continue
@@ -26,5 +27,5 @@ date=max(dates)
 p=pathlib.Path('data/park-companies.json')
 if p.exists() and re.sub(r'\D','',str(json.loads(p.read_text()).get('date','')))>=re.sub(r'\D','',date): raise SystemExit(0)  # Keep the verified snapshot if the source date is not newer.
 p.parent.mkdir(exist_ok=True)
-p.write_text(json.dumps(dict(date=date,items=items),ensure_ascii=False))
+p.write_text(json.dumps(dict(date=date,items=items,sourceTotal=source_total),ensure_ascii=False))
 print(len(items),date)
