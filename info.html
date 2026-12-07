@@ -360,6 +360,38 @@
         background: #f3e8ff;
         color: #6b21a8;
       }
+      .news-save-btn {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #0A1F5C;
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1.3;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+      .news-save-btn:hover:not(:disabled) {
+        background: #0A1F5C;
+        border-color: #0A1F5C;
+        color: #ffffff;
+      }
+      .news-save-btn:disabled {
+        opacity: 0.72;
+        cursor: default;
+      }
+      .news-save-btn.saved {
+        background: #ecfdf5;
+        border-color: #86efac;
+        color: #166534;
+        opacity: 1;
+      }
       .lh-direct-bar {
         display: flex;
         align-items: center;
@@ -858,8 +890,25 @@
         let activeCat = '전체';
         let limit = 6;
 
+        function safeHttpsUrl(raw) {
+          if (typeof raw !== 'string') return '';
+          const trimmed = raw.trim();
+          if (!trimmed || /[\u0000-\u001f\u007f]/.test(trimmed)) return '';
+          try {
+            const parsed = new URL(trimmed);
+            if (parsed.protocol !== 'https:') return '';
+            return parsed.href;
+          } catch {
+            return '';
+          }
+        }
+
+        function sanitizePlainText(raw) {
+          return String(raw ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim();
+        }
+
         function cleanTitle(raw, source) {
-          let t = String(raw || '').trim();
+          let t = sanitizePlainText(raw);
           if (source) {
             const esc = source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             t = t.replace(new RegExp('\\s*[-–—|]\\s*' + esc + '\\s*$', 'i'), '').trim();
@@ -870,8 +919,8 @@
         }
 
         function mapCategory(item) {
-          const c = String(item.category || '').trim();
-          const title = String(item.title || '');
+          const c = sanitizePlainText(item.category);
+          const title = sanitizePlainText(item.title);
           if (c === '세금' || c === '법률' || c === 'LH 토지공고 (경기)' || c === '파주 소식') return c;
           if (TAX_RE.test(title)) return '세금';
           if (LAW_RE.test(title)) return '법률';
@@ -888,9 +937,12 @@
           const seen = new Set();
           const out = [];
           for (const item of rawItems || []) {
-            if (String(item.category || '').startsWith('해외')) continue;
-            if (typeof item.url !== 'string' || !item.url.startsWith('https://')) continue;
-            const title = cleanTitle(item.title, item.source);
+            if (!item || typeof item !== 'object') continue;
+            if (sanitizePlainText(item.category).startsWith('해외')) continue;
+            const safeUrl = safeHttpsUrl(item.url);
+            if (!safeUrl) continue;
+            const source = sanitizePlainText(item.source) || '언론사';
+            const title = cleanTitle(item.title, source);
             if (title.length < 10) continue;
             if (BLOCK_WORDS.some(w => title.includes(w))) continue;
             const fp = title.replace(/^\[[^\]]{2,24}\]\s*/, '').replace(/[^가-힣a-zA-Z0-9]/g, '').toLowerCase().slice(0, 22);
@@ -898,9 +950,11 @@
             seen.add(fp);
             out.push({
               ...item,
+              url: safeUrl,
               title,
+              summary: sanitizePlainText(item.summary),
               category: mapCategory(item),
-              source: item.source || '언론사'
+              source
             });
           }
           return out;
@@ -945,15 +999,25 @@
             empty.textContent = '현재 분류에 표시할 소식이 없습니다.';
             gridEl.append(empty);
             moreBtn.hidden = true;
+            gridEl.dispatchEvent(new CustomEvent('hitop-news-rendered'));
             return;
           }
 
           for (const x of filtered.slice(0, limit)) {
+            const safeUrl = safeHttpsUrl(x.url);
+            if (!safeUrl) continue;
+
             const a = document.createElement('a');
             a.className = 'news-item';
-            a.href = x.url;
+            a.href = safeUrl;
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
+            a.dataset.newsUrl = safeUrl;
+            a.dataset.newsTitle = x.title;
+            a.dataset.newsSummary = x.summary || '';
+            a.dataset.newsDate = sanitizePlainText(x.date);
+            a.dataset.newsSource = x.source;
+            a.dataset.newsCategory = x.category;
 
             const meta = document.createElement('div');
             meta.className = 'news-meta';
@@ -967,7 +1031,8 @@
             pill.textContent = x.category;
 
             const info = document.createElement('span');
-            const dateStr = x.date ? new Date(x.date).toLocaleDateString('ko-KR') : '';
+            const parsedDate = x.date ? new Date(x.date) : null;
+            const dateStr = (parsedDate && !isNaN(parsedDate.getTime())) ? parsedDate.toLocaleDateString('ko-KR') : '';
             info.textContent = [x.source, dateStr].filter(Boolean).join(' · ');
 
             meta.append(pill, info);
@@ -983,6 +1048,7 @@
           const remaining = filtered.length - limit;
           moreBtn.hidden = remaining <= 0;
           if (remaining > 0) moreBtn.textContent = `더 보기 (${remaining}건 더 있음)`;
+          gridEl.dispatchEvent(new CustomEvent('hitop-news-rendered'));
         }
 
         moreBtn.onclick = () => {
@@ -1011,15 +1077,19 @@
     <script type="module">
       import { supabase } from './supabase-config.js';
 
-      const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-
-      function textToHtml(text) {
-        if (!text) return '';
-        return text.split(/\n{2,}/)
-          .map(para => para.trim())
-          .filter(Boolean)
-          .map(para => `<p>${esc(para).replace(/\n/g, '<br>')}</p>`)
-          .join('');
+      function renderTextParagraphs(container, text) {
+        container.replaceChildren();
+        if (!text) return;
+        const paras = String(text).split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
+        for (const para of paras) {
+          const p = document.createElement('p');
+          const lines = para.split('\n');
+          lines.forEach((line, idx) => {
+            if (idx > 0) p.append(document.createElement('br'));
+            p.append(document.createTextNode(line));
+          });
+          container.append(p);
+        }
       }
 
       const BUILTIN_GUIDES = [
@@ -1078,23 +1148,40 @@
 
       function renderCards(articles) {
         const grid = document.getElementById('infoCardGrid');
+        grid.replaceChildren();
         if (!articles.length) {
-          grid.innerHTML = '<div class="news-empty">해당 분류의 가이드가 준비 중입니다.</div>';
+          const empty = document.createElement('div');
+          empty.className = 'news-empty';
+          empty.textContent = '해당 분류의 가이드가 준비 중입니다.';
+          grid.append(empty);
           return;
         }
-        grid.innerHTML = articles.map(a => `
-          <button type="button" class="guide-card" data-id="${esc(a.id)}">
-            <div>
-              <span class="guide-card-cat">${esc(a.category)}</span>
-              <h3 style="margin-top:8px;">${esc(a.title)}</h3>
-              <p style="margin-top:6px;">${esc(a.summary)}</p>
-            </div>
-            <span class="guide-card-foot">자세히 보기 →</span>
-          </button>`).join('');
+        for (const a of articles) {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'guide-card';
+          card.dataset.id = String(a.id ?? '');
 
-        grid.querySelectorAll('.guide-card').forEach(card => {
+          const top = document.createElement('div');
+          const cat = document.createElement('span');
+          cat.className = 'guide-card-cat';
+          cat.textContent = String(a.category ?? '');
+          const h3 = document.createElement('h3');
+          h3.style.marginTop = '8px';
+          h3.textContent = String(a.title ?? '');
+          const p = document.createElement('p');
+          p.style.marginTop = '6px';
+          p.textContent = String(a.summary ?? '');
+          top.append(cat, h3, p);
+
+          const foot = document.createElement('span');
+          foot.className = 'guide-card-foot';
+          foot.textContent = '자세히 보기 →';
+
+          card.append(top, foot);
           card.addEventListener('click', () => openDetail(card.dataset.id));
-        });
+          grid.append(card);
+        }
       }
 
       function applyFilter(cat) {
@@ -1122,10 +1209,10 @@
         if (metaDesc && (data.seo_description || data.summary)) {
           metaDesc.content = data.seo_description || data.summary;
         }
-        document.getElementById('detailCat').textContent = data.category;
-        document.getElementById('detailTitle').textContent = data.title;
-        document.getElementById('detailSummary').textContent = data.summary;
-        document.getElementById('detailBody').innerHTML = textToHtml(data.content);
+        document.getElementById('detailCat').textContent = data.category || '';
+        document.getElementById('detailTitle').textContent = data.title || '';
+        document.getElementById('detailSummary').textContent = data.summary || '';
+        renderTextParagraphs(document.getElementById('detailBody'), data.content || '');
         overlay.classList.add('active');
         document.body.style.overflow = 'hidden';
       }
@@ -1183,8 +1270,207 @@
         if (target) await openDetail(target);
       }
 
+      /* ======================================================================
+       * 관리자 전용 [📦 정보함에 담기] 버튼
+       * - 기존 admin.html Supabase Auth 로그인 상태일 때만 노출 (손님 화면 무변경)
+       * - syncToken은 버튼을 클릭한 순간에만 지역 변수로 읽어 POST 본문으로 1회 전송
+       *   (전역 변수·localStorage·sessionStorage·콘솔 로그·URL에 절대 남기지 않음)
+       * - content-board.gs의 전용 액션(saveHomepageNews) 1개만 호출
+       * ====================================================================== */
+      const newsGridEl = document.getElementById('publicNewsGrid');
+      let adminNewsSaveEnabled = false;
+      const savedNewsUrlSet = new Set();
+      const savingNewsUrlSet = new Set();
+
+      function isValidGasUrl(url) {
+        return typeof url === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url.trim());
+      }
+
+      function safeHttpsUrlStrict(raw) {
+        if (typeof raw !== 'string') return '';
+        const trimmed = raw.trim();
+        if (!trimmed || /[\u0000-\u001f\u007f]/.test(trimmed)) return '';
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.protocol !== 'https:') return '';
+          return parsed.href;
+        } catch {
+          return '';
+        }
+      }
+
+      function toKstDateYmd(raw) {
+        const s = String(raw || '').trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+        if (s) {
+          const ms = Date.parse(s);
+          if (!isNaN(ms)) {
+            return new Date(ms + 9 * 3600000).toISOString().slice(0, 10);
+          }
+        }
+        return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+      }
+
+      function removeAdminSaveButtons() {
+        if (!newsGridEl) return;
+        newsGridEl.querySelectorAll('.news-save-btn').forEach(el => el.remove());
+      }
+
+      async function saveNewsToInfoInbox(newsItem) {
+        const [{ data: userData, error: userErr }, { data: isAdmin, error: adminErr }] = await Promise.all([
+          supabase.auth.getUser(),
+          supabase.rpc('is_admin')
+        ]);
+        if (userErr || adminErr || isAdmin !== true || !userData || !userData.user) {
+          throw new Error('관리자 로그인 상태를 확인할 수 없습니다.');
+        }
+
+        const boardMeta = userData.user.user_metadata && typeof userData.user.user_metadata.content_board === 'object'
+          ? userData.user.user_metadata.content_board
+          : null;
+        const endpoint = boardMeta && isValidGasUrl(boardMeta.gasUrl) ? boardMeta.gasUrl.trim() : '';
+        const ephemeralToken = boardMeta && typeof boardMeta.syncToken === 'string' ? boardMeta.syncToken.trim() : '';
+        if (!endpoint || !ephemeralToken) {
+          throw new Error('콘텐츠 보드 연결 설정을 먼저 완료해 주세요.');
+        }
+
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 25000) : null;
+        let res;
+        try {
+          res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'saveHomepageNews',
+              token: ephemeralToken,
+              news: newsItem
+            }),
+            signal: ctrl ? ctrl.signal : undefined
+          });
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+
+        if (!res.ok) {
+          throw new Error('서버 응답 오류(' + res.status + ')');
+        }
+        const data = await res.json().catch(() => null);
+        if (!data || data.ok !== true) {
+          const code = data && data.error ? String(data.error) : 'SERVER_ERROR';
+          if (code === 'UNAUTHORIZED') throw new Error('권한이 거부되었습니다. 다시 로그인해 주세요.');
+          throw new Error('정보함에 담지 못했습니다 (' + code + ')');
+        }
+        return data;
+      }
+
+      function decorateNewsForAdmin() {
+        if (!newsGridEl) return;
+        if (!adminNewsSaveEnabled) {
+          removeAdminSaveButtons();
+          return;
+        }
+        const anchors = newsGridEl.querySelectorAll('a.news-item');
+        anchors.forEach(a => {
+          const meta = a.querySelector('.news-meta');
+          if (!meta || meta.querySelector('.news-save-btn')) return;
+
+          const safeUrl = safeHttpsUrlStrict(a.dataset.newsUrl || a.href);
+          if (!safeUrl) return;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'news-save-btn';
+
+          const isAlreadySaved = savedNewsUrlSet.has(safeUrl);
+          if (isAlreadySaved) {
+            btn.classList.add('saved');
+            btn.textContent = '✅ 담김';
+            btn.disabled = true;
+          } else {
+            btn.textContent = '📦 정보함에 담기';
+          }
+
+          btn.addEventListener('click', async e => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (btn.disabled || savedNewsUrlSet.has(safeUrl) || savingNewsUrlSet.has(safeUrl)) return;
+
+            savingNewsUrlSet.add(safeUrl);
+            btn.disabled = true;
+            btn.textContent = '담는 중...';
+
+            try {
+              const titleText = String(a.dataset.newsTitle || '').trim();
+              const pressText = String(a.dataset.newsSource || '').trim();
+              const catText = String(a.dataset.newsCategory || '').trim();
+              const rawSummary = String(a.dataset.newsSummary || '').trim();
+              const summaryText = rawSummary || [catText, pressText].filter(Boolean).join(' · ');
+
+              const result = await saveNewsToInfoInbox({
+                title: titleText,
+                summary: summaryText,
+                date: toKstDateYmd(a.dataset.newsDate),
+                sourceUrl: safeUrl,
+                press: pressText,
+                category: catText
+              });
+
+              savedNewsUrlSet.add(safeUrl);
+              btn.classList.add('saved');
+              btn.textContent = '✅ 담김';
+              btn.disabled = true;
+              btn.title = result.duplicate ? '이미 정보함에 담긴 뉴스입니다' : '정보함에 담겼습니다';
+            } catch (err) {
+              btn.disabled = false;
+              btn.textContent = '📦 정보함에 담기';
+              alert(err && err.message ? err.message : '정보함에 담지 못했습니다.');
+            } finally {
+              savingNewsUrlSet.delete(safeUrl);
+            }
+          });
+
+          meta.append(btn);
+        });
+      }
+
+      if (newsGridEl) {
+        newsGridEl.addEventListener('hitop-news-rendered', decorateNewsForAdmin);
+      }
+
+      async function initAdminNewsSave() {
+        try {
+          const { data: sessData } = await supabase.auth.getSession();
+          if (!sessData || !sessData.session) return;
+
+          const [{ data: userData, error: userErr }, { data: isAdmin, error: adminErr }] = await Promise.all([
+            supabase.auth.getUser(),
+            supabase.rpc('is_admin')
+          ]);
+          if (userErr || adminErr || isAdmin !== true || !userData || !userData.user) return;
+
+          const boardMeta = userData.user.user_metadata && typeof userData.user.user_metadata.content_board === 'object'
+            ? userData.user.user_metadata.content_board
+            : null;
+          if (!boardMeta || !isValidGasUrl(boardMeta.gasUrl)) return;
+
+          adminNewsSaveEnabled = true;
+          decorateNewsForAdmin();
+        } catch {}
+      }
+
+      supabase.auth.onAuthStateChange(event => {
+        if (event === 'SIGNED_OUT') {
+          adminNewsSaveEnabled = false;
+          savedNewsUrlSet.clear();
+          savingNewsUrlSet.clear();
+          removeAdminSaveButtons();
+        }
+      });
+
       await loadArticles();
       await handleUrlParam();
+      await initAdminNewsSave();
     </script>
   </body>
 </html>
