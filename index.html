@@ -266,6 +266,93 @@
       .hero .hero-actions .btn-outline { color: #fff; border-color: rgba(255,255,255,.7); background: transparent; }
       .hero .hero-actions .btn-outline:hover { background: rgba(255,255,255,.12); border-color: #fff; color: #fff; }
     </style>
+    <style>
+      /* 첫 화면: 운정 거리 배경 + 흩어진 카드 덱 (2026-12-12) */
+      .hero.hero-deck { position: relative; overflow: hidden; background: #f4f3ef; color: #1e293b; padding: 56px 0 52px; }
+      .hero-deck-bg { position: absolute; inset: 0; background: url('images/hero-bg-unjeong.jpg') center 40% / cover no-repeat; }
+      .hero-deck-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(247,246,242,.98) 0%, rgba(247,246,242,.94) 38%, rgba(247,246,242,.6) 66%, rgba(247,246,242,.3) 100%); }
+      .hero-deck-inner { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+      .hero-deck-copy { flex: 1 1 400px; min-width: 0; }
+      .hero-deck-side { flex: 1.25 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+      .hero-deck-side[hidden] { display: none; }
+      .hero-deck-eyebrow { display: inline-block; font-size: 13px; font-weight: 700; color: #1f8f63; background: rgba(31,143,99,.1); padding: 6px 12px; border-radius: 999px; margin-bottom: 16px; }
+      .hero.hero-deck h1 { margin: 0 0 16px; font-size: clamp(1.8rem, 3.4vw, 2.9rem); line-height: 1.28; font-weight: 800; letter-spacing: -.03em; color: #111827; }
+      .hero.hero-deck h1 em { font-style: normal; color: #1f8f63; }
+      .hero.hero-deck p { margin: 0 0 26px; font-size: 16px; line-height: 1.8; color: #475569; max-width: 470px; }
+      .hero.hero-deck .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+      .hero.hero-deck .hero-actions .btn-primary { box-shadow: 0 10px 24px rgba(31,143,99,.28); }
+      .hero.hero-deck .hero-actions .btn-outline { color: #1e293b; border: 1.5px solid #1e293b; background: rgba(255,255,255,.75); }
+      .hero.hero-deck .hero-actions .btn-outline:hover { background: #1e293b; border-color: #1e293b; color: #fff; }
+      .hero-call { margin-top: 28px; display: inline-flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px; border-radius: 16px; background: #fff; border: 1px solid rgba(31,143,99,.22); box-shadow: 0 14px 34px rgba(15,23,42,.12); text-decoration: none; color: #111827; transition: transform .2s, box-shadow .2s; }
+      .hero-call:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(31,143,99,.22); }
+      .hero-call-icon { position: relative; width: 48px; height: 48px; border-radius: 50%; background: #1f8f63; color: #fff; display: grid; place-items: center; flex: none; }
+      .hero-call-icon::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid rgba(31,143,99,.45); animation: heroCallPulse 2s ease-out infinite; }
+      @keyframes heroCallPulse { 0% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+      .hero-call-text { display: flex; flex-direction: column; line-height: 1.2; }
+      .hero-call-text small { font-size: 12.5px; font-weight: 600; color: #64748b; margin-bottom: 4px; }
+      .hero-call-text b { font-size: 26px; font-weight: 800; letter-spacing: -.01em; color: #111827; }
+      .hero-call-go { margin-left: 8px; font-size: 13px; font-weight: 700; color: #fff; background: #1e293b; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+      .hero-deck-stage { position: relative; height: 470px; }
+      .hero-deck-card { position: absolute; top: 14px; bottom: 14px; left: 30px; width: calc(100% - 60px); display: block; border-radius: 20px; overflow: hidden; color: #fff; text-decoration: none; background: #1f2937; box-shadow: 0 24px 50px rgba(15,23,42,.28); transform-origin: 50% 60%; transition: transform .85s cubic-bezier(.22,.9,.24,1), opacity .6s ease, filter .85s ease; }
+      .hero-deck-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .hero-deck-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,0) 38%, rgba(10,14,20,.55) 66%, rgba(10,14,20,.88) 100%); }
+      .hdc-badge { position: absolute; z-index: 2; top: 18px; left: 18px; font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px; background: #fff; color: #1e293b; }
+      .hdc-badge--pin { background: #1f8f63; color: #fff; }
+      .hdc-mark { position: absolute; z-index: 2; top: 20px; right: 20px; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: rgba(255,255,255,.85); }
+      .hdc-body { position: absolute; z-index: 2; left: 26px; right: 26px; bottom: 24px; }
+      .hdc-kind { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.78); margin-bottom: 6px; }
+      .hdc-title { font-size: 24px; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .hdc-price { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+      .hdc-deal { font-size: 12.5px; font-weight: 800; padding: 4px 9px; border-radius: 6px; background: #c2410c; color: #fff; }
+      .hdc-deal--rent { background: #1f8f63; }
+      .hdc-price b { font-size: 24px; font-weight: 800; }
+      .hdc-meta { font-size: 13.5px; color: rgba(255,255,255,.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hdc-more { margin-top: 12px; display: inline-block; font-size: 13px; font-weight: 700; color: #fff; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: 2px; }
+      .hero-deck-ctrl { display: flex; align-items: center; gap: 16px; }
+      .hero-deck-count { font-size: 14px; font-weight: 600; color: #94a3b8; min-width: 64px; }
+      .hero-deck-count b { color: #111827; font-weight: 800; }
+      .hero-deck-dots { display: flex; gap: 6px; align-items: center; flex: 1; }
+      .hero-deck-dot { width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0; background: #c3cbd5; cursor: pointer; transition: width .3s, background .3s; }
+      .hero-deck-dot.is-on { width: 26px; background: #1f8f63; }
+      .hero-deck-all { font-size: 14px; font-weight: 700; color: #1f8f63; text-decoration: none; white-space: nowrap; }
+      .hero-deck-btn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #1e293b; background: #fff; color: #1e293b; cursor: pointer; display: grid; place-items: center; flex: none; }
+      .hero-deck-btn--next { border: 0; background: #1f8f63; color: #fff; }
+      @media (max-width: 768px) {
+        .hero.hero-deck { padding: 28px 0 26px; }
+        .hero-deck-bg { background-position: 60% center; }
+        .hero-deck-bg::after { background: linear-gradient(180deg, rgba(247,246,242,.97) 0%, rgba(247,246,242,.9) 40%, rgba(247,246,242,.72) 100%); }
+        .hero-deck-inner { gap: 24px; }
+        .hero-deck-copy, .hero-deck-side { flex: 1 1 100%; }
+        .hero-deck-eyebrow { font-size: 12px; padding: 5px 10px; margin-bottom: 12px; }
+        .hero.hero-deck h1 { font-size: 27px; margin-bottom: 12px; }
+        .hero.hero-deck p { font-size: 14px; margin-bottom: 20px; }
+        .hero.hero-deck .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .hero.hero-deck .hero-actions .btn { text-align: center; padding-left: 0; padding-right: 0; }
+        .hero-call { margin-top: 16px; display: flex; padding: 10px 12px 10px 10px; gap: 12px; }
+        .hero-call-icon { width: 42px; height: 42px; }
+        .hero-call-text b { font-size: 21px; }
+        .hero-call-text small { font-size: 11.5px; }
+        .hero-call-go { margin-left: auto; font-size: 12px; padding: 7px 10px; }
+        .hero-deck-stage { height: 400px; }
+        .hero-deck-card { top: 10px; bottom: 10px; left: 14px; width: calc(100% - 28px); border-radius: 16px; }
+        .hdc-badge { top: 14px; left: 14px; font-size: 12px; padding: 6px 10px; }
+        .hdc-mark { top: 16px; right: 16px; font-size: 10px; }
+        .hdc-body { left: 18px; right: 18px; bottom: 18px; }
+        .hdc-title { font-size: 20px; }
+        .hdc-price b { font-size: 20px; }
+        .hdc-more { display: none; }
+        .hero-deck-ctrl { flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+        .hero-deck-count { order: 4; flex: 1 1 100%; text-align: center; font-size: 12px; }
+        .hero-deck-all { display: none; }
+        .hero-deck-dots { flex: 0 1 auto; order: 2; }
+        #heroDeckPrev { order: 1; }
+        #heroDeckNext { order: 3; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-deck-card { transition: opacity .3s ease; }
+        .hero-call-icon::after { animation: none; }
+      }
+    </style>
     <link rel="manifest" href="/app-homepage.webmanifest?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/app-icons/homepage-apple-180.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/app-icons/homepage-192.png?v=2">
@@ -304,13 +391,32 @@
   
 
     <main>
-      <section class="hero">
-        <div class="container hero-content">
-          <h1>하이탑부동산과 함께<br />정확하고 빠른 부동산 의사결정</h1>
-          <p>지역 분석과 실매물 데이터 기반으로 기업과 개인의 니즈에 맞춘 최적의 매물을 제안합니다.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="listings.html">매물보기</a>
-            <a class="btn btn-outline" href="write-consult.html?type=sell">매도·매수 상담의뢰</a>
+      <section class="hero hero-deck">
+        <div class="hero-deck-bg" aria-hidden="true"></div>
+        <div class="container hero-deck-inner">
+          <div class="hero-deck-copy">
+            <span class="hero-deck-eyebrow">파주·운정 23년 · 공장 창고 상가 토지</span>
+            <h1>하이탑부동산과 함께<br /><em>정확하고 빠른</em><br />부동산 의사결정</h1>
+            <p>지역 분석과 실매물 데이터 기반으로 기업과 개인의 니즈에 맞춘 최적의 매물을 제안합니다.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="listings.html">매물보기</a>
+              <a class="btn btn-outline" href="write-consult.html?type=sell">매도·매수 상담의뢰</a>
+            </div>
+            <a class="hero-call" href="tel:031-949-8969" aria-label="하이탑부동산 전화 상담 031-949-8969">
+              <span class="hero-call-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <span class="hero-call-text"><small>전화 상담 · 평일 10:00 ~ 19:00</small><b>031-949-8969</b></span>
+              <span class="hero-call-go">바로 전화 <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+          <div class="hero-deck-side" id="heroDeck" hidden>
+            <div class="hero-deck-stage" id="heroDeckStage" aria-roledescription="carousel" aria-label="추천 매물"></div>
+            <div class="hero-deck-ctrl">
+              <span class="hero-deck-count"><b id="heroDeckNow">01</b> / <span id="heroDeckTotal">08</span></span>
+              <span class="hero-deck-dots" id="heroDeckDots"></span>
+              <a class="hero-deck-all" href="listings.html">전체 매물 보기 →</a>
+              <button type="button" class="hero-deck-btn" id="heroDeckPrev" aria-label="이전 매물"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button type="button" class="hero-deck-btn hero-deck-btn--next" id="heroDeckNext" aria-label="다음 매물"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+            </div>
           </div>
         </div>
       </section>
@@ -492,6 +598,6 @@
         });
       });
     </script>
-    <script src="app.js?v=20261203-board3"></script>
+    <script src="app.js?v=20261212-herodeck"></script>
   </body>
 </html>

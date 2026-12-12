@@ -3727,7 +3727,146 @@ const setupListingsPage = () => {
 // index.html
 // ─────────────────────────────────────────────
 const setupHomePage = () => {
-  // 메인페이지는 더 이상 추천/최신 매물 목록을 직접 조회 및 렌더링하지 않습니다.
+  // 첫 화면 오른쪽 "흩어진 카드 덱" — 대표추천 → 추천매물 → 최근 등록 순으로 8장
+  setupHomeHeroDeck();
+};
+
+const setupHomeHeroDeck = async () => {
+  const wrap  = document.getElementById('heroDeck');
+  const stage = document.getElementById('heroDeckStage');
+  if (!wrap || !stage) return;
+
+  let items = [];
+  try {
+    items = await readPublicListingsFromSupabase();
+  } catch (err) {
+    console.warn('hero deck: listings unavailable', err);
+    return;
+  }
+  const done = i => i.is_completed === true || i.status === 'done' || i.status === '거래완료';
+  const rank = i => {
+    const pin = Number(i.pinSlot || 0);
+    if (pin === 1 || pin === 2) return pin;            // 대표추천 1, 2
+    if (hasPromotionSticker(i, '추천매물')) return 3;   // 추천매물
+    return 4;                                          // 최근 등록
+  };
+  const created = i => (i.createdAt ? new Date(i.createdAt).getTime() : 0);
+  const list = items
+    .filter(i => !done(i))
+    .sort((a, b) => (rank(a) - rank(b)) || (created(b) - created(a)))
+    .slice(0, 8);
+  if (list.length < 2) return;
+
+  const N = list.length;
+  const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
+  const plain = html => { const d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent.replace(/\s+/g, ' ').trim(); };
+
+  const cardHTML = (item, i) => {
+    const pin = Number(item.pinSlot || 0);
+    const badge = (pin === 1 || pin === 2)
+      ? '<span class="hdc-badge hdc-badge--pin">대표추천</span>'
+      : hasPromotionSticker(item, '추천매물') ? '<span class="hdc-badge">추천매물</span>'
+      : (created(item) && Date.now() - created(item) < 7 * 86400000) ? '<span class="hdc-badge">NEW</span>' : '';
+    const deal = item.dealType || '';
+    const dealCls = (deal === '월세' || deal === '임대' || deal === '전세') ? ' hdc-deal--rent' : '';
+    const no = getShortListingNo(item);
+    const area = plain(getCardAreaHTML(item));
+    const addr = getDisplayAddress(item) || '';
+    const meta = [addr, area].filter(Boolean).join(' · ');
+    const title = item.title || '(제목 없음)';
+    const fallback = getDefaultImageByCategory(getCategory1(item));
+    return `<a class="hero-deck-card" href="listing-detail.html?id=${encodeURIComponent(item.id)}" data-i="${i}" aria-label="${escapeHTML(title)}">
+      <img src="${escapeHTML(getThumbnail(item))}" alt="${escapeHTML(title)}" ${i < 2 ? '' : 'loading="lazy"'} onerror="this.onerror=null;this.src='${fallback}';" />
+      ${badge}
+      <span class="hdc-mark">HITOP REALTY</span>
+      <span class="hdc-body">
+        <span class="hdc-kind">${escapeHTML(getPropertyTypeLabel(item))}${no ? ` · No. ${escapeHTML(no)}` : ''}</span>
+        <span class="hdc-title">${escapeHTML(title)}</span>
+        <span class="hdc-price">${deal ? `<span class="hdc-deal${dealCls}">${escapeHTML(deal)}</span>` : ''}<b>${escapeHTML(formatPropertyPrice(item))}</b></span>
+        ${meta ? `<span class="hdc-meta">${escapeHTML(meta)}</span>` : ''}
+        <span class="hdc-more">매물 자세히 보기 →</span>
+      </span>
+    </a>`;
+  };
+  stage.innerHTML = list.map(cardHTML).join('');
+  const cards = [...stage.querySelectorAll('.hero-deck-card')];
+
+  const dotsEl = document.getElementById('heroDeckDots');
+  if (dotsEl) dotsEl.innerHTML = list.map((_, i) => `<button type="button" class="hero-deck-dot" aria-label="${i + 1}번째 매물"></button>`).join('');
+  const dots = dotsEl ? [...dotsEl.querySelectorAll('.hero-deck-dot')] : [];
+  const nowEl = document.getElementById('heroDeckNow');
+  const totEl = document.getElementById('heroDeckTotal');
+  if (totEl) totEl.textContent = String(N).padStart(2, '0');
+
+  // 카드 위치: 0 = 맨 앞, 1~3 = 뒤에 비스듬히 쌓인 카드, N-1 = 방금 넘어간 카드(왼쪽으로 날아감)
+  const pose = (pos) => {
+    const m = isMobile();
+    const P = m
+      ? [['9px, 6px', '3deg'], ['-8px, 9px', '-4deg'], ['12px, 12px', '6deg'], ['-125%, -24px', '-14deg'], '12px']
+      : [['15px, 10px', '3deg'], ['-13px, 15px', '-4deg'], ['20px, 20px', '6deg'], ['-125%, -40px', '-14deg'], '20px'];
+    if (pos === 0) return ['translate(0, 0) rotate(0deg) scale(1)', 1, 'none', 10, 'auto'];
+    if (pos === 1 && N > 2) return [`translate(${P[0][0]}) rotate(${P[0][1]}) scale(.97)`, 1, 'brightness(.86)', 9, 'auto'];
+    if (pos === 2 && N > 3) return [`translate(${P[1][0]}) rotate(${P[1][1]}) scale(.95)`, 1, 'brightness(.74)', 8, 'auto'];
+    if (pos === 3 && N > 4) return [`translate(${P[2][0]}) rotate(${P[2][1]}) scale(.93)`, .9, 'brightness(.62)', 7, 'auto'];
+    if (pos === N - 1) return [`translate(${P[3][0]}) rotate(${P[3][1]}) scale(.95)`, 0, 'none', 11, 'none'];
+    return [`translate(0, ${P[4]}) rotate(-2deg) scale(.9)`, 0, 'brightness(.6)', 6, 'none'];
+  };
+
+  let idx = 0;
+  const render = () => {
+    cards.forEach((card, i) => {
+      const pos = (i - idx + N) % N;
+      const [tf, op, fl, z, pe] = pose(pos);
+      card.style.transform = tf;
+      card.style.opacity = op;
+      card.style.filter = fl;
+      card.style.zIndex = z;
+      card.style.pointerEvents = pe;
+      card.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+      card.tabIndex = pos === 0 ? 0 : -1;
+    });
+    dots.forEach((d, i) => d.classList.toggle('is-on', i === idx));
+    if (nowEl) nowEl.textContent = String(idx + 1).padStart(2, '0');
+  };
+  const go = (d) => { idx = (idx + d + N) % N; render(); };
+
+  // 뒤에 보이는 카드를 누르면 그 카드가 앞으로 나온다 (맨 앞 카드는 상세페이지로 이동)
+  cards.forEach((card, i) => card.addEventListener('click', (e) => {
+    if (i !== idx) { e.preventDefault(); idx = i; render(); restart(); }
+  }));
+  dots.forEach((d, i) => d.addEventListener('click', () => { idx = i; render(); restart(); }));
+  document.getElementById('heroDeckPrev')?.addEventListener('click', () => { go(-1); restart(); });
+  document.getElementById('heroDeckNext')?.addEventListener('click', () => { go(1); restart(); });
+
+  // 5초마다 자동으로 넘김, 마우스를 올리면 멈춤
+  let timer = null, paused = false;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const restart = () => {
+    clearInterval(timer);
+    if (!reduce) timer = setInterval(() => { if (!paused && !document.hidden) go(1); }, 5000);
+  };
+  stage.addEventListener('mouseenter', () => { paused = true; });
+  stage.addEventListener('mouseleave', () => { paused = false; });
+
+  // 휴대폰: 옆으로 밀어서 넘기기
+  let sx = 0, sy = 0, swiping = false, justSwiped = false;
+  stage.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; swiping = true; paused = true; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    paused = false;
+    if (!swiping) return; swiping = false;
+    const t = e.changedTouches[0]; const dx = t.clientX - sx; const dy = t.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      go(dx < 0 ? 1 : -1); restart();
+      justSwiped = true; setTimeout(() => { justSwiped = false; }, 400);
+    }
+  }, { passive: true });
+  // 스와이프 직후 앞 카드가 눌린 것으로 처리되지 않도록
+  stage.addEventListener('click', (e) => { if (justSwiped) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+  window.addEventListener('resize', render);
+  wrap.hidden = false;
+  render();
+  restart();
 };
 
 // ─────────────────────────────────────────────
