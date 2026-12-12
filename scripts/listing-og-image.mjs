@@ -216,7 +216,7 @@ export const renderOgImage = async ({ listing, place, headline, subline, badge, 
   const chipW = Math.min(maxTextW, textW(chipText, chipSize) + 40);
 
   const titleLines = wrapBalanced(String(listing.title || '하이탑부동산 매물').replace(/\s*·\s*/g, ' · '), 44, maxTextW, 2);
-  const priceSize = fitSize(headline || '가격 상담', 60, 36, maxTextW);
+  const priceSize = fitSize(headline || '가격 상담', 60, 36, maxTextW - 50);
   const subSize = fitSize(subline || '', 26, 18, maxTextW);
 
   let y = 92;
