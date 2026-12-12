@@ -1,6 +1,9 @@
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderListingPage } from './listing-page-template.mjs';
+import { renderOgImage } from './listing-og-image.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -183,14 +186,6 @@ const buildDescription = (listing) => {
 
 const getListingUrl = (listing) => `${siteOrigin}/listing/${encodeURIComponent(String(listing.id))}/`;
 
-const stripTemplateSeo = (html) => html
-  .replace(/\s*<link\s+rel=["']canonical["'][^>]*>/gi, '')
-  .replace(/\s*<meta\s+name=["']robots["'][^>]*>/gi, '')
-  .replace(/\s*<link\s+rel=["']icon["'][^>]*>/gi, '')
-  .replace(/\s*<meta\s+property=["']og:[^"']+["'][^>]*>/gi, '')
-  .replace(/\s*<meta\s+name=["']twitter:[^"']+["'][^>]*>/gi, '')
-  .replace(/\s*<script\s+type=["']application\/ld\+json["'][\s\S]*?<\/script>/gi, '');
-
 // 검색 노출용 대표 키워드 (app.js SEO_KEYWORD_POOLS와 같은 값)
 const SEO_KEYWORD_POOLS = {
   공장창고: ['파주공장창고매매', '파주공장창고임대', '파주공장매매', '파주창고매매', '파주공장임대', '파주창고임대'],
@@ -267,117 +262,192 @@ const buildDescriptionLines = (listing) => cutBoilerplate(String(listing.descrip
   .filter((line) => line.length > 1)
   .slice(0, 20);
 
-const buildStaticDetails = (listing) => {
-  const rows = [
-    ['소재지', sanitizeSeoText(listing.address)],
-    ['매물종류', [listing.category1, listing.category2].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(' · ')],
-    ['거래방식', listing.dealType],
-    ...buildPriceRows(listing),
-    ...buildAreaRows(listing),
-    ['층', cleanFloor(listing.floorInfo)],
-    ['용도지역', listing.zoning],
-    ['사용승인일', listing.approvalDate],
-    ['주차', listing.parkingCount],
-  ].filter(([, v]) => v && String(v).trim());
+// ── 매물 소개 페이지에 들어갈 값 계산 ──
+const shortMoney = (manwon) => toKoreanPrice(manwon).replace(/원$/, '');
+const pct = (v) => Math.round(v * 10) / 10;
 
-  const lines = buildDescriptionLines(listing);
-  const image = listing.imageUrls.find(Boolean);
-  const alt = stripTags(listing.title || '하이탑부동산 매물');
-
-  return [
-    '<div class="static-listing-details">',
-    ...(image ? [`  <img class="static-listing-photo" src="${escapeHtml(image)}" alt="${escapeHtml(alt)}" width="640" height="420" loading="lazy" />`] : []),
-    '  <h2>매물 정보</h2>',
-    '  <dl class="static-listing-spec">',
-    ...rows.map(([k, v]) => `    <div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`),
-    '  </dl>',
-    ...(lines.length ? [
-      '  <h2>매물 설명</h2>',
-      '  <ul class="static-listing-desc">',
-      ...lines.map((line) => `    <li>${escapeHtml(line)}</li>`),
-      '  </ul>',
-    ] : []),
-    '  <p class="static-listing-contact">상담 문의: 하이탑부동산공인중개사사무소 031-949-8969 (경기도 파주시 책향기로 830, 1층)</p>',
-    '</div>',
-  ].join('\n        ');
+const firstNumber = (value = '') => {
+  const m = String(value || '').match(/(\d+)\s*층/) || String(value || '').match(/^\s*(\d+)\s*$/);
+  return m ? Number(m[1]) : 0;
 };
 
-const injectStaticMetadata = (template, listing) => {
-  const title = buildTitle(listing);
-  const description = buildDescription(listing);
-  const summary = buildSummary(listing);
-  const image = listing.imageUrls.find(Boolean) || `${siteOrigin}/images/hitoplogo.png`;
-  const url = getListingUrl(listing);
-  const seoPool = regionalizeKeywords(pickSeoPool(listing), listing.address);
-  const keywords = [sanitizeSeoText(listing.address), listing.category1, listing.category2, listing.dealType, ...seoPool, '하이탑부동산']
-    .filter(Boolean)
-    .join(', ');
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: title,
-    description,
-    url,
-    image,
-    isPartOf: {
-      '@type': 'WebSite',
-      name: '하이탑부동산',
-      url: siteOrigin,
-    },
-    provider: {
-      '@type': 'RealEstateAgent',
-      name: '하이탑부동산공인중개사사무소',
-      telephone: '031-949-8969',
-      address: '경기도 파주시 책향기로 830, 1층',
-    },
+const withUnit = (value, unit) => {
+  const v = String(value ?? '').trim();
+  if (!v) return '';
+  return /^\d+(\.\d+)?$/.test(v) ? `${v}${unit}` : v;
+};
+
+const kindKey = (listing) => {
+  const c = `${listing.category1 || ''} ${listing.category2 || ''}`;
+  if (/토지/.test(c)) return 'land';
+  if (/공장|창고/.test(c)) return 'factory';
+  return 'building';
+};
+
+const buildMoney = (listing) => {
+  const deal = String(listing.dealType || '').trim();
+  if (deal !== '매매') return null;
+  const sale = bigToManwon(listing.salePrice);
+  const dep = wonToManwon(listing.deposit);
+  const rent = wonToManwon(listing.monthlyRent);
+  if (!sale || !rent) return null;
+  const annual = rent * 12;
+  const equity = sale - dep;
+  if (equity <= 0) return null;
+  const loan = Math.round(sale * 0.6);
+  const interest = Math.round(loan * 0.045);
+  const loanEquity = equity - loan;
+  const presale = bigToManwon(listing.presalePrice);
+  return {
+    sale, dep, rent, annual, equity, loan, interest, presale,
+    noLoanYield: pct((annual / equity) * 100),
+    loanYield: loanEquity > 0 ? pct(((annual - interest) / loanEquity) * 100) : 0,
+    saleShort: shortMoney(sale),
+    depShort: dep ? shortMoney(dep) : '없음',
+    rentShort: shortMoney(rent),
+    annualShort: shortMoney(annual),
+    presaleShort: presale && presale !== sale ? shortMoney(presale) : '',
+    equityShort: shortMoney(equity),
+    equityText: toKoreanPrice(equity),
+    loanEquityText: loanEquity > 0 ? toKoreanPrice(loanEquity) : '',
+    note: `대출은 매매가의 60%(${toKoreanPrice(loan)}), 금리 연 4.5%(이자 연 ${toKoreanPrice(interest)})로 계산했어요. `
+      + '취득세 같은 한 번 드는 비용과 부가세는 수익률에서 뺐어요. 대출 조건은 은행 심사에 따라 달라져요.',
   };
-  const seoBlock = [
-    '<base href="/" />',
-    `<link rel="canonical" href="${escapeHtml(url)}" />`,
-    '<meta name="robots" content="index,follow" />',
-    '<link rel="icon" href="/favicon.ico" sizes="any" />',
-    '<meta property="og:type" content="website" />',
-    '<meta property="og:site_name" content="하이탑부동산" />',
-    `<meta property="og:title" content="${escapeHtml(title)}" />`,
-    `<meta property="og:description" content="${escapeHtml(description)}" />`,
-    `<meta property="og:url" content="${escapeHtml(url)}" />`,
-    `<meta property="og:image" content="${escapeHtml(image)}" />`,
-    '<meta name="twitter:card" content="summary_large_image" />',
-    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
-    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
-    `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
-    `<script type="application/ld+json">${escapeJsonLd(jsonLd)}</script>`,
-  ].join('\n    ');
-
-  let html = stripTemplateSeo(template)
-    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`)
-    .replace(/<meta name="description" content="[^"]*"\s*\/?>/i, `<meta name="description" content="${escapeHtml(description)}" />`)
-    .replace(/<meta name="keywords" content="[^"]*"\s*\/?>/i, `<meta name="keywords" content="${escapeHtml(keywords)}" />`);
-
-  html = html.replace(
-    /(<meta name="viewport" content="[^"]*"\s*\/?>)/i,
-    `$1\n    ${seoBlock}`
-  );
-  html = html.replace(
-    '<script src="app.js',
-    `<script>window.HITOP_STATIC_LISTING_ID = ${JSON.stringify(String(listing.id))};</script>\n    <script src="app.js`
-  );
-  html = html.replace(
-    /<h1 class="modal-title" id="modalTitle"><\/h1>/,
-    '<h2 class="modal-title" id="modalTitle"></h2>'
-  );
-  html = html.replace('data-static-title=""', `data-static-title="${escapeHtml(title)}"`);
-  html = html.replace('data-static-summary=""', `data-static-summary="${escapeHtml(summary || description)}"`);
-  html = html.replace('<!-- STATIC_LISTING_SEO_CONTENT -->', [
-    '<section class="static-listing-seo" aria-label="매물 요약">',
-    `  <h1>${escapeHtml(stripTags(listing.title || '하이탑부동산 매물'))}</h1>`,
-    `  <p>${escapeHtml(summary || description)}</p>`,
-    ...(seoPool.length ? [`  <p class="static-listing-keywords">관련 키워드: ${seoPool.map(k => '#' + escapeHtml(k)).join(' ')}</p>`] : []),
-    `  ${buildStaticDetails(listing)}`,
-    '</section>',
-  ].join('\n      '));
-  return html;
 };
+
+const buildPageModel = (listing) => {
+  const deal = String(listing.dealType || '').trim();
+  const place = sanitizeSeoText(listing.address) || '파주시';
+  const kindLabel = listing.category2 || listing.category1 || '';
+  const title = stripTags(listing.title || `${place} ${kindLabel}`.trim() || '하이탑부동산 매물');
+  const sale = bigToManwon(listing.salePrice);
+  const isRent = deal === '월세' || deal === '임대';
+  const dep = isRent ? wonToManwon(listing.deposit) : (deal === '전세' ? bigToManwon(listing.deposit) : wonToManwon(listing.deposit));
+  const rent = wonToManwon(listing.monthlyRent);
+  const premium = wonToManwon(listing.premium);
+  const presale = bigToManwon(listing.presalePrice);
+  const descText = String(listing.description || '');
+  const vatSeparate = /부가세\s*별도|VAT\s*별도/i.test(descText);
+
+  let headline = '';
+  let subline = '';
+  if (deal === '매매' && sale) {
+    headline = `매매 ${toKoreanPrice(sale)}`;
+    if (dep || rent) subline = `보증금 ${dep ? toKoreanPrice(dep) : '없음'} / 월세 ${rent ? toKoreanPrice(rent) : '없음'} 임차 중`;
+  } else if (deal === '전세' && dep) {
+    headline = `전세 ${toKoreanPrice(dep)}`;
+  } else if (isRent && (dep || rent)) {
+    headline = `보증금 ${dep ? toKoreanPrice(dep) : '없음'} / 월세 ${rent ? toKoreanPrice(rent) : '협의'}`;
+  } else if (sale) {
+    headline = `${deal || '가격'} ${toKoreanPrice(sale)}`;
+  } else {
+    headline = '가격은 상담 때 안내해 드려요';
+  }
+  const subParts = [subline, premium ? `권리금 ${toKoreanPrice(premium)}` : '', vatSeparate ? '부가세 별도' : ''].filter(Boolean);
+  subline = subParts.join(' · ');
+
+  const money = buildMoney(listing);
+  const stickers = asArray(listing.stickers).map((s) => String(s).trim()).filter(Boolean);
+  const chips = [
+    ...(money ? [`대출 없이 연 수익률 약 ${money.noLoanYield.toFixed(1)}%`] : []),
+    ...stickers,
+  ].filter((v, i, a) => a.indexOf(v) === i).slice(0, 3);
+
+  const floorText = cleanFloor(listing.floorInfo);
+  const floorNo = kindKey(listing) === 'building' ? firstNumber(listing.floorInfo) : 0;
+  const totalFloors = Number(String(listing.floorInfo || '').match(/지상\s*(\d+)\s*층/)?.[1] || 0);
+  const lines = buildDescriptionLines(listing).filter((l) => !/부가세\s*별도/.test(l) || l.length > 8);
+  const facts = [];
+  const exPy = toNumber(listing.exclusiveAreaPy);
+  const landPy = toNumber(listing.areaPy) || toNumber(listing.landAreaPy);
+  const totalPy = toNumber(listing.totalFloorAreaPy);
+  if (exPy) facts.push(`전용면적 ${Number(exPy.toFixed(2)).toLocaleString('ko-KR')}평`);
+  if (landPy) facts.push(`토지면적 ${Number(landPy.toFixed(1)).toLocaleString('ko-KR')}평`);
+  if (totalPy) facts.push(`연면적 ${Number(totalPy.toFixed(1)).toLocaleString('ko-KR')}평`);
+  if (floorText) facts.push(`${floorText} 매물`);
+  if (listing.zoning) facts.push(String(listing.zoning));
+  if (listing.parkingCount) facts.push(`주차 ${withUnit(listing.parkingCount, '대')}`);
+  const points = [...lines.slice(0, 3)];
+  for (const f of facts) {
+    if (points.length >= 3) break;
+    if (!points.some((p) => p.includes(f.replace(/\s.*$/, '')))) points.push(f);
+  }
+  const moreLines = lines.slice(3);
+
+  const ASK = '상담 때 안내';
+  const isLand = kindKey(listing) === 'land';
+  const kinds = [listing.category1, listing.category2].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(' · ');
+  const rows = [
+    ['소재지', place],
+    ['종류', kinds],
+    ['거래 형태', deal],
+  ];
+  if (deal === '매매' && sale) rows.push(['매매가', `${toKoreanPrice(sale)}${vatSeparate ? ' (부가세 별도)' : ''}`]);
+  else rows.push(...buildPriceRows(listing));
+  if (deal === '매매' && (dep || rent)) rows.push(['임대 현황', `보증금 ${dep ? toKoreanPrice(dep) : '없음'} / 월세 ${rent ? toKoreanPrice(rent) : '없음'}`]);
+  if (presale && presale !== sale) rows.push(['분양가', toKoreanPrice(presale)]);
+  if (premium) rows.push(['권리금', toKoreanPrice(premium)]);
+  rows.push(...buildAreaRows(listing));
+  if (!isLand) rows.push(['해당 층', floorText || ASK, !floorText]);
+  if (listing.zoning) rows.push(['용도지역', String(listing.zoning)]);
+  if (!isLand) {
+    rows.push(['사용승인일', listing.approvalDate || ASK, !listing.approvalDate]);
+    rows.push(['주차', withUnit(listing.parkingCount, '대') || ASK, !listing.parkingCount]);
+    rows.push(['관리비', withUnit(listing.managementFee, '원') || ASK, !listing.managementFee]);
+  }
+  const checkedDate = String(listing.lastVerifiedAt || '').slice(0, 10) || todayKst();
+  rows.push(['정보 기준일', checkedDate]);
+
+  const url = getListingUrl(listing);
+  const seoPool = regionalizeKeywords(pickSeoPool(listing), place);
+  const keywords = [place, listing.category1, listing.category2, deal, ...seoPool, '하이탑부동산'].filter(Boolean).join(', ');
+  const description = truncate([place, kindLabel, headline, subline, ...points].filter(Boolean).join(' · '), 160);
+  const ogTitle = `${title} · ${headline}`;
+  const ogDescription = truncate([place, kindLabel, subline || chips[0] || '', '상담 031-949-8969'].filter(Boolean).join(' · '), 110);
+
+  return {
+    id: String(listing.id),
+    url,
+    title,
+    place,
+    kindLabel,
+    kind: kindKey(listing),
+    floorNo,
+    totalFloors: totalFloors >= floorNo ? totalFloors : 0,
+    headline,
+    subline,
+    chips,
+    points,
+    moreLines,
+    money,
+    infoRows: rows.filter(([, v]) => v && String(v).trim()),
+    images: listing.imageUrls.filter((u) => /^https:\/\//.test(String(u))).slice(0, 20),
+    lat: listing.lat ?? '',
+    lng: listing.lng ?? '',
+    checkedDate,
+    pageTitle: `${title} · ${headline} | 하이탑부동산`,
+    description: description || '하이탑부동산 매물 상세 정보입니다. 상담문의 031-949-8969',
+    ogTitle,
+    ogDescription,
+    keywords,
+  };
+};
+
+const buildJsonLd = (model, image) => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: model.pageTitle,
+  description: model.description,
+  url: model.url,
+  image,
+  isPartOf: { '@type': 'WebSite', name: '하이탑부동산', url: siteOrigin },
+  provider: {
+    '@type': 'RealEstateAgent',
+    name: '하이탑부동산공인중개사사무소',
+    telephone: '031-949-8969',
+    address: '경기도 파주시 책향기로 830, 1층',
+  },
+});
 
 const buildSitemap = (listings) => {
   const staticPages = [
@@ -443,7 +513,6 @@ const fetchListings = async () => {
 };
 
 const main = async () => {
-  const template = await readFile(path.join(rootDir, 'listing-detail.html'), 'utf8');
   const allListings = await fetchListings();
   const activeListings = allListings.filter((listing) => !isCompletedListing(listing));
   const completedCount = allListings.length - activeListings.length;
@@ -451,15 +520,44 @@ const main = async () => {
   const listingDir = path.join(rootDir, 'listing');
   await rm(listingDir, { recursive: true, force: true });
 
+  let ogCount = 0;
   for (const listing of activeListings) {
     const pageDir = path.join(listingDir, encodeURIComponent(String(listing.id)));
     await mkdir(pageDir, { recursive: true });
-    await writeFile(path.join(pageDir, 'index.html'), injectStaticMetadata(template, listing), 'utf8');
+    const model = buildPageModel(listing);
+
+    let ogImage = model.images[0] || `${siteOrigin}/images/hitoplogo.png`;
+    let ogImageGenerated = false;
+    try {
+      const og = await renderOgImage({
+        listing,
+        place: model.place,
+        headline: model.headline,
+        subline: model.subline,
+        badge: model.money ? model.chips[0] : '',
+        floorNo: model.floorNo,
+        totalFloors: model.totalFloors,
+        rootDir,
+      });
+      if (og) {
+        const name = `og.${og.ext}`;
+        await writeFile(path.join(pageDir, name), og.buffer);
+        const v = createHash('sha1').update(og.buffer).digest('hex').slice(0, 10);
+        ogImage = `${model.url}${name}?v=${v}`;
+        ogImageGenerated = true;
+        ogCount += 1;
+      }
+    } catch (err) {
+      console.warn(`[listing-build] ${listing.id} 미리보기 이미지 실패: ${err.message}`);
+    }
+
+    const html = renderListingPage({ ...model, ogImage, ogImageGenerated, jsonLd: buildJsonLd(model, ogImage) });
+    await writeFile(path.join(pageDir, 'index.html'), html, 'utf8');
   }
 
   await writeFile(path.join(rootDir, 'sitemap.xml'), buildSitemap(activeListings), 'utf8');
 
-  console.log(`[listing-build] generated ${activeListings.length} listing pages`);
+  console.log(`[listing-build] generated ${activeListings.length} listing pages (${ogCount} share images)`);
   console.log(`[listing-build] excluded ${completedCount} completed listings from static pages and sitemap`);
 };
 
