@@ -2476,6 +2476,499 @@
       "mapImage": "images/parks/beobwon2-map.jpg",
       "thumb": "images/parks/beobwon2-thumb.jpg",
       "mapCredit": "파주시"
+    },
+    "축현2": {
+      "officialName": "파주 축현2일반산업단지",
+      "type": "일반산업단지",
+      "status": "준공",
+      "location": "파주시 탄현면 금승리 일원",
+      "period": "2013 ~ 2020 (착공 2018.05 · 준공 2020.08)",
+      "areaM2": 70912,
+      "developer": "㈜야스(YAS)",
+      "industries": [],
+      "industriesNote": "공개된 파주시·경기도 현황 자료에 유치업종이 나와 있지 않습니다. 업종은 관리기본계획으로 확인해야 하며, 하이탑에서 확인해 드립니다.",
+      "occupancy": [
+        {
+          "label": "입주공장",
+          "value": "1개",
+          "source": "파주시 투자유치 안내"
+        },
+        {
+          "label": "가동공장",
+          "value": "1개",
+          "source": "파주시 투자유치 안내"
+        },
+        {
+          "label": "분양률",
+          "value": "100%",
+          "source": "파주시 투자유치 안내"
+        }
+      ],
+      "occupancyNote": "기준일은 표기되어 있지 않습니다.",
+      "history": [
+        {
+          "date": "2018.05",
+          "text": "공사 착공"
+        },
+        {
+          "date": "2020.08",
+          "text": "사업 준공"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "파주시 평화경제과",
+          "tel": "031-940-5335"
+        }
+      ],
+      "sources": [
+        {
+          "label": "파주시 산업단지 현황 (2024.6 기준)",
+          "url": "https://www.paju.go.kr/www/www_02/city/city_indus/city_indus_00/city_indus_00_03.jsp"
+        },
+        {
+          "label": "파주시 투자유치 산업단지 현황",
+          "url": "https://www.paju.go.kr/www/www_02/industry/industry_atr/industry_atr_01.jsp"
+        },
+        {
+          "label": "경기도 산업단지 현황 (2026.3 기준)",
+          "url": "https://www.gg.go.kr/return/contents/contents.do?ciIdx=1371&menuId=3755"
+        },
+        {
+          "label": "토지이음 고시 원문 검색",
+          "url": "https://www.eum.go.kr/"
+        }
+      ],
+      "hitopComment": "약 2.1만평 규모로 시행사 한 곳이 단지 전체를 쓰는 단일기업형 단지입니다. 입주공장이 1곳뿐이라 일반 매물은 사실상 나오지 않고, 바로 옆 축현·탄현 국가산단 매물을 함께 보시는 게 현실적입니다.",
+      "thumb": "images/parks/chukhyeon2-thumb.jpg",
+      "verified": "2026-12-18",
+      "mapImage": "images/parks/paju-parks-overview.jpg",
+      "mapCredit": "파주시 (산업단지 위치도)"
+    },
+    "스튜디오시티": {
+      "officialName": "파주 스튜디오시티 일반산업단지 (구 월롱2)",
+      "type": "일반산업단지",
+      "status": "준공",
+      "location": "파주시 문산읍 내포리 일원",
+      "period": "2013 ~ 2024 (경기도 현황 기준)",
+      "areaM2": 120347,
+      "developer": "파주월롱2산업단지개발(주)",
+      "industries": [],
+      "industriesNote": "공개된 파주시·경기도 현황 자료에 유치업종이 나와 있지 않습니다. 업종은 관리기본계획으로 확인해야 하며, 하이탑에서 확인해 드립니다.",
+      "occupancy": [
+        {
+          "label": "분양률",
+          "value": "87%",
+          "source": "파주시 투자유치 안내"
+        },
+        {
+          "label": "입주공장",
+          "value": "2개",
+          "source": "파주시 투자유치 안내"
+        },
+        {
+          "label": "가동공장",
+          "value": "0개",
+          "source": "파주시 투자유치 안내"
+        }
+      ],
+      "occupancyNote": "파주시 2024.6 현황표에는 조성 중('13~'25)으로, 파주시 투자유치 안내에는 준공완료로 나와 있습니다. 분양 잔여 필지는 하이탑에서 확인해 드립니다.",
+      "history": [
+        {
+          "date": "2013",
+          "text": "사업 착수"
+        },
+        {
+          "date": "2024",
+          "text": "사업기간 종료 (경기도 현황 기준)"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "파주시 평화경제과",
+          "tel": "031-940-5335"
+        }
+      ],
+      "sources": [
+        {
+          "label": "파주시 투자유치 산업단지 현황",
+          "url": "https://www.paju.go.kr/www/www_02/industry/industry_atr/industry_atr_01.jsp"
+        },
+        {
+          "label": "파주시 산업단지 현황 (2024.6 기준)",
+          "url": "https://www.paju.go.kr/www/www_02/city/city_indus/city_indus_00/city_indus_00_03.jsp"
+        },
+        {
+          "label": "경기도 산업단지 현황 (2026.3 기준)",
+          "url": "https://www.gg.go.kr/return/contents/contents.do?ciIdx=1371&menuId=3755"
+        },
+        {
+          "label": "토지이음 고시 원문 검색",
+          "url": "https://www.eum.go.kr/"
+        }
+      ],
+      "hitopComment": "옛 월롱2산업단지가 이름을 바꾼 약 3.6만평 단지로, 이름처럼 콘텐츠·영상 산업 유치를 내걸었습니다. 분양률이 87%라 남은 필지가 있을 수 있어 신규 분양을 원하시는 분께 검토할 만한 곳입니다.",
+      "thumb": "images/parks/studiocity-thumb.jpg",
+      "verified": "2026-12-18",
+      "mapImage": "images/parks/paju-parks-overview.jpg",
+      "mapCredit": "파주시 (산업단지 위치도)"
+    },
+    "콘텐츠월드": {
+      "officialName": "파주 콘텐츠월드 일반산업단지 (구 파평)",
+      "type": "일반산업단지",
+      "status": "준공",
+      "location": "파주시 파평면 장파리 일원",
+      "period": "2013 ~ 2024 (착공 2020.05 · 준공 2024.05)",
+      "areaM2": 594615,
+      "developer": "파평산업단지개발(주)",
+      "industries": [],
+      "industriesNote": "공개된 파주시·경기도 현황 자료에 유치업종이 나와 있지 않습니다. 업종은 관리기본계획으로 확인해야 하며, 하이탑에서 확인해 드립니다.",
+      "occupancy": [
+        {
+          "label": "분양률",
+          "value": "66%",
+          "source": "파주시 투자유치 안내"
+        },
+        {
+          "label": "입주공장",
+          "value": "21개",
+          "source": "파주시 투자유치 안내"
+        },
+        {
+          "label": "가동공장",
+          "value": "2개",
+          "source": "파주시 투자유치 안내"
+        }
+      ],
+      "occupancyNote": "기준일은 표기되어 있지 않습니다. 분양률이 66%로 잔여 필지가 있으니 분양가·필지는 하이탑에서 확인해 드립니다.",
+      "history": [
+        {
+          "date": "2020.05",
+          "text": "공사 착공"
+        },
+        {
+          "date": "2024.05",
+          "text": "사업 준공"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "파주시 평화경제과",
+          "tel": "031-940-5335"
+        }
+      ],
+      "sources": [
+        {
+          "label": "파주시 산업단지 현황 (2024.6 기준)",
+          "url": "https://www.paju.go.kr/www/www_02/city/city_indus/city_indus_00/city_indus_00_03.jsp"
+        },
+        {
+          "label": "파주시 투자유치 산업단지 현황",
+          "url": "https://www.paju.go.kr/www/www_02/industry/industry_atr/industry_atr_01.jsp"
+        },
+        {
+          "label": "경기도 산업단지 현황 (2026.3 기준)",
+          "url": "https://www.gg.go.kr/return/contents/contents.do?ciIdx=1371&menuId=3755"
+        },
+        {
+          "label": "토지이음 고시 원문 검색",
+          "url": "https://www.eum.go.kr/"
+        }
+      ],
+      "hitopComment": "2024년 5월 준공된 약 18만평 신규 단지(옛 파평산단)로, 분양률이 66%라 지금도 분양받을 수 있는 필지가 남아 있을 가능성이 큰 단지입니다. 신축 공장 부지를 찾으시면 잔여 필지와 분양가를 하이탑에서 확인해 드립니다.",
+      "thumb": "images/parks/contentsworld-thumb.jpg",
+      "verified": "2026-12-18",
+      "mapImage": "images/parks/paju-parks-overview.jpg",
+      "mapCredit": "파주시 (산업단지 위치도)"
+    },
+    "센트럴밸리": {
+      "officialName": "파주 센트럴밸리 일반산업단지",
+      "type": "일반산업단지",
+      "status": "준공 (1공구)",
+      "location": "파주시 파주읍 봉암리 일원",
+      "period": "2016 ~ 2023 (1공구 착공 2018.11 · 준공 2023.09)",
+      "areaM2": 493075,
+      "developer": "파주센트럴밸리사업협동조합",
+      "industries": [],
+      "industriesNote": "공개된 파주시·경기도 현황 자료에 유치업종이 나와 있지 않습니다. 업종은 관리기본계획으로 확인해야 하며, 하이탑에서 확인해 드립니다.",
+      "occupancy": [
+        {
+          "label": "분양률",
+          "value": "100%",
+          "source": "파주시 투자유치 안내"
+        },
+        {
+          "label": "입주공장",
+          "value": "42개",
+          "source": "파주시 투자유치 안내"
+        },
+        {
+          "label": "가동공장",
+          "value": "23개",
+          "source": "파주시 투자유치 안내"
+        }
+      ],
+      "occupancyNote": "기준일은 표기되어 있지 않습니다. 입주공장 42개 중 가동 중인 곳은 23개입니다.",
+      "history": [
+        {
+          "date": "2018.11",
+          "text": "1공구 공사 착공"
+        },
+        {
+          "date": "2023.09",
+          "text": "1공구 사업 준공"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "파주시 평화경제과",
+          "tel": "031-940-5335"
+        }
+      ],
+      "sources": [
+        {
+          "label": "파주시 산업단지 현황 (2024.6 기준)",
+          "url": "https://www.paju.go.kr/www/www_02/city/city_indus/city_indus_00/city_indus_00_03.jsp"
+        },
+        {
+          "label": "파주시 투자유치 산업단지 현황",
+          "url": "https://www.paju.go.kr/www/www_02/industry/industry_atr/industry_atr_01.jsp"
+        },
+        {
+          "label": "경기도 산업단지 현황 (2026.3 기준)",
+          "url": "https://www.gg.go.kr/return/contents/contents.do?ciIdx=1371&menuId=3755"
+        },
+        {
+          "label": "토지이음 고시 원문 검색",
+          "url": "https://www.eum.go.kr/"
+        }
+      ],
+      "hitopComment": "2023년 9월 1공구가 준공된 약 15만평 신규 단지입니다. 분양은 끝났지만 입주공장 42곳 중 가동 중인 곳이 23곳이라, 신축 공장 매매·임대 물건이 나올 수 있는 단지입니다. 매물 현황은 하이탑에서 확인해 드립니다.",
+      "verified": "2026-12-18"
+    },
+    "운정테크노밸리": {
+      "officialName": "파주 운정테크노밸리 일반산업단지",
+      "type": "일반산업단지",
+      "status": "계획 중",
+      "location": "파주시 (세부 구역은 계획 승인 후 확정)",
+      "period": "2020 ~ 2030 (경기도) · 2020 ~ 2034 (파주시 투자유치 안내)",
+      "areaM2": 472600,
+      "developer": "미정",
+      "industries": [],
+      "industriesNote": "계획 단계 단지라 유치업종·토지이용계획은 산업단지계획 승인 고시 후 확정됩니다.",
+      "occupancy": [
+        {
+          "label": "단계",
+          "value": "계획 중",
+          "source": "경기도 현황"
+        },
+        {
+          "label": "사업시행자",
+          "value": "미정",
+          "source": "경기도 현황"
+        }
+      ],
+      "occupancyNote": "경기도(2026.3)와 파주시 자료의 사업기간이 서로 다릅니다. 진행 상황은 하이탑에서 확인해 드립니다.",
+      "history": [
+        {
+          "date": "2020",
+          "text": "사업 계획 착수 (경기도 현황 기준)"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "파주시 평화경제과",
+          "tel": "031-940-5335"
+        }
+      ],
+      "sources": [
+        {
+          "label": "경기도 산업단지 현황 (2026.3 기준)",
+          "url": "https://www.gg.go.kr/return/contents/contents.do?ciIdx=1371&menuId=3755"
+        },
+        {
+          "label": "파주시 투자유치 산업단지 현황",
+          "url": "https://www.paju.go.kr/www/www_02/industry/industry_atr/industry_atr_01.jsp"
+        },
+        {
+          "label": "파주시 산업단지 현황 (2024.6 기준)",
+          "url": "https://www.paju.go.kr/www/www_02/city/city_indus/city_indus_00/city_indus_00_03.jsp"
+        },
+        {
+          "label": "토지이음 고시 원문 검색",
+          "url": "https://www.eum.go.kr/"
+        }
+      ],
+      "hitopComment": "약 14만평 규모의 첨단산업단지 계획으로, 아직 사업시행자가 정해지지 않은 초기 단계입니다. 자료마다 사업기간(2030년·2034년)이 달라 일정 변동 가능성이 있으니 진행 소식을 하이탑에서 계속 업데이트하겠습니다.",
+      "verified": "2026-12-18"
+    },
+    "캠프스탠턴": {
+      "officialName": "파주 캠프스탠턴 일반산업단지",
+      "type": "일반산업단지",
+      "status": "계획 중",
+      "location": "파주시 광탄면 신산리 일원 (옛 미군기지 반환공여구역)",
+      "period": "2021 ~ 2028",
+      "areaM2": 862282,
+      "developer": "㈜캠프스탠턴 (파주도시관광공사 참여)",
+      "industries": [],
+      "industriesNote": "계획 단계 단지라 유치업종·토지이용계획은 산업단지계획 승인 고시 후 확정됩니다.",
+      "occupancy": [
+        {
+          "label": "단계",
+          "value": "계획 중",
+          "source": "경기도 현황"
+        },
+        {
+          "label": "목표 준공",
+          "value": "2028년",
+          "source": "언론 보도 (2026.3)"
+        }
+      ],
+      "occupancyNote": "2026년 3월 군사시설보호구역 관련 군 협의에서 '조건부 동의'를 받았고, 파주시는 연내 산업단지계획 승인과 2028년 준공을 목표로 한다고 밝혔습니다 (헤럴드경제 보도).",
+      "history": [
+        {
+          "date": "2020.06",
+          "text": "파주시·GS건설 컨소시엄 사업 협약 (언론 보도)"
+        },
+        {
+          "date": "2026.03",
+          "text": "군 협의 조건부 동의 (언론 보도)"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "파주시 평화경제과",
+          "tel": "031-940-5335"
+        }
+      ],
+      "sources": [
+        {
+          "label": "경기도 산업단지 현황 (2026.3 기준)",
+          "url": "https://www.gg.go.kr/return/contents/contents.do?ciIdx=1371&menuId=3755"
+        },
+        {
+          "label": "헤럴드경제 2026.3.26 보도",
+          "url": "https://www.heraldk.com/article/2026032617025939667"
+        },
+        {
+          "label": "파주시 산업단지 현황 (2024.6 기준)",
+          "url": "https://www.paju.go.kr/www/www_02/city/city_indus/city_indus_00/city_indus_00_03.jsp"
+        },
+        {
+          "label": "토지이음 고시 원문 검색",
+          "url": "https://www.eum.go.kr/"
+        }
+      ],
+      "hitopComment": "광탄면 옛 미군기지(캠프스탠턴) 반환부지에 들어서는 약 26만평 규모의 신규 단지 계획으로, 2026년 3월 군 협의를 넘기며 속도가 붙고 있습니다. 경기 북부 신규 공장부지 공급이 귀한 만큼 분양 일정이 나오면 하이탑에서 바로 안내해 드립니다.",
+      "verified": "2026-12-18"
+    },
+    "희망프로젝트 2단계": {
+      "officialName": "파주 희망프로젝트 2단계 일반산업단지",
+      "type": "일반산업단지",
+      "status": "계획 중",
+      "location": "파주시 (세부 구역은 계획 승인 후 확정)",
+      "period": "2019 ~ 2027 (경기도) · 2019 ~ 2030 (파주시 투자유치 안내)",
+      "areaM2": 510361,
+      "developer": "HDC현대산업개발 컨소시엄",
+      "industries": [],
+      "industriesNote": "계획 단계 단지라 유치업종·토지이용계획은 산업단지계획 승인 고시 후 확정됩니다.",
+      "occupancy": [
+        {
+          "label": "단계",
+          "value": "계획 중",
+          "source": "경기도 현황"
+        },
+        {
+          "label": "사업시행자",
+          "value": "HDC현대산업개발 컨소시엄",
+          "source": "경기도 현황"
+        }
+      ],
+      "occupancyNote": "경기도(2026.3)와 파주시 자료의 사업기간이 서로 다릅니다. 진행 상황은 하이탑에서 확인해 드립니다.",
+      "history": [
+        {
+          "date": "2019.02",
+          "text": "희망프로젝트 2·3단계 개발 협약 (언론 보도)"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "파주시 평화경제과",
+          "tel": "031-940-5335"
+        }
+      ],
+      "sources": [
+        {
+          "label": "경기도 산업단지 현황 (2026.3 기준)",
+          "url": "https://www.gg.go.kr/return/contents/contents.do?ciIdx=1371&menuId=3755"
+        },
+        {
+          "label": "파주시 투자유치 산업단지 현황",
+          "url": "https://www.paju.go.kr/www/www_02/industry/industry_atr/industry_atr_01.jsp"
+        },
+        {
+          "label": "서울신문 2019.2.15 보도",
+          "url": "https://m.go.seoul.co.kr/news/2019/02/15/20190215500115"
+        },
+        {
+          "label": "토지이음 고시 원문 검색",
+          "url": "https://www.eum.go.kr/"
+        }
+      ],
+      "hitopComment": "HDC현대산업개발 컨소시엄이 추진하는 약 15만평 규모의 산업단지 계획입니다. 아직 계획 단계이고 자료마다 사업기간이 달라 일정 변동 가능성이 있으니, 진행 상황은 하이탑에서 계속 확인해 업데이트하겠습니다.",
+      "verified": "2026-12-18"
+    },
+    "신촌2": {
+      "officialName": "파주 신촌2일반산업단지",
+      "type": "일반산업단지",
+      "status": "계획 중",
+      "location": "파주시 (세부 구역은 계획 승인 후 확정)",
+      "period": "2025 ~ 2030",
+      "areaM2": 582194,
+      "developer": "씨에이이앤씨(주)",
+      "industries": [],
+      "industriesNote": "계획 단계 단지라 유치업종·토지이용계획은 산업단지계획 승인 고시 후 확정됩니다.",
+      "occupancy": [
+        {
+          "label": "단계",
+          "value": "계획 중",
+          "source": "경기도 현황"
+        },
+        {
+          "label": "사업시행자",
+          "value": "씨에이이앤씨(주)",
+          "source": "경기도 현황"
+        }
+      ],
+      "occupancyNote": "경기도 현황(2026.3)에는 '신촌2일반산단'으로, 파주시 투자유치 안내에는 같은 면적(582천㎡)·같은 기간('25~'30)의 '선유2 산업단지'로 나와 있어 명칭 확인이 필요합니다.",
+      "history": [
+        {
+          "date": "2025",
+          "text": "사업 계획 착수 (경기도 현황 기준)"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "파주시 평화경제과",
+          "tel": "031-940-5335"
+        }
+      ],
+      "sources": [
+        {
+          "label": "경기도 산업단지 현황 (2026.3 기준)",
+          "url": "https://www.gg.go.kr/return/contents/contents.do?ciIdx=1371&menuId=3755"
+        },
+        {
+          "label": "파주시 투자유치 산업단지 현황",
+          "url": "https://www.paju.go.kr/www/www_02/industry/industry_atr/industry_atr_01.jsp"
+        },
+        {
+          "label": "토지이음 고시 원문 검색",
+          "url": "https://www.eum.go.kr/"
+        }
+      ],
+      "hitopComment": "2025년부터 추진되는 약 17.6만평 규모의 신규 산업단지 계획입니다. 자료마다 이름(신촌2·선유2)이 달라 위치와 명칭을 확인 중이며, 산업단지계획 승인 고시가 나오면 하이탑에서 바로 업데이트하겠습니다.",
+      "verified": "2026-12-18"
     }
   }
 }
