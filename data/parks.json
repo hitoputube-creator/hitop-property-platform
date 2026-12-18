@@ -2820,7 +2820,13 @@
         "지원시설": 24037.3,
         "준주거": 21218.9,
         "공공시설": 132883.8
-      }
+      },
+      "landUseImage": "images/parks/centralvalley-landuse.jpg",
+      "landUseCredit": "지구단위계획 결정 종합도(변경) · 획지별 건폐율·용적률·층수와 건축물 용도분류 포함",
+      "mapImage": "images/parks/centralvalley-birdview.jpg",
+      "mapCredit": "계획 이미지로 실제 모습과 다를 수 있음",
+      "thumb": "images/parks/centralvalley-thumb.jpg",
+      "mapLabel": "조감도"
     },
     "운정테크노밸리": {
       "officialName": "파주 운정테크노밸리 일반산업단지",
