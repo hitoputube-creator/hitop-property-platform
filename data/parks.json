@@ -180,7 +180,9 @@
       "verified": "2026-12-18",
       "mapImage": "images/parks/moonbal1-map.jpg",
       "thumb": "images/parks/moonbal1-thumb.jpg",
-      "mapCredit": "파주시"
+      "mapCredit": "파주시",
+      "landUseImage": "images/parks/moonbal-landuse.jpg",
+      "landUseCredit": "경기도 고시 제2026-43호 토지이용계획도 (문발Ⅰ·Ⅱ 함께 표시, 출처: 토지이음)"
     },
     "문발2": {
       "officialName": "파주 문발Ⅱ일반산업단지",
@@ -320,7 +322,9 @@
       "mapImage": "images/parks/moonbal2-map.jpg",
       "thumb": "images/parks/moonbal2-thumb.jpg",
       "mapCredit": "파주시",
-      "verified": "2026-12-18"
+      "verified": "2026-12-18",
+      "landUseImage": "images/parks/moonbal-landuse.jpg",
+      "landUseCredit": "경기도 고시 제2026-43호 토지이용계획도 (문발Ⅰ·Ⅱ 함께 표시, 출처: 토지이음)"
     }
   }
 }
