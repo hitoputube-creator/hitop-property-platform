@@ -34,3 +34,6 @@
 .detail-side #detailContent .pk-cta a{color:#102d50;background:#fff;border-radius:6px;padding:5px 9px;font-weight:800;text-decoration:none;white-space:nowrap}
 .pk-src{font-size:10.5px;color:#6a7b90;margin-top:8px!important}
 .park-tile .tags small.ok{background:#e3f4ea;color:#1d7046}
+.pk-map{margin:8px 0 6px}.pk-map img{display:block;width:100%;border:1px solid #dfe8f2;border-radius:8px;background:#fff}
+.pk-map figcaption{font-size:10.5px;color:#6a7b90;margin-top:3px}
+.thumb.real{border:1px solid #dfe8f2}
