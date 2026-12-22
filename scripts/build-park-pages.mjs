@@ -10,7 +10,7 @@ const read = (f) => readFile(path.join(root, f), 'utf8');
 const SITE = 'https://hitoprealty.com';
 const TEL = '031-949-8969';
 const KAKAO = 'https://open.kakao.com/o/snAYglwi';
-const V = '20261222c';
+const V = '20261223a';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ko-KR');
@@ -105,7 +105,7 @@ const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
     <link rel="stylesheet" href="/style.css?v=20261222-back" />
-    <link rel="stylesheet" href="/guide/guide.css?v=${V}d" />
+    <link rel="stylesheet" href="/guide/guide.css?v=${V}" />
     <link rel="stylesheet" href="/park/park.css?v=${V}" />
   </head>
   <body class="guide-page">
@@ -378,7 +378,7 @@ const bandHtml = (on, h, lead) => `<div class="band"><div class="band-map" aria-
         ${findBox}
       </div></div>`;
 const HUBV = '20261222-navy2';
-const addHub = (html) => html.replace(/(<link rel="stylesheet" href="\/park\/park\.css[^>]*>)/, `$1\n    <link rel="stylesheet" href="/hub.css?v=${HUBV}" />`);
+const addHub = (html) => html.replace(/(<link rel="stylesheet" href="\/park\/park\.css[^>]*>)/, `$1\n    <link rel="stylesheet" href="/hub.css?v=${V}" />`);
 const hubScript = `
     <script src="/data/find.js?v=${HUBV}"></script>
     <script src="/hub.js?v=${HUBV}"></script>`;
