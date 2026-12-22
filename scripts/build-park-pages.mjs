@@ -10,7 +10,7 @@ const read = (f) => readFile(path.join(root, f), 'utf8');
 const SITE = 'https://hitoprealty.com';
 const TEL = '031-949-8969';
 const KAKAO = 'https://open.kakao.com/o/snAYglwi';
-const V = '20261222';
+const V = '20261222b';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ko-KR');
@@ -29,10 +29,10 @@ if (header.length < 500 || footer.length < 500) throw new Error('info.html 머�
 
 // 약도 좌표: 파주시 산업단지 위치도(images/parks/paju-parks-overview.jpg) 기준. [x, y, 이름표 위치]
 const POS = {
-  문발1: [195, 1292, 0, -26, 'middle'], 문발2: [226, 1308, 26, 12], '출판문화정보 국가산단': [125, 1376, 26, 12], 오산: [655, 1105, 26, 12],
-  '탄현 국가산단': [292, 858, -26, 2, 'end'], 금파: [672, 432, 26, 12], 탄현: [140, 1015, 26, 12], LCD: [385, 932, 26, 14], 월롱: [447, 842, -24, 24, 'end'],
-  당동: [448, 690, -24, -14, 'end'], 선유: [555, 720, 26, 12], 신촌: [142, 1286, -24, 4, 'end'], 축현: [322, 964, 0, 48, 'middle'], 적성: [908, 225, 26, 12],
-  법원1: [792, 812, 26, 24], 법원2: [732, 790, 0, -26, 'middle'], 축현2: [300, 896, -26, 14, 'end'], 스튜디오시티: [430, 808, -24, -4, 'end'],
+  문발1: [195, 1292, 2, -28, 'middle'], 문발2: [226, 1308, 26, 12], '출판문화정보 국가산단': [125, 1376, 26, 12], 오산: [655, 1105, 26, 12],
+  '탄현 국가산단': [292, 858, -26, -16, 'end'], 금파: [672, 432, 26, 12], 탄현: [140, 1015, 26, 12], LCD: [385, 932, 26, 14], 월롱: [447, 842, -24, 20, 'end'],
+  당동: [448, 690, -24, -14, 'end'], 선유: [555, 720, 26, 12], 신촌: [142, 1286, -24, 12, 'end'], 축현: [322, 964, 0, 48, 'middle'], 적성: [908, 225, 26, 12],
+  법원1: [792, 812, 26, 24], 법원2: [732, 790, 0, -26, 'middle'], 축현2: [300, 896, -26, 12, 'end'], 스튜디오시티: [430, 808, -24, -14, 'end'],
   콘텐츠월드: [700, 328, 26, 12], 센트럴밸리: [518, 842, 26, 14],
 };
 const SHORT = { '출판문화정보 국가산단': '출판문화정보', '희망프로젝트 2단계': '희망프로젝트 2단계' };
@@ -78,7 +78,7 @@ const mapSvg = (names, { on = '', link = false, cls = '' } = {}) => {
     const at = `class="pin${n === on ? ' on' : ''}" data-n="${n}" transform="translate(${x} ${y})"`;
     return [n === on, link ? `<a href="/park/${data.parks[n].slug}.html" aria-label="${FULL(n)}" ${at}>${body}</a>` : `<g ${at}>${body}</g>`];
   }).sort((a, b) => a[0] - b[0]).map((x) => x[1]).join('');
-  return `<svg class="gmap ${cls}" viewBox="-110 50 1360 1450" role="${link ? 'group' : 'img'}" aria-label="파주 산업단지 위치 약도${on ? `, ${FULL(on)} 표시` : ''}"><path class="land" d="${LAND}Z"/><g class="road">${ROADS.map((d) => `<path d="${d}"/>`).join('')}<path class="hw" d="${HW}"/></g><g class="rn"><text x="135" y="1190">자유로</text><text x="560" y="1215">1번국도</text><text x="560" y="300" text-anchor="end">37번국도</text><text x="535" y="1400">서울문산고속도로</text></g>${pins}</svg>`;
+  return `<svg class="gmap ${cls}" viewBox="${link ? '-70 110 1140 1390' : '-110 50 1360 1450'}" role="${link ? 'group' : 'img'}" aria-label="파주 산업단지 위치 약도${on ? `, ${FULL(on)} 표시` : ''}"><path class="land" d="${LAND}Z"/><g class="road">${ROADS.map((d) => `<path d="${d}"/>`).join('')}<path class="hw" d="${HW}"/></g><g class="rn"><text x="135" y="1190">자유로</text><text x="560" y="1215">1번국도</text><text x="560" y="300" text-anchor="end">37번국도</text><text x="535" y="1400">서울문산고속도로</text></g>${pins}</svg>`;
 };
 
 const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype html>

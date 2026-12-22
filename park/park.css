@@ -2,11 +2,12 @@
 .guide-page [hidden]{display:none!important}
 .gmap .hit{fill:transparent}
 .gmap a{cursor:pointer;text-decoration:none}
-.gmap.hub .pin text{display:block;font-size:28px;font-weight:700;fill:#26354a;stroke:#d3e3da;stroke-width:7px}
+.gmap.hub .pin text{display:block;font-size:34px;font-weight:700;fill:#26354a;stroke:#d3e3da;stroke-width:7px}
 .gmap.hub .pin .dot{fill:#157a52}
+.gmap.hub .rn text{font-size:27px;font-weight:500}
 .gmap.hub .pin.on .dot,.gmap .pin.on .dot{r:20px;fill:#157a52;stroke:#fff;stroke-width:5}
-.gmap.hub .pin.on text{font-size:31px;font-weight:800;fill:#0c5b3b;stroke:#fff}
-.gmap.hub .pin.off{opacity:.38}.gmap.hub .pin.off text{display:none}.gmap.hub .pin.off .dot{fill:#94a89d}
+.gmap.hub .pin.on text{font-size:37px;font-weight:800;fill:#0c5b3b;stroke:#fff}
+.gmap.hub .pin.off{opacity:.5}.gmap.hub .pin.off text{font-weight:500;fill:#5d6b7c}.gmap.hub .pin.off .dot{fill:#94a89d}
 .gmap.hub a:hover .dot{fill:#13294b}.gmap.hub a:hover text{fill:#13294b;text-decoration:underline}
 .gmap a:focus-visible{outline:none}.gmap a:focus-visible .dot{stroke:#2f6fed;stroke-width:8;r:20px}
 .gmap .pin .hit,.gmap .pin.on .hit{r:30px;fill:transparent;stroke:none}
@@ -75,7 +76,7 @@
 @media(max-width:980px){.p-top{grid-template-columns:1fr}}
 @media(max-width:700px){
 .h-tabs{grid-template-columns:repeat(2,1fr)}.h-tabs .tab:first-child{grid-column:1/-1}
-.gmap.hub .pin text{display:none}.gmap.hub .pin .dot{r:20px}.gmap.hub .pin.on .dot{r:26px}.gmap.hub .pin.on text{display:block;font-size:40px}
+.gmap.hub{width:calc(100% + 28px);max-width:none;margin:0 -14px}.gmap.hub .pin .dot{r:15px}.gmap.hub .pin.on .dot{r:20px}.gmap.hub .rn text{font-size:27px}
 .gmap.one .pin.on text{font-size:58px}
 .h-f{width:100%}.h-f label{flex:1}.h-f select{width:100%}
 #list a{grid-template-columns:1fr auto;gap:2px 12px;padding:15px 0}
