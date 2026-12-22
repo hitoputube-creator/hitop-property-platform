@@ -463,6 +463,8 @@ const buildSitemap = (listings, parkPages = []) => {
     '/calculator.html',
     '/unj3-land-map.html',
     '/guide/paju-industrial-park-by-industry.html',
+    '/guide/new-shop-check.html',
+    '/guide/shop-lease-check.html',
     ...parkPages, // build-park-pages.mjs가 만든 산업단지 페이지
   ];
 
