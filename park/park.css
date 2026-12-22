@@ -73,12 +73,30 @@
 .p-near a:hover{border-color:#157a52;background:#f4f9f6}
 .p-near b{display:block;font-size:19px;color:#13294b}
 .gmap.one .rn text{font-size:32px}
+/* 공장 분포 지도 */
+.fmap .cells circle{fill:#157a52;fill-opacity:.55;transition:r .25s}
+.fmap .road path{stroke-width:10}
+.fmap .zl text{font-size:32px;font-weight:800;fill:#13294b;paint-order:stroke;stroke:#edf4f0;stroke-width:9px;stroke-linejoin:round}
+.fmap .zl .zn{font-size:32px;fill:#a83a12}
+.fmap .zl:hover text{text-decoration:underline}
+.f-res{min-height:104px}.f-res #ft{margin-top:2px;color:#26354a}
+.f-jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.f-jump a{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 16px;border-radius:999px;background:#edf4f0;color:#13294b;font-size:16px;font-weight:700;text-decoration:none}
+.f-jump a:hover{background:#d3e3da}.f-jump b{color:#157a52}
+.f-zones article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:34px 0;border-bottom:1px solid #dbe3ee;scroll-margin-top:90px}
+.f-h h3{font-size:24px}.f-h p{color:#157a52;font-size:18px;font-weight:700}.f-h p b{font-size:36px;letter-spacing:-.03em}.f-h small{font-size:14px;color:#56657a}
+.f-2{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:22px}
+.f-2 h4{margin:0 0 10px;font-size:15px;font-weight:700;color:#56657a}
+.f-2 .p-bars li{grid-template-columns:86px 1fr 52px;gap:10px}.f-2 .p-bars i{height:10px}
+.g-main .h-guide+.h-guide{margin-top:16px}
 @media(max-width:980px){.p-top{grid-template-columns:1fr}}
 @media(max-width:700px){
 .h-tabs{grid-template-columns:repeat(2,1fr)}.h-tabs .tab:first-child{grid-column:1/-1}
 .gmap.hub{width:calc(100% + 28px);max-width:none;margin:0 -14px}.gmap.hub .pin .dot{r:15px}.gmap.hub .pin.on .dot{r:20px}.gmap.hub .rn text{font-size:27px}
 .gmap.one .pin.on text{font-size:58px}
 .h-f{width:100%}.h-f label{flex:1}.h-f select{width:100%}
+.gmap.fmap{width:calc(100% + 28px);max-width:none;margin:0 -14px}.fmap .zl text{font-size:36px}.fmap .zl .zn{font-size:36px}
+.f-zones article{grid-template-columns:1fr;gap:12px;padding:28px 0}.f-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.f-2{grid-template-columns:1fr;gap:22px}
 #list a{grid-template-columns:1fr auto;gap:2px 12px;padding:15px 0}
 #list b{grid-column:1;grid-row:1}.l-s{grid-column:2;grid-row:1}
 .l-w,.l-a{display:inline}.l-w{grid-column:1;grid-row:2;font-size:15px;color:#56657a}.l-a{grid-column:2;grid-row:2;justify-self:end;font-size:15px;color:#56657a}.l-k{grid-column:1/-1;font-size:16px}

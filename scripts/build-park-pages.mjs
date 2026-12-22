@@ -10,7 +10,7 @@ const read = (f) => readFile(path.join(root, f), 'utf8');
 const SITE = 'https://hitoprealty.com';
 const TEL = '031-949-8969';
 const KAKAO = 'https://open.kakao.com/o/snAYglwi';
-const V = '20261222b';
+const V = '20261222c';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ko-KR');
@@ -33,7 +33,7 @@ const POS = {
   '탄현 국가산단': [292, 858, -26, -16, 'end'], 금파: [672, 432, 26, 12], 탄현: [140, 1015, 26, 12], LCD: [385, 932, 26, 14], 월롱: [447, 842, -24, 20, 'end'],
   당동: [448, 690, -24, -14, 'end'], 선유: [555, 720, 26, 12], 신촌: [142, 1286, -24, 12, 'end'], 축현: [322, 964, 0, 48, 'middle'], 적성: [908, 225, 26, 12],
   법원1: [792, 812, 26, 24], 법원2: [732, 790, 0, -26, 'middle'], 축현2: [300, 896, -26, 12, 'end'], 스튜디오시티: [430, 808, -24, -14, 'end'],
-  콘텐츠월드: [700, 328, 26, 12], 센트럴밸리: [518, 842, 26, 14],
+  콘텐츠월드: [700, 328, 26, 12], 센트럴밸리: [509, 945, 26, 12],
 };
 const SHORT = { '출판문화정보 국가산단': '출판문화정보', '희망프로젝트 2단계': '희망프로젝트 2단계' };
 const FULL = (n) => ({ '출판문화정보 국가산단': '파주출판문화정보 국가산업단지', '탄현 국가산단': '파주탄현 중소기업전용 국가산업단지', LCD: '파주LCD산업단지', 센트럴밸리: '파주 센트럴밸리 산업단지', 운정테크노밸리: '운정테크노밸리 산업단지', 캠프스탠턴: '캠프스탠턴 산업단지', '희망프로젝트 2단계': '파주 희망프로젝트 2단계 산업단지', 스튜디오시티: '파주 스튜디오시티 산업단지', 콘텐츠월드: '파주 콘텐츠월드 산업단지' }[n] || `파주 ${n}산업단지`);
@@ -235,6 +235,8 @@ const hub = shell({
         <p class="p-wait" id="none" hidden>조건에 맞는 단지가 없습니다. 지역이나 상태를 바꿔 보세요.</p>
       </section>
 
+      <section class="h-guide"><div><h2>공장은 산업단지 밖에 더 많습니다</h2><p>파주 등록공장의 약 90%는 산업단지 밖에 있습니다. 지역별, 업종별로 모인 곳을 확인하세요.</p></div><a href="/factory-map.html">공장 분포 지도 보기</a></section>
+
       <section class="h-guide"><div><h2>어느 단지가 맞는지 모르시겠다면</h2><p>업종별로 먼저 볼 단지와 입주계약 전에 확인할 5가지를 정리했습니다.</p></div><a href="/guide/paju-industrial-park-by-industry.html">업종별 추천 보기</a></section>
 
       ${cta('찾는 조건을 알려주세요', '업종과 필요한 평수를 알려주시면 들어갈 수 있는 단지와 매물을 함께 확인해 드립니다.')}
@@ -265,9 +267,110 @@ const hub = shell({
     </script>`,
 });
 
+// ── 산업단지 밖 공장 분포 지도 (회사명·지번 없이 약 400m 칸별 숫자만) ──
+const FR = JSON.parse(await read('data/factory-regions.json'));
+const toXY = (la, lo) => [Math.round((lo - 126.8) * 3571.93 - (la - 37.8) * 9.76 + 521.2), Math.round((lo - 126.8) * -5.67 - (la - 37.8) * 4446.85 + 984.6)];
+const FK = [['금속', ['금속']], ['가구·목재', ['가구·목재']], ['기계', ['기계·장비']], ['플라스틱', ['플라스틱·고무']], ['전자·전기', ['전자·전기']], ['식품', ['식품']], ['인쇄·제책', ['인쇄·제책']], ['종이', ['종이']], ['섬유·의류', ['섬유·의류']], ['화학·화장품', ['화학', '화장품']], ['건자재', ['비금속·건자재']]];
+const UNJ = ['신촌동', '상지석동', '연다산동', '동패동', '오도동', '산남동', '야당동', '송촌동', '하지석동', '문발동', '교하동', '와동동', '다율동', '목동동', '서패동', '당하동'];
+const GCH = ['맥금동', '야동동', '검산동', '금촌동', '아동동', '금릉동'];
+const ZONE = [
+  ['gyoha', '교하·운정 주변', UNJ, [300, 1262], '서울과 가장 가깝고 자유로를 바로 탑니다. 신촌동과 연다산동은 출판단지 옆이라 인쇄·제책이 많고, 상지석동은 가구와 간판 공장이 모여 있습니다. 운정신도시 주거지와 가까운 곳은 소음과 차량 통행부터 확인하세요.'],
+  ['gwangtan', '광탄면', ['광탄면'], [775, 1010], '파주에서 가구 공장이 가장 많은 곳입니다. 목재가구 제조업만 118곳이 등록돼 있습니다. 분수리와 용미리에 절반 가까이 모여 있고, 아직 완공된 산업단지가 없어서 필지마다 따로 확인해야 합니다.'],
+  ['jori', '조리읍', ['조리읍'], [560, 1330], '금속·창호와 가구, 배전반 공장이 많습니다. 1번국도가 지나 서울 방면으로 오가기 좋습니다. 마을 안쪽 길이 좁은 곳은 대형차가 들어가는지 현장에서 봐야 합니다.'],
+  ['tanhyeon', '탄현면', ['탄현면'], [235, 1080], '금속과 기계 공장이 많고 축현리에 가장 많이 모여 있습니다. 탄현·축현 산업단지가 가까워, 단지 안과 밖의 조건을 함께 비교하기 좋은 지역입니다.'],
+  ['wollong', '월롱면', ['월롱면'], [425, 1012], '덕은리와 영태리에 70% 넘게 모여 있습니다. 금속과 플라스틱, 조명 공장이 많고 LCD·월롱 산업단지와 붙어 있습니다.'],
+  ['paju', '파주읍', ['파주읍'], [600, 885], '금속 공장 비중이 높습니다. 백석리와 부곡리에 3분의 2 가까이 모여 있고 센트럴밸리 산업단지가 가깝습니다.'],
+  ['beobwon', '법원읍', ['법원읍'], [835, 700], '금속과 함께 식품 공장이 눈에 띄는 지역입니다. 국지도 56호선으로 양주 방면과 이어집니다.'],
+  ['geumchon', '금촌 주변', GCH, [400, 1160], '맥금동은 제책과 인쇄, 검산동은 종이와 빵 공장이 많습니다. 시내와 가까워 직원 출퇴근이 편합니다.'],
+  ['north', '문산·파평·적성', ['문산읍', '파평면', '적성면', '군내면'], [560, 520], '공장 수는 적지만 넓은 부지를 찾을 때 함께 보는 지역입니다. 서울과 멀고 군사시설보호구역이 많아 건축 전에 협의 대상인지 확인해야 합니다.'],
+];
+const zones = ZONE.map(([id, name, list, xy, say]) => {
+  const kinds = new Map(); const spots = new Map(); let total = 0; const size = {};
+  for (const a of list) {
+    const R = FR.regions[a]; if (!R) continue; total += R.outside;
+    for (const [k, n] of Object.entries(R.kinds)) { const g = FK.find(([, l]) => l.includes(k))?.[0] || '기타'; kinds.set(g, (kinds.get(g) || 0) + n); }
+    if (Object.keys(R.ri).length) for (const [r, n] of Object.entries(R.ri)) spots.set(r, n); else spots.set(a, R.outside);
+    for (const [k, n] of Object.entries(R.size)) size[k] = (size[k] || 0) + n;
+  }
+  const small = (size['1~4명'] || 0) + (size['5~9명'] || 0) + (size['10~29명'] || 0);
+  return { id, name, list, xy, say, total, kinds: [...kinds].filter(([k]) => k !== '기타').sort((a, b) => b[1] - a[1]), spots: [...spots].sort((a, b) => b[1] - a[1]), small: Math.round(small / total * 100) };
+}).sort((a, b) => b.total - a.total);
+const fTotal = zones.reduce((a, z) => a + z.total, 0);
+const allOut = Object.values(FR.regions).reduce((a, x) => a + x.outside, 0);
+if (allOut - fTotal > 20) throw new Error(`지역 묶음에서 빠진 공장 ${allOut - fTotal}곳`);
+const cells = FR.grid.map(([a, la, lo, k]) => {
+  const v = FK.map(([, l]) => l.reduce((t, g) => t + (k[FR.kinds.indexOf(g)] || 0), 0));
+  return [...toXY(la, lo), Object.values(k).reduce((x, y) => x + y, 0), v];
+});
+const rad = (n) => (n ? Math.min(24, 3.2 * n ** 0.62) : 0).toFixed(1);
+const fDate = FR.date.replace(/-/g, '.');
+const kindTotal = (k) => zones.reduce((a, z) => a + (z.kinds.find((x) => x[0] === k)?.[1] || 0), 0);
+const kindData = FK.map(([k]) => ({ k, n: kindTotal(k), top: zones.map((z) => [z.name, z.kinds.find((x) => x[0] === k)?.[1] || 0]).sort((a, b) => b[1] - a[1]).slice(0, 3) }));
+const fMap = `<svg class="gmap fmap" viewBox="-70 110 1140 1390" role="img" aria-label="파주 산업단지 밖 공장 분포. ${zones.map((z) => `${z.name} ${z.total}곳`).join(', ')}"><path class="land" d="${LAND}Z"/><g class="road">${ROADS.map((d) => `<path d="${d}"/>`).join('')}<path class="hw" d="${HW}"/></g><g class="cells">${cells.map(([x, y, n]) => `<circle cx="${x}" cy="${y}" r="${rad(n)}"/>`).join('')}</g>${zones.map((z) => `<a href="#${z.id}" class="zl" data-z="${z.name}"><text x="${z.xy[0]}" y="${z.xy[1]}" text-anchor="middle">${z.name}<tspan x="${z.xy[0]}" dy="36" class="zn">${num(z.total)}</tspan></text></a>`).join('')}</svg>`;
+const factoryMap = shell({
+  title: '파주 공장 분포 지도, 업종별로 모인 지역', desc: `파주 산업단지 밖 등록공장 ${num(fTotal)}곳이 어디에 모여 있는지 업종별 지도로 보여 드립니다. 광탄 가구, 신촌동 인쇄 등 지역별 특징과 계획관리지역에 공장을 지을 때 확인할 점을 정리했습니다.`,
+  url: `${SITE}/factory-map.html`, image: `${SITE}/images/guide/paju-factory-map.png`,
+  ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'Article', headline: '파주 공장 분포 지도, 업종별로 모인 지역', dateModified: data.updated, author: { '@type': 'Organization', name: '하이탑부동산공인중개사사무소' }, mainEntityOfPage: `${SITE}/factory-map.html` }, crumbLd([['홈', `${SITE}/`], ['부동산정보', `${SITE}/info.html`], ['공장 분포 지도', `${SITE}/factory-map.html`]])] },
+  body: `    <div class="g-hero"><div class="g-in">
+      <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/info.html">부동산정보</a> › 공장 분포 지도</nav>
+      <div class="g-top">
+        <div>
+          <h1>파주 공장은<br>어디에 모여<br>있을까?</h1>
+          <p class="g-lead">산업단지 밖에 등록된 공장 ${num(fTotal)}곳을 지도에 담았습니다. 업종을 누르면 같은 일을 하는 공장이 모인 곳이 보입니다.</p>
+          <div class="tabs h-tabs" role="group" aria-label="업종 선택"><button type="button" class="tab" data-i="-1" aria-pressed="true">전체</button>${FK.map(([k], i) => `<button type="button" class="tab" data-i="${i}" aria-pressed="false">${k}</button>`).join('')}</div>
+          <div class="f-res" aria-live="polite"><p class="h-res" id="fr">전체 <b>${num(fTotal)}곳</b></p><p id="ft">${zones.slice(0, 3).map((z) => `${z.name} ${num(z.total)}곳`).join(', ')} 순으로 많습니다.</p></div>
+        </div>
+        <figure class="g-map">${fMap}<figcaption>점 하나는 가로세로 약 400m 안의 공장 수입니다. 클수록 많이 모여 있습니다.</figcaption></figure>
+      </div>
+    </div></div>
+    <main class="g-main">
+      <section class="f-zones"><h2>지역별로 보기</h2>
+        <nav class="f-jump" aria-label="지역 바로가기">${zones.map((z) => `<a href="#${z.id}">${z.name} <b>${num(z.total)}</b></a>`).join('')}</nav>
+        ${zones.map((z) => `<article id="${z.id}"><div class="f-h"><h3>${z.name}</h3><p><b>${num(z.total)}</b>곳</p><small>직원 30명 미만 ${z.small}%</small></div><div><p>${z.say}</p>
+          <div class="f-2"><div><h4>많은 업종</h4><ul class="p-bars">${z.kinds.slice(0, 5).map(([k, n]) => `<li><span>${k}</span><i><em style="width:${Math.round(n / z.kinds[0][1] * 100)}%"></em></i><b>${n}곳</b></li>`).join('')}</ul></div><div><h4>많이 모인 곳</h4><ul class="p-bars">${z.spots.slice(0, 5).map(([k, n]) => `<li><span>${k}</span><i><em style="width:${Math.round(n / z.spots[0][1] * 100)}%"></em></i><b>${n}곳</b></li>`).join('')}</ul></div></div></div></article>`).join('')}
+      </section>
+
+      <section class="split"><h2>산업단지 밖에서 확인할 5가지</h2><ol class="checks">
+          <li><h3>계획관리지역이라고 다 지을 수 있는 것은 아닙니다</h3><p>성장관리계획이나 지구단위계획이 세워진 곳에만 공장과 제조업소를 새로 지을 수 있습니다. 파주시는 2024년 1월 27일부터 적용하고 있습니다. <span class="law">국토계획법 시행령 별표 20, 파주시 성장관리계획</span></p></li>
+          <li><h3>구역 안이면 더 크게 지을 수도 있습니다</h3><p>계획관리지역의 건폐율은 40%에서 최대 50%, 용적률은 100%에서 최대 125%까지 완화될 수 있습니다. 조건을 갖춰야 하므로 허가 전에 확인하세요. <span class="law">파주시 성장관리계획(3차) 시행지침</span></p></li>
+          <li><h3>들어가는 길의 폭을 재 보세요</h3><p>성장관리계획구역에서 공장이나 창고로 들어가는 길을 새로 낼 때는 폭이 6m 이상이어야 합니다. 기존 길을 넓혀 쓰는 경우도 있으니 대형차가 돌 수 있는지 함께 보세요. <span class="law">파주시 성장관리계획(3차) 시행지침</span></p></li>
+          <li><h3>건축물대장의 용도를 확인하세요</h3><p>겉모습은 공장이어도 대장에는 창고나 근린생활시설로 되어 있는 곳이 있습니다. 용도에 따라 공장등록과 영업 인허가가 달라집니다.</p></li>
+          <li><h3>폐수와 군사시설보호구역을 먼저 물어보세요</h3><p>폐수나 화학 공정이 있으면 구역 안에서도 제한될 수 있습니다. 파주는 군사시설보호구역이 많아 신축과 증축 때 군 협의가 필요한 땅이 있습니다.</p></li>
+      </ol></section>
+
+      <section class="h-guide"><div><h2>산업단지 안이 맞을 수도 있습니다</h2><p>파주 산업단지 ${parks.length}곳의 업종과 위치를 지도에서 비교해 보세요.</p></div><a href="/industrial-parks.html">산업단지 지도 보기</a></section>
+
+      ${cta('업종과 평수, 원하는 지역을 알려주세요', '조건에 맞는 공장과 창고를 찾고, 그 자리에 들어갈 수 있는 업종인지 먼저 확인해 드립니다.')}
+
+      <aside class="g-src"><h2>자료 출처</h2><ul>
+        <li><a href="https://www.data.go.kr/data/15127647/fileData.do" target="_blank" rel="noopener noreferrer">공공데이터포털 파주시 등록공장 자료</a> (${fDate} 기준). 업종 묶음은 업종명을 기준으로 하이탑부동산이 분류했습니다.</li>
+        <li><a href="https://www.paju.go.kr/www/www_02/city/city_02/city_02_07/city_02_07_01.jsp" target="_blank" rel="noopener noreferrer">파주시 성장관리계획 안내</a>, 국토의 계획 및 이용에 관한 법률 시행령 별표 20</li></ul>
+        <p>공장등록을 한 곳만 센 것이라 창고와 미등록 제조업소는 들어 있지 않습니다. 산업단지 이름이 적히지 않은 공장을 모은 것이어서 단지 안 공장이 일부 섞여 있을 수 있습니다. 신축과 입주 가능 여부는 필지별로 파주시에 확인해야 합니다.</p></aside>
+    </main>`,
+  script: `
+    <script>
+      (function(){
+        var D=${JSON.stringify(cells.map((c) => [c[2], ...c[3]]))},K=${JSON.stringify(kindData)},N=${fTotal},Z=${JSON.stringify(zones.map((z) => [z.name, z.total, FK.map(([k]) => z.kinds.find((x) => x[0] === k)?.[1] || 0)]))};
+        var dots=[].slice.call(document.querySelectorAll('.cells circle')),tabs=[].slice.call(document.querySelectorAll('.h-tabs .tab')),lab={};
+        [].slice.call(document.querySelectorAll('.zl')).forEach(function(a){lab[a.dataset.z]=a.querySelector('.zn')});
+        var fr=document.getElementById('fr'),ft=document.getElementById('ft'),t0=ft.textContent;
+        function show(i){
+          dots.forEach(function(c,j){var n=D[j][i+1];c.setAttribute('r',n?Math.min(24,i<0?3.2*Math.pow(n,.62):5.2*Math.pow(n,.62)).toFixed(1):0)});
+          tabs.forEach(function(t){t.setAttribute('aria-pressed',+t.dataset.i===i)});
+          Z.forEach(function(z){lab[z[0]].textContent=(i<0?z[1]:z[2][i]).toLocaleString('ko-KR')});
+          var k=i<0?{k:'전체',n:N}:K[i];fr.innerHTML=k.k+' <b>'+k.n.toLocaleString('ko-KR')+'곳</b>';
+          ft.textContent=i<0?t0:k.top.map(function(x){return x[0]+' '+x[1]+'곳'}).join(', ')+' 순으로 많습니다.';
+        }
+        tabs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.i)})});
+      })();
+    </script>`,
+});
+await writeFile(path.join(root, 'factory-map.html'), factoryMap);
+console.log('[factory-map]', fTotal, allOut, zones.map((z) => `${z.name} ${z.total}`).join(' / '));
+
 await mkdir(path.join(root, 'park'), { recursive: true });
 await writeFile(path.join(root, 'industrial-parks.html'), hub);
 for (const k of parks) { if (!k.P.slug) throw new Error(`slug 없음: ${k.n}`); await writeFile(path.join(root, 'park', `${k.P.slug}.html`), page(k)); }
-await writeFile(path.join(root, 'park', 'urls.json'), `${JSON.stringify(['/industrial-parks.html', ...parks.map((p) => p.url)])}\n`);
+await writeFile(path.join(root, 'park', 'urls.json'), `${JSON.stringify(['/industrial-parks.html', '/factory-map.html', ...parks.map((p) => p.url)])}\n`);
 console.log(`[parks] ${parks.length} pages, ${(totalM2 / 1e6).toFixed(1)}km2`);
 for (const p of parks) console.log(p.n, p.state, p.area, p.kinds.join(','), p.co.length);
