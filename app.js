@@ -4943,6 +4943,71 @@ const setupAdminListingsMgmt = () => {
   })();
 };
 
+function setupPageBackButton() {
+  const file = location.pathname.split('/').pop() || '';
+  if (/^(admin|login|print-listing)/.test(file)) return;
+
+  // 같은 사이트 내 이동 경로를 세션에 기록
+  const KEY = 'hitop_nav_stack';
+  const here = location.pathname + location.search;
+  let stack = [];
+  try {
+    stack = JSON.parse(sessionStorage.getItem(KEY) || '[]');
+    if (!Array.isArray(stack)) stack = [];
+  } catch (_) { stack = []; }
+  if (stack[stack.length - 1] !== here) {
+    stack.push(here);
+    if (stack.length > 30) stack = stack.slice(-30);
+    try { sessionStorage.setItem(KEY, JSON.stringify(stack)); } catch (_) {}
+  }
+
+  // 홈 화면에서는 이전 버튼 숨김
+  const isHome = document.body.dataset.page === 'home' || location.pathname === '/' || file === 'index.html';
+  if (isHome) return;
+
+  const navWrap = document.querySelector('.site-header .nav-wrap');
+  const brand = navWrap?.querySelector('.brand');
+  if (!navWrap || !brand || navWrap.querySelector('.page-back-btn')) return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'page-back-btn';
+  btn.setAttribute('aria-label', '이전 페이지로 이동');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>이전</span>';
+
+  btn.addEventListener('click', () => {
+    let cur = [];
+    try { cur = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (_) {}
+    if (cur[cur.length - 1] === here) cur.pop();
+    const prev = cur.length ? cur[cur.length - 1] : '';
+    try { sessionStorage.setItem(KEY, JSON.stringify(cur)); } catch (_) {}
+
+    let sameOriginRef = false;
+    try {
+      if (document.referrer) {
+        const u = new URL(document.referrer);
+        sameOriginRef = u.origin === location.origin && (u.pathname + u.search) !== here;
+      }
+    } catch (_) {}
+
+    if (sameOriginRef && history.length > 1) {
+      history.back();
+    } else if (prev && prev !== here) {
+      location.href = prev;
+    } else if (history.length > 1) {
+      history.back();
+    } else {
+      location.href = '/';
+    }
+  });
+
+  const group = document.createElement('div');
+  group.className = 'nav-brand-group';
+  brand.parentNode.insertBefore(group, brand);
+  group.appendChild(btn);
+  group.appendChild(brand);
+}
+
 // ─────────────────────────────────────────────
 // 진입점
 // ─────────────────────────────────────────────
@@ -4963,6 +5028,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initHitopGoogleAdsTracking();
     loadHitopMetaPixel();
   }
+  setupPageBackButton();
   setupMobileNav();
   setupHitopAnalyticsTracking();
   const page = document.body.dataset.page;

@@ -40,6 +40,37 @@ body {
 
 .nav-wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 12px; }
 
+.nav-brand-group { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+
+.page-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px 0 9px;
+  border-radius: 999px;
+  border: 1px solid #d5dfee;
+  background: #EEF2F9;
+  color: #0A1F5C;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+}
+.page-back-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.page-back-btn:hover { background: #0A1F5C; border-color: #0A1F5C; color: #fff; }
+.page-back-btn:active { transform: scale(0.96); }
+.page-back-btn:focus-visible { outline: 3px solid #C9A84C; outline-offset: 2px; }
+@media (max-width: 480px) {
+  .nav-brand-group { gap: 7px; }
+  .page-back-btn { height: 30px; padding: 0 9px 0 7px; font-size: 12px; gap: 3px; }
+  .page-back-btn svg { width: 14px; height: 14px; }
+}
+
 .brand { color: var(--navy); font-weight: 800; text-decoration: none; font-size: 1.1rem; }
 
 .brand-logo { height: 36px; width: auto; vertical-align: middle; max-width: 180px; }
