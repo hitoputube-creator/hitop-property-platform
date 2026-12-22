@@ -45,7 +45,17 @@ for row in all_rows:
     if (row.get('산업단지명') or '').strip(): r['inPark']+=1;continue
     r['kinds'][group(row.get('업종명'))]+=1
     if b:r['ri'][b]+=1
-out={k:dict(total=v['total'],inPark=v['inPark'],outside=v['total']-v['inPark'],kinds=dict(v['kinds'].most_common()),ri=dict(v['ri'].most_common())) for k,v in sorted(regions.items(),key=lambda x:-x[1]['total'])}
+    r['named']=r.get('named',0)+(1 if re.search('출판|산단|산업단지',(row.get('도로명주소') or '')+(row.get('지번주소') or '')) else 0)
+    e=re.sub(r'[^0-9]','',row.get('종업원수') or '')
+    r.setdefault('size',Counter())['미기재' if not e else '1~4명' if int(e)<5 else '5~9명' if int(e)<10 else '10~29명' if int(e)<30 else '30~99명' if int(e)<100 else '100명 이상']+=1
+    r.setdefault('riKinds',defaultdict(Counter))[b or a][group(row.get('업종명'))]+=1
+    r.setdefault('industry',Counter())[re.sub(r' 외 \d+ 종','',row.get('업종명') or '')]+=1
+    try:
+        la,lo=float(row['위도']),float(row['경도'])
+        if 37.6<la<38.1 and 126.6<lo<127.1:
+            c=r.setdefault('geo',defaultdict(lambda:[0,0.0,0.0]))[b or a];c[0]+=1;c[1]+=la;c[2]+=lo
+    except Exception: pass
+out={k:dict(total=v['total'],inPark=v['inPark'],outside=v['total']-v['inPark'],kinds=dict(v['kinds'].most_common()),ri=dict(v['ri'].most_common()),size=dict(v.get('size',{})),named=v.get('named',0),riKinds={x:dict(y.most_common(5)) for x,y in v.get('riKinds',{}).items()},industry=dict(Counter(v.get('industry',{})).most_common(12)),geo={x:[g[0],round(g[1]/g[0],4),round(g[2]/g[0],4)] for x,g in v.get('geo',{}).items()}) for k,v in sorted(regions.items(),key=lambda x:-x[1]['total'])}
 extra={}
 for col in (reader.fieldnames or []):
     vals=Counter((r.get(col) or '').strip() for r in all_rows)
