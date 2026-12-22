@@ -370,7 +370,7 @@ await writeFile(path.join(root, 'factory-map.html'), factoryMap);
 const findBox = `<div class="find"><form role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input type="search" aria-label="자료 찾기" placeholder="예: 권리금, 식품 공장" autocomplete="off" enterkeyhint="search" /><button type="submit">찾기</button></form>
           <div class="res" aria-live="polite" hidden></div>
           <p class="hot">많이 찾는 자료 <button type="button">권리금</button><button type="button">산업단지</button><button type="button">수익률</button><button type="button">토지</button><button type="button">중개보수</button></p></div>`;
-const hubNav = (on) => `<nav class="hub" aria-label="부동산정보 구분">${[['/guides.html', '계약 가이드'], ['/maps.html', '파주 지도·산업단지'], ['/info.html', '부동산 소식']].map(([u, t]) => `<a href="${u}"${u === on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
+const hubNav = (on) => `<nav class="hub" aria-label="부동산정보 구분">${[['/guides.html', '계약 가이드'], ['/maps.html', '파주 지도·산업단지'], ['/unj3-land-map.html', '운정 단독택지'], ['/info.html', '부동산 소식']].map(([u, t]) => `<a href="${u}"${u === on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
 const bandHtml = (on, h, lead) => `<div class="band"><div class="band-map" aria-hidden="true"><i></i></div><div class="band-in">
         ${hubNav(on)}
         ${h}
