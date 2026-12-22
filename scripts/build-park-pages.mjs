@@ -104,7 +104,7 @@ const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype
     ${jsonLd(ld)}
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-    <link rel="stylesheet" href="/style.css?v=20261222-hub" />
+    <link rel="stylesheet" href="/style.css?v=20261222-navy" />
     <link rel="stylesheet" href="/guide/guide.css?v=${V}d" />
     <link rel="stylesheet" href="/park/park.css?v=${V}" />
   </head>
@@ -377,7 +377,7 @@ const bandHtml = (on, h, lead) => `<div class="band"><div class="band-map" aria-
         <p class="lead">${lead}</p>
         ${findBox}
       </div></div>`;
-const HUBV = '20261222-navy';
+const HUBV = '20261222-navy2';
 const addHub = (html) => html.replace(/(<link rel="stylesheet" href="\/park\/park\.css[^>]*>)/, `$1\n    <link rel="stylesheet" href="/hub.css?v=${HUBV}" />`);
 const hubScript = `
     <script src="/data/find.js?v=${HUBV}"></script>
@@ -417,7 +417,7 @@ const maps = addHub(shell({
 await writeFile(path.join(root, 'maps.html'), maps);
 
 // 어두운 띠에 깔리는 점 지도(실제 공장 분포)
-await writeFile(path.join(root, 'images', 'paju-dots.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 60 1300 1440"><path d="${LAND}Z" fill="#1c4b3c"/><g fill="none" stroke="#2f6350" stroke-width="7" stroke-linecap="round">${ROADS.map((d) => `<path d="${d}"/>`).join('')}</g><g fill="#6fc49a" fill-opacity=".72">${cells.map((c) => `<circle cx="${c[0]}" cy="${c[1]}" r="${rad(c[2])}"/>`).join('')}</g></svg>\n`);
+await writeFile(path.join(root, 'images', 'paju-dots.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 60 1300 1440"><path d="${LAND}Z" fill="#122d6b"/><g fill="none" stroke="#1e3f8a" stroke-width="7" stroke-linecap="round">${ROADS.map((d) => `<path d="${d}"/>`).join('')}</g><g fill="#C9A84C" fill-opacity=".75">${cells.map((c) => `<circle cx="${c[0]}" cy="${c[1]}" r="${rad(c[2])}"/>`).join('')}</g></svg>\n`);
 
 // 자료 찾기 목록: [제목, 주소, 분류, 설명, 찾는 말]
 const formSrc = await read('forms.html');

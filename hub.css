@@ -3,7 +3,7 @@
 .band{position:relative;z-index:3;background:linear-gradient(135deg,#0A1F5C 0%,#132F6E 100%);color:#fff;word-break:keep-all}
 .band *{box-sizing:border-box}
 .band-map{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.band-map i{position:absolute;top:0;bottom:0;right:max(-40px,calc(50% - 640px));width:620px;background:url(/images/paju-dots.svg?v=20261222-navy) right 38%/620px auto no-repeat}
+.band-map i{position:absolute;top:0;bottom:0;right:max(-40px,calc(50% - 640px));width:620px;background:url(/images/paju-dots.svg?v=20261222-navy2) right 38%/620px auto no-repeat}
 .band-in{position:relative;width:min(1120px,100% - 40px);margin:0 auto;padding:60px 0 64px}
 .band-in>*{max-width:690px}
 .band h1,.band h2{margin:0;font-size:46px;line-height:1.24;font-weight:800;letter-spacing:-.035em;color:#fff}
