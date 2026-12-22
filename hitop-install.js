@@ -25,7 +25,7 @@
     ['workcenter', '업무센터', 'https://hitoputube-creator.github.io/hitop-ai-workcenter/index.html?install=1', 'https://hitoputube-creator.github.io/hitop-ai-workcenter/icons/app/workcenter-192.png?v=2'],
     ['property', '매물관리', 'https://hitoputube-creator.github.io/haitop-realty-system/property-main.html?office=hitop&install=1', 'https://hitoputube-creator.github.io/haitop-realty-system/assets/app-icons/property-192.png?v=2'],
     ['diary', '업무일지', 'https://haitop-realestate-diary.vercel.app/?install=1', 'https://haitop-realestate-diary.vercel.app/icons/diary-192.png?v=2'],
-    ['homepage', '홈페이지', 'https://hitoprealty.com/?install=1', 'https://hitoprealty.com/assets/app-icons/homepage-192.png?v=2'],
+    ['homepage', '홈페이지', 'https://hitoprealty.com/?install=1', 'https://hitoprealty.com/assets/app-icons/homepage-192.png?v=3'],
     ['scheduler', '스케줄러', 'https://hitoputube-creator.github.io/haitop-realty-system/scheduler-app.html?install=1', 'https://hitoputube-creator.github.io/haitop-realty-system/assets/app-icons/scheduler-192.png?v=2'],
     ['customers', '고객관리', 'https://hitoputube-creator.github.io/haitop-realty-system/customers.html?office=hitop&install=1', 'https://hitoputube-creator.github.io/haitop-realty-system/assets/app-icons/customers-192.png?v=2'],
     ['contracts', '계약관리', 'https://hitoputube-creator.github.io/haitop-realty-system/contracts.html?office=hitop&install=1', 'https://hitoputube-creator.github.io/haitop-realty-system/assets/app-icons/contracts-192.png?v=2'],
