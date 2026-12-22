@@ -1,12 +1,16 @@
 ﻿:root {
 
-  --navy: #12335a;
+  --navy: #0A1F5C;
 
-  --navy-dark: #0c2340;
+  --navy-dark: #071438;
 
-  --green: #1f8f63;
+  --gold: #C9A84C;
 
-  --green-soft: #e8f5ef;
+  --gold-text: #9A7B2C;
+
+  --green: #0A1F5C;
+
+  --green-soft: #EEF2F9;
 
   --white: #ffffff;
 
@@ -58,11 +62,11 @@ body {
 .nav-group::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 4px; }
 .nav-group:hover .nav-drop, .nav-group:focus-within .nav-drop { visibility: visible; opacity: 1; }
 .nav-menu .nav-drop a { display: block; padding: 11px 14px; border-radius: 8px; white-space: nowrap; }
-.nav-menu .nav-drop a:hover, .nav-menu .nav-drop a:focus-visible { background: #edf4f0; color: #157a52; }
+.nav-menu .nav-drop a:hover, .nav-menu .nav-drop a:focus-visible { background: #EEF2F9; color: #0A1F5C; }
 @media (max-width: 760px) {
   .nav-group { width: 100%; }
   .nav-group > .nav-parent::after { display: none; }
-  .nav-drop { position: static; min-width: 0; padding: 4px 0 4px 12px; margin-top: 6px; border: 0; border-left: 2px solid #c5d6cd; border-radius: 0; box-shadow: none; transform: none; visibility: visible; opacity: 1; }
+  .nav-drop { position: static; min-width: 0; padding: 4px 0 4px 12px; margin-top: 6px; border: 0; border-left: 2px solid #cbd5e1; border-radius: 0; box-shadow: none; transform: none; visibility: visible; opacity: 1; }
   .nav-menu .nav-drop a { padding: 8px 6px; }
 }
 
@@ -95,7 +99,7 @@ body {
 
 .card-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 
-.info-card { background: var(--green-soft); border: 1px solid #cde7d9; border-radius: 12px; padding: 20px; text-align: center; font-weight: 700; }
+.info-card { background: var(--green-soft); border: 1px solid #d5dfee; border-radius: 12px; padding: 20px; text-align: center; font-weight: 700; }
 
 .contact-box { background: var(--white); border: 1px solid var(--gray-200); border-radius: 16px; padding: 28px; }
 
@@ -6622,9 +6626,9 @@ body[data-page="listings"] .fbc-admin-btn:hover {
    모든 페이지 공통 적용 — 좌: 회사정보 | 구분선 | 우: 퀵버튼
    ═══════════════════════════════════════════════════════ */
 .site-footer-v2 {
-  background: #1f2937;
+  background: #071438;
   color: #d1d5db;
-  border-top: 1px solid rgba(255,255,255,0.08);
+  border-top: 1px solid rgba(201,168,76,0.25);
   padding: 12px 0;
   font-size: 12px;
   flex-shrink: 0;
@@ -7671,24 +7675,36 @@ body[data-page="listings"] .cat-card-more {
 }
 
 .fv2-btn {
+  background: rgba(255,255,255,0.08) !important;
   color: #fff !important;
-  border-color: transparent !important;
+  border: 1px solid rgba(255,255,255,0.18) !important;
+  font-weight: 700 !important;
+}
+
+.fv2-tel {
+  background: #C9A84C !important;
+  border-color: #C9A84C !important;
+  color: #0A1F5C !important;
   font-weight: 800 !important;
 }
-
-.fv2-tel { background: #2563eb !important; }
-.fv2-blog { background: #16a34a !important; }
-.fv2-kakao {
-  background: #fee500 !important;
-  color: #3a1d1d !important;
+.fv2-blog,
+.fv2-kakao,
+.fv2-inquiry,
+.fv2-youtube,
+.fv2-contact {
+  background: rgba(255,255,255,0.08) !important;
+  color: #e5e7eb !important;
 }
-.fv2-inquiry { background: #7c3aed !important; }
-.fv2-youtube { background: #ef4444 !important; }
-.fv2-contact { background: #0f766e !important; }
 
 .fv2-btn:hover {
-  filter: brightness(1.08);
-  border-color: rgba(255,255,255,0.35) !important;
+  background: rgba(201,168,76,0.2) !important;
+  border-color: #C9A84C !important;
+  color: #fff !important;
+}
+.fv2-tel:hover {
+  background: #D8B85C !important;
+  border-color: #D8B85C !important;
+  color: #0A1F5C !important;
 }
 
 @media (max-width: 900px) {

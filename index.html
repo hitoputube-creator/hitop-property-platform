@@ -31,8 +31,8 @@
     <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=0cf11ac4a1f56654aa6b7f66b7b0d05f&libraries=services&autoload=false"></script>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261222-hub" />
-    <link rel="stylesheet" href="/hub.css?v=20261222h" />
+    <link rel="stylesheet" href="style.css?v=20261222-navy" />
+    <link rel="stylesheet" href="/hub.css?v=20261222-navy" />
     <style>
       .top-bar { background: #0A1F5C; padding: 6px 0; }
       .top-bar .container { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
@@ -278,36 +278,37 @@
       .hero-deck-copy { flex: 1 1 400px; min-width: 0; }
       .hero-deck-side { flex: 1.25 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
       .hero-deck-side[hidden] { display: none; }
-      .hero-deck-eyebrow { display: inline-block; font-size: 13px; font-weight: 700; color: #1f8f63; background: rgba(31,143,99,.1); padding: 6px 12px; border-radius: 999px; margin-bottom: 16px; }
+      .hero-deck-eyebrow { display: inline-block; font-size: 13px; font-weight: 700; color: #0A1F5C; background: rgba(10,31,92,.08); padding: 6px 12px; border-radius: 999px; margin-bottom: 16px; }
       .hero.hero-deck h1 { margin: 0 0 16px; font-size: clamp(1.8rem, 3.4vw, 2.9rem); line-height: 1.28; font-weight: 800; letter-spacing: -.03em; color: #111827; }
-      .hero.hero-deck h1 em { font-style: normal; color: #1f8f63; }
+      .hero.hero-deck h1 em { font-style: normal; color: #9A7B2C; }
       .hero.hero-deck p { margin: 0 0 26px; font-size: 16px; line-height: 1.8; color: #475569; max-width: 470px; }
       .hero.hero-deck .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-      .hero.hero-deck .hero-actions .btn-primary { box-shadow: 0 10px 24px rgba(31,143,99,.28); }
-      .hero.hero-deck .hero-actions .btn-outline { color: #1e293b; border: 1.5px solid #1e293b; background: rgba(255,255,255,.75); }
-      .hero.hero-deck .hero-actions .btn-outline:hover { background: #1e293b; border-color: #1e293b; color: #fff; }
-      .hero-call { margin-top: 28px; display: inline-flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px; border-radius: 16px; background: #fff; border: 1px solid rgba(31,143,99,.22); box-shadow: 0 14px 34px rgba(15,23,42,.12); text-decoration: none; color: #111827; transition: transform .2s, box-shadow .2s; }
-      .hero-call:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(31,143,99,.22); }
-      .hero-call-icon { position: relative; width: 48px; height: 48px; border-radius: 50%; background: #1f8f63; color: #fff; display: grid; place-items: center; flex: none; }
-      .hero-call-icon::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid rgba(31,143,99,.45); animation: heroCallPulse 2s ease-out infinite; }
+      .hero.hero-deck .hero-actions .btn-primary { background: #0A1F5C; color: #fff; box-shadow: 0 10px 24px rgba(10,31,92,.28); }
+      .hero.hero-deck .hero-actions .btn-primary:hover { background: #163578; }
+      .hero.hero-deck .hero-actions .btn-outline { color: #0A1F5C; border: 1.5px solid #0A1F5C; background: rgba(255,255,255,.82); }
+      .hero.hero-deck .hero-actions .btn-outline:hover { background: #0A1F5C; border-color: #0A1F5C; color: #fff; }
+      .hero-call { margin-top: 28px; display: inline-flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px; border-radius: 16px; background: #fff; border: 1px solid rgba(10,31,92,.18); box-shadow: 0 14px 34px rgba(15,23,42,.12); text-decoration: none; color: #111827; transition: transform .2s, box-shadow .2s; }
+      .hero-call:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(10,31,92,.2); }
+      .hero-call-icon { position: relative; width: 48px; height: 48px; border-radius: 50%; background: #0A1F5C; color: #fff; display: grid; place-items: center; flex: none; }
+      .hero-call-icon::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid rgba(10,31,92,.38); animation: heroCallPulse 2s ease-out infinite; }
       @keyframes heroCallPulse { 0% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
       .hero-call-text { display: flex; flex-direction: column; line-height: 1.2; }
       .hero-call-text small { font-size: 12.5px; font-weight: 600; color: #64748b; margin-bottom: 4px; }
       .hero-call-text b { font-size: 26px; font-weight: 800; letter-spacing: -.01em; color: #111827; }
-      .hero-call-go { margin-left: 8px; font-size: 13px; font-weight: 700; color: #fff; background: #1e293b; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+      .hero-call-go { margin-left: 8px; font-size: 13px; font-weight: 800; color: #0A1F5C; background: #C9A84C; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
       .hero-deck-stage { position: relative; height: 470px; }
       .hero-deck-card { position: absolute; top: 14px; bottom: 14px; left: 30px; width: calc(100% - 60px); display: block; border-radius: 20px; overflow: hidden; color: #fff; text-decoration: none; background: #1f2937; box-shadow: 0 24px 50px rgba(15,23,42,.28); transform-origin: 50% 60%; transition: transform .85s cubic-bezier(.22,.9,.24,1), opacity .6s ease, filter .85s ease; }
       .hero-deck-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .hero-deck-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,0) 38%, rgba(10,14,20,.55) 66%, rgba(10,14,20,.88) 100%); }
-      .hdc-badge { position: absolute; z-index: 2; top: 18px; left: 18px; font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px; background: #fff; color: #1e293b; }
-      .hdc-badge--pin { background: #1f8f63; color: #fff; }
+      .hdc-badge { position: absolute; z-index: 2; top: 18px; left: 18px; font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px; background: #fff; color: #0A1F5C; }
+      .hdc-badge--pin { background: #C9A84C; color: #0A1F5C; }
       .hdc-mark { position: absolute; z-index: 2; top: 20px; right: 20px; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: rgba(255,255,255,.85); }
       .hdc-body { position: absolute; z-index: 2; left: 26px; right: 26px; bottom: 24px; }
       .hdc-kind { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.78); margin-bottom: 6px; }
       .hdc-title { font-size: 24px; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
       .hdc-price { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-      .hdc-deal { font-size: 12.5px; font-weight: 800; padding: 4px 9px; border-radius: 6px; background: #c2410c; color: #fff; }
-      .hdc-deal--rent { background: #1f8f63; }
+      .hdc-deal { font-size: 12.5px; font-weight: 800; padding: 4px 9px; border-radius: 6px; background: #9A7B2C; color: #fff; }
+      .hdc-deal--rent { background: #163578; }
       .hdc-price b { font-size: 24px; font-weight: 800; }
       .hdc-meta { font-size: 13.5px; color: rgba(255,255,255,.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .hdc-more { margin-top: 12px; display: inline-block; font-size: 13px; font-weight: 700; color: #fff; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: 2px; }
@@ -316,10 +317,10 @@
       .hero-deck-count b { color: #111827; font-weight: 800; }
       .hero-deck-dots { display: flex; gap: 6px; align-items: center; flex: 1; }
       .hero-deck-dot { width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0; background: #c3cbd5; cursor: pointer; transition: width .3s, background .3s; }
-      .hero-deck-dot.is-on { width: 26px; background: #1f8f63; }
-      .hero-deck-all { font-size: 14px; font-weight: 700; color: #1f8f63; text-decoration: none; white-space: nowrap; }
-      .hero-deck-btn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #1e293b; background: #fff; color: #1e293b; cursor: pointer; display: grid; place-items: center; flex: none; }
-      .hero-deck-btn--next { border: 0; background: #1f8f63; color: #fff; }
+      .hero-deck-dot.is-on { width: 26px; background: #0A1F5C; }
+      .hero-deck-all { font-size: 14px; font-weight: 700; color: #0A1F5C; text-decoration: none; white-space: nowrap; }
+      .hero-deck-btn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #0A1F5C; background: #fff; color: #0A1F5C; cursor: pointer; display: grid; place-items: center; flex: none; }
+      .hero-deck-btn--next { border: 0; background: #0A1F5C; color: #fff; }
       @media (max-width: 768px) {
         .hero.hero-deck { padding: 28px 0 26px; }
         .hero-deck-bg { background-position: 60% center; }
@@ -361,8 +362,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/app-icons/homepage-apple-180.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/app-icons/homepage-192.png?v=2">
 <meta name="apple-mobile-web-app-title" content="하이탑부동산">
-<meta name="theme-color" content="#0F6E56">
-<script src="/hitop-install.js?v=20261208d" data-app="homepage" data-name="하이탑부동산" data-manifest="/app-homepage.webmanifest?v=2" data-icon="/assets/app-icons/homepage-192.png?v=2" data-apple-icon="/assets/app-icons/homepage-apple-180.png?v=2" data-color="#0F6E56" data-sw="/hitop-app-sw.js" defer></script>
+<meta name="theme-color" content="#0A1F5C">
+<script src="/hitop-install.js?v=20261208d" data-app="homepage" data-name="하이탑부동산" data-manifest="/app-homepage.webmanifest?v=2" data-icon="/assets/app-icons/homepage-192.png?v=2" data-apple-icon="/assets/app-icons/homepage-apple-180.png?v=2" data-color="#0A1F5C" data-sw="/hitop-app-sw.js" defer></script>
   </head>
   <body data-page="home">
 
