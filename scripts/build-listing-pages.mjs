@@ -459,6 +459,7 @@ const buildSitemap = (listings, parkPages = []) => {
     '/residential.html',
     '/building.html',
     '/info.html',
+    '/guides.html',
     '/forms.html',
     '/calculator.html',
     '/unj3-land-map.html',

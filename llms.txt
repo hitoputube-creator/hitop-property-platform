@@ -8,7 +8,9 @@
 
 - [메인 페이지](https://hitoprealty.com/index.html): 하이탑부동산 소개 및 전체 서비스 안내
 - [매물 목록](https://hitoprealty.com/listings.html): 공장·창고, 상가·사무실, 토지, 주거용, 단독·전원주택, 건물·빌딩 매물을 종류·거래유형별로 검색
-- [부동산정보](https://hitoprealty.com/info.html): 계약 전 확인해야 할 부동산 실전 정보 및 지역분석 콘텐츠
+- [계약 가이드](https://hitoprealty.com/guides.html): 상가·공장·토지·오피스텔 계약 전 확인할 점, 계산기, 서식 모음
+- [파주 지도·산업단지](https://hitoprealty.com/maps.html): 산업단지 24곳, 산업단지 밖 공장 분포, 운정 단독택지 지도
+- [부동산 소식](https://hitoprealty.com/info.html): 파주 부동산 뉴스, LH 토지공고, 공식 자료 조회 링크
 - [파주 산업단지 종합정보](https://hitoprealty.com/industrial-parks.html): 산업단지 24곳 지도와 업종별 검색, 단지별 페이지(가능 업종·교통·등록공장 명단) 연결
 - [파주 공장 분포 지도](https://hitoprealty.com/factory-map.html): 산업단지 밖 등록공장의 지역별·업종별 분포와 계획관리지역 공장 확인 사항
 - [파주 산업단지 업종별 선택 가이드](https://hitoprealty.com/guide/paju-industrial-park-by-industry.html): 업종별로 먼저 볼 산업단지, 단지별 허용업종 비교, 입주계약 주의점

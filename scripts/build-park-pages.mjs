@@ -104,7 +104,7 @@ const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype
     ${jsonLd(ld)}
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-    <link rel="stylesheet" href="/style.css?v=20261201-seo1" />
+    <link rel="stylesheet" href="/style.css?v=20261222-hub" />
     <link rel="stylesheet" href="/guide/guide.css?v=${V}d" />
     <link rel="stylesheet" href="/park/park.css?v=${V}" />
   </head>
@@ -144,7 +144,7 @@ const page = (k) => {
   const row = (c) => `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.industry)}</td><td>${esc(c.address.replace(/^경기도 파주시 /, ''))}</td></tr>`;
   const occNum = parseInt((occ(P, '입주업체') || occ(P, '입주공장') || '').replace(/\D/g, ''), 10);
   const body = `    <div class="g-hero"><div class="g-in">
-      <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/info.html">부동산정보</a> › <a href="/industrial-parks.html">산업단지</a></nav>
+      <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/maps.html">파주 지도·산업단지</a> › <a href="/industrial-parks.html">산업단지</a></nav>
       <div class="g-top p-top">
         <div>
           <h1>${full}</h1>
@@ -215,7 +215,7 @@ const hub = shell({
   url: `${SITE}/industrial-parks.html`, image: OG,
   ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: '파주 산업단지 종합정보', url: `${SITE}/industrial-parks.html` }, { '@type': 'ItemList', itemListElement: parks.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: FULL(p.n), url: SITE + p.url })) }, crumbLd([['홈', `${SITE}/`], ['부동산정보', `${SITE}/info.html`], ['산업단지', `${SITE}/industrial-parks.html`]])] },
   body: `    <div class="g-hero"><div class="g-in">
-      <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/info.html">부동산정보</a> › 산업단지</nav>
+      <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/maps.html">파주 지도·산업단지</a> › 산업단지</nav>
       <div class="g-top">
         <div>
           <h1>파주 산업단지<br>${parks.length}곳, 지도에서<br>찾으세요</h1>
@@ -312,7 +312,7 @@ const factoryMap = shell({
   url: `${SITE}/factory-map.html`, image: `${SITE}/images/guide/paju-factory-map.png`,
   ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'Article', headline: '파주 공장 분포 지도, 업종별로 모인 지역', dateModified: data.updated, author: { '@type': 'Organization', name: '하이탑부동산공인중개사사무소' }, mainEntityOfPage: `${SITE}/factory-map.html` }, crumbLd([['홈', `${SITE}/`], ['부동산정보', `${SITE}/info.html`], ['공장 분포 지도', `${SITE}/factory-map.html`]])] },
   body: `    <div class="g-hero"><div class="g-in">
-      <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/info.html">부동산정보</a> › 공장 분포 지도</nav>
+      <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/maps.html">파주 지도·산업단지</a> › 공장 분포 지도</nav>
       <div class="g-top">
         <div>
           <h1>파주 공장은<br>어디에 모여<br>있을까?</h1>
@@ -366,11 +366,97 @@ const factoryMap = shell({
     </script>`,
 });
 await writeFile(path.join(root, 'factory-map.html'), factoryMap);
+// ── 자료 찾기 띠 (첫 화면·계약 가이드·부동산 소식과 같은 모양) ──
+const findBox = `<div class="find"><form role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input type="search" aria-label="자료 찾기" placeholder="예: 권리금, 식품 공장" autocomplete="off" enterkeyhint="search" /><button type="submit">찾기</button></form>
+          <div class="res" aria-live="polite" hidden></div>
+          <p class="hot">많이 찾는 자료 <button type="button">권리금</button><button type="button">산업단지</button><button type="button">수익률</button><button type="button">토지</button><button type="button">중개보수</button></p></div>`;
+const hubNav = (on) => `<nav class="hub" aria-label="부동산정보 구분">${[['/guides.html', '계약 가이드'], ['/maps.html', '파주 지도·산업단지'], ['/info.html', '부동산 소식']].map(([u, t]) => `<a href="${u}"${u === on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
+const bandHtml = (on, h, lead) => `<div class="band"><div class="band-map" aria-hidden="true"><i></i></div><div class="band-in">
+        ${hubNav(on)}
+        ${h}
+        <p class="lead">${lead}</p>
+        ${findBox}
+      </div></div>`;
+const HUBV = '20261222h';
+const addHub = (html) => html.replace(/(<link rel="stylesheet" href="\/park\/park\.css[^>]*>)/, `$1\n    <link rel="stylesheet" href="/hub.css?v=${HUBV}" />`);
+const hubScript = `
+    <script src="/data/find.js?v=${HUBV}"></script>
+    <script src="/hub.js?v=${HUBV}"></script>`;
+const zMax = zones[0].total;
+const KINDTAB = ['인쇄·제책', '식품', '화장품·화학', '금속·주조', '기계·전자', '가구·목재', '창고·물류', '새 공장 부지'];
+const maps = addHub(shell({
+  title: '파주 부동산 지도, 산업단지·공장·단독택지', desc: `파주 산업단지 ${parks.length}곳, 산업단지 밖 공장 ${num(fTotal)}곳의 분포, 운정 단독택지 지도를 한곳에서 바로 찾으세요.`,
+  url: `${SITE}/maps.html`, image: OG,
+  ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: '파주 지도·산업단지', url: `${SITE}/maps.html` }, crumbLd([['홈', `${SITE}/`], ['파주 지도·산업단지', `${SITE}/maps.html`]])] },
+  body: `    ${bandHtml('/maps.html', '<h1>파주를 지도로 보세요</h1>', '산업단지, 공장이 모인 동네, 운정 단독택지를 이름이나 업종으로 찾을 수 있습니다.')}
+    <main class="g-main">
+      <section class="m2">
+        ${mapSvg(parks, { link: true, cls: 'hub' })}
+        <div><h2>산업단지 <span class="big">${parks.length}곳</span></h2><p>지도나 이름을 누르면 가능 업종, 교통, 등록공장 명단이 열립니다.</p>
+          <ul class="pk">${[...parks].sort((a, b) => (a.state === '준공' ? 0 : 1) - (b.state === '준공' ? 0 : 1) || b.P.areaM2 - a.P.areaM2).map((p) => `<li><a href="${p.url}">${esc(SHORT[p.n] || p.n)}<span>${p.state === '준공' ? pyText(p.P.areaM2) : p.state}</span></a></li>`).join('')}</ul>
+          <a class="go" href="/industrial-parks.html">업종으로 골라 보기</a></div>
+      </section>
+
+      <section><div class="m-z"><h2>내 업종에 맞는 단지</h2><p>업종을 누르면 먼저 볼 단지와 그 이유를 알려드립니다.</p></div>
+        <ul class="kinds">${KINDTAB.map((k, i) => `<li><a href="/guide/paju-industrial-park-by-industry.html#i${i + 1}">${k}</a></li>`).join('')}</ul>
+      </section>
+
+      <section class="m-z"><h2>산업단지 밖 공장 <span class="big">${num(fTotal)}곳</span></h2><p>파주 공장의 대부분은 산업단지 밖에 있습니다. 지역을 누르면 많은 업종과 동네를 볼 수 있습니다.</p>
+        <ul class="zs">${zones.map((z) => `<li><a href="/factory-map.html#${z.id}">${z.name}<i style="width:${(z.total / zMax * 100).toFixed(1)}%"></i><em>${num(z.total)}</em></a></li>`).join('')}</ul>
+        <a class="go" href="/factory-map.html">업종별 분포 지도 보기</a>
+      </section>
+
+      <section class="m-land"><div class="m-z"><h2>운정 단독택지</h2><p>운정신도시 단독주택용지가 어느 블록에 있는지 지도에서 확인하세요.</p><a class="go" href="/unj3-land-map.html">단독택지 지도 보기</a></div>
+        <a href="/unj3-land-map.html" tabindex="-1" aria-hidden="true"><img src="/images/guide/unj3-crop.webp" width="920" height="600" loading="lazy" alt="" /></a>
+      </section>
+
+      ${cta('원하는 자리를 알려주세요', '업종과 평수, 지역을 알려주시면 맞는 자리와 매물을 함께 찾아 드립니다.')}
+    </main>`,
+  script: hubScript,
+}));
+await writeFile(path.join(root, 'maps.html'), maps);
+
+// 어두운 띠에 깔리는 점 지도(실제 공장 분포)
+await writeFile(path.join(root, 'images', 'paju-dots.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 60 1300 1440"><path d="${LAND}Z" fill="#1c4b3c"/><g fill="none" stroke="#2f6350" stroke-width="7" stroke-linecap="round">${ROADS.map((d) => `<path d="${d}"/>`).join('')}</g><g fill="#6fc49a" fill-opacity=".72">${cells.map((c) => `<circle cx="${c[0]}" cy="${c[1]}" r="${rad(c[2])}"/>`).join('')}</g></svg>\n`);
+
+// 자료 찾기 목록: [제목, 주소, 분류, 설명, 찾는 말]
+const formSrc = await read('forms.html');
+const forms = [...formSrc.slice(formSrc.indexOf('const FORMS = ['), formSrc.indexOf('const CATS')).matchAll(/title:'([^']+)',\s*when:'([^']*)'/g)].map(([, t, w]) => [t, w.replace(/<[^>]+>/g, '')]);
+if (forms.length < 15) throw new Error('forms.html 서식 목록을 읽지 못했습니다');
+const G = '/guide/paju-industrial-park-by-industry.html';
+const find = [
+  ['신축상가 분양 수익률 계산', '/guide/new-shop-check.html', '상가 가이드', '분양가와 월세를 넣어 수익률과 공실을 계산하고 계약 전 7가지를 확인합니다.', '분양 상가분양 투자 공실 임차인 선임대 수익보장 업종제한 독점 부가세 취득세 신탁'],
+  ['상가 임대차·권리금 확인', '/guide/shop-lease-check.html', '상가 가이드', '보증금과 월세로 환산보증금을 계산하고 권리금 보호와 업종 제한을 확인합니다.', '임차 창업 가게 점포 월세 인상 5% 갱신 10년 원상복구 관리비 상가임대차보호법'],
+  ['상가 수익률 계산기', '/calculator.html#yield', '계산기', '매매가, 보증금, 월세, 대출로 실투자 수익률을 계산합니다.', '투자 매매 대출 이자 취득세'],
+  ['임대료 인상 한도 계산', '/calculator.html#raise', '계산기', '갱신할 때 올릴 수 있는 금액을 계산합니다.', '월세 전세 5% 증액 갱신'],
+  ['전월세 전환 계산', '/calculator.html#conv', '계산기', '전세를 월세로, 월세를 전세로 바꿔 계산합니다.', '전환율 보증금'],
+  ['중개보수 계산', '/calculator.html#fee', '계산기', '매매와 임대차 중개보수 상한을 계산합니다.', '복비 중개수수료 수수료 부동산비'],
+  ['파주 산업단지 지도', '/industrial-parks.html', '지도', `산업단지 ${parks.length}곳을 업종과 지역으로 골라 봅니다.`, '산단 공단 공장 입주기업 분양'],
+  ['산업단지 밖 공장 분포 지도', '/factory-map.html', '지도', `등록공장 ${num(fTotal)}곳이 어느 동네에 모여 있는지 봅니다.`, '개별입지 계획관리 성장관리 제조업소'],
+  ['업종에 맞는 산업단지 고르기', G, '공장 가이드', '업종별로 먼저 볼 단지와 입주계약 주의점을 봅니다.', '산단 입주계약 유치업종 제조업'],
+  ...[['인쇄·제책 공장', '출판 인쇄소'], ['식품 공장', '식료품 음식 제조 haccp 해썹'], ['화장품·화학 공장', '플라스틱'], ['금속·주조 공장', '철 용접 창호'], ['기계·전자 공장', '전기 장비'], ['가구·목재 공장', '인테리어'], ['창고·물류', '물류창고 택배'], ['새 공장 부지', '신축 공장용지 분양']].map(([t, w], i) => [`${t}에 맞는 산업단지`.replace('부지에 맞는', '부지가 있는'), `${G}#i${i + 1}`, '공장 가이드', '', w]),
+  ['공장·창고 계약 전 확인할 5가지', '/guides.html#paju-factory-check', '공장 가이드', '건축물대장 용도, 업종, 전력과 층고, 대형차 진입, 위반건축물을 확인합니다.', '임대 매매 동력 호이스트 제조업소'],
+  ['토지 매매 전 확인할 4가지', '/guides.html#paju-land-check', '토지 가이드', '용도지역, 도로, 군사시설 보호구역, 농지 취득 조건을 확인합니다.', '땅 맹지 개발행위 농지 농취증 전 답 임야'],
+  ['운정 단독택지 지도', '/unj3-land-map.html', '지도', '운정신도시 단독주택용지의 블록과 위치를 봅니다.', '운정3지구 이주자택지 점포겸용 주택지 토지 땅'],
+  ['오피스텔 전·월세 계약 전 확인', '/guides.html#unjeong-officetel-check', '오피스텔 가이드', '전입신고, 근저당과 신탁, 관리비를 확인합니다.', '원룸 전세 월세 확정일자 보증보험'],
+  ['계약서 쓰기 전 등기부와 특약 확인', '/guides.html#contract-special-terms', '계약 가이드', '등기부 재발급, 본인과 대리인 확인, 안전 특약을 정리했습니다.', '등기부등본 근저당 위임장 계약금'],
+  ...forms.map(([t, w]) => [t, `/forms.html?q=${encodeURIComponent(t)}`, '서식', w, '양식 서류 계약서'.replace(/계약서/.test(t) ? '' : ' 계약서', '')]),
+  ...parks.map((p) => [`${FULL(p.n).replace(/^파주\s?/, '')}`, p.url, '산업단지', [p.area, pyText(p.P.areaM2), p.state === '준공' ? '' : p.state].filter(Boolean).join(', '), `${p.n} 파주 산단 공장 ${p.kinds.join(' ')}`]),
+  ...zones.map((z) => [`${z.name} 공장`, `/factory-map.html#${z.id}`, '공장 분포', `등록공장 ${num(z.total)}곳, ${z.kinds.slice(0, 3).map(([k]) => k).join(', ')} 순으로 많습니다.`, z.list.join(' ')]),
+  ['공장·창고 매물', '/factory-warehouse.html', '매물', '', '임대 매매'], ['상가·사무실 매물', '/commercial-office.html', '매물', '', '임대 매매 점포'], ['토지 매물', '/land.html', '매물', '', '땅 매매'], ['아파트·오피스텔 매물', '/residential.html', '매물', '', '전세 월세 매매 주택'], ['건물·빌딩 매물', '/building.html', '매물', '', '매매 투자 꼬마빌딩'],
+  ['부동산 최신 소식', '/info.html', '소식', '파주 소식과 시장·정책 뉴스를 봅니다.', '뉴스 정책 금리 세금 GTX 교통'], ['LH 토지공고', '/info.html', '소식', '경기도권 LH 토지 공급 공고를 봅니다.', '청약 분양 공급 땅'],
+  ['실거래가 조회', 'https://rt.molit.go.kr/', '공식 조회', '국토교통부 사이트로 이동합니다.', '시세 매매가 아파트'], ['토지이음 (토지이용계획)', 'https://www.eum.go.kr/', '공식 조회', '용도지역과 규제를 확인하는 공식 사이트입니다.', '용도지역 건폐율 토지'], ['팩토리온 (공장설립)', 'https://www.factoryon.go.kr/', '공식 조회', '공장등록과 설립을 확인하는 공식 사이트입니다.', '공장등록'],
+  ['오시는 길', '/#contact', '하이탑', '파주시 책향기로 830, 1층', '위치 주소 운정역 주차 약도'], ['매도·매수 상담의뢰', '/write-consult.html?type=sell', '하이탑', '', '상담 문의 내놓기 팔기'],
+];
+await writeFile(path.join(root, 'data', 'find.js'), `/* 자동 생성: scripts/build-park-pages.mjs */\nwindow.HITOP_FIND=${JSON.stringify(find)};\n`);
+console.log('[find]', find.length, 'forms', forms.length);
+
+
 console.log('[factory-map]', fTotal, allOut, zones.map((z) => `${z.name} ${z.total}`).join(' / '));
 
 await mkdir(path.join(root, 'park'), { recursive: true });
 await writeFile(path.join(root, 'industrial-parks.html'), hub);
 for (const k of parks) { if (!k.P.slug) throw new Error(`slug 없음: ${k.n}`); await writeFile(path.join(root, 'park', `${k.P.slug}.html`), page(k)); }
-await writeFile(path.join(root, 'park', 'urls.json'), `${JSON.stringify(['/industrial-parks.html', '/factory-map.html', ...parks.map((p) => p.url)])}\n`);
+await writeFile(path.join(root, 'park', 'urls.json'), `${JSON.stringify(['/industrial-parks.html', '/factory-map.html', '/maps.html', ...parks.map((p) => p.url)])}\n`);
 console.log(`[parks] ${parks.length} pages, ${(totalM2 / 1e6).toFixed(1)}km2`);
 for (const p of parks) console.log(p.n, p.state, p.area, p.kinds.join(','), p.co.length);

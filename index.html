@@ -29,7 +29,10 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hitoprealty.com/#organization","name":"하이탑부동산공인중개사사무소","url":"https://hitoprealty.com","logo":"https://hitoprealty.com/images/hitoplogo.png","image":"https://hitoprealty.com/images/하이탑부동산.jpg","telephone":"031-949-8969","address":{"@type":"PostalAddress","streetAddress":"책향기로 830, 1층","addressLocality":"파주시","addressRegion":"경기도","addressCountry":"KR"},"sameAs":["https://blog.naver.com/newpajucity","https://cafe.naver.com/pajujjang","https://www.youtube.com/@hitop_ai"]},{"@type":"RealEstateAgent","@id":"https://hitoprealty.com/#real-estate-agent","name":"하이탑부동산공인중개사사무소","alternateName":"하이탑부동산","telephone":"031-949-8969","url":"https://hitoprealty.com","image":"https://hitoprealty.com/images/하이탑부동산.jpg","logo":"https://hitoprealty.com/images/hitoplogo.png","address":{"@type":"PostalAddress","streetAddress":"책향기로 830, 1층","addressLocality":"파주시","addressRegion":"경기도","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"19:00"}],"geo":{"@type":"GeoCoordinates","latitude":37.7094,"longitude":126.7693},"sameAs":["https://blog.naver.com/newpajucity","https://cafe.naver.com/pajujjang","https://www.youtube.com/@hitop_ai"]},{"@type":"WebSite","@id":"https://hitoprealty.com/#website","name":"하이탑부동산","url":"https://hitoprealty.com","publisher":{"@id":"https://hitoprealty.com/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://hitoprealty.com/listings.html?keyword={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://hitoprealty.com/#webpage","url":"https://hitoprealty.com","name":"파주 부동산·공장·창고·상가·토지 | 하이탑부동산","description":"파주·운정 지역 공장·창고, 상가·사무실, 토지, 아파트·오피스텔 매물을 23년 현장 경험의 하이탑부동산에서 확인하세요.","isPartOf":{"@id":"https://hitoprealty.com/#website"},"about":{"@id":"https://hitoprealty.com/#real-estate-agent"}}]}</script>
     <title>파주 부동산·공장·창고·상가·토지 | 하이탑부동산</title>
     <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=0cf11ac4a1f56654aa6b7f66b7b0d05f&libraries=services&autoload=false"></script>
-    <link rel="stylesheet" href="style.css?v=20261201-seo1" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=20261222-hub" />
+    <link rel="stylesheet" href="/hub.css?v=20261222h" />
     <style>
       .top-bar { background: #0A1F5C; padding: 6px 0; }
       .top-bar .container { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
@@ -328,6 +331,7 @@
         .hero.hero-deck p { font-size: 14px; margin-bottom: 20px; }
         .hero.hero-deck .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .hero.hero-deck .hero-actions .btn { text-align: center; padding-left: 0; padding-right: 0; }
+        .hero.hero-deck .hero-actions .btn:last-child { grid-column: 1 / -1; }
         .hero-call { margin-top: 16px; display: flex; padding: 10px 12px 10px 10px; gap: 12px; }
         .hero-call-icon { width: 42px; height: 42px; }
         .hero-call-text b { font-size: 21px; }
@@ -378,7 +382,14 @@
         <nav class="nav-menu" aria-label="메인 메뉴">
           <a href="/#about">하이탑소개</a>
           <a href="listings.html">매물보기</a>
-          <a href="info.html">부동산정보</a>
+          <div class="nav-group">
+            <a href="/info.html" class="nav-parent">부동산정보</a>
+            <div class="nav-drop">
+              <a href="/guides.html">계약 가이드</a>
+              <a href="/maps.html">파주 지도·산업단지</a>
+              <a href="/info.html">부동산 소식</a>
+            </div>
+          </div>
           <a href="forms.html">서식모음</a>
           <a href="https://blog.naver.com/newpajucity" target="_blank" rel="noopener noreferrer">블로그</a>
           <a href="https://cafe.naver.com/pajujjang" target="_blank" rel="noopener noreferrer">카페</a>
@@ -400,6 +411,7 @@
             <p>지역 분석과 실매물 데이터 기반으로 기업과 개인의 니즈에 맞춘 최적의 매물을 제안합니다.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="listings.html">매물보기</a>
+              <a class="btn btn-outline" href="#find">자료 찾기</a>
               <a class="btn btn-outline" href="write-consult.html?type=sell">매도·매수 상담의뢰</a>
             </div>
             <a class="hero-call" href="tel:031-949-8969" aria-label="하이탑부동산 전화 상담 031-949-8969">
@@ -477,6 +489,39 @@
         </div>
       </section>
 
+
+      <!-- 자료 찾기: 검색 목록은 data/find.js (scripts/build-park-pages.mjs가 만듦) -->
+      <section id="find" aria-labelledby="findT">
+        <div class="band"><div class="band-map" aria-hidden="true"><i></i></div><div class="band-in">
+          <h2 id="findT">파주 부동산 자료,<br>여기서 바로 찾으세요</h2>
+          <p class="lead">계약 전 확인할 점, 산업단지, 계산기, 계약서까지 한 번에 찾습니다.</p>
+          <div class="find"><form role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input type="search" aria-label="자료 찾기" placeholder="예: 권리금, 식품 공장" autocomplete="off" enterkeyhint="search" /><button type="submit">찾기</button></form>
+          <div class="res" aria-live="polite" hidden></div>
+          <p class="hot">많이 찾는 자료 <button type="button">권리금</button><button type="button">산업단지</button><button type="button">수익률</button><button type="button">토지</button><button type="button">중개보수</button></p></div>
+        </div></div>
+        <div class="index">
+        <section><div class="ix-h"><h3>상가·사무실</h3><a href="/commercial-office.html">매물 보기</a></div><ul>
+            <li><a href="/guide/new-shop-check.html">신축상가 분양 수익률 계산</a></li>
+            <li><a href="/guide/shop-lease-check.html">임대차·권리금 계약 전 확인<span class="n">7가지</span></a></li>
+            <li><a href="/calculator.html#raise">임대료 인상 한도 계산</a></li>
+            <li><a href="/forms.html?q=상가건물">상가 임대차 계약서 받기</a></li></ul></section>
+        <section><div class="ix-h"><h3>공장·창고</h3><a href="/factory-warehouse.html">매물 보기</a></div><ul>
+            <li><a href="/industrial-parks.html">산업단지 지도<span class="n">24곳</span></a></li>
+            <li><a href="/factory-map.html">산업단지 밖 공장 분포<span class="n">4,300여 곳</span></a></li>
+            <li><a href="/guide/paju-industrial-park-by-industry.html">내 업종에 맞는 단지 고르기</a></li>
+            <li><a href="/guides.html#paju-factory-check">공장·창고 계약 전 확인<span class="n">5가지</span></a></li></ul></section>
+        <section><div class="ix-h"><h3>토지·주택</h3><a href="/land.html">토지 매물 보기</a></div><ul>
+            <li><a href="/guides.html#paju-land-check">토지 매매 전 확인<span class="n">4가지</span></a></li>
+            <li><a href="/unj3-land-map.html">운정 단독택지 지도</a></li>
+            <li><a href="/guides.html#unjeong-officetel-check">오피스텔 전·월세 계약 전 확인</a></li>
+            <li><a href="/calculator.html#conv">전월세 전환 계산</a></li></ul></section>
+        <section><div class="ix-h"><h3>계약서·비용·소식</h3><a href="/guides.html">가이드 전체 보기</a></div><ul>
+            <li><a href="/calculator.html#fee">중개보수 계산</a></li>
+            <li><a href="/forms.html">계약서와 신고 서식<span class="n">21종</span></a></li>
+            <li><a href="/guides.html#contract-special-terms">계약서 쓰기 전 등기부·특약 확인</a></li>
+            <li><a href="/info.html">파주 부동산 소식과 실거래가 조회</a></li></ul></section>
+        </div>
+      </section>
 
       <!-- 하이탑부동산 소개 (소개 페이지를 메인에 합침) -->
       <section id="about" class="ab-intro">
@@ -598,6 +643,8 @@
         });
       });
     </script>
+    <script src="/data/find.js?v=20261222h"></script>
+    <script src="/hub.js?v=20261222h"></script>
     <script src="app.js?v=20261212-herodeck"></script>
   </body>
 </html>

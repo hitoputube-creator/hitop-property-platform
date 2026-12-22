@@ -50,6 +50,22 @@ body {
 
 .nav-menu a:hover { color: var(--navy); }
 
+@media (min-width: 761px) and (max-width: 980px) { .nav-menu { gap: 9px; } .nav-menu a { font-size: .8rem; white-space: nowrap; } .nav-wrap { gap: 10px; } }
+/* 부동산정보 펼침 메뉴 */
+.nav-group { position: relative; }
+.nav-group > .nav-parent::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 2px 3px 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.nav-drop { position: absolute; top: 100%; left: 50%; z-index: 60; min-width: 190px; padding: 8px; border: 1px solid #dbe3ee; border-radius: 12px; background: #fff; box-shadow: 0 16px 36px -14px rgba(19,41,75,.35); transform: translateX(-50%); visibility: hidden; opacity: 0; transition: opacity .15s, visibility .15s; }
+.nav-group::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 4px; }
+.nav-group:hover .nav-drop, .nav-group:focus-within .nav-drop { visibility: visible; opacity: 1; }
+.nav-menu .nav-drop a { display: block; padding: 11px 14px; border-radius: 8px; white-space: nowrap; }
+.nav-menu .nav-drop a:hover, .nav-menu .nav-drop a:focus-visible { background: #edf4f0; color: #157a52; }
+@media (max-width: 760px) {
+  .nav-group { width: 100%; }
+  .nav-group > .nav-parent::after { display: none; }
+  .nav-drop { position: static; min-width: 0; padding: 4px 0 4px 12px; margin-top: 6px; border: 0; border-left: 2px solid #c5d6cd; border-radius: 0; box-shadow: none; transform: none; visibility: visible; opacity: 1; }
+  .nav-menu .nav-drop a { padding: 8px 6px; }
+}
+
 .nav-toggle { display: none; border: 1px solid var(--gray-200); background: var(--white); border-radius: 8px; padding: 6px 8px; }
 
 .hero { background: linear-gradient(125deg, var(--navy-dark), var(--navy)); color: var(--white); padding: 88px 0; }
