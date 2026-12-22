@@ -113,7 +113,7 @@
 .g-main .big{color:#c23f10}
 .guide-page .band-in{width:min(1100px,100% - 40px)}
 .hub a:first-child:not([aria-current]){margin-left:-16px}
-#find{margin-top:30px;scroll-margin-top:78px}
+#find{scroll-margin-top:78px}
 .info-page .info-hero-v2 .band{margin:0}
 @media(max-width:700px){.guide-page .band-in{width:calc(100% - 36px)}.hub a:first-child:not([aria-current]){margin-left:0}}
 .rows details,.grp{scroll-margin-top:92px}
