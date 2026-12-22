@@ -39,9 +39,17 @@ def place(row):
         m=re.search(r'파주시\s+([가-힣0-9]+동)(?:\s|$)',row.get(key) or '') or re.search(r'\(([가-힣0-9]+동)[,)]',row.get(key) or '')
         if m:return m.group(1),''
     return '확인 필요',''
+KINDS=[g for g,_ in GROUPS]+['기타']
+cells=defaultdict(Counter);park_geo=defaultdict(lambda:[0,0.0,0.0])
 regions=defaultdict(lambda:dict(total=0,inPark=0,kinds=Counter(),ri=Counter()))
 for row in all_rows:
     a,b=place(row);r=regions[a];r['total']+=1
+    try:
+        la,lo=float(row['위도']),float(row['경도']);ok=37.6<la<38.1 and 126.6<lo<127.1
+    except Exception: ok=False
+    if ok and (row.get('산업단지명') or '').strip():
+        c=park_geo[row['산업단지명']];c[0]+=1;c[1]+=la;c[2]+=lo
+    elif ok: cells[(a,int(la/0.004),int(lo/0.005))][group(row.get('업종명'))]+=1
     if (row.get('산업단지명') or '').strip(): r['inPark']+=1;continue
     r['kinds'][group(row.get('업종명'))]+=1
     if b:r['ri'][b]+=1
@@ -60,7 +68,9 @@ extra={}
 for col in (reader.fieldnames or []):
     vals=Counter((r.get(col) or '').strip() for r in all_rows)
     if 1<len(vals)<=40: extra[col]=dict(vals.most_common(40))
-pathlib.Path('data/factory-regions.json').write_text(json.dumps(dict(date=date,total=source_total,columns=reader.fieldnames,small=extra,regions=out),ensure_ascii=False,indent=1))
+rp=pathlib.Path('data/factory-regions.json')
+grid=[[a,round((y+.5)*.004,4),round((x+.5)*.005,4),{KINDS.index(k):n for k,n in c.items()}] for (a,y,x),c in sorted(cells.items())]
+if not rp.exists() or json.loads(rp.read_text()).get('date','')<=date: rp.write_text(json.dumps(dict(date=date,total=source_total,columns=reader.fieldnames,small=extra,kinds=KINDS,parkGeo={k:[v[0],round(v[1]/v[0],5),round(v[2]/v[0],5)] for k,v in park_geo.items()},grid=grid,regions=out),ensure_ascii=False,separators=(',',':')))
 p=pathlib.Path('data/park-companies.json')
 if p.exists() and re.sub(r'\D','',str(json.loads(p.read_text()).get('date','')))>=re.sub(r'\D','',date): raise SystemExit(0)  # Keep the verified snapshot if the source date is not newer.
 p.parent.mkdir(exist_ok=True)
