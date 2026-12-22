@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-22",
   "note": "단지별 상세 자료. 하이탑부동산이 공식 자료를 확인해 하나씩 채워 넣는다. 항목이 없는 단지는 기존 기본 정보만 보인다.",
   "parks": {
     "문발1": {
@@ -182,7 +182,8 @@
       "thumb": "images/parks/moonbal1-thumb.jpg",
       "mapCredit": "파주시",
       "landUseImage": "images/parks/moonbal-landuse.jpg",
-      "landUseCredit": "경기도 고시 제2026-43호 토지이용계획도 (문발Ⅰ·Ⅱ 함께 표시, 출처: 토지이음)"
+      "landUseCredit": "경기도 고시 제2026-43호 토지이용계획도 (문발Ⅰ·Ⅱ 함께 표시, 출처: 토지이음)",
+      "slug": "moonbal1"
     },
     "문발2": {
       "officialName": "파주 문발Ⅱ일반산업단지",
@@ -324,7 +325,8 @@
       "mapCredit": "파주시",
       "verified": "2026-12-18",
       "landUseImage": "images/parks/moonbal-landuse.jpg",
-      "landUseCredit": "경기도 고시 제2026-43호 토지이용계획도 (문발Ⅰ·Ⅱ 함께 표시, 출처: 토지이음)"
+      "landUseCredit": "경기도 고시 제2026-43호 토지이용계획도 (문발Ⅰ·Ⅱ 함께 표시, 출처: 토지이음)",
+      "slug": "moonbal2"
     },
     "출판문화정보 국가산단": {
       "officialName": "파주출판문화정보 국가산업단지",
@@ -477,7 +479,8 @@
       "verified": "2026-12-18",
       "mapImage": "images/parks/paju-parks-overview.jpg",
       "mapCredit": "파주시 (산업단지 위치도)",
-      "thumb": "images/parks/publish-thumb.jpg"
+      "thumb": "images/parks/publish-thumb.jpg",
+      "slug": "book-city"
     },
     "오산": {
       "officialName": "파주 오산일반산업단지",
@@ -615,7 +618,8 @@
       "mapImage": "images/parks/osan-map.jpg",
       "thumb": "images/parks/osan-thumb.jpg",
       "mapCredit": "파주시",
-      "verified": "2026-12-18"
+      "verified": "2026-12-18",
+      "slug": "osan"
     },
     "탄현 국가산단": {
       "officialName": "파주탄현 중소기업전용 국가산업단지",
@@ -770,7 +774,8 @@
       "mapImage": "images/parks/tanhyeon-nat-map.jpg",
       "thumb": "images/parks/tanhyeon-nat-thumb.jpg",
       "mapCredit": "파주시",
-      "verified": "2026-12-18"
+      "verified": "2026-12-18",
+      "slug": "tanhyeon-national"
     },
     "금파": {
       "officialName": "파주 금파일반산업단지",
@@ -904,7 +909,8 @@
       "mapImage": "images/parks/keumpa-map.jpg",
       "thumb": "images/parks/keumpa-thumb.jpg",
       "mapCredit": "파주시",
-      "verified": "2026-12-18"
+      "verified": "2026-12-18",
+      "slug": "keumpa"
     },
     "탄현": {
       "officialName": "파주 탄현일반산업단지",
@@ -1057,7 +1063,8 @@
       "verified": "2026-12-18",
       "mapImage": "images/parks/tanhyeon-map.jpg",
       "thumb": "images/parks/tanhyeon-thumb.jpg",
-      "mapCredit": "파주시"
+      "mapCredit": "파주시",
+      "slug": "tanhyeon"
     },
     "LCD": {
       "officialName": "파주 LCD일반산업단지 (LCD클러스터)",
@@ -1187,7 +1194,8 @@
       "verified": "2026-12-18",
       "mapImage": "images/parks/lcd-map.jpg",
       "thumb": "images/parks/lcd-thumb.jpg",
-      "mapCredit": "파주시"
+      "mapCredit": "파주시",
+      "slug": "lcd"
     },
     "월롱": {
       "officialName": "파주 월롱첨단일반산업단지",
@@ -1317,7 +1325,8 @@
       "verified": "2026-12-18",
       "mapImage": "images/parks/wollong-map.jpg",
       "thumb": "images/parks/wollong-thumb.jpg",
-      "mapCredit": "파주시"
+      "mapCredit": "파주시",
+      "slug": "wollong"
     },
     "당동": {
       "officialName": "파주 당동일반산업단지 (외국인투자지역 포함)",
@@ -1455,7 +1464,8 @@
       "verified": "2026-12-18",
       "mapImage": "images/parks/dangdong-map.jpg",
       "thumb": "images/parks/dangdong-thumb.jpg",
-      "mapCredit": "파주시"
+      "mapCredit": "파주시",
+      "slug": "dangdong"
     },
     "선유": {
       "officialName": "파주 첨단일반산업단지 (선유지구)",
@@ -1609,7 +1619,8 @@
       "verified": "2026-12-18",
       "thumb": "images/parks/seonyu-thumb.jpg",
       "mapImage": "images/parks/paju-parks-overview.jpg",
-      "mapCredit": "파주시 (산업단지 위치도)"
+      "mapCredit": "파주시 (산업단지 위치도)",
+      "slug": "seonyu"
     },
     "신촌": {
       "officialName": "파주 신촌일반산업단지",
@@ -1775,11 +1786,12 @@
           "url": "https://www.eum.go.kr/"
         }
       ],
-      "hitopComment": "출판단지 바로 북쪽 신촌동의 약 5.7만평 단지로, 자유로 문발IC 2km에 서울 접근이 가장 빠른 축에 드는 일반산단입니다. 식품·인쇄·화학·의약·금속·전자·가구·영상 등 13개 업종이 가능해 중소 제조업체 수요가 많습니다.",
+      "hitopComment": "출판단지 바로 북쪽 신촌동의 약 5.7만평 단지로, 자유로 문발IC 2km에 서울 접근이 가장 빠른 축에 드는 일반산단입니다. 식품·인쇄·화학·의약·금속·전기장비·가구·영상 등 13개 업종이 가능해 중소 제조업체 수요가 많습니다.",
       "verified": "2026-12-18",
       "mapImage": "images/parks/sinchon-map.jpg",
       "thumb": "images/parks/sinchon-thumb.jpg",
-      "mapCredit": "파주시"
+      "mapCredit": "파주시",
+      "slug": "sinchon"
     },
     "축현": {
       "officialName": "파주 축현일반산업단지",
@@ -1961,7 +1973,8 @@
       "verified": "2026-12-18",
       "thumb": "images/parks/chukhyeon-thumb.jpg",
       "mapImage": "images/parks/paju-parks-overview.jpg",
-      "mapCredit": "파주시 (산업단지 위치도)"
+      "mapCredit": "파주시 (산업단지 위치도)",
+      "slug": "chukhyeon"
     },
     "적성": {
       "officialName": "파주 적성일반산업단지",
@@ -2167,7 +2180,8 @@
       "verified": "2026-12-18",
       "mapImage": "images/parks/jeokseong-map.jpg",
       "thumb": "images/parks/jeokseong-thumb.jpg",
-      "mapCredit": "파주시"
+      "mapCredit": "파주시",
+      "slug": "jeokseong"
     },
     "법원1": {
       "officialName": "파주 법원1일반산업단지",
@@ -2307,7 +2321,8 @@
       "verified": "2026-12-18",
       "thumb": "images/parks/beobwon1-thumb.jpg",
       "mapImage": "images/parks/paju-parks-overview.jpg",
-      "mapCredit": "파주시 (산업단지 위치도)"
+      "mapCredit": "파주시 (산업단지 위치도)",
+      "slug": "beobwon1"
     },
     "법원2": {
       "officialName": "파주 법원2일반산업단지",
@@ -2475,7 +2490,8 @@
       "verified": "2026-12-18",
       "mapImage": "images/parks/beobwon2-map.jpg",
       "thumb": "images/parks/beobwon2-thumb.jpg",
-      "mapCredit": "파주시"
+      "mapCredit": "파주시",
+      "slug": "beobwon2"
     },
     "축현2": {
       "officialName": "파주 축현2일반산업단지",
@@ -2543,18 +2559,26 @@
       "thumb": "images/parks/chukhyeon2-thumb.jpg",
       "verified": "2026-12-18",
       "mapImage": "images/parks/paju-parks-overview.jpg",
-      "mapCredit": "파주시 (산업단지 위치도)"
+      "mapCredit": "파주시 (산업단지 위치도)",
+      "slug": "chukhyeon2"
     },
     "스튜디오시티": {
       "officialName": "파주 스튜디오시티 일반산업단지 (구 월롱2)",
       "type": "일반산업단지",
-      "status": "준공",
+      "status": "준공 (1공구)",
       "location": "파주시 문산읍 내포리 일원",
       "period": "2013 ~ 2024 (경기도 현황 기준)",
       "areaM2": 120347,
       "developer": "파주월롱2산업단지개발(주)",
-      "industries": [],
-      "industriesNote": "공개된 파주시·경기도 현황 자료에 유치업종이 나와 있지 않습니다. 업종은 관리기본계획으로 확인해야 하며, 하이탑에서 확인해 드립니다.",
+      "industries": [
+        {
+          "name": "영상·오디오 기록물 제작업"
+        },
+        {
+          "name": "방송통신시설"
+        }
+      ],
+      "industriesNote": "2014년 승인 때는 일반 제조업 단지였으나 영상 콘텐츠 제작 중심으로 바뀌었습니다(언론 보도 기준). 일반 제조업은 입주가 어려울 수 있으니 관리기본계획으로 확인해야 합니다.",
       "occupancy": [
         {
           "label": "분양률",
@@ -2575,12 +2599,20 @@
       "occupancyNote": "파주시 2024.6 현황표에는 조성 중('13~'25)으로, 파주시 투자유치 안내에는 준공완료로 나와 있습니다. 분양 잔여 필지는 하이탑에서 확인해 드립니다.",
       "history": [
         {
-          "date": "2013",
-          "text": "사업 착수"
+          "date": "2014",
+          "text": "일반 제조업 단지로 최초 승인"
         },
         {
-          "date": "2024",
-          "text": "사업기간 종료 (경기도 현황 기준)"
+          "date": "2021",
+          "text": "공사 착공"
+        },
+        {
+          "date": "2024.10",
+          "text": "1공구 준공"
+        },
+        {
+          "date": "2025 말",
+          "text": "2공구(진입도로) 준공 예정으로 보도됨"
         }
       ],
       "contacts": [
@@ -2605,13 +2637,24 @@
         {
           "label": "토지이음 고시 원문 검색",
           "url": "https://www.eum.go.kr/"
+        },
+        {
+          "label": "경기일보 1공구 준공 보도 (2024.10.15)",
+          "url": "https://www.kyeonggi.com/article/20241015580120"
         }
       ],
-      "hitopComment": "옛 월롱2산업단지가 이름을 바꾼 약 3.6만평 단지로, 이름처럼 콘텐츠·영상 산업 유치를 내걸었습니다. 분양률이 87%라 남은 필지가 있을 수 있어 신규 분양을 원하시는 분께 검토할 만한 곳입니다.",
+      "hitopComment": "옛 월롱2산업단지가 이름을 바꾼 약 3.6만평 단지입니다. 방송·영화 스튜디오를 위한 단지로 바뀌어서, 일반 공장 부지를 찾는 분께는 맞지 않을 수 있습니다. 촬영·영상 관련 시설이라면 검토할 만합니다.",
       "thumb": "images/parks/studiocity-thumb.jpg",
       "verified": "2026-12-18",
       "mapImage": "images/parks/paju-parks-overview.jpg",
-      "mapCredit": "파주시 (산업단지 위치도)"
+      "mapCredit": "파주시 (산업단지 위치도)",
+      "slug": "studio-city",
+      "landUse": {
+        "산업시설": 75000,
+        "지원시설": 5000,
+        "공공시설": 38000
+      },
+      "landUseNote": "1공구 기준 약수이며 언론 보도(2024.10) 자료입니다."
     },
     "콘텐츠월드": {
       "officialName": "파주 콘텐츠월드 일반산업단지 (구 파평)",
@@ -2621,8 +2664,18 @@
       "period": "2013 ~ 2024 (착공 2020.05 · 준공 2024.05)",
       "areaM2": 594615,
       "developer": "파평산업단지개발(주)",
-      "industries": [],
-      "industriesNote": "공개된 파주시·경기도 현황 자료에 유치업종이 나와 있지 않습니다. 업종은 관리기본계획으로 확인해야 하며, 하이탑에서 확인해 드립니다.",
+      "industries": [
+        {
+          "name": "전자·전기 제조업"
+        },
+        {
+          "name": "영상·오디오 기록물 제작·배급업"
+        },
+        {
+          "name": "출판·인쇄업"
+        }
+      ],
+      "industriesNote": "2024년 준공 당시 언론 보도(서울경제·경인일보)에 나온 업종입니다. 정확한 업종코드는 관리기본계획 고시로 확인해야 합니다.",
       "occupancy": [
         {
           "label": "분양률",
@@ -2640,7 +2693,7 @@
           "source": "파주시 투자유치 안내"
         }
       ],
-      "occupancyNote": "기준일은 표기되어 있지 않습니다. 분양률이 66%로 잔여 필지가 있으니 분양가·필지는 하이탑에서 확인해 드립니다.",
+      "occupancyNote": "분양률은 파주시 투자유치 안내 기준이며 기준일이 표기되어 있지 않습니다. 2024년 6월 준공 보도에는 약 84%로 나와 있어 자료마다 차이가 있습니다.",
       "history": [
         {
           "date": "2020.05",
@@ -2673,13 +2726,22 @@
         {
           "label": "토지이음 고시 원문 검색",
           "url": "https://www.eum.go.kr/"
+        },
+        {
+          "label": "서울경제 준공 보도 (2024.6.4)",
+          "url": "https://sedaily.com/NewsView/2DAC27HTKL"
+        },
+        {
+          "label": "경인일보 보도 (2024.4)",
+          "url": "https://www.kyeongin.com/article/1689097"
         }
       ],
-      "hitopComment": "2024년 5월 준공된 약 18만평 신규 단지(옛 파평산단)로, 분양률이 66%라 지금도 분양받을 수 있는 필지가 남아 있을 가능성이 큰 단지입니다. 신축 공장 부지를 찾으시면 잔여 필지와 분양가를 하이탑에서 확인해 드립니다.",
+      "hitopComment": "2024년 준공된 약 18만평 신규 단지(옛 파평산단)입니다. 자료마다 분양률이 다르게 나와 있어, 남은 필지와 분양가는 현재 기준으로 다시 확인해야 합니다. 신축 공장 부지를 찾으시면 하이탑에서 확인해 드립니다.",
       "thumb": "images/parks/contentsworld-thumb.jpg",
       "verified": "2026-12-18",
       "mapImage": "images/parks/paju-parks-overview.jpg",
-      "mapCredit": "파주시 (산업단지 위치도)"
+      "mapCredit": "파주시 (산업단지 위치도)",
+      "slug": "contents-world"
     },
     "센트럴밸리": {
       "officialName": "파주센트럴밸리 일반산업단지 (파주 희망프로젝트 1단계)",
@@ -2826,7 +2888,8 @@
       "mapImage": "images/parks/centralvalley-birdview.jpg",
       "mapCredit": "계획 이미지로 실제 모습과 다를 수 있음",
       "thumb": "images/parks/centralvalley-thumb.jpg",
-      "mapLabel": "조감도"
+      "mapLabel": "조감도",
+      "slug": "central-valley"
     },
     "운정테크노밸리": {
       "officialName": "파주 운정테크노밸리 일반산업단지",
@@ -2882,7 +2945,8 @@
         }
       ],
       "hitopComment": "약 14만평 규모의 첨단산업단지 계획으로, 아직 사업시행자가 정해지지 않은 초기 단계입니다. 자료마다 사업기간(2030년·2034년)이 달라 일정 변동 가능성이 있으니 진행 소식을 하이탑에서 계속 업데이트하겠습니다.",
-      "verified": "2026-12-18"
+      "verified": "2026-12-18",
+      "slug": "unjeong-techno-valley"
     },
     "캠프스탠턴": {
       "officialName": "파주 캠프스탠턴 일반산업단지",
@@ -2942,7 +3006,8 @@
         }
       ],
       "hitopComment": "광탄면 옛 미군기지(캠프스탠턴) 반환부지에 들어서는 약 26만평 규모의 신규 단지 계획으로, 2026년 3월 군 협의를 넘기며 속도가 붙고 있습니다. 경기 북부 신규 공장부지 공급이 귀한 만큼 분양 일정이 나오면 하이탑에서 바로 안내해 드립니다.",
-      "verified": "2026-12-18"
+      "verified": "2026-12-18",
+      "slug": "camp-stanton"
     },
     "희망프로젝트 2단계": {
       "officialName": "파주 희망프로젝트 2단계 일반산업단지",
@@ -2998,7 +3063,8 @@
         }
       ],
       "hitopComment": "파주 센트럴밸리(희망프로젝트 1단계)에 이어지는 2단계 사업으로, HDC현대산업개발 컨소시엄이 추진하는 약 15만평 규모의 산업단지 계획입니다. 아직 계획 단계이고 자료마다 사업기간이 달라 일정 변동 가능성이 있으니, 진행 상황은 하이탑에서 계속 확인해 업데이트하겠습니다.",
-      "verified": "2026-12-18"
+      "verified": "2026-12-18",
+      "slug": "hope-project-2"
     },
     "신촌2": {
       "officialName": "파주 신촌2일반산업단지",
@@ -3050,7 +3116,8 @@
         }
       ],
       "hitopComment": "2025년부터 추진되는 약 17.6만평 규모의 신규 산업단지 계획입니다. 기존 신촌일반산업단지(신촌동)와 이름이 이어지는 사업이라 위치와 구역이 고시되는 대로 하이탑에서 바로 업데이트하겠습니다.",
-      "verified": "2026-12-18"
+      "verified": "2026-12-18",
+      "slug": "sinchon2"
     }
   }
 }

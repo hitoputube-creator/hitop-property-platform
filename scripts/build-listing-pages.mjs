@@ -449,7 +449,7 @@ const buildJsonLd = (model, image) => ({
   },
 });
 
-const buildSitemap = (listings) => {
+const buildSitemap = (listings, parkPages = []) => {
   const staticPages = [
     '/',
     '/listings.html',
@@ -462,8 +462,8 @@ const buildSitemap = (listings) => {
     '/forms.html',
     '/calculator.html',
     '/unj3-land-map.html',
-    '/industrial-parks.html',
     '/guide/paju-industrial-park-by-industry.html',
+    ...parkPages, // build-park-pages.mjs가 만든 산업단지 페이지
   ];
 
   const urls = [
@@ -557,7 +557,8 @@ const main = async () => {
     await writeFile(path.join(pageDir, 'index.html'), html, 'utf8');
   }
 
-  await writeFile(path.join(rootDir, 'sitemap.xml'), buildSitemap(activeListings), 'utf8');
+  const parkPages = JSON.parse(await readFile(path.join(rootDir, 'park', 'urls.json'), 'utf8').catch(() => '["/industrial-parks.html"]'));
+  await writeFile(path.join(rootDir, 'sitemap.xml'), buildSitemap(activeListings, parkPages), 'utf8');
 
   console.log(`[listing-build] generated ${activeListings.length} listing pages (${ogCount} share images)`);
   console.log(`[listing-build] excluded ${completedCount} completed listings from static pages and sitemap`);

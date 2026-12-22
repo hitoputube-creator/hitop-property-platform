@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - 'scripts/collect_park_companies.py'
+      - 'scripts/build-park-pages.mjs'
+      - 'data/parks.json'
       - '.github/workflows/park-companies.yml'
 permissions:
   contents: write
@@ -21,10 +23,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/collect_park_companies.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/build-park-pages.mjs
       - run: |
           git config user.name "hitop-data-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/park-companies.json
+          git add data/park-companies.json industrial-parks.html park
           if ! git diff --cached --quiet; then
             git commit -m "Refresh registered industrial park companies"
             git pull --rebase
