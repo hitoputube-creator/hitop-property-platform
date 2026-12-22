@@ -377,7 +377,7 @@ const bandHtml = (on, h, lead) => `<div class="band"><div class="band-map" aria-
         <p class="lead">${lead}</p>
         ${findBox}
       </div></div>`;
-const HUBV = '20261222h';
+const HUBV = '20261222-navy';
 const addHub = (html) => html.replace(/(<link rel="stylesheet" href="\/park\/park\.css[^>]*>)/, `$1\n    <link rel="stylesheet" href="/hub.css?v=${HUBV}" />`);
 const hubScript = `
     <script src="/data/find.js?v=${HUBV}"></script>
