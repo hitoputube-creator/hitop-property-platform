@@ -462,6 +462,8 @@ const buildSitemap = (listings) => {
     '/forms.html',
     '/calculator.html',
     '/unj3-land-map.html',
+    '/industrial-parks.html',
+    '/guide/paju-industrial-park-by-industry.html',
   ];
 
   const urls = [
