@@ -388,7 +388,7 @@ const maps = addHub(shell({
   title: '파주 부동산 지도, 산업단지·공장·단독택지', desc: `파주 산업단지 ${parks.length}곳, 산업단지 밖 공장 ${num(fTotal)}곳의 분포, 운정 단독택지 지도를 한곳에서 바로 찾으세요.`,
   url: `${SITE}/maps.html`, image: OG,
   ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: '파주 지도·산업단지', url: `${SITE}/maps.html` }, crumbLd([['홈', `${SITE}/`], ['파주 지도·산업단지', `${SITE}/maps.html`]])] },
-  body: `    ${bandHtml('/maps.html', '<h1>파주를 지도로 보세요</h1>', '산업단지, 공장이 모인 동네, 운정 단독택지를 이름이나 업종으로 찾을 수 있습니다.')}
+  body: `    ${bandHtml('/maps.html', '<h1>파주를 지도로 보세요</h1>', '산업단지와 공장이 모인 동네를 이름이나 업종으로 찾을 수 있습니다.')}
     <main class="g-main">
       <section class="m2">
         ${mapSvg(parks, { link: true, cls: 'hub' })}
@@ -404,10 +404,6 @@ const maps = addHub(shell({
       <section class="m-z"><h2>산업단지 밖 공장 <span class="big">${num(fTotal)}곳</span></h2><p>파주 공장의 대부분은 산업단지 밖에 있습니다. 지역을 누르면 많은 업종과 동네를 볼 수 있습니다.</p>
         <ul class="zs">${zones.map((z) => `<li><a href="/factory-map.html#${z.id}">${z.name}<i style="width:${(z.total / zMax * 100).toFixed(1)}%"></i><em>${num(z.total)}</em></a></li>`).join('')}</ul>
         <a class="go" href="/factory-map.html">업종별 분포 지도 보기</a>
-      </section>
-
-      <section class="m-land"><div class="m-z"><h2>운정 단독택지</h2><p>운정신도시 단독주택용지가 어느 블록에 있는지 지도에서 확인하세요.</p><a class="go" href="/unj3-land-map.html">단독택지 지도 보기</a></div>
-        <a href="/unj3-land-map.html" tabindex="-1" aria-hidden="true"><img src="/images/guide/unj3-crop.webp" width="920" height="600" loading="lazy" alt="" /></a>
       </section>
 
       ${cta('원하는 자리를 알려주세요', '업종과 평수, 지역을 알려주시면 맞는 자리와 매물을 함께 찾아 드립니다.')}
