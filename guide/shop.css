@@ -2,7 +2,7 @@
 .shop .g-top{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:33px;align-items:start}
 @media(min-width:981px){.shop .g-top>div:first-child{padding-top:35px}}
 .calc{padding:18px 28px 16px;border-radius:20px;background:#fff;box-shadow:0 1px 0 #c9dbd1,0 18px 44px -26px rgba(19,41,75,.35)}
-.calc h2{font-size:14px;font-weight:800;color:#13294b;letter-spacing:-.02em}
+.calc h2{font-size:17px;font-weight:800;color:#13294b;letter-spacing:-.02em}
 .calc .ex{margin-top:2px;font-size:12px;color:#56657a}
 .f{display:grid;grid-template-columns:1fr 1fr;gap:10px 11px;margin-top:11px}
 .f label{display:block;font-size:12.5px;font-weight:700;color:#3b4a5f}
@@ -37,12 +37,12 @@
 .vr .tr{display:flex;align-items:center;gap:8px}
 .vr i{height:26px;border-radius:0 5px 5px 0;background:#9dc7b1}
 .vr .hi i{background:#157a52}
-.vr b{font-size:14.5px;font-variant-numeric:tabular-nums}
+.vr b{font-size:17.5px;font-variant-numeric:tabular-nums}
 .vr+p{margin-top:15px}
 /* 서류 */
 .docs{display:grid;grid-template-columns:1fr 1fr;gap:0 27px;margin:0;padding:0;list-style:none;border-top:1px solid #dbe3ee}
 .docs li{padding:11px 0;border-bottom:1px solid #dbe3ee}
-.docs b{display:block;font-size:14px;color:#13294b}
+.docs b{display:block;font-size:17px;color:#13294b}
 .docs span{font-size:13px;color:#4a5a70}
 /* 권리 표 */
 .rights{margin:8px 0 0;padding:0;list-style:none}
