@@ -8283,6 +8283,11 @@ body[data-page="listings"] .lp-mini-title {
   display: -webkit-box !important; height: auto !important; min-height: 0 !important; max-height: none !important;
   white-space: normal !important; -webkit-line-clamp: 2 !important; word-break: keep-all !important; overflow-wrap: anywhere !important;
 }
+/* 매물 목록 제목 줄: 위쪽 네이비에서 아래쪽 연한 하늘색으로 풀리는 그라데이션 */
+body[data-page="listings"] .lp-panel-hd-sticky { background: linear-gradient(180deg, #16306f 0%, #3f5ea3 58%, #a3b9e4 100%) !important; border-bottom: 1px solid #d3dff2 !important; }
+body[data-page="listings"] .lp-panel-hd-count { color: #fff !important; font-weight: 800; }
+body[data-page="listings"] .lp-panel-hd-right select { background-color: #fff !important; color: #0A1F5C !important; border: 1px solid #c3d1ea !important; }
+body[data-page="listings"] .lp-panel-hd-right .lp-map-toggle { border-color: #d8b45a; }
 /* 바로가기 버튼: 연한 하늘색 그라데이션으로 통일, 매물접수만 연한 금색 (구분색은 아이콘에만) */
 .lp-quick { --q-from: #e6eefb; --q-to: #fbfcff; --q-line: #d3dff2; --q-ink: #3d5a96; color: #0A1F5C; font-weight: 700; border: 1px solid var(--q-line); background: linear-gradient(120deg, var(--q-from), var(--q-to)); transition: transform .15s, box-shadow .15s; }
 .lp-quick-blog .lp-quick-ico { color: #0a8f43 !important; }
