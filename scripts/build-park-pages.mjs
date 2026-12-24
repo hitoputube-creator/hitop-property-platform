@@ -23,7 +23,7 @@ const comp = JSON.parse(await read('data/park-companies.json'));
 const info = await read('info.html');
 const cut = (a, b) => info.slice(info.indexOf(a), info.indexOf(b));
 const abs = (s) => s.replace(/href="(listings|info|forms|write-consult|admin)\.html/g, 'href="/$1.html');
-const header = abs(cut('    <div class="top-bar">', '    <section class="info-hero-v2">'));
+const header = abs(cut('    <header class="site-header">', '    <section class="info-hero-v2">'));
 const footer = abs(info.slice(info.indexOf('    <footer class="site-footer-v2">'), info.indexOf('    </footer>') + 14));
 if (header.length < 500 || footer.length < 500) throw new Error('info.html 머리글/바닥글을 찾지 못했습니다');
 
@@ -104,7 +104,7 @@ const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype
     ${jsonLd(ld)}
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-    <link rel="stylesheet" href="/style.css?v=20261224-map3" />
+    <link rel="stylesheet" href="/style.css?v=20261224-slim1" />
     <link rel="stylesheet" href="/guide/guide.css?v=${V}" />
     <link rel="stylesheet" href="/park/park.css?v=${V}" />
   </head>
@@ -112,7 +112,7 @@ const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype
 ${header}
 ${body}
 ${footer}
-    <script src="/app.js?v=20261224-map3"></script>${script}
+    <script src="/app.js?v=20261224-slim1"></script>${script}
   </body>
 </html>
 `;
