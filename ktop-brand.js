@@ -1,12 +1,12 @@
 /* 케이탑으로 열 때(?office=ktop)만 상호·연락처·링크를 케이탑부동산으로 바꾼다 (2026-12-24)
  * - 주소에 office=ktop 이 없으면 아무것도 하지 않는다. 하이탑 화면은 그대로다.
  * - 케이탑 정보가 바뀌면 아래 K 값만 고친다. (업무센터 office-profiles.js 의 ktop 값과 같게)
- * - 케이탑에 없는 정보(팩스·사업자번호·카카오·유튜브)는 하이탑 것이 보이지 않게 지우고, 이메일 자리에는 블로그를 넣는다.
+ * - 케이탑에 없는 정보(팩스·카카오·유튜브)는 하이탑 것이 보이지 않게 지운다.
  * - 하단 정보는 pajuktop.com 하단과 같다. */
 (function () {
   'use strict';
   if (new URLSearchParams(location.search).get('office') !== 'ktop') return;
-  var K = { name: '케이탑부동산', rep: '주세진', phone: '031-943-8000', addr: '경기 파주시 양지로 112, 초롱꽃마을 11단지 단지내상가 108호', reg: '41480-2024-00005', work: 'https://hitoputube-creator.github.io/hitop-ai-workcenter/ktop.html', home: 'https://pajuktop.com/', blog: 'https://blog.naver.com/k-top3' };
+  var K = { name: '케이탑부동산', full: '케이탑부동산 공인중개사사무소', biz: '527-75-00406', mail: 'k-top2@naver.com', rep: '주세진', phone: '031-943-8000', addr: '경기 파주시 양지로 112, 초롱꽃마을 11단지 단지내상가 108호', reg: '41480-2024-00005', work: 'https://hitoputube-creator.github.io/hitop-ai-workcenter/ktop.html', home: 'https://pajuktop.com/', blog: 'https://blog.naver.com/k-top3' };
   var root = document.documentElement;
   root.dataset.office = 'ktop';
   var hide = document.createElement('style');
@@ -19,8 +19,9 @@
 
   function swap(s) {
     return s
-      .replace(/ · 팩스: ?[\d-]+/g, '').replace(/사업자등록번호: ?[\d-]+( · )?/g, '').replace(/이메일: ?\S+/g, '블로그: blog.naver.com/k-top3')
-      .replace(/하이탑부동산(공인중개사사무소)?/g, K.name).replace(/하이탑/g, '케이탑').replace(/HITOP/g, 'KTOP')
+      .replace(/ · 팩스: ?[\d-]+/g, '').replace(/305-48-62183/g, K.biz).replace(/newpajucity@naver\.com/g, K.mail)
+      .replace(/하이탑부동산공인중개사사무소/g, K.full)
+      .replace(/하이탑부동산/g, K.name).replace(/하이탑/g, '케이탑').replace(/HITOP/g, 'KTOP')
       .replace(/031-949-8969/g, K.phone).replace(/주현희/g, K.rep)
       .replace(/경기도 파주시 책향기로 830, 1층/g, K.addr).replace(/41480-2016-00026/g, K.reg);
   }
@@ -64,8 +65,8 @@
     document.querySelectorAll('.top-bar-hours').forEach(function (e) { e.textContent = '파주 운정신도시 ' + K.name; });
     document.querySelectorAll('.footer-v2-info span').forEach(function (e) { 
       var t = e.textContent.trim();
-      if (/^(팩스|사업자등록번호)/.test(t)) e.remove();
-      else if (/^이메일/.test(t)) e.innerHTML = '블로그: <a href="' + K.blog + '" target="_blank" rel="noopener" style="color:inherit">blog.naver.com/k-top3</a>';
+      if (/^팩스/.test(t)) e.remove();
+      else if (/^이메일/.test(t)) e.insertAdjacentHTML('afterend', '<span>블로그: <a href="' + K.blog + '" target="_blank" rel="noopener" style="color:inherit">blog.naver.com/k-top3</a></span>');
     });
     document.querySelectorAll('a[href]').forEach(function (a) {
       var h = a.href, n = link(h);
