@@ -8283,12 +8283,16 @@ body[data-page="listings"] .lp-mini-title {
   display: -webkit-box !important; height: auto !important; min-height: 0 !important; max-height: none !important;
   white-space: normal !important; -webkit-line-clamp: 2 !important; word-break: keep-all !important; overflow-wrap: anywhere !important;
 }
-/* 바로가기 버튼: 매물보다 튀지 않게 한 가지 톤으로, 아이콘만 색 구분 */
-.lp-quick, .lp-quick-blog, .lp-quick-sell, .lp-quick-kakao, .lp-quick-calc { background: #fff; color: #0A1F5C; border: 1px solid #d6deea; font-weight: 700; }
-.lp-quick:hover { filter: none; background: #f5f8fd; border-color: #b9c6dc; }
-.lp-quick .lp-quick-ico, .lp-quick-calc .lp-quick-ico, .lp-quick-sell .lp-quick-ico { background: #eef2fa; }
-.lp-quick-blog .lp-quick-ico { background: #e3f7eb; color: #0a8f43; }
-.lp-quick-kakao .lp-quick-ico { background: #fff6b8; }
+/* 바로가기 버튼: 버튼마다 다른 파스텔 그라데이션 (민트 · 하늘 · 레몬 · 복숭아) */
+.lp-quick { color: #0A1F5C; font-weight: 700; border: 1px solid var(--q-line); background: linear-gradient(120deg, var(--q-from), var(--q-to)); transition: transform .15s, box-shadow .15s; }
+.lp-quick-blog { --q-from: #d3f5e1; --q-to: #e6f6fb; --q-line: #bfe8d2; --q-ink: #0a8f43; }
+.lp-quick-sell { --q-from: #d6e6ff; --q-to: #ece4ff; --q-line: #c5d6f5; --q-ink: #3b5fc0; }
+.lp-quick-kakao { --q-from: #fff2ad; --q-to: #ffe9d2; --q-line: #f3dfa0; --q-ink: #8a6400; }
+.lp-quick-calc { --q-from: #ffdfe3; --q-to: #f3e3ff; --q-line: #f3cbd6; --q-ink: #b0436b; }
+.lp-quick .lp-quick-ico { background: rgba(255,255,255,.85); color: var(--q-ink); box-shadow: 0 1px 3px rgba(10,31,92,.08); }
+.lp-quick .lp-quick-arrow { color: var(--q-ink); opacity: 1; }
+.lp-quick:hover { filter: none; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(10,31,92,.12); }
+.lp-quick:focus-visible { outline: 2px solid #0A1F5C; outline-offset: 2px; }
 /* 매물 0건 분류는 숨김 (매물이 등록되면 자동으로 다시 보임, 지금 보고 있는 전문관은 유지) */
 body[data-page="listings"] .lp-cat-group:has(> .lp-cat-group-toggle.is-empty:not(.active)) { display: none !important; }
 
