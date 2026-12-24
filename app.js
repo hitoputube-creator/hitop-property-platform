@@ -19,7 +19,7 @@ console.log('app.js 로드됨!');
   window.addEventListener('load', fit);
 })();
 
-// 매물보기 사이드바: 바로가기 버튼 (블로그 · 매물접수 · 하이탑 계산기)
+// 매물보기 사이드바: 바로가기 버튼 (매물접수 · 카카오 상담 · 블로그 · 계산기)
 (function hitopSidebarBlogWidget() {
   const run = () => {
     if (document.body.dataset.page !== 'listings') return;
@@ -776,10 +776,20 @@ const getShortListingNo = (item) => {
 
 const M2_PER_PY = 3.305785;
 
+// 면적 숫자 표기: 천 단위 쉼표, 의미 없는 소수점 0은 생략 (72082.00 → 72,082)
+const formatAreaNumber = (value) => Number(value).toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+// ㎡와 평을 함께 표시, 한쪽만 있으면 환산
+const formatAreaPair = (m2, py) => {
+  const positive = (v) => { const n = Number(String(v ?? '').replace(/,/g, '')); return Number.isFinite(n) && n > 0 ? n : null; };
+  const m = positive(m2), p = positive(py);
+  if (!m && !p) return '';
+  return `${formatAreaNumber(m ?? p * M2_PER_PY)}㎡ / ${formatAreaNumber(p ?? m / M2_PER_PY)}평`;
+};
+
 const toPyeong = (m2) => {
   const n = Number(m2);
   if (!Number.isFinite(n) || n <= 0) return '';
-  return (n / M2_PER_PY).toFixed(2);
+  return (n / M2_PER_PY).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 };
 
 const getAreaSummaryParts = (listing = {}) => {
@@ -912,45 +922,6 @@ const PROPERTY_FIELDS = {
     ]
   }
 };
-
-// ── 샘플 데이터 ──
-const sampleListings = [
-  {
-    id:'s1', propertyType:'공장창고', dealType:'임대',
-    address:'파주시 탄현면', displayAddress:'파주시 탄현면',
-    deposit:5000, monthlyRent:300, managementFee:'없음',
-    landArea:860, buildingArea:500, totalArea:500, area:860,
-    floor:'지상 1층 / 총 1층', direction:'남향', mainUse:'창고시설',
-    office:'1개/1개', parking:'가능 (5대)', elevator:'없음', approvalDate:'2010-03-15',
-    title:'대형 물류창고', description:'IC 접근성 우수, 층고 높음.\n자유로 IC 5분 거리.\n대형 트럭 진출입 가능.',
-    imageUrls:['https://picsum.photos/seed/factory1/800/500','https://picsum.photos/seed/factory2/800/500'],
-    listingNo:'F-0001', createdAt:'2026-05-01T09:00:00.000Z', is_featured: true
-  },
-  {
-    id:'s2', propertyType:'상가', dealType:'임대',
-    address:'고양시 일산동구', displayAddress:'고양시 일산동구',
-    deposit:1000, monthlyRent:250, managementFee:'10만원',
-    contractArea:90, exclusiveArea:82, area:82,
-    floor:'1층/5층', moveInDate:'즉시입주', direction:'남향',
-    currentBusiness:'-', recommendBusiness:'음식점, 카페',
-    parking:'가능', heating:'중앙난방', buildingUse:'근린생활시설', approvalDate:'2015-06-20',
-    title:'대로변 1층 상가', description:'유동인구 풍부, 주차 가능.\n코너 상가, 가시성 우수.',
-    imageUrls:['https://picsum.photos/seed/store1/800/500','https://picsum.photos/seed/store2/800/500'],
-    listingNo:'S-0001', createdAt:'2026-05-02T09:00:00.000Z', is_urgent: true
-  },
-  {
-    id:'s3', propertyType:'오피스텔', dealType:'전세',
-    address:'운정신도시', displayAddress:'운정신도시',
-    deposit:23000, area:49,
-    contractArea:65, exclusiveArea:49,
-    floor:'15층/25층', rooms:'1/1', direction:'동향',
-    managementFee:'15만원', heating:'개별난방', moveInDate:'즉시입주',
-    parking:'가능 (세대당 1대)', buildingUse:'업무시설',
-    title:'신축 오피스텔', description:'역세권, 풀옵션.\nGTX-A 운정역 도보 5분.',
-    imageUrls:['https://picsum.photos/seed/officetel1/800/500','https://picsum.photos/seed/officetel2/800/500'],
-    listingNo:'O-0001', createdAt:'2026-05-03T09:00:00.000Z', is_featured: true
-  }
-];
 
 // Supabase listings CRUD helpers
 const _supabaseCfg = () => import('./supabase-config.js');
@@ -1623,20 +1594,13 @@ const listingMatchesKeyword = (item, keyword) => {
 // 카드용 면적 HTML — 샘플 카드와 동일한 lp-area-highlight 스타일 사용
 const getCardAreaHTML = (item) => {
   const cat1 = getCategory1(item);
-  const fmtA = (m2, py) => {
-    const m = m2 !== undefined && m2 !== null ? Number(m2).toFixed(2) : null;
-    const p = py !== undefined && py !== null ? Number(py).toFixed(2) : null;
-    const mv = m || (p ? (Number(p) * 3.305785).toFixed(2) : null);
-    const pv = p || (m ? (Number(m) / 3.305785).toFixed(2) : null);
-    if (mv && pv) return `${mv}㎡ / ${pv}평`;
-    return mv ? `${mv}㎡` : pv ? `${pv}평` : '';
-  };
+  const fmtA = formatAreaPair;
   const lbl = (tag, str, extra) =>
     str ? `<span class="lp-area-highlight"><span class="lp-area-lbl">${tag}</span> <strong class="lp-area-val">${str}</strong></span>${extra ? ` <span class="lp-area-extra">· ${extra}</span>` : ''}` : '';
 
   if (cat1 === '공장창고') {
     const s = fmtA(item.buildingAreaM2 ?? item.buildingArea, item.buildingAreaPy);
-    const e = (item.landAreaM2 ?? item.landArea) ? `대지 ${Number(item.landAreaM2 ?? item.landArea).toFixed(2)}㎡` : '';
+    const e = (item.landAreaM2 ?? item.landArea) ? `대지 ${formatAreaNumber(item.landAreaM2 ?? item.landArea)}㎡` : '';
     return lbl('건축', s, e);
   }
   if (cat1 === '상가사무실') {
@@ -1644,7 +1608,7 @@ const getCardAreaHTML = (item) => {
     const ss = fmtA(item.supplyAreaM2 ?? item.contractArea, item.supplyAreaPy);
     // 카드 폭에 맞게: 전용은 ㎡/평, 공급은 평만 (전체 면적은 상세 팝업에서 확인)
     const sp = (item.supplyAreaPy ?? ((item.supplyAreaM2 ?? item.contractArea) ? Number(item.supplyAreaM2 ?? item.contractArea) / 3.305785 : null));
-    const ssShort = sp ? `공급 ${Number(sp).toFixed(2)}평` : '';
+    const ssShort = sp ? `공급 ${formatAreaNumber(sp)}평` : '';
     return es ? lbl('전용', es, ssShort) : '';
   }
   if (cat1 === '토지') {
@@ -1657,7 +1621,7 @@ const getCardAreaHTML = (item) => {
   }
   if (cat1 === '단독전원주택' || cat1 === '건물빌딩') {
     const s = fmtA(item.buildingAreaM2 ?? item.buildingArea ?? item.area, item.buildingAreaPy ?? item.areaPy);
-    const e = (item.landAreaM2 ?? item.landArea) ? `대지 ${Number(item.landAreaM2 ?? item.landArea).toFixed(2)}㎡` : '';
+    const e = (item.landAreaM2 ?? item.landArea) ? `대지 ${formatAreaNumber(item.landAreaM2 ?? item.landArea)}㎡` : '';
     return lbl('건물', s, e);
   }
   // 폴백: 어떤 면적이든 있으면 표시
@@ -2540,66 +2504,6 @@ const setupListingsPage = () => {
     renderSpecialPanels(); // 샘플 HTML 복원 대신 실제 데이터로 다시 렌더링
   };
 
-  const getPremiumSampleData = (categoryKey) => {
-    const samples = {
-      '공장창고': [
-        { id: 'f1', dealType: '임대', priceText: '5,000/500만원', title: '도로변 / 즉시입주 가능', buildingArea: 250, landArea: 1200, displayAddress: '경기 파주시', ribbon: '도로바로진입' },
-        { id: 'f2', dealType: '임대', priceText: '2,000/180만원', title: '민원 없는 지역 / 추천', buildingArea: 120, landArea: 500, displayAddress: '파주시 탄현면', ribbon: '추천매물' },
-        { id: 'f3', dealType: '임대', priceText: '7,000/700만원', title: '단독공장 가능 / 마당 넓음', buildingArea: 300, landArea: 1500, displayAddress: '파주시 상지석동', ribbon: '즉시입주' },
-        { id: 'f4', dealType: '매매', priceText: '25억원', title: '대형 물류창고 / 야드 우수', buildingArea: 600, landArea: 2000, displayAddress: '파주시 월롱면', ribbon: '추천매물' },
-        { id: 'f5', dealType: '임대', priceText: '3,000/250만원', title: '마당 넓고 민원 없는 단독 공장', buildingArea: 150, landArea: 800, displayAddress: '파주시 탄현면', ribbon: '단독공장' },
-        { id: 'f6', dealType: '매매', priceText: '15억원', title: '신축 공장 / 층고 10m 최상급', buildingArea: 200, landArea: 800, displayAddress: '파주시 월롱IC 인근', ribbon: '신축공장' },
-        { id: 'f7', dealType: '임대', priceText: '1,000/120만원', title: '소형 물류창고 / 실속형 추천', buildingArea: 80, landArea: 300, displayAddress: '파주시 파주읍', ribbon: '실속창고' },
-        { id: 'f8', dealType: '매매', priceText: '42억원', title: '대형 제조 공장 / 동력 300kW', buildingArea: 1200, landArea: 3500, displayAddress: '파주시 법원읍', ribbon: '대형공장' },
-        { id: 'f9', dealType: '임대', priceText: '4,500/400만원', title: '식품 공장 가능 / HACCP 인증 완료', buildingArea: 220, landArea: 900, displayAddress: '파주시 조리읍', ribbon: '식품HACCP' },
-        { id: 'f10', dealType: '매매', priceText: '18억원', title: 'IC 바로 옆 물류창고 / 입지 우수', buildingArea: 240, landArea: 750, displayAddress: '파주시 월롱면', ribbon: '입지최상' }
-      ],
-      '상가': [
-        { id: 's1', dealType: '임대', priceText: '3,000/350만원', title: '유동인구 우수 / 수익형', exclusiveArea: 40, floor: '1층 상가', displayAddress: '운정역 인근', ribbon: '수익형' },
-        { id: 's2', dealType: '매매', priceText: '13억원', title: '코너 상가 / 수익률 양호', exclusiveArea: 72, floor: '병원 운영중', displayAddress: '운정신도시', ribbon: '추천매물' },
-        { id: 's3', dealType: '임대', priceText: '5,000/290만원', title: '단지내 상가 / 추천업종 다수', exclusiveArea: 28, floor: '1층 코너', displayAddress: '초롱꽃마을', ribbon: '즉시입주' },
-        { id: 's4', dealType: '임대', priceText: '6,000/500만원', title: '1층 식당 추천 / 권리금 없음', exclusiveArea: 55, floor: '2층 대로변', displayAddress: '운정역 중심상권', ribbon: '수익형' },
-        { id: 's5', dealType: '임대', priceText: '4,000/320만원', title: '야당역 역세권 유동인구 최우수', exclusiveArea: 35, floor: '야당동', displayAddress: '야당동', ribbon: '역세권' },
-        { id: 's6', dealType: '매매', priceText: '35억원', title: '올근생 꼬마빌딩 / 안정적 수익', exclusiveArea: 120, floor: '5층 건물', displayAddress: '운정역 역세권', ribbon: '수익형빌딩' },
-        { id: 's7', dealType: '임대', priceText: '2,000/180만원', title: '테라스 보유형 카페 강추', exclusiveArea: 18, floor: '1층 테라스', displayAddress: '야당동 카페거리', ribbon: '테라스카페' },
-        { id: 's8', dealType: '매매', priceText: '8억 5,000만원', title: '단지 내 편의점 독점 운영중', exclusiveArea: 15, floor: '1층 코너', displayAddress: '초롱꽃마을', ribbon: '편의점독점' },
-        { id: 's9', dealType: '임대', priceText: '1,000/80만원', title: '소형 네일샵/피부관리실 추천', exclusiveArea: 10, floor: '3층 엘베', displayAddress: '운정신도시', ribbon: '여성뷰티추천' },
-        { id: 's10', dealType: '매매', priceText: '55억원', title: '대로변 빌딩 / 전층 만실 운용중', exclusiveArea: 380, floor: '8층 빌딩', displayAddress: '파주시 금촌동', ribbon: '전층만실' }
-      ],
-      '토지': [
-        { id: 't1', dealType: '매매', priceText: '12억원', title: '건축 허가 완료 / 즉시 개발 가능', landArea: 450, zoningArea: '계획관리지역', displayAddress: '파주시 송촌동', ribbon: '즉시개발' },
-        { id: 't2', dealType: '매매', priceText: '8억 5,000만원', title: '도로 접함 / 단독주택 부지 강추', landArea: 320, zoningArea: '자연녹지', displayAddress: '파주시 문산읍', ribbon: '주택부지' },
-        { id: 't3', dealType: '매매', priceText: '28억원', title: '개발 용지 / 야드 공장 부지 추천', landArea: 1500, zoningArea: '계획관리지역', displayAddress: '파주시 파주읍', ribbon: '공장부지' },
-        { id: 't4', dealType: '매매', priceText: '6억원', title: '주말농장 가능 / 장기 투자 가치 우수', landArea: 600, zoningArea: '농림지역', displayAddress: '파주시 법원읍', ribbon: '주말농장' },
-        { id: 't5', dealType: '매매', priceText: '18억원', title: '창고 건축 부지 / 민원 소지 없음', landArea: 900, zoningArea: '계획관리지역', displayAddress: '파주시 광탄면', ribbon: '창고부지' },
-        { id: 't6', dealType: '매매', priceText: '9억 8,000만원', title: '상가주택 용지 / 코너 필지 추천', landArea: 110, zoningArea: '제1종일반주거', displayAddress: '운정신도시', ribbon: '상가용지' },
-        { id: 't7', dealType: '매매', priceText: '4억 2,000만원', title: '소규모 전원주택 필지 / 토목 완료', landArea: 150, zoningArea: '계획관리지역', displayAddress: '파주시 탄현면', ribbon: '토목완료' },
-        { id: 't8', dealType: '매매', priceText: '45억원', title: '대형 물류 부지 / 도로 조건 최상급', landArea: 3200, zoningArea: '계획관리지역', displayAddress: '파주시 조리읍', ribbon: '대형물류부지' }
-      ],
-      '오피스텔': [
-        { id: 'o1', dealType: '매매', priceText: '2억 8,000만원', title: 'GTX-A 운정역 초역세권 / 풀옵션', exclusiveArea: 18, floor: '고층', displayAddress: '운정신도시', ribbon: '초역세권' },
-        { id: 'o2', dealType: '전세', priceText: '2억 3,000만원', title: '안심 전세 가능 / 첫 입주 신축', exclusiveArea: 15, floor: '중층', displayAddress: '야당동', ribbon: '신축전세' },
-        { id: 'o3', dealType: '월세', priceText: '1,000/85만원', title: '풀옵션 원룸 / 즉시입주 가능', exclusiveArea: 9, floor: '남향', displayAddress: '운정역 부근', ribbon: '원룸풀옵션' },
-        { id: 'o4', dealType: '매매', priceText: '3억 2,000만원', title: '복층 구조 / 공간 활용도 최우수', exclusiveArea: 22, floor: '복층', displayAddress: '야당역 초인근', ribbon: '복층구조' },
-        { id: 'o5', dealType: '월세', priceText: '2,000/110만원', title: '투룸 오피스텔 / 신혼부부 추천', exclusiveArea: 16, floor: '투룸', displayAddress: '운정신도시', ribbon: '신혼추천' },
-        { id: 'o6', dealType: '전세', priceText: '1억 8,000만원', title: '야당역 도보 3분 / 관리 상태 양호', exclusiveArea: 12, floor: '8층', displayAddress: '야당동', ribbon: '초역세권' },
-        { id: 'o7', dealType: '월세', priceText: '500/50만원', title: '단기 임대 가능 / 복층 원룸', exclusiveArea: 7, floor: '복층', displayAddress: '야당동', ribbon: '단기임대' },
-        { id: 'o8', dealType: '매매', priceText: '1억 9,000만원', title: '수익률 높은 월세 매물 승계', exclusiveArea: 11, floor: '5층', displayAddress: '파주시 금촌동', ribbon: '수익형피스텔' }
-      ],
-      '단독주택': [
-        { id: 'h1', dealType: '매매', priceText: '9억 5,000만원', title: '정원 넓은 친환경 전원주택', buildingArea: 45, landArea: 150, displayAddress: '파주시 야당동', ribbon: '정원넓음' },
-        { id: 'h2', dealType: '매매', priceText: '12억원', title: '고급 자재 사용 / 단독 타운하우스', buildingArea: 60, landArea: 180, displayAddress: '파주시 동패동', ribbon: '고급자재' },
-        { id: 'h3', dealType: '매매', priceText: '7억 8,000만원', title: '숲세권 단독주택 / 공기 맑고 조용함', buildingArea: 38, landArea: 120, displayAddress: '파주시 탄현면', ribbon: '숲세권' },
-        { id: 'h4', dealType: '전세', priceText: '5억원', title: '신축 단독주택 / 마당 관리 양호', buildingArea: 40, landArea: 130, displayAddress: '파주시 다율동', ribbon: '신축마당' },
-        { id: 'h5', dealType: '매매', priceText: '15억원', title: '럭셔리 대저택 / 최고급 마당 조경', buildingArea: 80, landArea: 250, displayAddress: '파주시 운정동', ribbon: '최고급조경' },
-        { id: 'h6', dealType: '매매', priceText: '6억 5,000만원', title: '가성비 우수한 단독주택 / 정원 있음', buildingArea: 32, landArea: 100, displayAddress: '파주시 조리읍', ribbon: '가성비단독' },
-        { id: 'h7', dealType: '매매', priceText: '8억 2,000만원', title: '모던 스타일 복층 단독주택', buildingArea: 42, landArea: 140, displayAddress: '파주시 문산읍', ribbon: '모던복층' },
-        { id: 'h8', dealType: '전세', priceText: '3억 8,000만원', title: '가성비 좋은 조용한 전원생활 추천', buildingArea: 30, landArea: 110, displayAddress: '파주시 탄현면', ribbon: '실속전원' }
-      ]
-    };
-    return samples[categoryKey] || [];
-  };
-
   const renderCategoryPanel = (categoryKey) => {
     setSidebarSpecialtyTitle(CAT1_TO_LP_GROUP[categoryKey] || categoryKey);
     const lpPanel = document.getElementById('lpPanel');
@@ -2628,12 +2532,7 @@ const setupListingsPage = () => {
     });
 
     const allListings = _listings;
-    let categoryListings = allListings.filter(item => getCategory1(item) === categoryKey && item.status !== 'done');
-
-    // 데이터가 전혀 없을 경우 데모용 프리미엄 샘플 데이터 활용
-    if (categoryListings.length === 0) {
-      categoryListings = getPremiumSampleData(categoryKey);
-    }
+    const categoryListings = allListings.filter(item => getCategory1(item) === categoryKey && !isCompleted(item));
 
     const renderCard = (item) => {
       const isFactory   = categoryKey === '공장창고';
@@ -2651,15 +2550,7 @@ const setupListingsPage = () => {
       const actualThumb = getThumbnail(item);
       if (actualThumb) imgSrc = actualThumb;
 
-      // Helper to format area display with both ㎡ and 평, handling missing values
-      const formatArea = (m2, py) => {
-        let m2Val = m2 !== undefined && m2 !== null ? Number(m2).toFixed(2) : null;
-        let pyVal = py !== undefined && py !== null ? Number(py).toFixed(2) : null;
-        if (!m2Val && pyVal) m2Val = (pyVal * 3.305785).toFixed(2);
-        if (!pyVal && m2Val) pyVal = (m2Val / 3.305785).toFixed(2);
-        if (m2Val && pyVal) return `${m2Val}㎡ / ${pyVal}평`;
-        return m2Val ? `${m2Val}㎡` : pyVal ? `${pyVal}평` : '';
-      };
+      const formatArea = formatAreaPair;
 
       let areaHighlightHTML = '';
       if (isFactory) {
@@ -2668,7 +2559,7 @@ const setupListingsPage = () => {
         const bldgPy = item.buildingAreaPy;
         const landM2 = item.landAreaM2 ?? item.landArea;
         const areaStr = formatArea(bldgM2, bldgPy);
-        const landStr = landM2 ? `${Number(landM2).toFixed(2)}㎡` : '';
+        const landStr = landM2 ? `${formatAreaNumber(landM2)}㎡` : '';
         areaHighlightHTML = `<span class="lp-area-highlight"><span class="lp-area-lbl">건축</span> <strong class="lp-area-val">${areaStr}</strong></span>` + (landStr ? ` <span class="lp-area-extra">· 대지 ${landStr}</span>` : '');
       } else if (isStore) {
         // 상가사무실: 전용 + 공급
@@ -2699,7 +2590,7 @@ const setupListingsPage = () => {
         const bldgPy = item.buildingAreaPy ?? item.areaPy;
         const areaStr = formatArea(bldgM2, bldgPy);
         const landM2 = item.landAreaM2 ?? item.landArea;
-        const landStr = landM2 ? `${Number(landM2).toFixed(2)}㎡` : '';
+        const landStr = landM2 ? `${formatAreaNumber(landM2)}㎡` : '';
         areaHighlightHTML = `<span class="lp-area-highlight"><span class="lp-area-lbl">건물</span> <strong class="lp-area-val">${areaStr}</strong></span>` + (landStr ? ` <span class="lp-area-extra">· 대지 ${landStr}</span>` : '');
       }
 
@@ -2782,6 +2673,7 @@ const setupListingsPage = () => {
           </h3>
         </div>
         <div class="lp-cat-2col-scroll">
+          ${categoryListings.length ? '' : '<div class="lp-panel-empty" style="padding:20px 16px;">현재 등록된 매물이 없습니다. 찾으시는 조건을 031-949-8969로 알려 주세요.</div>'}
           <div class="lp-cat-2col-grid">
             <div class="lp-cat-col-left">
               ${leftHTML}
@@ -2837,8 +2729,6 @@ const setupListingsPage = () => {
     const label = CAT1_DISPLAY[normalizeCategoryParam(category1)] || getPropertyTypeLabel(category1);
     return MARKER_COLORS[label] || MARKER_COLOR_MIXED;
   };
-  let _mhId = 0;
-  window._mhHandlers = {};
 
   // ── 좌표 필드명 추출 헬퍼 (lat/lng, latitude/longitude 등 모두 지원) ──
   const _getLat = i => {
@@ -2923,6 +2813,25 @@ const setupListingsPage = () => {
     });
   };
 
+  // 공개 주소에서 동(리)까지만 뽑는다: "파주시 탄현면 축현리 12-3" → 축현리
+  const getListingDong = (item) => {
+    const tokens = (getPublicAddress(item) || '').split(/\s+/).filter(Boolean);
+    let last = -1;
+    tokens.forEach((t, i) => { if (/^[가-힣]+\d*(동|리|가|읍|면)$/.test(t)) last = i; });
+    if (last < 0) last = tokens.length - 1;   // 동 이름이 없으면 주소 마지막 말로 묶는다
+    if (last < 0) return null;
+    const city = tokens.find(t => /(시|군)$/.test(t)) || '';
+    return { key: `${city} ${tokens[last]}`, label: tokens[last], address: tokens.slice(0, last + 1).join(' ') };
+  };
+  // 지도에서 고른 동 — 오른쪽 목록만 그 동 매물로 좁힌다
+  let _panelDong = null;
+  const setPanelDong = (dong) => {
+    _panelDong = dong;
+    document.querySelectorAll('.lp-dong-marker').forEach(el => el.classList.toggle('is-active', el.dataset.dong === dong?.key));
+    document.getElementById('lpPanel')?.classList.remove('cat-view-mode');
+    renderSpecialPanels();
+  };
+
   const placeMarkers = (items) => {
     if (!isMapOpen()) return;   // 지도가 접혀 있으면 펼칠 때 표시
     console.log('[placeMarkers] 호출됨 | map준비:', _mapReady, '| 매물수:', items.length);
@@ -2936,154 +2845,59 @@ const setupListingsPage = () => {
     activeMarkers.length = 0;
     if (openIw) { openIw.close(); openIw = null; }
 
-    // 그룹 컬러: getCategory1으로 정규화된 정상 카테고리 색상 사용, 진짜 기타만 슬레이트
-    const getGroupColor = (gi) => {
-      const categories = [...new Set(gi.map(i => getCategory1(i)).filter(Boolean))];
-      const coloredCategory = categories.find(cat => getMarkerColorByCategory(cat) !== MARKER_COLOR_MIXED);
-      return coloredCategory ? getMarkerColorByCategory(coloredCategory) : MARKER_COLOR_MIXED;
-    };
-
-    // 숫자 원형 CustomOverlay HTML
-    const makeMarkerContent = (count, color) => {
-      const size = count >= 10 ? 38 : 32;
-      const fs   = count >= 10 ? 12 : 13;
-      const hid  = `mh_${++_mhId}`;
-      return { hid, html: `<div onclick="window._mhHandlers['${hid}']()" style="width:${size}px;height:${size}px;background:${color};border-radius:50%;border:2.5px solid rgba(255,255,255,0.85);box-shadow:0 2px 8px rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;color:#fff;font-size:${fs}px;font-weight:800;cursor:pointer;line-height:1;user-select:none;">${count}</div>` };
-    };
-
-    // CustomOverlay 생성 + 클릭 핸들러 등록
-    const addOverlay = (coords, gi) => {
-      const { hid, html } = makeMarkerContent(gi.length, getGroupColor(gi));
-      const overlay = new kakao.maps.CustomOverlay({ map, position: coords, content: html, yAnchor: 0.5, zIndex: 3 });
-      window._mhHandlers[hid] = () => {
-        if (gi.length === 1) {
-          openModalFull(gi[0]);
-        } else {
-          map.setCenter(coords);
-          map.setLevel(Math.max(1, map.getLevel() - 2));
-        }
-      };
-      activeMarkers.push(overlay);
-    };
-
-    // 거래완료 제외 후 두 그룹으로 분리
-    const active        = items.filter(i => !isCompleted(i));
-    const withCoords    = active.filter(i => _hasCoord(i));
-    const withoutCoords = active.filter(i => !_hasCoord(i) && getListingAddress(i));
-
-    // 진단 로그: 실제 데이터 필드 확인
-    console.log('[placeMarkers] 좌표O:', withCoords.length, '| 좌표X(주소검색):', withoutCoords.length);
-    if (active.length > 0) {
-      const s = active[0];
-      console.log('[매물 샘플]', {
-        propertyType: s.propertyType, category: s.category, type: s.type,
-        lat: s.lat, lng: s.lng, latitude: s.latitude, longitude: s.longitude,
-        coordX: s.coordX, coordY: s.coordY,
-        address: s.address, displayAddress: s.displayAddress, mapAddress: getListingAddress(s)
-      });
-    }
-
-    // 그룹 1: 좌표 보유 → 좌표 기준 그룹핑 후 숫자 원형 마커 즉시 표시
+    // 매물의 정확한 위치는 공개하지 않으므로, 동(리) 단위로 묶어 동 중심에 "와동동 6"처럼 표시한다.
     const groups = new Map();
-    withCoords.slice(0, 100).forEach(item => {
-      const lat = _getLat(item), lng = _getLng(item);
-      const key = `${lat.toFixed(4)}_${lng.toFixed(4)}`;
-      if (!groups.has(key)) groups.set(key, { lat, lng, items: [] });
-      groups.get(key).items.push(item);
+    items.filter(i => !isCompleted(i)).forEach(item => {
+      const area = getListingDong(item);
+      if (!area) return;
+      if (!groups.has(area.key)) groups.set(area.key, { ...area, items: [] });
+      groups.get(area.key).items.push(item);
     });
-    groups.forEach(({ lat, lng, items: gi }) => addOverlay(new kakao.maps.LatLng(lat, lng), gi));
+    if (!groups.size) return;
 
-    // 지도 범위: 좌표 있는 매물 + 주소로 찾은 매물을 모두 포함하도록 맞춘다.
-    const _allBounds = new kakao.maps.LatLngBounds();
-    let _boundsCount = 0, _fitTimer = null;
-    withCoords.slice(0, 100).forEach(i => { _allBounds.extend(new kakao.maps.LatLng(_getLat(i), _getLng(i))); _boundsCount++; });
-    const _refit = () => {
-      clearTimeout(_fitTimer);
-      _fitTimer = setTimeout(() => {
-        if (renderSeq !== markerRenderSeq || _boundsCount < 2) return;
-        map.setBounds(_allBounds, 40, 40, 40, 40);
+    const bounds = new kakao.maps.LatLngBounds();
+    let placed = 0, fitTimer = null;
+    const addGroup = (group, coords) => {
+      if (renderSeq !== markerRenderSeq) return;
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'lp-dong-marker';
+      el.dataset.dong = group.key;
+      el.classList.toggle('is-active', _panelDong?.key === group.key);
+      el.setAttribute('aria-label', `${group.label} 매물 ${group.items.length}건 보기`);
+      el.innerHTML = `<span>${escapeHTML(group.label)}</span><b>${group.items.length}</b>`;
+      el.addEventListener('click', () => {
+        if (group.items.length === 1) { openModalFull(group.items[0]); return; }
+        setPanelDong(_panelDong?.key === group.key ? null : { key: group.key, label: group.label });
+      });
+      activeMarkers.push(new kakao.maps.CustomOverlay({ map, position: coords, content: el, yAnchor: 0.5, zIndex: 3, clickable: true }));
+      bounds.extend(coords);
+      placed++;
+      clearTimeout(fitTimer);
+      fitTimer = setTimeout(() => {
+        if (renderSeq !== markerRenderSeq) return;
+        if (placed === 1) { map.setCenter(coords); map.setLevel(6); }
+        else map.setBounds(bounds, 50, 60, 50, 60);
       }, 250);
     };
 
-    // 좌표 기준 bounds 조정
-    if (withCoords.length === 1) {
-      map.setCenter(new kakao.maps.LatLng(_getLat(withCoords[0]), _getLng(withCoords[0])));
-      map.setLevel(5);
-    } else if (withCoords.length > 1) {
-      const bounds = new kakao.maps.LatLngBounds();
-      withCoords.slice(0, 100).forEach(i => bounds.extend(new kakao.maps.LatLng(_getLat(i), _getLng(i))));
-      map.setBounds(bounds);
-    }
-
-    // 그룹 2: 좌표 없음 → geocoder로 주소 변환 (최대 30개)
-    if (withoutCoords.length > 0) {
-      if (!kakao.maps.services) {
-        console.warn('[placeMarkers] kakao.maps.services 미로드 — 주소검색 불가');
-        return;
-      }
-      const geocoder = new kakao.maps.services.Geocoder();
-
-      // displayAddress + address 합성: 중복 동명 제거 후 번지만 붙임
-      // 예: "파주시 와동동" + "와동동 1463" → "파주시 와동동 1463"
-      const mergeAddr = (disp, addr) => {
-        if (!addr) return disp;
-        if (!disp) return addr;
-        // addr 자체에 상위 행정구역이 있으면(시·군·구 + 공백) 그대로 사용
-        if (/[시군구]\s/.test(addr) || /^경기|^서울|^인천|^부산|^대전|^대구|^광주|^울산|^세종/.test(addr)) return addr;
-        // disp 마지막 토큰이 addr 앞부분과 겹치면 중복 제거 후 합성
-        const lastPart = disp.split(/\s+/).pop();
-        if (addr.startsWith(lastPart)) {
-          const rest = addr.slice(lastPart.length).trim();
-          return rest ? disp + ' ' + rest : disp;
-        }
-        return disp + ' ' + addr;
+    const geocoder = kakao.maps.services ? new kakao.maps.services.Geocoder() : null;
+    groups.forEach(group => {
+      const useItemCoord = () => {
+        const item = group.items.find(_hasCoord);
+        if (item) addGroup(group, new kakao.maps.LatLng(_getLat(item), _getLng(item)));
       };
-
-      // 우선순위별 주소 후보 배열 반환
-      const buildAddrList = (item) => {
-        const addr = (item.address || '').trim();
-        const disp = (item.displayAddress || '').trim();
-        const merged = mergeAddr(disp, addr);
-        const list = [];
-        // 1순위: 경기도 + 합성주소
-        if (merged) list.push('경기도 ' + merged);
-        // 2순위: 합성주소
-        if (merged) list.push(merged);
-        // 3순위: address 단독
-        if (addr && addr !== merged) list.push(addr);
-        // 중복 제거
-        return [...new Set(list)].filter(Boolean);
+      if (!geocoder) { useItemCoord(); return; }
+      const queries = [`경기도 ${group.address}`, group.address];
+      const tryNext = (idx) => {
+        if (idx >= queries.length) { useItemCoord(); return; }
+        geocoder.addressSearch(queries[idx], (result, status) => {
+          if (status === kakao.maps.services.Status.OK && result?.[0]) addGroup(group, new kakao.maps.LatLng(Number(result[0].y), Number(result[0].x)));
+          else tryNext(idx + 1);
+        });
       };
-
-      withoutCoords.slice(0, 30).forEach(item => {
-        const addrList = getListingAddressCandidates(item);
-        if (!addrList.length) return;
-
-        const tryNext = (idx) => {
-          if (idx >= addrList.length) return;
-          const addr = addrList[idx];
-          geocoder.addressSearch(addr, (result, status) => {
-            if (renderSeq !== markerRenderSeq) return;
-            if (status !== kakao.maps.services.Status.OK) {
-              console.log(`[지오코딩 실패 ${idx + 1}순위] ${addr}`);
-              tryNext(idx + 1);
-              return;
-            }
-            console.log(`[지오코딩 성공 ${idx + 1}순위] ${addr}`);
-            const coords = new kakao.maps.LatLng(Number(result[0].y), Number(result[0].x));
-            addOverlay(coords, [item]);
-            _allBounds.extend(coords); _boundsCount++;
-            if (withCoords.length === 0 && activeMarkers.length === 1) {
-              map.setCenter(coords);
-              map.setLevel(5);
-            }
-            _refit();
-          });
-        };
-
-        tryNext(0);
-      });
-    }
+      tryNext(0);
+    });
   };
 
   // ── 지도+데이터 모두 준비됐을 때 마커 표시 ──
@@ -3133,6 +2947,7 @@ const setupListingsPage = () => {
     const open = document.getElementById('lpBody').classList.toggle('map-open');
     const btn = document.querySelector('#lpPanel .lp-map-toggle');
     if (btn) { btn.textContent = open ? '지도 닫기' : '지도로 보기'; btn.setAttribute('aria-expanded', String(open)); }
+    if (!open && _panelDong) setPanelDong(null);
     if (!open || !map) return;
     // 접혀 있는 동안에는 크기가 0이라, 펼친 뒤 크기를 다시 재고 마커를 표시한다
     map.relayout();
@@ -3296,7 +3111,7 @@ const setupListingsPage = () => {
     if (!lpPanel) return;
 
     // 거래완료 제외, 현재 필터 기준 적용 → pinSlot 우선, 이후 createdAt 내림차순 정렬
-    const recentItems = [...filtered.filter(i => !isCompleted(i))].sort((a, b) => {
+    const recentItems = filtered.filter(i => !isCompleted(i) && (!_panelDong || getListingDong(i)?.key === _panelDong.key)).sort((a, b) => {
       const pa = a.pinSlot || 0, pb = b.pinSlot || 0;
       if (pa !== pb) {
         if (pa > 0 && pb > 0) return pa - pb; // 1번이 2번보다 위
@@ -3372,7 +3187,7 @@ const setupListingsPage = () => {
 
     lpPanel.innerHTML = `
       <div class="lp-panel-hd-sticky">
-        <span class="lp-panel-hd-title">${isSearching ? '검색 결과' : hasPinned ? '⭐ 추천 매물' : '🆕 최근 등록 매물'}</span>
+        <span class="lp-panel-hd-title">${_panelDong ? `${escapeHTML(_panelDong.label)} 매물 <button type="button" class="lp-dong-clear">전체 보기</button>` : isSearching ? '검색 결과' : hasPinned ? '⭐ 추천 매물' : '🆕 최근 등록 매물'}</span>
         <span class="lp-panel-hd-right">
           ${mapToggleHTML()}
           <select class="lp-sort-select" aria-label="정렬">
@@ -3387,6 +3202,7 @@ const setupListingsPage = () => {
           : `<div class="lp-panel-empty" style="padding:20px 16px;">${isSearching ? '조건에 맞는 매물이 없습니다. 조건을 넓혀 보시거나 031-949-8969로 문의해 주세요.' : '등록된 매물이 없습니다.'}</div>`}
       </div>`;
 
+    lpPanel.querySelector('.lp-dong-clear')?.addEventListener('click', () => setPanelDong(null));
     lpPanel.querySelector('.lp-sort-select')?.addEventListener('change', (e) => {
       _panelSort = e.target.value;
       renderSpecialPanels();
@@ -3511,6 +3327,7 @@ const setupListingsPage = () => {
     if (sortMode === 'price') items.sort((a, b) => pinSort(a, b) || Number(getMainPrice(b)) - Number(getMainPrice(a)));
     else items.sort((a, b) => pinSort(a, b) || (b.createdAt || b.id || '').localeCompare(a.createdAt || a.id || ''));
     filtered = items;
+    _panelDong = null;
     allPage  = 1;
     renderAllGrid();
     renderSpecialPanels();
@@ -3980,7 +3797,7 @@ const setupAdminDashboard = () => {
                   <span class="adm-item-date">${date}</span>
                 </div>
                 <div class="adm-item-title">${item.title}</div>
-                <div class="adm-item-info">${[getAdminAddressSummary(item), formatPropertyPrice(item), `${item.area || 0}㎡`, getParkingText(item) !== '-' ? `주차 ${getParkingText(item)}` : ''].filter(Boolean).join(' · ')}</div>
+                <div class="adm-item-info">${[getAdminAddressSummary(item), formatPropertyPrice(item), `${formatAreaNumber(item.area || 0)}㎡`, getParkingText(item) !== '-' ? `주차 ${getParkingText(item)}` : ''].filter(Boolean).join(' · ')}</div>
                 <div class="adm-card-actions">
                   <div class="adm-card-actions-left">
                     <a href="admin-register.html?edit=${item.id}" class="adm-btn adm-btn-edit" style="text-decoration:none;">✏️ 수정</a>
@@ -5071,6 +4888,22 @@ document.addEventListener('DOMContentLoaded', () => {
     chatbotScript.src = '/assets/chatbot/chatbot-20261203-exclusive1.js';
     chatbotScript.defer = true;
     document.body.append(chatbotScript);
+
+    // 떠 있는 "매물 상담" 버튼이 하단 회사정보를 가리지 않게, 하단바가 보이는 만큼 위로 올린다
+    const footer = document.querySelector('.site-footer-v2');
+    if (footer) {
+      let queued = false;
+      const lift = () => {
+        queued = false;
+        const visible = Math.min(footer.offsetHeight, Math.max(0, window.innerHeight - footer.getBoundingClientRect().top));
+        document.documentElement.style.setProperty('--chat-lift', `${Math.round(visible)}px`);
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(lift); } };
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+      lift();
+    }
   }
   if (isHitopPublicAnalyticsPage()) {
     readHitopAdAttribution();

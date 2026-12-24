@@ -37,7 +37,6 @@ body.guide-page{background:#fff;color:#1e293b;word-break:keep-all;overflow-wrap:
 .g-src{margin-top:33px;font-size:12px;color:#5b6b82}
 .g-src h2{font-size:13px;margin-bottom:8px}
 .g-src ul{margin:0 0 8px;padding-left:18px}
-.guide-page .site-footer-v2{padding-bottom:63px}
 @media(max-width:768px){.guide-page .top-bar-hours{display:none}}
 @media(max-width:700px){
 .g-main{padding:12px 18px 30px}

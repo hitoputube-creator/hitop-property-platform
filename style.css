@@ -8185,16 +8185,7 @@ body[data-page="listings"] .lp-cat-sub-item.is-empty { display: none !important;
 .lp-quick-sell { background: #0A1F5C; color: #fff; }
 .lp-quick-calc { background: #fff; color: #0A1F5C; border: 1px solid #d6deea; }
 .lp-quick-calc .lp-quick-ico { background: #eef2fa; }
-/* 매물보기(PC): 바닥 회사정보를 얇은 한 줄로 → 매물 목록을 가리지 않게 */
 @media (min-width: 769px) {
-  body[data-page="listings"] .site-footer-v2 { padding: 6px 0 !important; flex-shrink: 0 !important; }
-  body[data-page="listings"] .site-footer-v2 .footer-v2-inner { padding: 0 20px !important; min-height: 0 !important; gap: 12px !important; }
-  body[data-page="listings"] .site-footer-v2 .footer-v2-right,
-  body[data-page="listings"] .site-footer-v2 .footer-v2-divider,
-  body[data-page="listings"] .site-footer-v2 .footer-v2-copy { display: none !important; }
-  body[data-page="listings"] .site-footer-v2 .footer-v2-company { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-  body[data-page="listings"] .site-footer-v2 .footer-v2-name { margin: 0 !important; font-size: 12px !important; }
-  body[data-page="listings"] .site-footer-v2 .footer-v2-info { margin: 0 !important; font-size: 11px !important; gap: 0 !important; }
   body[data-page="listings"] .lp-sidebar { overflow: hidden !important; }
 }
 .lp-quick-kakao { background: #FEE500; color: #191919; }
@@ -8236,3 +8227,39 @@ body[data-page="listings"] .lp-body:not(.map-open) .lp-center { display: none !i
 }
 /* 상세창이 열려 있는 동안에는 떠 있는 "매물 상담" 버튼이 중개사무소 정보를 가리지 않게 숨김 */
 body:has(#listingModal:not(.hidden)) .hitop-chat { display: none !important; }
+
+/* ══ 매물보기 2차: 동별 지도 표시 · 두 줄 제목 · 메뉴 정리 (2026-12-24) ══ */
+.lp-dong-marker { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 5px 0 12px; border: 2px solid #fff; border-radius: 999px; background: #0A1F5C; color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; box-shadow: 0 2px 8px rgba(10,31,92,.35); cursor: pointer; }
+.lp-dong-marker b { min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #fff; color: #0A1F5C; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+.lp-dong-marker:hover, .lp-dong-marker.is-active { background: #b45309; }
+.lp-dong-marker:focus-visible { outline: 3px solid #f4c84a; outline-offset: 2px; }
+.lp-dong-clear { margin-left: 6px; height: 24px; padding: 0 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+/* 긴 제목은 두 줄까지 */
+body[data-page="listings"] .lp-mini-title {
+  display: -webkit-box !important; height: auto !important; min-height: 0 !important; max-height: none !important;
+  white-space: normal !important; -webkit-line-clamp: 2 !important; word-break: keep-all !important; overflow-wrap: anywhere !important;
+}
+/* 바로가기 버튼: 매물보다 튀지 않게 한 가지 톤으로, 아이콘만 색 구분 */
+.lp-quick, .lp-quick-blog, .lp-quick-sell, .lp-quick-kakao, .lp-quick-calc { background: #fff; color: #0A1F5C; border: 1px solid #d6deea; font-weight: 700; }
+.lp-quick:hover { filter: none; background: #f5f8fd; border-color: #b9c6dc; }
+.lp-quick .lp-quick-ico, .lp-quick-calc .lp-quick-ico, .lp-quick-sell .lp-quick-ico { background: #eef2fa; }
+.lp-quick-blog .lp-quick-ico { background: #e3f7eb; color: #0a8f43; }
+.lp-quick-kakao .lp-quick-ico { background: #fff6b8; }
+/* 매물 0건 분류는 숨김 (매물이 등록되면 자동으로 다시 보임, 지금 보고 있는 전문관은 유지) */
+body[data-page="listings"] .lp-cat-group:has(> .lp-cat-group-toggle.is-empty:not(.active)) { display: none !important; }
+
+/* ══ 하단 회사정보: 모든 페이지 같은 모양 (기준: 메인 화면, 2026-12-24) ══ */
+.site-footer-v2, .site-footer-v2 * { box-sizing: border-box; letter-spacing: normal; }
+.site-footer-v2 { width: 100%; margin: 0; padding: 12px 0; font-family: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; line-height: 1.5; text-align: left; flex-shrink: 0; }
+.site-footer-v2 p { line-height: 1.5; }
+/* 떠 있는 상담 버튼은 하단바 위로 (--chat-lift 는 app.js가 하단바가 보이는 만큼 계산) */
+body .hitop-chat { bottom: calc(22px + var(--chat-lift, 0px)); }
+body .hc-panel { max-height: calc(100dvh - 118px - var(--chat-lift, 0px)); }
+@media (min-width: 769px) {
+  /* 매물보기 목록 위에서는 상담 버튼을 작게, 마지막 매물도 버튼 위로 끝까지 올려 볼 수 있게 */
+  body[data-page="listings"] .hc-launch { padding: 3px 14px 3px 4px; font-size: 13px; }
+  body[data-page="listings"] .hc-launch img { width: 42px; height: 42px; }
+  body[data-page="listings"] .hitop-chat { right: 18px; bottom: calc(12px + var(--chat-lift, 0px)); }
+  body[data-page="listings"] .hc-panel { bottom: 58px; }
+  body[data-page="listings"] .lp-panel-scroll-body { padding-bottom: 70px !important; }
+}

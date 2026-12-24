@@ -385,7 +385,8 @@ const buildPageModel = (listing) => {
   if (deal === '매매' && sale) rows.push(['매매가', `${toKoreanPrice(sale)}${vatSeparate ? ' (부가세 별도)' : ''}`]);
   else rows.push(...buildPriceRows(listing));
   if (deal === '매매' && (dep || rent)) rows.push(['임대 현황', `보증금 ${dep ? toKoreanPrice(dep) : '없음'} / 월세 ${rent ? toKoreanPrice(rent) : '없음'}`]);
-  if (presale && presale !== sale) rows.push(['분양가', toKoreanPrice(presale)]);
+  // 임대 매물에는 원 분양가를 공개하지 않는다
+  if (deal === '매매' && presale && presale !== sale) rows.push(['분양가', toKoreanPrice(presale)]);
   if (premium) rows.push(['권리금', toKoreanPrice(premium)]);
   rows.push(...buildAreaRows(listing));
   if (!isLand) rows.push(['해당 층', floorText || ASK, !floorText]);

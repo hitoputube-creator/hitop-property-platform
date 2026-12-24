@@ -164,9 +164,11 @@ dd.ask{color:var(--warn);font-weight:500}
 .btn.copy{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #8fb0d8}
 .btn:focus-visible,.top a:focus-visible,.thumbs button:focus-visible,.photo button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 #msg{min-height:1.6em;color:var(--sky2);margin:16px 0 0}
-.office{background:#081a30;color:#b9c8dc;font-size:14px;padding:26px max(5vw,16px) 40px;line-height:1.85}
+.office{background:#081a30;color:#b9c8dc;font-size:14px;padding:16px max(5vw,16px);line-height:1.7}
+.site-footer-v2{background: #071438;color: #d1d5db;border-top: 1px solid rgba(201,168,76,0.25);padding: 12px 0;font-size: 12px;flex-shrink: 0;}.footer-v2-inner{max-width: 1200px;margin: 0 auto;padding: 0 20px;display: flex;flex-direction: row;align-items: center;gap: 0;}.footer-v2-company{flex: 1;display: flex;flex-direction: column;gap: 2px;min-width: 0;}.footer-v2-name{font-size: 14px;font-weight: 700;color: #fff;margin: 0 0 1px;}.footer-v2-info{display: flex;flex-wrap: wrap;row-gap: 1px;column-gap: 0;}.footer-v2-info span{color: #e5e7eb;font-size: 12.5px;line-height: 1.5;padding-right: 10px;margin-right: 4px;border-right: 1px solid rgba(255,255,255,0.12);}.footer-v2-info span:last-child{border-right: none;}.footer-v2-copy{font-size: 12px;color: #e5e7eb;margin: 2px 0 0;}.footer-v2-divider{width: 1px;height: 42px;background: rgba(255,255,255,0.12);flex-shrink: 0;align-self: center;margin: 0 24px;}.footer-v2-right{display: flex;flex-direction: column;align-items: flex-end;gap: 5px;flex-shrink: 0;}.footer-v2-btns{display: flex;flex-wrap: nowrap;gap: 5px;}.fv2-btn{display: inline-flex;align-items: center;gap: 4px;padding: 4px 9px;border-radius: 6px;background: rgba(255,255,255,0.07);border: 1px solid rgba(255,255,255,0.1);color: #e2e8f0;font-size: 11.5px;font-weight: 600;text-decoration: none;white-space: nowrap;transition: background 0.18s,border-color 0.18s,color 0.18s;}.fv2-btn svg{width: 12px;height: 12px;fill: currentColor;flex-shrink: 0;}.fv2-btn:hover{background: rgba(255,255,255,0.15);border-color: rgba(255,255,255,0.25);}.fv2-blog:hover{background: #2db400;border-color: #2db400;color: #fff;}.fv2-kakao:hover{background: #fee500;border-color: #fee500;color: #191919;}.fv2-inquiry:hover{background: #38bdf8;border-color: #38bdf8;color: #0b1f4d;}.fv2-youtube:hover{background: #ff0000;border-color: #ff0000;color: #fff;}.fv2-admin-btn{display: inline-flex;align-items: center;padding: 3px 9px;border-radius: 4px;background: rgba(255,255,255,0.04);border: 1px solid rgba(255,255,255,0.08);color: #6b7280;font-size: 10.5px;font-weight: 400;text-decoration: none;transition: background 0.18s,color 0.18s;}.fv2-admin-btn:hover{background: rgba(255,255,255,0.1);color: #9ca3af;}@media (max-width: 768px){.footer-v2-inner{flex-direction: column;align-items: flex-start;gap: 16px;}.footer-v2-divider{display: none;}.footer-inquiry-wrap{width: 100%;}.footer-v2-right{align-items: flex-start;width: 100%;}.footer-v2-btns{flex-wrap: wrap;gap: 4px;}.fv2-btn{font-size: 11px;padding: 5px 8px;}}.site-footer-v2,.site-footer-v2 *{box-sizing: border-box;letter-spacing: normal;}.site-footer-v2{width: 100%;margin: 0;padding: 12px 0;font-family: 'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height: 1.5;text-align: left;flex-shrink: 0;}.site-footer-v2 p{line-height: 1.5;}
 .office b{color:#fff}
 .office a{color:#fff}
+.fv2-btn{background: rgba(255,255,255,0.08) !important;color: #fff !important;border: 1px solid rgba(255,255,255,0.18) !important;font-weight: 700 !important;}.fv2-tel{background: #C9A84C !important;border-color: #C9A84C !important;color: #0A1F5C !important;font-weight: 800 !important;}.fv2-blog,.fv2-kakao,.fv2-inquiry,.fv2-youtube,.fv2-contact{background: rgba(255,255,255,0.08) !important;color: #e5e7eb !important;}.fv2-btn:hover{background: rgba(201,168,76,0.2) !important;border-color: #C9A84C !important;color: #fff !important;}.fv2-tel:hover{background: #D8B85C !important;border-color: #D8B85C !important;color: #0A1F5C !important;}
 .dock{display:none}
 dialog{border:0;padding:0;background:transparent;max-width:min(1100px,96vw);max-height:92vh}
 dialog::backdrop{background:rgba(4,12,24,.88)}
@@ -269,13 +271,40 @@ ${p.moreLines.length ? `<ul class="more">${p.moreLines.map((l) => `<li>${esc(l)}
 </div></section>
 </main>
 
-<footer class="office">
-<b>하이탑부동산공인중개사사무소</b> · 대표 공인중개사 주현희 · <a href="tel:${TEL}">${TEL}</a><br />
-경기도 파주시 책향기로 830, 1층<br />
-중개사무소 등록번호 41480-2016-00026 · 사업자등록번호 305-48-62183<br />
-매물번호 ${esc(p.id)} · 정보 확인일 ${esc(p.checkedDate)} · 가격과 조건은 바뀔 수 있으니 상담 때 다시 확인해 주세요.<br />
+<div class="office">
+매물번호 ${esc(p.id)} · 정보 확인일 ${esc(p.checkedDate)} · 가격과 조건은 바뀔 수 있으니 상담 때 다시 확인해 주세요.
 <a href="/listings.html">다른 매물 보기</a>
-</footer>
+</div>
+<footer class="site-footer-v2">
+      <div class="footer-v2-inner">
+        <div class="footer-v2-company">
+          <p class="footer-v2-name">하이탑부동산공인중개사사무소</p>
+          <div class="footer-v2-info">
+            <span>대표: 주현희</span>
+            <span>주소: 경기도 파주시 책향기로 830, 1층</span>
+            <span>전화: 031-949-8969</span>
+            <span>팩스: 031-944-1108</span>
+          </div>
+          <div class="footer-v2-info">
+            <span>사업자등록번호: 305-48-62183</span>
+            <span>중개사무소 등록번호: 41480-2016-00026</span>
+            <span>이메일: newpajucity@naver.com</span>
+          </div>
+          <p class="footer-v2-copy">Copyright © 2026 하이탑부동산. All rights reserved.</p>
+        </div>
+        <div class="footer-v2-divider"></div>
+        <div class="footer-v2-right">
+          <div class="footer-v2-btns">
+            <a class="fv2-btn fv2-tel" href="tel:031-949-8969"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.47 11.47 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>전화상담</a>
+            <a class="fv2-btn fv2-blog" href="https://blog.naver.com/newpajucity" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>블로그</a>
+            <a class="fv2-btn fv2-kakao" href="https://open.kakao.com/o/snAYglwi" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 3C7.03 3 3 6.36 3 10.5c0 2.64 1.57 4.96 3.94 6.35L5.98 20l3.7-2.15c.74.12 1.52.18 2.32.18 4.97 0 9-3.36 9-7.5S16.97 3 12 3z"/></svg>카카오톡</a>
+            <a class="fv2-btn fv2-inquiry" href="/write-consult.html?type=sell"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>상담의뢰</a>
+            <a class="fv2-btn fv2-youtube" href="https://www.youtube.com/@hitop_ai" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 00-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 00-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 002.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 002.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>유튜브</a>
+          </div>
+          <a class="fv2-admin-btn" href="/admin.html">관리자</a>
+        </div>
+      </div>
+    </footer>
 
 <nav class="dock" aria-label="상담"><a class="t" href="tel:${TEL}">${ICON.tel}전화 상담</a><a class="k" href="${KAKAO}" target="_blank" rel="noopener noreferrer">${ICON.kakao}카톡 상담</a></nav>
 

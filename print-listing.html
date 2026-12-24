@@ -865,7 +865,7 @@
         if (isNaN(m2) && isNaN(py)) return null;
         const finalM2 = !isNaN(m2) ? m2 : py * 3.3058;
         const finalPy = !isNaN(py) ? py : m2 / 3.3058;
-        return `${finalM2.toFixed(1)}㎡ (${Math.round(finalPy)}평)`;
+        return `${Number(finalM2.toFixed(1)).toLocaleString('ko-KR')}㎡ (${Math.round(finalPy).toLocaleString('ko-KR')}평)`;
       };
 
       if (isBuilding) {
