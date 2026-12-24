@@ -4914,7 +4914,8 @@ function setupPageBackButton() {
 // ─────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   // 고객용 공개 화면에만 매물 안내 도우미를 불러온다.
-  if (!/^(admin|login|print-listing)/.test(location.pathname.split('/').pop())) {
+  // 케이탑(?office=ktop)으로 연 계산기·서식모음에는 하이탑 상담 챗봇을 띄우지 않는다.
+  if (!/^(admin|login|print-listing)/.test(location.pathname.split('/').pop()) && document.documentElement.dataset.office !== 'ktop') {
     const chatbotStyle = document.createElement('link');
     chatbotStyle.rel = 'stylesheet';
     chatbotStyle.href = '/assets/chatbot/chatbot-20261203-intake1.css';
