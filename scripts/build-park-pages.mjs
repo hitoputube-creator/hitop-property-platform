@@ -93,7 +93,7 @@ const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype
     <meta name="description" content="${esc(desc)}" />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="${url}" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.ico?v=gold1" sizes="any" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="하이탑부동산" />
     <meta property="og:title" content="${esc(title)}" />

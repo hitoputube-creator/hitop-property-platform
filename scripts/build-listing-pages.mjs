@@ -532,7 +532,7 @@ const main = async () => {
     await mkdir(pageDir, { recursive: true });
     const model = buildPageModel(listing);
 
-    let ogImage = model.images[0] || `${siteOrigin}/images/hitoplogo.png`;
+    let ogImage = model.images[0] || `${siteOrigin}/images/hitop-og.jpg`;
     let ogImageGenerated = false;
     try {
       const og = await renderOgImage({

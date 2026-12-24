@@ -71,7 +71,7 @@ const head = (p) => `<!doctype html>
 <meta name="keywords" content="${esc(p.keywords)}" />
 <link rel="canonical" href="${esc(p.url)}" />
 <meta name="robots" content="index,follow" />
-<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.ico?v=gold1" sizes="any" />
 <meta name="theme-color" content="#12335a" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="하이탑부동산" />
@@ -100,7 +100,7 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);max-width:none}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
-.brand img{width:38px;height:38px;background:#fff;border-radius:9px;padding:3px}
+.brand img{width:40px;height:40px}
 .top nav{display:flex;align-items:center;gap:8px}
 .top nav .list{color:var(--sky2);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
 .top nav .list:hover{background:rgba(255,255,255,.08)}
@@ -221,7 +221,7 @@ const infoRows = (rows) => rows.map(([k, v, ask]) => `<dt>${esc(k)}</dt><dd${ask
 export const renderListingPage = (p) => `${head(p)}
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><img src="/images/hitop-mark.png" alt="" width="38" height="38" /><span>하이탑부동산</span></a>
+<a class="brand" href="/"><img src="/images/hitop-mark-gold.png" alt="" width="38" height="38" /><span>하이탑부동산</span></a>
 <nav aria-label="바로가기"><a class="list" href="/listings.html">매물 목록</a><a class="call" href="tel:${TEL}">${ICON.tel}${TEL}</a></nav>
 </div></header>
 

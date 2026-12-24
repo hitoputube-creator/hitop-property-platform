@@ -33,7 +33,7 @@ const loadTools = async (rootDir) => {
       const fontDir = path.join(depsDir, 'node_modules', 'pretendard', 'dist', 'public', 'static');
       const fontFiles = ['Pretendard-ExtraBold.otf', 'Pretendard-Bold.otf', 'Pretendard-SemiBold.otf']
         .map((f) => path.join(fontDir, f));
-      const markPng = await readFile(path.join(rootDir, 'images', 'hitop-mark.png'));
+      const markPng = await readFile(path.join(rootDir, 'images', 'hitop-mark-gold.png'));
       return { Resvg, sharp, fontFiles, markUri: `data:image/png;base64,${markPng.toString('base64')}` };
     } catch (err) {
       console.warn(`[og] 미리보기 이미지 도구를 불러오지 못했어요: ${err.message}`);

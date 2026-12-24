@@ -1353,7 +1353,7 @@ const DEFAULT_IMAGES = {
   '단독전원주택': 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&q=80',
   '건물빌딩':     'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80',
 };
-const FALLBACK_IMAGE = 'images/hitoplogo.png';
+const FALLBACK_IMAGE = 'images/hitop-logo-gold.png';
 
 const getDefaultImageByCategory = (cat1) =>
   DEFAULT_IMAGES[cat1] || FALLBACK_IMAGE;
