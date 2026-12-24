@@ -104,7 +104,7 @@ const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype
     ${jsonLd(ld)}
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-    <link rel="stylesheet" href="/style.css?v=20261222-back" />
+    <link rel="stylesheet" href="/style.css?v=20261224-map3" />
     <link rel="stylesheet" href="/guide/guide.css?v=${V}" />
     <link rel="stylesheet" href="/park/park.css?v=${V}" />
   </head>
@@ -112,7 +112,7 @@ const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype
 ${header}
 ${body}
 ${footer}
-    <script src="/app.js?v=20261222-back"></script>${script}
+    <script src="/app.js?v=20261224-map3"></script>${script}
   </body>
 </html>
 `;

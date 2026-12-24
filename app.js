@@ -2967,13 +2967,18 @@ const setupListingsPage = () => {
     document.head.appendChild(script);
   };
 
-  // ── 지도 접기/펼치기 — 평소에는 접어 두고 "지도로 보기"를 누르면 크게 연다 ──
+  // ── 지도 접기/펼치기 — PC는 펼친 채로 시작, 휴대폰·태블릿은 "지도로 보기"를 누르면 연다 ──
   const isMapOpen = () => !!document.getElementById('lpBody')?.classList.contains('map-open');
   const mapToggleHTML = () => `<button type="button" class="lp-map-toggle" aria-controls="lpCenter" aria-expanded="${isMapOpen()}">${isMapOpen() ? '지도 닫기' : '지도로 보기'}</button>`;
+  // PC는 지도를 펼친 채로 시작한다. 손님이 지도를 닫았으면 같은 방문 동안에는 닫은 상태를 유지
+  const MAP_CLOSED_KEY = 'hitop-map-closed';
+  const mapWasClosed = () => { try { return sessionStorage.getItem(MAP_CLOSED_KEY) === '1'; } catch { return false; } };
+  if (window.matchMedia('(min-width: 1100px)').matches && !mapWasClosed()) document.getElementById('lpBody')?.classList.add('map-open');
   let _mapItems = null;   // 카테고리 보기에서 지도에 따로 표시할 매물 (없으면 현재 필터 결과)
   document.getElementById('lpPanel')?.addEventListener('click', (e) => {
     if (!e.target.closest('.lp-map-toggle')) return;
     const open = document.getElementById('lpBody').classList.toggle('map-open');
+    try { sessionStorage.setItem(MAP_CLOSED_KEY, open ? '0' : '1'); } catch { /* 저장이 막힌 브라우저 */ }
     const btn = document.querySelector('#lpPanel .lp-map-toggle');
     if (btn) { btn.textContent = open ? '지도 닫기' : '지도로 보기'; btn.setAttribute('aria-expanded', String(open)); }
     if (!open && _panelDong) setPanelDong(null);
