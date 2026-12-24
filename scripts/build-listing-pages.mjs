@@ -389,9 +389,16 @@ const buildPageModel = (listing) => {
   if (deal === '매매' && presale && presale !== sale) rows.push(['분양가', toKoreanPrice(presale)]);
   if (premium) rows.push(['권리금', toKoreanPrice(premium)]);
   rows.push(...buildAreaRows(listing));
+  if (isLand && listing.landCategory) rows.push(['지목', String(listing.landCategory)]);
   if (!isLand) rows.push(['해당 층', floorText || ASK, !floorText]);
+  if (!isLand && listing.totalFloors) rows.push(['총 층수', String(listing.totalFloors)]);
   if (listing.zoning) rows.push(['용도지역', String(listing.zoning)]);
   if (!isLand) {
+    const isHome = /주거|주택|아파트|오피스텔/.test(kinds);
+    if (listing.direction) rows.push(['방향', `${listing.direction} (${isHome ? '거실·안방' : '주된 출입구'} 기준)`]);
+    if (listing.moveInDate) rows.push(['입주가능일', String(listing.moveInDate)]);
+    if (listing.roomCount) rows.push(['방 수', String(listing.roomCount)]);
+    if (listing.bathroomCount) rows.push(['욕실·화장실 수', String(listing.bathroomCount)]);
     rows.push(['사용승인일', listing.approvalDate || ASK, !listing.approvalDate]);
     rows.push(['주차', withUnit(listing.parkingCount, '대') || ASK, !listing.parkingCount]);
     rows.push(['관리비', withUnit(listing.managementFee, '원') || ASK, !listing.managementFee]);

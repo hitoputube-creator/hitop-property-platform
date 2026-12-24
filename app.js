@@ -2122,7 +2122,14 @@ const openModal = (item) => {
     </tr>`;
   }
 
-  addRow('층정보',   item.floorInfo   ?? item.floor);
+  const _isHome = /주거|주택|아파트|오피스텔/.test([item.category1, item.category2, item.propertyType].filter(Boolean).join(' '));
+  addRow('지목',     item.landCategory);
+  addRow('해당 층',  item.floorInfo   ?? item.floor);
+  addRow('총 층수',  item.totalFloors);
+  addRow('방향',     item.direction ? `${item.direction} (${_isHome ? '거실·안방' : '주된 출입구'} 기준)` : '');
+  addRow('입주가능일', item.moveInDate);
+  addRow('방 수',    item.roomCount);
+  addRow('욕실·화장실 수', item.bathroomCount);
   addRow('용도지역', item.zoning      ?? item.zoningArea);
   addRow('주차대수', formatParkingCount(item.parkingCount ?? item.parkingSpaces ?? item.parking));
   addRow('사용승인일', item.approvalDate);
@@ -2823,6 +2830,26 @@ const setupListingsPage = () => {
     const city = tokens.find(t => /(시|군)$/.test(t)) || '';
     return { key: `${city} ${tokens[last]}`, label: tokens[last], address: tokens.slice(0, last + 1).join(' ') };
   };
+  // 가까운 동 표시가 서로 겹치면 아래로 살짝 밀어 모두 읽히게 한다 (지도를 옮기거나 확대할 때마다 다시 계산)
+  const spreadDongMarkers = () => {
+    const els = [...document.querySelectorAll('#map .lp-dong-marker')];
+    els.forEach(el => { el.style.transform = ''; });
+    const placedRects = [];
+    els.map(el => ({ el, r: el.getBoundingClientRect() }))
+      .sort((a, b) => a.r.top - b.r.top || a.r.left - b.r.left)
+      .forEach(({ el, r }) => {
+        let shift = 0;
+        for (let i = 0; i < placedRects.length; i++) {
+          const p = placedRects[i];
+          if (r.left < p.right + 3 && r.right > p.left - 3 && r.top + shift < p.bottom + 3 && r.bottom + shift > p.top - 3) {
+            shift = p.bottom + 3 - r.top;
+            i = -1; // 밀어낸 자리에서 다시 확인
+          }
+        }
+        if (shift) el.style.transform = `translateY(${Math.round(shift)}px)`;
+        placedRects.push({ left: r.left, right: r.right, top: r.top + shift, bottom: r.bottom + shift });
+      });
+  };
   // 지도에서 고른 동 — 오른쪽 목록만 그 동 매물로 좁힌다
   let _panelDong = null;
   const setPanelDong = (dong) => {
@@ -2856,7 +2883,8 @@ const setupListingsPage = () => {
     if (!groups.size) return;
 
     const bounds = new kakao.maps.LatLngBounds();
-    let placed = 0, fitTimer = null;
+    let placed = 0, fitTimer = null, fitCoords = null;
+    const hasPaju = [...groups.values()].some(g => g.key.startsWith('파주시'));
     const addGroup = (group, coords) => {
       if (renderSeq !== markerRenderSeq) return;
       const el = document.createElement('button');
@@ -2871,13 +2899,14 @@ const setupListingsPage = () => {
         setPanelDong(_panelDong?.key === group.key ? null : { key: group.key, label: group.label });
       });
       activeMarkers.push(new kakao.maps.CustomOverlay({ map, position: coords, content: el, yAnchor: 0.5, zIndex: 3, clickable: true }));
-      bounds.extend(coords);
-      placed++;
+      // 첫 화면은 파주·운정이 가깝게 보이도록 파주 매물에만 맞춘다 (파주 매물이 없으면 전체에 맞춤)
+      if (!hasPaju || group.key.startsWith('파주시')) { bounds.extend(coords); placed++; fitCoords = coords; }
       clearTimeout(fitTimer);
       fitTimer = setTimeout(() => {
         if (renderSeq !== markerRenderSeq) return;
-        if (placed === 1) { map.setCenter(coords); map.setLevel(6); }
-        else map.setBounds(bounds, 50, 60, 50, 60);
+        if (placed === 1) { map.setCenter(fitCoords); map.setLevel(6); }
+        else if (placed > 1) map.setBounds(bounds, 40, 50, 40, 50);
+        spreadDongMarkers();
       }, 250);
     };
 
@@ -2992,6 +3021,7 @@ const setupListingsPage = () => {
       }
       if (typeof map.setDraggable === 'function') map.setDraggable(true);
       if (typeof map.setZoomable === 'function') map.setZoomable(true);
+      kakao.maps.event?.addListener(map, 'idle', spreadDongMarkers);
       scheduleMainMapRelayout();
       _mapReady = true;
       console.log('[Map] 카카오맵 초기화 완료');
