@@ -8283,6 +8283,9 @@ body[data-page="listings"] .lp-mini-title {
   display: -webkit-box !important; height: auto !important; min-height: 0 !important; max-height: none !important;
   white-space: normal !important; -webkit-line-clamp: 2 !important; word-break: keep-all !important; overflow-wrap: anywhere !important;
 }
+/* 대표번호 박스: 위에서 아래로 풀리는 연한 하늘색 + 금색 포인트 줄 */
+body[data-page="listings"] .lp-sidebar .phone-inquiry-box { background: linear-gradient(180deg, #d5e2f9 0%, #edf3fd 55%, #fff 100%) !important; border: 1px solid #c3d3ee !important; border-top: 3px solid #d8b45a !important; }
+body[data-page="listings"] .phone-inquiry-box .call-subtitle { color: #5b6f99 !important; }
 /* 매물 목록 제목 줄: 위쪽 네이비에서 아래쪽 연한 하늘색으로 풀리는 그라데이션 */
 body[data-page="listings"] .lp-panel-hd-sticky { background: linear-gradient(180deg, #16306f 0%, #3f5ea3 58%, #a3b9e4 100%) !important; border-bottom: 1px solid #d3dff2 !important; }
 body[data-page="listings"] .lp-panel-hd-count { color: #fff !important; font-weight: 800; }

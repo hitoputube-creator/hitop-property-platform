@@ -104,7 +104,7 @@ const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype
     ${jsonLd(ld)}
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-    <link rel="stylesheet" href="/style.css?v=20261224-head1" />
+    <link rel="stylesheet" href="/style.css?v=20261224-tel1" />
     <link rel="stylesheet" href="/guide/guide.css?v=${V}" />
     <link rel="stylesheet" href="/park/park.css?v=${V}" />
   </head>
