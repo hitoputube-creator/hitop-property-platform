@@ -8201,3 +8201,38 @@ body[data-page="listings"] .lp-cat-sub-item.is-empty { display: none !important;
 /* 대표번호 박스: 카카오 버튼은 위 바로가기로 옮김 → 번호만 하단에 */
 body[data-page="listings"] .phone-inquiry-box .lp-kakao-btn,
 body[data-page="listings"] .phone-inquiry-box .lp-kakao-btn + p { display: none !important; }
+
+/* ══ 매물보기: 지도 접기/펼치기 · 금액 표기 · 상담 버튼 (2026-12-24) ══ */
+.lp-map-toggle { height: 28px; padding: 0 12px; border-radius: 6px; border: 1px solid #d8b45a; background: #fff; color: #0A1F5C; font: 700 12.5px/1 inherit; font-family: inherit; white-space: nowrap; cursor: pointer; }
+.lp-map-toggle:hover { background: #fdf6e3; }
+.lp-map-toggle:focus-visible { outline: 2px solid #f4c84a; outline-offset: 2px; }
+.price-unit { font-size: .72em; font-weight: 600; color: #64748b; letter-spacing: -.2px; }
+/* 카드 높이를 고정하지 않아 금액·면적이 잘리지 않게 (같은 줄 카드는 높이가 맞춰짐) */
+body[data-page="listings"] .lp-mini-card { height: auto !important; max-height: none !important; }
+body[data-page="listings"] .lp-mini-img-wrap { width: 40% !important; min-width: 40% !important; }
+body[data-page="listings"] .lp-mini-price-row { display: flex !important; flex-wrap: wrap !important; height: auto !important; max-height: none !important; overflow: visible !important; }
+body[data-page="listings"] .lp-mini-price { white-space: nowrap !important; overflow: visible !important; }
+body[data-page="listings"] .lp-mini-price:has(.price-unit) { font-size: 15.5px !important; }
+body[data-page="listings"] .lp-mini-addr,
+body[data-page="listings"] .lp-mini-area { flex-shrink: 0 !important; }
+.lp-panel-hd-title, .lp-panel-hd-count { white-space: nowrap; }
+body[data-page="listings"] .lp-body:not(.map-open) .lp-center { display: none !important; }
+@media (min-width: 769px) {
+  body[data-page="listings"] .lp-range-filters input[name="minPrice"],
+  body[data-page="listings"] .lp-range-filters input[name="maxPrice"] { width: 126px !important; }
+  body[data-page="listings"] .lp-body:not(.map-open) { grid-template-columns: 270px minmax(0, 1fr) !important; }
+  body[data-page="listings"] .lp-body:not(.map-open) .lp-panel { grid-column: 2 !important; }
+  body[data-page="listings"] .lp-body:not(.map-open) .lp-panel-section-body { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)) !important; }
+  body[data-page="listings"] .lp-body.map-open { grid-template-columns: 270px minmax(0, 1fr) 430px !important; }
+  body[data-page="listings"] .lp-body.map-open .lp-panel-section-body { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (min-width: 769px) and (max-width: 1099px) {
+  body[data-page="listings"] .lp-body.map-open { grid-template-columns: 0 minmax(0, 1fr) 380px !important; }
+  body[data-page="listings"] .lp-body.map-open .lp-sidebar { display: none !important; }
+  body[data-page="listings"] .lp-range-filters input { padding: 0 6px !important; font-size: 12px !important; }
+}
+@media (max-width: 768px) {
+  body[data-page="listings"] .lp-range-filters { grid-template-columns: repeat(2, 1fr) !important; }
+}
+/* 상세창이 열려 있는 동안에는 떠 있는 "매물 상담" 버튼이 중개사무소 정보를 가리지 않게 숨김 */
+body:has(#listingModal:not(.hidden)) .hitop-chat { display: none !important; }

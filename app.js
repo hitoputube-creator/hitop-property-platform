@@ -1479,6 +1479,8 @@ const getAdminAddressSummary = (item = {}) => {
 const getMainPrice  = (item) => item.deposit || item.salePrice || item.price || 0;
 
 const getComparablePriceManwon = (item = {}) => {
+  // 월세·임대 보증금은 원 단위로 저장되므로 만원으로 바꿔서 비교한다 (예: 30,000,000원 → 3,000만원)
+  if (item.dealType === '월세' || item.dealType === '임대') return wonToManwon(item.deposit);
   const raw = getMainPrice(item);
   if (raw === undefined || raw === null || raw === '') return null;
   const n = Number(String(raw).replace(/[,\s]/g, ''));
@@ -1587,6 +1589,36 @@ const formatPropertyPrice = (item) => {
 
 // 하위 호환 별칭 (기존 코드에서 formatCardPrice 직접 참조가 남아 있을 경우 대비)
 const formatCardPrice = formatPropertyPrice;
+
+// 매물 목록 카드용 가격 HTML — 월세·임대는 "보증금 3,000 / 월 175만원"처럼 뜻이 보이게 표시
+const getCardPriceHTML = (item = {}) => {
+  const text = formatPropertyPrice(item);
+  const monthly = item.dealType === '월세' || item.dealType === '임대';
+  const parts = monthly ? text.split('/') : [];
+  if (parts.length !== 2) return escapeHTML(text);
+  return `<span class="price-unit">보증금</span> ${escapeHTML(parts[0].trim())} <span class="price-unit">/ 월</span> ${escapeHTML(parts[1].trim())}`;
+};
+
+// ── 매물 검색어 매칭 ──
+// "운정"처럼 주소에 적히지 않는 생활권 이름은 해당 법정동으로 넓혀서 찾는다.
+const SEARCH_AREA_ALIASES = {
+  '운정': ['와동동', '목동동', '야당동', '동패동', '다율동', '당하동', '교하동'],
+};
+SEARCH_AREA_ALIASES['운정신도시'] = SEARCH_AREA_ALIASES['운정'];
+SEARCH_AREA_ALIASES['파주운정'] = SEARCH_AREA_ALIASES['운정'];
+const listingMatchesKeyword = (item, keyword) => {
+  const words = String(keyword || '').toLowerCase().split(/[\s,]+/).filter(Boolean);
+  if (!words.length) return true;
+  const address = getPublicAddress(item).toLowerCase();
+  const deal = item.dealType || '';
+  const text = [
+    item.title, address, item.detailDescription, getPropertyTypeLabel(item), getCategory2(item),
+    deal, deal === '월세' ? '임대' : '', getShortListingNo(item),
+  ].filter(Boolean).join(' ').toLowerCase();
+  // 띄어쓴 단어는 모두 들어맞아야 한다 (예: "운정 상가")
+  return words.every(word => text.includes(word)
+    || (SEARCH_AREA_ALIASES[word] || []).some(dong => address.includes(dong)));
+};
 
 // 카드용 면적 HTML — 샘플 카드와 동일한 lp-area-highlight 스타일 사용
 const getCardAreaHTML = (item) => {
@@ -2745,6 +2777,7 @@ const setupListingsPage = () => {
         <div class="lp-cat-view-header">
           <h3 class="lp-cat-view-title">
             <span>📂 ${catName} 전체매물</span>
+            ${mapToggleHTML()}
             <button class="lp-cat-back-btn" id="lpCatBackBtn">추천매물 보기로 돌아가기 ↩</button>
           </h3>
         </div>
@@ -2780,7 +2813,8 @@ const setupListingsPage = () => {
 
     // 해당 카테고리 실제 매물 기준으로 지도 마커 업데이트
     const forMap = _listings.filter(item => getCategory1(item) === categoryKey);
-    if (map) placeMarkers(forMap.length > 0 ? forMap : []);
+    _mapItems = forMap;
+    if (map) placeMarkers(forMap);
   };
 
   // ── 카카오맵 ──
@@ -2890,6 +2924,7 @@ const setupListingsPage = () => {
   };
 
   const placeMarkers = (items) => {
+    if (!isMapOpen()) return;   // 지도가 접혀 있으면 펼칠 때 표시
     console.log('[placeMarkers] 호출됨 | map준비:', _mapReady, '| 매물수:', items.length);
     if (!map || typeof kakao === 'undefined') {
       console.warn('[placeMarkers] 지도 미초기화 — 건너뜀');
@@ -3089,7 +3124,24 @@ const setupListingsPage = () => {
     document.head.appendChild(script);
   };
 
+  // ── 지도 접기/펼치기 — 평소에는 접어 두고 "지도로 보기"를 누르면 크게 연다 ──
+  const isMapOpen = () => !!document.getElementById('lpBody')?.classList.contains('map-open');
+  const mapToggleHTML = () => `<button type="button" class="lp-map-toggle" aria-controls="lpCenter" aria-expanded="${isMapOpen()}">${isMapOpen() ? '지도 닫기' : '지도로 보기'}</button>`;
+  let _mapItems = null;   // 카테고리 보기에서 지도에 따로 표시할 매물 (없으면 현재 필터 결과)
+  document.getElementById('lpPanel')?.addEventListener('click', (e) => {
+    if (!e.target.closest('.lp-map-toggle')) return;
+    const open = document.getElementById('lpBody').classList.toggle('map-open');
+    const btn = document.querySelector('#lpPanel .lp-map-toggle');
+    if (btn) { btn.textContent = open ? '지도 닫기' : '지도로 보기'; btn.setAttribute('aria-expanded', String(open)); }
+    if (!open || !map) return;
+    // 접혀 있는 동안에는 크기가 0이라, 펼친 뒤 크기를 다시 재고 마커를 표시한다
+    map.relayout();
+    if (_dataReady) placeMarkers(_mapItems || filtered);
+    if (window.matchMedia('(max-width: 768px)').matches) document.getElementById('lpCenter')?.scrollIntoView({ block: 'start' });
+  });
+
   const relayoutMainMap = () => {
+    if (!isMapOpen()) return;
     if (!map || typeof kakao === 'undefined') return;
     const center = map.getCenter();
     map.relayout();
@@ -3259,6 +3311,7 @@ const setupListingsPage = () => {
     else if (_panelSort === 'priceAsc') recentItems.sort((a, b) => (_priceKey(a) || Infinity) - (_priceKey(b) || Infinity));
     else if (_panelSort === 'priceDesc') recentItems.sort((a, b) => _priceKey(b) - _priceKey(a));
     else if (_panelSort === 'areaDesc') recentItems.sort((a, b) => _areaKey(b) - _areaKey(a));
+    const isSearching = !!(flt.kw || flt.formDeal || flt.minPrice || flt.maxPrice || flt.minAreaPy || flt.maxAreaPy);
     const hasPinned = recentItems.some(i => (i.pinSlot || 0) > 0);
 
     const miniCardHTML = item => {
@@ -3309,7 +3362,7 @@ const setupListingsPage = () => {
           ${verifiedHTML}
           <div class="lp-mini-price-row">
             ${getDealBadgeHTML(item.dealType)}
-            <span class="lp-mini-price">${formatPropertyPrice(item)}</span>
+            <span class="lp-mini-price">${getCardPriceHTML(item)}</span>
           </div>
           <div class="lp-mini-addr">📍 ${getDisplayAddress(item) || '-'}</div>
           ${areaHTML ? `<div class="lp-mini-area">${areaHTML}</div>` : ''}
@@ -3319,8 +3372,9 @@ const setupListingsPage = () => {
 
     lpPanel.innerHTML = `
       <div class="lp-panel-hd-sticky">
-        <span class="lp-panel-hd-title">${hasPinned ? '⭐ 추천 매물' : '🆕 최근 등록 매물'}</span>
+        <span class="lp-panel-hd-title">${isSearching ? '검색 결과' : hasPinned ? '⭐ 추천 매물' : '🆕 최근 등록 매물'}</span>
         <span class="lp-panel-hd-right">
+          ${mapToggleHTML()}
           <select class="lp-sort-select" aria-label="정렬">
             ${[['recommend','추천순'],['new','최신순'],['priceAsc','가격 낮은순'],['priceDesc','가격 높은순'],['areaDesc','면적 넓은순']].map(([v, t]) => `<option value="${v}"${v === _panelSort ? ' selected' : ''}>${t}</option>`).join('')}
           </select>
@@ -3330,7 +3384,7 @@ const setupListingsPage = () => {
       <div class="lp-panel-scroll-body">
         ${recentItems.length
           ? `<div class="lp-panel-section-body">${recentItems.map(miniCardHTML).join('')}</div>`
-          : '<div class="lp-panel-empty" style="padding:20px 16px;">등록된 매물이 없습니다.</div>'}
+          : `<div class="lp-panel-empty" style="padding:20px 16px;">${isSearching ? '조건에 맞는 매물이 없습니다. 조건을 넓혀 보시거나 031-949-8969로 문의해 주세요.' : '등록된 매물이 없습니다.'}</div>`}
       </div>`;
 
     lpPanel.querySelector('.lp-sort-select')?.addEventListener('change', (e) => {
@@ -3373,7 +3427,7 @@ const setupListingsPage = () => {
             <span class="lp-all-type-tag">${catLabel}</span>
             ${getDealBadgeHTML(item.dealType)}
           </div>
-          <div class="lp-all-price">${formatCardPrice(item)}</div>
+          <div class="lp-all-price">${getCardPriceHTML(item)}</div>
           <div class="lp-all-title">${item.title || ''}</div>
           ${verifiedHTML}
           ${areaHTML ? `<div class="lp-all-area-wrap">${areaHTML}</div>` : ''}
@@ -3445,13 +3499,7 @@ const setupListingsPage = () => {
       const area = getComparableAreaPy(i);
       return area !== null && area <= maxAreaPy;
     });
-    if (flt.kw)        items = items.filter(i => {
-      const kw = flt.kw;
-      return (i.title        || '').toLowerCase().includes(kw) ||
-             getPublicAddress(i).toLowerCase().includes(kw) ||
-             (i.detailDescription || '').toLowerCase().includes(kw) ||
-             getPropertyTypeLabel(i).toLowerCase().includes(kw);
-    });
+    if (flt.kw)        items = items.filter(i => listingMatchesKeyword(i, flt.kw));
     const pinSort = (a, b) => {
       const pa = a.pinSlot || 0, pb = b.pinSlot || 0;
       if (pa !== pb) {
@@ -3468,6 +3516,7 @@ const setupListingsPage = () => {
     renderSpecialPanels();
     updateCounts();
     updateDynamicCounts();
+    _mapItems = null;
     placeMarkers(items);
   };
 
@@ -3590,7 +3639,7 @@ const setupListingsPage = () => {
   filterForm.addEventListener('submit', e => {
     e.preventDefault();
     const kwInput = document.getElementById('kwInput');
-    flt.kw       = (kwInput?.value || '').toLowerCase();
+    flt.kw       = (kwInput?.value || '').trim().toLowerCase();
     flt.formDeal = document.getElementById('formDealSelect')?.value || '';
     flt.minPrice = document.getElementById('minPriceInput')?.value || '';
     flt.maxPrice = document.getElementById('maxPriceInput')?.value || '';
