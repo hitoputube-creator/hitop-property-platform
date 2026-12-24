@@ -8283,12 +8283,11 @@ body[data-page="listings"] .lp-mini-title {
   display: -webkit-box !important; height: auto !important; min-height: 0 !important; max-height: none !important;
   white-space: normal !important; -webkit-line-clamp: 2 !important; word-break: keep-all !important; overflow-wrap: anywhere !important;
 }
-/* 바로가기 버튼: 버튼마다 다른 파스텔 그라데이션 (민트 · 하늘 · 레몬 · 복숭아) */
-.lp-quick { color: #0A1F5C; font-weight: 700; border: 1px solid var(--q-line); background: linear-gradient(120deg, var(--q-from), var(--q-to)); transition: transform .15s, box-shadow .15s; }
-.lp-quick-blog { --q-from: #d3f5e1; --q-to: #e6f6fb; --q-line: #bfe8d2; --q-ink: #0a8f43; }
-.lp-quick-sell { --q-from: #d6e6ff; --q-to: #ece4ff; --q-line: #c5d6f5; --q-ink: #3b5fc0; }
-.lp-quick-kakao { --q-from: #fff2ad; --q-to: #ffe9d2; --q-line: #f3dfa0; --q-ink: #8a6400; }
-.lp-quick-calc { --q-from: #ffdfe3; --q-to: #f3e3ff; --q-line: #f3cbd6; --q-ink: #b0436b; }
+/* 바로가기 버튼: 연한 하늘색 그라데이션으로 통일, 매물접수만 연한 금색 (구분색은 아이콘에만) */
+.lp-quick { --q-from: #e6eefb; --q-to: #fbfcff; --q-line: #d3dff2; --q-ink: #3d5a96; color: #0A1F5C; font-weight: 700; border: 1px solid var(--q-line); background: linear-gradient(120deg, var(--q-from), var(--q-to)); transition: transform .15s, box-shadow .15s; }
+.lp-quick-blog .lp-quick-ico { color: #0a8f43 !important; }
+.lp-quick-sell { --q-from: #f8ebc8; --q-to: #fffcf4; --q-line: #e6d09a; --q-ink: #8f6a14; }
+.lp-quick-kakao .lp-quick-ico { background: #fff3a8 !important; }
 .lp-quick .lp-quick-ico { background: rgba(255,255,255,.85); color: var(--q-ink); box-shadow: 0 1px 3px rgba(10,31,92,.08); }
 .lp-quick .lp-quick-arrow { color: var(--q-ink); opacity: 1; }
 .lp-quick:hover { filter: none; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(10,31,92,.12); }
