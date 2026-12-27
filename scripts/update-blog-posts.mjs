@@ -2,8 +2,10 @@
 import fs from 'node:fs';
 const BLOG = 'newpajucity';
 const CATS = {"1":"하이탑부동산소개","6":"부동산 정보","8":"운정역 상가","10":"야당역 상가","12":"산내마을 상가","18":"오피스텔/아파트","20":"자유게시판","22":"토지","25":"기타상가","28":"기타 매물","29":"운정3지구 상가","34":"운정 상권 분석"};
-const dec = s => decodeURIComponent(String(s).replace(/\+/g, ' '));
-const enc = u => { if (!u) return ''; const k = u.lastIndexOf('/'); return u.slice(0, k + 1) + encodeURIComponent(decodeURIComponent(u.slice(k + 1))); };
+const dec = s => { const t = String(s).replace(/\+/g, ' '); try { return decodeURIComponent(t); } catch { return t; } };
+// 썸네일 파일 이름 인코딩: 이미 %XX로 된 부분은 그대로 두고 나머지 글자만 인코딩 (깨진 %가 있어도 멈추지 않게)
+const encName = n => { try { return encodeURIComponent(decodeURIComponent(n)); } catch { return n.replace(/%[0-9A-Fa-f]{2}|%|[^%]+/g, m => m === '%' ? '%25' : m[0] === '%' ? m : encodeURIComponent(m)); } };
+const enc = u => { if (!u) return ''; const k = u.lastIndexOf('/'); return u.slice(0, k + 1) + encName(u.slice(k + 1)); };
 
 // 1) 전체 글 목록 (개수가 맞지 않으면 최대 3번 다시 시도)
 async function fetchAll() {
