@@ -28,13 +28,14 @@
     .hd span{font-size:13px;color:#5d6b7c}
     .bt{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border:1px solid #c3cedb;border-radius:10px;background:#fff;color:#13294b;font:inherit;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer}
     .bt:hover{background:#f1f5f3}.bt.m{background:#157a52;border-color:#157a52;color:#fff}
-    .tw{overflow-x:auto}.lt{width:100%;min-width:1180px;border-collapse:collapse;font-size:13.5px}
+    .tw{overflow-x:auto}.lt{width:100%;min-width:1270px;border-collapse:collapse;font-size:13.5px}
     .lt th{padding:8px 6px;border-bottom:2px solid #13294b;font-size:12.5px;color:#4b5a6d;text-align:left;white-space:nowrap}
     .lt td{padding:4px 6px;border-bottom:1px solid #e3e8ee;vertical-align:middle}.lt .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     .lt input,.lt select{width:100%;min-height:36px;padding:0 7px;border:1px solid transparent;border-radius:7px;background:transparent;font:inherit;color:inherit}
     .lt input:hover,.lt select:hover{border-color:#c3cedb}.lt input:focus,.lt select:focus{outline:none;border-color:#157a52;background:#fff}
     .lt .r input{text-align:right}.lt tr.sold td{opacity:.45}.lt .x{border:0;background:none;color:#8a96a5;font-size:17px;cursor:pointer;min-width:34px;min-height:34px}
     .lt select{min-width:92px;padding-right:2px}.lt [data-f=status]{min-width:104px}.lt [data-f=memo]{min-width:190px}
+    .lt select.sale{color:#2b5fb0;font-weight:800}
     .lt select.s0{color:#8a5a00;font-weight:700}.lt select.s1{color:#0c6b45;font-weight:800}.lt select.s2{color:#a8451a;font-weight:700}
     .ap textarea{width:100%;min-height:110px;padding:12px 14px;border:1px solid #c3cedb;border-radius:11px;font:inherit;font-size:14.5px;line-height:1.7;resize:vertical;box-sizing:border-box}
     .dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 26px;margin:0}.dl dt{font-size:12.5px;color:#5d6b7c}.dl dd{margin:2px 0 0;font-size:14.5px;font-weight:600;line-height:1.55}
@@ -90,14 +91,14 @@
     const $ = (s, r = document) => r.querySelector(s);
     const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const num = (n) => Number(n).toLocaleString('ko-KR');
-    const PY = 0.3025, USES = ['상업', '준주거', '지원시설', '주차장', '산업시설', '물류시설'], ST = ['확인 필요', '가능', '협의 중', '판매 완료'];
+    const PY = 0.3025, USES = ['상업', '준주거', '지원시설', '주차장', '산업시설', '물류시설'], ST = ['확인 필요', '가능', '협의 중', '판매 완료'], DEAL = ['분양', '매매'];
     const eok = (w) => { if (!w) return ''; const m = Math.round(w / 1e4), e = Math.floor(m / 1e4), r = m % 1e4; return `${e ? `${num(e)}억` : ''}${r ? ` ${num(r)}만` : ''}`.trim(); };
     const norm = (s) => String(s || '').normalize('NFKC').replace(/\s|[()·-]/g, '').replace(/^파주(시)?/, '').replace(/일반산업단지|국가산업단지|산업단지|산단/g, '');
     const ALIAS = { '탄현 국가산단': ['탄현중소기업전용', '탄현국가', '탄현중소기업전용국가'], 선유: ['첨단선유지구'], 탄현: ['탄현', '탄현일반', '탄현통일'], 월롱: ['월롱첨단', '월롱'], 문발1: ['문발1', '문발제1'], 문발2: ['문발2', '문발제2'], '출판문화정보 국가산단': ['출판문화정보', '출판문화정보국가', '출판도시'], 스튜디오시티: ['스튜디오시티', '월롱2'], 콘텐츠월드: ['콘텐츠월드', '파평'], 당동: ['당동', '당동임대'], LCD: ['LCD', '엘씨디'] };
     let parks = [], lots = [], notes = {}, cur = '', sb, timer;
     const say = (t, er) => { const m = $('#msg'); m.textContent = t; m.className = `msg${er ? ' er' : ''}`; m.hidden = false; clearTimeout(timer); timer = setTimeout(() => { m.hidden = true; }, er ? 5000 : 1600); };
     const lotsOf = (s) => lots.filter((l) => l.park_slug === s).sort((a, b) => a.sort_order - b.sort_order || a.id - b.id);
-    const hay = (p) => [p.n, p.P.officialName, p.P.location, p.P.developer, p.P.hitopComment, ...p.P.industries.map((i) => `${i.name} ${i.code || ''}`), ...p.co.map((c) => `${c.name} ${c.industry} ${c.address}`), ...lotsOf(p.s).map((l) => `${l.lot_name} ${l.jibun} ${l.memo} ${l.status}`), notes[p.s] || ''].join(' ').toLowerCase();
+    const hay = (p) => [p.n, p.P.officialName, p.P.location, p.P.developer, p.P.hitopComment, ...p.P.industries.map((i) => `${i.name} ${i.code || ''}`), ...p.co.map((c) => `${c.name} ${c.industry} ${c.address}`), ...lotsOf(p.s).map((l) => `${l.lot_name} ${l.jibun} ${l.memo} ${l.status} ${l.deal_type}`), notes[p.s] || ''].join(' ').toLowerCase();
 
     const rate = (l) => { if (!l.price_won || !l.prior_price_won) return ''; const r = (l.price_won / l.prior_price_won - 1) * 100; return Math.abs(r) < 0.5 ? ' (비슷)' : ` (${r > 0 ? '+' : ''}${r.toFixed(1)}%)`; };
     const mapKey = (n) => n.replace(/^(주차장\d+)-1$/, '$1');
@@ -108,7 +109,7 @@
       const d = (a, b) => b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : '';
       box.innerHTML = !picked ? '<h4>필지를 눌러 보세요</h4><p class="mut">지도에서 색이 있는 필지를 누르면 면적과 가격이 나옵니다.</p>'
         : !l ? `<h4>${esc(picked)}</h4><p class="mut">가격표에 없는 필지입니다.</p>`
-        : `<h4>${esc(l.lot_name)}</h4><dl>${d('상태', esc(l.status))}${d('지번', esc(l.jibun))}${d('면적', l.area_m2 ? `${num(l.area_m2)}㎡ (${num((l.area_m2 * PY).toFixed(1))}평)` : '')}${d('금액', eok(l.price_won))}${d('평당', l.price_won && l.area_m2 ? `${num(Math.round(l.price_won / (l.area_m2 * PY) / 1e4))}만` : '')}${d('기준일', l.price_won && l.as_of ? l.as_of.replace(/-/g, '.') : '')}${d('이전 가격', l.prior_price_won ? `${eok(l.prior_price_won)}${rate(l)}` : '')}${d('이전 기준일', l.prior_as_of ? l.prior_as_of.replace(/-/g, '.') : '')}${d('메모', esc(l.memo))}</dl>`;
+        : `<h4>${esc(l.lot_name)}</h4><dl>${d('상태', esc(l.status))}${d('구분', esc(l.deal_type))}${d('지번', esc(l.jibun))}${d('면적', l.area_m2 ? `${num(l.area_m2)}㎡ (${num((l.area_m2 * PY).toFixed(1))}평)` : '')}${d('금액', eok(l.price_won))}${d('평당', l.price_won && l.area_m2 ? `${num(Math.round(l.price_won / (l.area_m2 * PY) / 1e4))}만` : '')}${d('기준일', l.price_won && l.as_of ? l.as_of.replace(/-/g, '.') : '')}${d('이전 가격', l.prior_price_won ? `${eok(l.prior_price_won)}${rate(l)}` : '')}${d('이전 기준일', l.prior_as_of ? l.prior_as_of.replace(/-/g, '.') : '')}${d('메모', esc(l.memo))}</dl>`;
       document.querySelectorAll('.mg .lot').forEach((g) => g.classList.toggle('sel', g.dataset.lot === picked));
       document.querySelectorAll('.lt tr[data-id]').forEach((r) => r.classList.toggle('hit', !!l && Number(r.dataset.id) === l.id));
     };
@@ -116,11 +117,12 @@
     const drawList = () => {
       const words = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       const hit = parks.filter((p) => { const h = hay(p); return words.every((w) => h.includes(w)); });
-      $('#parkList').innerHTML = hit.map((p) => { const n = lotsOf(p.s).filter((l) => l.status !== '판매 완료').length; return `<li><button type="button" data-s="${p.s}" aria-current="${p.s === cur}">${esc(p.n)}<small>${n ? `<span class="n">필지 ${n}</span>` : esc(p.P.progress?.stage || p.P.status.split(' ')[0])}</small></button></li>`; }).join('') || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
+      $('#parkList').innerHTML = hit.map((p) => { const n = lotsOf(p.s).filter((l) => l.status === '가능').length; return `<li><button type="button" data-s="${p.s}" aria-current="${p.s === cur}">${esc(p.n)}<small>${n ? `<span class="n">가능 ${n}</span>` : esc(p.P.progress?.stage || p.P.status.split(' ')[0])}</small></button></li>`; }).join('') || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       return hit;
     };
     const lotRow = (l) => { const py = l.area_m2 * PY; return `<tr data-id="${l.id}" class="${l.status === '판매 완료' ? 'sold' : ''}">
       <td><select data-f="status" class="s${ST.indexOf(l.status)}" aria-label="상태">${ST.map((s) => `<option${s === l.status ? ' selected' : ''}>${s}</option>`).join('')}</select></td>
+      <td><select data-f="deal_type" class="${l.deal_type === '매매' ? 'sale' : ''}" aria-label="분양 또는 매매">${DEAL.map((s) => `<option${s === l.deal_type ? ' selected' : ''}>${s}</option>`).join('')}</select></td>
       <td><select data-f="land_use" aria-label="용도">${[...new Set([...USES, l.land_use])].map((s) => `<option${s === l.land_use ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select></td>
       <td><input data-f="lot_name" value="${esc(l.lot_name)}" aria-label="획지" size="8"></td><td><input data-f="jibun" value="${esc(l.jibun)}" aria-label="지번" size="7"></td>
       <td class="r"><input data-f="area_m2" inputmode="decimal" value="${l.area_m2 ? num(l.area_m2) : ''}" aria-label="면적(㎡)" size="8"></td><td class="r">${l.area_m2 ? num(py.toFixed(1)) : '-'}</td>
@@ -129,15 +131,15 @@
       <td><input data-f="memo" value="${esc(l.memo)}" aria-label="메모" size="22"></td><td><button type="button" class="x" data-del aria-label="${esc(l.lot_name)} 삭제">×</button></td></tr>`; };
     const draw = () => {
       const p = parks.find((x) => x.s === cur); if (!p) { $('#detail').innerHTML = ''; return; }
-      const P = p.P, L = lotsOf(cur), left = L.filter((l) => l.status !== '판매 완료');
+      const P = p.P, L = lotsOf(cur), ok = L.filter((l) => l.status === '가능'), sum = (t) => { const a = ok.filter((l) => l.deal_type === t); return a.length ? `${t} ${a.length}필지 ${eok(a.reduce((s, l) => s + (Number(l.price_won) || 0), 0))}` : ''; };
       const dates = L.map((l) => l.as_of).filter(Boolean).sort(); const d = (a, b) => b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : '';
       const land = Object.entries(P.landUse || {}).filter(([, v]) => v);
       $('#detail').innerHTML = `
         <section><div class="hd"><h2>${esc(P.officialName)}</h2><a class="bt" href="/park/${cur}.html" target="_blank" rel="noopener">손님용 페이지</a></div>
           <dl class="dl">${d('상태', esc(P.progress?.stage || P.status))}${d('위치', esc(P.location))}${d('규모', `${num(Math.round(P.areaM2))}㎡ (약 ${num(Math.round(P.areaM2 * PY))}평)`)}${d('사업기간', esc(P.period))}${d('시행자', esc(P.developer))}${(P.contacts || []).map((c) => d(esc(c.label), `<a href="tel:${esc(c.tel)}">${esc(c.tel)}</a>`)).join('')}${(P.occupancy || []).map((o) => d(esc(o.label), `${esc(o.value)} <span class="mut" style="font-weight:400">${esc(o.source || '')}</span>`)).join('')}</dl></section>
-        <section><div class="hd"><h3>분양 필지와 가격 <span>(손님에게 보이지 않음)</span></h3><span>${L.length ? `전체 ${L.length}, 남은 것 ${left.length}, 합계 ${eok(left.reduce((a, l) => a + (Number(l.price_won) || 0), 0)) || '-'}${dates.length ? `, ${dates[0].replace(/-/g, '.')} 자료` : ''}` : ''}</span></div>
+        <section><div class="hd"><h3>필지와 가격 <span>(손님에게 보이지 않음)</span></h3><span>${L.length ? [`가능 ${ok.length}필지`, sum('분양'), sum('매매'), dates.length ? `${dates[dates.length - 1].replace(/-/g, '.')} 자료` : ''].filter(Boolean).join(', ') : ''}</span></div>
           ${cur === 'central-valley' && mapHtml ? `<p class="lg">${ST.map((s, i) => `<span><i style="background:${COLOR[i]}"></i>${s}</span>`).join('')}<span><i style="background:#e4e8ec"></i>가격표에 없음</span></p><div class="mg" style="margin-bottom:22px">${mapHtml}<div class="pk1" id="pk1"></div></div>` : ''}
-          ${L.length ? `<div class="tw"><table class="lt"><thead><tr><th>상태</th><th>용도</th><th>획지</th><th>지번</th><th class="r">면적(㎡)</th><th class="r">평</th><th class="r">금액(원)</th><th class="r">억 단위</th><th class="r">평당</th><th class="r">이전 가격</th><th>메모</th><th></th></tr></thead><tbody>${L.map(lotRow).join('')}</tbody></table></div>` : '<p class="mut">등록한 필지가 없습니다.</p>'}
+          ${L.length ? `<div class="tw"><table class="lt"><thead><tr><th>상태</th><th>구분</th><th>용도</th><th>획지</th><th>지번</th><th class="r">면적(㎡)</th><th class="r">평</th><th class="r">금액(원)</th><th class="r">억 단위</th><th class="r">평당</th><th class="r">이전 가격</th><th>메모</th><th></th></tr></thead><tbody>${L.map(lotRow).join('')}</tbody></table></div>` : '<p class="mut">등록한 필지가 없습니다.</p>'}
           <p><button type="button" class="bt" data-add>필지 추가</button></p></section>
         <section><div class="hd"><h3>내 메모</h3><button type="button" class="bt m" data-note>메모 저장</button></div><textarea id="note" aria-label="내 메모" placeholder="담당자 연락처, 납부 조건, 통화 내용 등">${esc(notes[cur] || '')}</textarea></section>
         <section class="two"><div><h3>들어올 수 있는 업종</h3><ul class="ul">${P.industries.map((i) => `<li>${esc(i.name)} <span class="mut">${esc(i.code || '')}</span></li>`).join('') || '<li class="mut">확인된 자료가 없습니다.</li>'}</ul></div>
