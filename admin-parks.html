@@ -37,7 +37,10 @@
     .pn{padding:20px 24px 26px}
     .fl{display:flex;flex-wrap:wrap;gap:6px}.fl button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border:1px solid #d5dde6;border-radius:10px;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:#26354a;cursor:pointer}
     .fl button[aria-pressed=true]{background:#13294b;border-color:#13294b;color:#fff}.fl i{width:11px;height:11px;border-radius:4px}.fl button:disabled{opacity:.45;cursor:default}
-    .fu{align-items:center}.fu>b{margin-right:4px;font-size:13px;color:#5b6b7f}
+    .fb{flex-wrap:nowrap}.fs{display:flex;align-items:center;gap:12px;min-width:0;overflow-x:auto;scrollbar-width:none}.fs::-webkit-scrollbar{display:none}.fs .fl{flex:none;flex-wrap:nowrap;gap:4px}
+    .fs .fl button{gap:5px;min-height:30px;padding:0 9px;border-radius:8px;font-size:12.5px;white-space:nowrap}.fs .fl i{width:9px;height:9px;border-radius:3px}.fb>.bt{flex:none;min-height:30px;padding:0 10px;border-radius:8px;font-size:12.5px}
+    .fu{align-items:center;padding-left:12px;border-left:1px solid #d5dde6}.fu>b{flex:none;margin-right:3px;font-size:12.5px;color:#5b6b7f}
+    @media(max-width:900px){.fb{align-items:flex-start}.fs{flex-direction:column;align-items:flex-start;gap:6px;overflow:visible;flex:1}.fs .fl{max-width:100%;overflow-x:auto;scrollbar-width:none}.fs .fl button{flex:none;min-height:34px}.fu{padding-left:0;border-left:0}}
     .sm{margin:10px 0 16px!important;font-size:13.5px!important}.sm b{color:#13294b}
     .mg{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:26px;align-items:start;margin-bottom:24px}
     .mg .lmap{background:#eef3ee}.mg .lot{cursor:default}.mg .lot polygon,.mg .lz.on .lot polygon{opacity:1;fill:#e4e8ec}
@@ -170,12 +173,13 @@
       const want = filt || '가능', ok = L.filter((l) => inU(l) && l.status === want), sum = (t) => { const a = ok.filter((l) => l.deal_type === t), w = a.reduce((s, l) => s + (Number(l.price_won) || 0), 0), z = a.filter((l) => !l.price_won).length; return a.length ? `${t} <b>${a.length}필지${w ? `, ${eok(w)}` : ''}</b>${z ? ` (금액 미정 ${z}필지${w ? ' 제외' : ''})` : ''}` : ''; };
       const fb = (k, v, t, n, on, c) => `<button type="button" data-${k}="${esc(v)}" aria-pressed="${on}"${n || on ? '' : ' disabled'}>${c ? `<i style="background:${c}"></i>` : ''}${esc(t)} ${n}</button>`;
       const dates = L.map((l) => l.as_of).filter(Boolean).sort(), map = cur === 'central-valley' && mapHtml;
-      box.innerHTML = L.length ? `<div class="hd"><div class="fl" role="group" aria-label="상태로 골라 보기">${fb('fl', '', '전체', L.filter(inU).length, !filt)}${ORD.filter((i) => L.some((l) => l.status === ST[i])).map((i) => fb('fl', ST[i], ST[i], L.filter((l) => inU(l) && l.status === ST[i]).length, filt === ST[i], COLOR[i])).join('')}</div><button type="button" class="bt" data-add>필지 추가</button></div>
-        ${uses.length > 1 ? `<div class="fl fu" role="group" aria-label="용지 종류로 골라 보기"><b>용지</b>${fb('us', '', '전체', L.filter(inS).length, !useF)}${uses.map((u) => fb('us', u, u, L.filter((l) => inS(l) && l.land_use === u).length, useF === u)).join('')}</div>` : ''}
+      const keep = [...box.querySelectorAll('.fs,.fs .fl')].map((x) => x.scrollLeft); // 다시 그려도 옆으로 민 버튼 줄은 그 자리에
+      box.innerHTML = L.length ? `<div class="hd fb"><div class="fs"><div class="fl" role="group" aria-label="상태로 골라 보기">${fb('fl', '', '전체', L.filter(inU).length, !filt)}${ORD.filter((i) => L.some((l) => l.status === ST[i])).map((i) => fb('fl', ST[i], ST[i], L.filter((l) => inU(l) && l.status === ST[i]).length, filt === ST[i], COLOR[i])).join('')}</div>${uses.length > 1 ? `<div class="fl fu" role="group" aria-label="용지 종류로 골라 보기"><b>용지</b>${fb('us', '', '전체', L.filter(inS).length, !useF)}${uses.map((u) => fb('us', u, u, L.filter((l) => inS(l) && l.land_use === u).length, useF === u)).join('')}</div>` : ''}</div><button type="button" class="bt" data-add>필지 추가</button></div>
         <p class="sm mut">${useF || filt ? `${esc([useF, want].filter(Boolean).join(' '))}: ` : ''}${[sum('분양'), sum('매매')].filter(Boolean).join(' · ') || `${want === '가능' ? '가능한' : want} 필지가 없습니다.`}${dates.length ? ` · ${dot(dates[dates.length - 1])} 자료 · 손님에게 보이지 않습니다` : ''}</p>
         ${map ? `<div class="mg">${mapHtml}<div><div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
         <table class="tb"><thead><tr><th>상태</th><th>필지</th><th class="r">면적</th><th class="r">금액</th><th class="r">이전 가격</th><th>메모</th></tr></thead><tbody>${show.map(lotRow).join('') || '<tr><td colspan="6" class="mut">조건에 맞는 필지가 없습니다.</td></tr>'}</tbody></table>`
         : '<p class="mut">등록한 필지가 없습니다.</p><p><button type="button" class="bt" data-add>필지 추가</button></p>';
+      box.querySelectorAll('.fs,.fs .fl').forEach((x, i) => { x.scrollLeft = keep[i] || 0; });
       const by = new Map(L.map((l) => [mapKey(l.lot_name), l]));
       document.querySelectorAll('.mg .lot').forEach((g) => { const l = by.get(g.dataset.lot); if (l) { g.classList.add('has', `m${ST.indexOf(l.status)}`); g.classList.toggle('dim', !(inU(l) && inS(l))); } });
       card(); drawBrief();
