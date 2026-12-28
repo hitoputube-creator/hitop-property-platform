@@ -124,15 +124,15 @@
 .land-g{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:34px;align-items:start}
 .land-g figure{margin:0}.land-g figcaption{margin-top:8px;font-size:12.5px;color:#56657a}
 .lmap{display:block;width:100%;height:auto;border-radius:18px;background:#eef3ee}
-.lmap .lb{fill:#fff}.lmap .lw{fill:#bfe0ea}.lmap .lg{fill:#c3dcb4}.lmap .li{fill:#e0dfea}
-.lmap .lr{fill:none;stroke:#9aa7a0;stroke-width:9;stroke-dasharray:16 9}
+.lmap .lb{fill:#fff}.lmap .lw{fill:#c9e6ee}.lmap .lg{fill:#c3dcb4}.lmap .li{fill:#e0dfea}.lmap .lx{fill:#f1f1ef;stroke:#c9cfcd;stroke-width:2}
 .lmap text{font-family:inherit;text-anchor:middle}
-.lmap .lt{font-size:21px;font-weight:600;fill:#4a5b57}
-.lmap .lst circle{fill:#13294b}.lmap .lst .i{fill:#fff}.lmap .lst text{font-size:27px;font-weight:800;fill:#13294b;stroke:#eef3ee;stroke-width:7px;paint-order:stroke}
-.lz{cursor:pointer;outline:none}.lz polygon{stroke:#fff;stroke-width:2;opacity:.62;transition:opacity .15s}
-.lz:hover polygon,.lz.on polygon{opacity:1}.lz:focus-visible polygon{stroke:#13294b;stroke-width:4}
-.lz text{font-size:27px;font-weight:800;fill:#26354a;stroke:#fff;stroke-width:7px;paint-order:stroke;pointer-events:none}
-.lz-c polygon{fill:#ea7f6b}.lz-r polygon{fill:#f2bd3d}.lz-s polygon{fill:#4fa58c}.lz-p polygon{fill:#8693a5}
+.lmap .lt{font-size:30px;font-weight:600;fill:#4a5b57}
+.lmap .lst circle{fill:#13294b}.lmap .lst .i{fill:#fff}.lmap .lst text{font-size:40px;font-weight:800;fill:#13294b;stroke:#eef3ee;stroke-width:9px;paint-order:stroke}
+.lot{cursor:pointer;outline:none}.lot polygon{stroke:#fff;stroke-width:3;stroke-linejoin:round;opacity:.66;transition:opacity .15s}
+.lz.on .lot polygon,.lot:hover polygon{opacity:1}.lot text{font-size:28px;font-weight:700;fill:#1f2d40;pointer-events:none}
+.lot.sel polygon,.lot:focus-visible polygon{stroke:#13294b;stroke-width:7;opacity:1}
+.lbn{pointer-events:none}.lbn rect{fill:#13294b;stroke:#fff;stroke-width:3}.lbn text{font-size:30px;font-weight:800;fill:#fff}
+.lz-c polygon{fill:#f0907e}.lz-r polygon{fill:#f5c64f}.lz-s polygon{fill:#66b6a0}.lz-p polygon{fill:#9aa6b6}
 .lk{margin:0;padding:0;list-style:none;border-top:2px solid #13294b}
 .lk li{border-bottom:1px solid #dbe3ee}
 .lk button{display:flex;align-items:center;gap:11px;width:100%;min-height:50px;padding:0;border:0;background:none;color:#13294b;font:inherit;font-size:16px;font-weight:800;text-align:left;cursor:pointer}
