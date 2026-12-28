@@ -81,6 +81,7 @@
     @media(max-width:900px){.ap-in{padding:0 12px}.ap-g{grid-template-columns:minmax(0,1fr);gap:12px}.ap-l{position:static;display:flex;gap:4px;max-height:none;overflow-x:auto}.ap-l h2{display:none}.ap-l li{flex:none}.ap-l button{white-space:nowrap}.in{grid-template-columns:minmax(0,1fr)}
       .top{padding:16px 16px 0}.pn{padding:16px 16px 22px}.tb-n button{flex:1;padding:0 6px;font-size:14px}.rl li{grid-template-columns:minmax(0,1fr);gap:2px}
       .tb thead{display:none}.tb,.tb tbody{display:block}.tb tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #dbe3ee}.tb td{padding:0;border:0;background:none!important}.tb .r{text-align:left}.tb .c-p{text-align:right}.tb .c-s{order:-1}.tb .c-n{order:-2}.tb .c-s{justify-self:end}.tb .me,.tb .c-o{grid-column:1/-1}.tb .me:empty,.tb .c-o:empty{display:none}.tb .c-o small{display:inline;margin-right:7px}.tb tr.hit,.tb tr.hit td{background:#fdf1ea!important}}
+    body.hitop-has-nav .msg{bottom:calc(82px + env(safe-area-inset-bottom))}
   </style>
 </head>
 <body data-page="admin-parks">
@@ -94,6 +95,8 @@
         <a href="admin-info.html">부동산정보관리</a>
         <a href="admin-parks.html" aria-current="page">산업단지자료</a>
         <a href="/maps.html">손님용 지도</a>
+        <a href="https://hitoputube-creator.github.io/haitop-realty-system/property-main.html">매물관리 홈</a>
+        <a href="https://hitoputube-creator.github.io/hitop-ai-workcenter/index.html">업무센터</a>
         <button class="btn btn-outline" id="logoutBtn" type="button" style="font-size:0.85rem;padding:6px 12px;display:none;">로그아웃</button>
       </nav>
     </div>
@@ -116,6 +119,8 @@
   <div class="msg" id="msg" role="status" hidden></div>
 
   <script src="app.js?v=20261228-land1"></script>
+  <!-- 하이탑 공통 아래 메뉴: 관리자에게만 보인다. 메뉴 내용은 업무센터 저장소의 hitop-nav.js 에서 고친다 -->
+  <script src="https://hitoputube-creator.github.io/hitop-ai-workcenter/hitop-nav.js?v=20261225-back1" defer></script>
   <script type="module">
     // 가격·메모는 이 파일에 적지 않는다. 로그인한 관리자에게만 Supabase가 내려준다(RLS: is_admin).
     const $ = (s, r = document) => r.querySelector(s);
@@ -332,7 +337,7 @@
     const start = async () => {
       if (window.__hitopSsoPending) await window.__hitopSsoPending;
       if (sessionStorage.getItem('hitopAdminLoggedIn') !== 'true') return;
-      sb = window.__TEST_SB || (await import('./supabase-config.js')).supabase;
+      sb = window.__hitopSupabase = window.__TEST_SB || (await import('./supabase-config.js')).supabase; // 아래 공통 메뉴도 이 로그인으로 관리자인지 확인한다
       const { data: s } = await sb.auth.getSession();
       if (!s.session) { sessionStorage.removeItem('hitopAdminLoggedIn'); location.reload(); return; }
       mapHtml = await fetch('/park/central-valley.html').then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'text/html').querySelector('svg.lmap')?.outerHTML || '').catch(() => '');
