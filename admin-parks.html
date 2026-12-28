@@ -11,53 +11,71 @@
   <link rel="stylesheet" href="style.css?v=20261224-side1" />
   <link rel="stylesheet" href="/park/park.css?v=20261228b" />
   <style>
-    .ap{background:#f3f5f4;padding:26px 0 64px;min-height:calc(100vh - 180px);color:#26354a}
+    .ap{background:#f3f5f4;padding:22px 0 64px;min-height:calc(100vh - 180px);color:#26354a}
     .ap-in{max-width:1360px;margin:0 auto;padding:0 20px}
-    .ap h1{margin:0;font-size:23px;letter-spacing:-.03em;color:#13294b}
-    .ap-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:18px}
-    .ap-top input{flex:1 1 280px;max-width:520px;min-height:44px;padding:0 15px;border:1px solid #c3cedb;border-radius:12px;background:#fff;font:inherit;font-size:15px}
-    .ap-g{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
-    .ap-l{margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;max-height:calc(100vh - 150px);overflow:auto;position:sticky;top:90px}
-    .ap-l button{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:6px 10px;border:0;border-radius:9px;background:none;font:inherit;font-size:14px;font-weight:700;color:#26354a;text-align:left;cursor:pointer}
-    .ap-l button:hover{background:#f1f5f3}.ap-l button[aria-current=true]{background:#dcefe5;color:#0c5b3b}
-    .ap-l small{margin-left:auto;font-size:12px;font-weight:600;color:#5d6b7c;white-space:nowrap}.ap-l .n{color:#a8451a;font-weight:800}
-    .ap-d section{background:#fff;border-radius:14px;padding:20px 22px;margin-bottom:16px}
-    .ap-d h2{margin:0;font-size:22px;color:#13294b;letter-spacing:-.03em}.ap-d h3{margin:0 0 12px;font-size:16.5px;color:#13294b}
-    .ap-d p{margin:6px 0 0;font-size:14px;line-height:1.7}.mut{color:#5d6b7c}
-    .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.hd h3{margin:0}
-    .hd span{font-size:13px;color:#5d6b7c}
-    .bt{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border:1px solid #c3cedb;border-radius:10px;background:#fff;color:#13294b;font:inherit;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer}
-    .bt:hover{background:#f1f5f3}.bt.m{background:#157a52;border-color:#157a52;color:#fff}
-    .tw{overflow-x:auto}.lt{width:100%;min-width:1400px;border-collapse:collapse;font-size:13.5px}
-    .lt th{padding:8px 6px;border-bottom:2px solid #13294b;font-size:12.5px;color:#4b5a6d;text-align:left;white-space:nowrap}
-    .lt td{padding:4px 6px;border-bottom:1px solid #e3e8ee;vertical-align:middle}.lt .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-    .lt input,.lt select{width:100%;min-height:36px;padding:0 7px;border:1px solid transparent;border-radius:7px;background:transparent;font:inherit;color:inherit}
-    .lt input:hover,.lt select:hover{border-color:#c3cedb}.lt input:focus,.lt select:focus{outline:none;border-color:#157a52;background:#fff}
-    .lt .r input{text-align:right}.lt tr.sold td{opacity:.45}.lt .x{border:0;background:none;color:#8a96a5;font-size:17px;cursor:pointer;min-width:34px;min-height:34px}
-    .lt select{min-width:92px;padding-right:2px}.lt [data-f=status]{min-width:104px}.lt [data-f=memo]{min-width:300px}.lt [data-f=lot_name]{min-width:92px}.lt [data-f=jibun]{min-width:82px}.lt [data-f=area_m2]{min-width:82px}.lt [data-f=price_won]{min-width:128px}.lt [data-f=deal_type]{min-width:76px}.lt td{white-space:nowrap}
-    .lt select.sale{color:#2b5fb0;font-weight:800}
-    .lt select.s0{color:#8a5a00;font-weight:700}.lt select.s1{color:#0c6b45;font-weight:800}.lt select.s2{color:#a8451a;font-weight:700}
-    .ap textarea{width:100%;min-height:110px;padding:12px 14px;border:1px solid #c3cedb;border-radius:11px;font:inherit;font-size:14.5px;line-height:1.7;resize:vertical;box-sizing:border-box}
-    .dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 26px;margin:0}.dl dt{font-size:12.5px;color:#5d6b7c}.dl dd{margin:2px 0 0;font-size:14.5px;font-weight:600;line-height:1.55}
-    .ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.6}.ul li{padding:6px 0;border-bottom:1px solid #edf1f4}.ul time{display:inline-block;min-width:88px;font-weight:700;color:#157a52}
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.ap-d a{color:#0c6b45}.ap-d a.bt{color:#13294b}
+    .ap [hidden]{display:none!important}
+    .ap h1{margin:0;font-size:21px;letter-spacing:-.03em;color:#13294b}
+    .ap-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:16px}
+    .ap-top input{flex:1 1 260px;max-width:460px;min-height:42px;padding:0 15px;border:1px solid #c3cedb;border-radius:11px;background:#fff;font:inherit;font-size:14.5px}
+    .ap-g{display:grid;grid-template-columns:212px minmax(0,1fr);gap:20px;align-items:start}
+    .ap-l{margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;max-height:calc(100vh - 110px);overflow:auto;position:sticky;top:90px;scrollbar-width:thin}
+    .ap-l h2{margin:0;padding:10px 10px 4px;font-size:12px;font-weight:700;color:#5d6b7c}
+    .ap-l button{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:13.5px;font-weight:700;color:#26354a;text-align:left;cursor:pointer}
+    .ap-l button:hover{background:#f1f5f3}.ap-l button[aria-current=true]{background:#13294b;color:#fff}
+    .ap-l small{margin-left:auto;font-size:11.5px;font-weight:600;color:#5d6b7c;white-space:nowrap}.ap-l .n{color:#0c6b45;font-weight:800}
+    .ap-l button[aria-current=true] small,.ap-l button[aria-current=true] .n{color:#cfe6da}
+    .ap-d{background:#fff;border-radius:16px;min-width:0}
+    .ap-d h3{margin:0;font-size:16px;color:#13294b;letter-spacing:-.02em}.ap-d p{margin:6px 0 0;font-size:14px;line-height:1.7}.mut{color:#5d6b7c}.ap-d a{color:#0c6b45}
+    .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+    .bt{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border:1px solid #c3cedb;border-radius:10px;background:#fff;color:#13294b!important;font:inherit;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}
+    .bt:hover{background:#f1f5f3}.bt.m{background:#157a52;border-color:#157a52;color:#fff!important}.bt.m:hover{background:#0f6644}.bt.dg{border-color:#e4b9b1;color:#a02c1c!important}
+    .top{padding:20px 24px 0}.top-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.top h2{margin:0;font-size:22px;color:#13294b;letter-spacing:-.03em}.top-r .bt{margin-left:auto}
+    .top .who{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px}.who a{font-weight:700;margin-left:5px}
+    .tb-n{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid #dbe3ee}
+    .tb-n button{min-height:44px;padding:0 16px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font:inherit;font-size:15px;font-weight:700;color:#5d6b7c;cursor:pointer}
+    .tb-n button[aria-selected=true]{color:#13294b;border-color:#157a52}.tb-n i{font-style:normal;font-size:13px;color:#157a52;margin-left:4px}
+    .pn{padding:20px 24px 26px}
+    .fl{display:flex;flex-wrap:wrap;gap:6px}.fl button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border:1px solid #d5dde6;border-radius:10px;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:#26354a;cursor:pointer}
+    .fl button[aria-pressed=true]{background:#13294b;border-color:#13294b;color:#fff}.fl i{width:11px;height:11px;border-radius:4px}
+    .sm{margin:10px 0 16px!important;font-size:13.5px!important}.sm b{color:#13294b}
+    .mg{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:26px;align-items:start;margin-bottom:24px}
+    .mg .lmap{background:#eef3ee}.mg .lot{cursor:default}.mg .lot polygon,.mg .lz.on .lot polygon{opacity:1;fill:#e4e8ec}
+    .mg .m0 polygon{fill:#f5c64f!important}.mg .m1 polygon{fill:#4fb287!important}.mg .m2 polygon{fill:#f0907e!important}.mg .m3 polygon{fill:#aab3be!important}
+    .mg .lot.has{cursor:pointer}.mg .lot.dim polygon{fill:#e4e8ec!important}
+    .pk1{padding:18px 20px;border-radius:14px;background:#f5f8f6}.pk1 h4{margin:0;font-size:19px;color:#13294b;letter-spacing:-.02em}.pk1 .big{display:block;margin:6px 0 2px;font-size:25px;font-weight:800;color:#13294b;letter-spacing:-.03em}
+    .pk1 dl{margin:10px 0 0}.pk1 dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid #dfe7e2;font-size:14px}.pk1 dt{color:#5d6b7c;flex:none}.pk1 dd{margin:0;font-weight:700;text-align:right}.pk1 .bt{margin-top:12px}
+    .rc{margin-top:22px}.rc ul{margin:0;padding:0;list-style:none}.rc li{padding:8px 0;border-top:1px solid #e3e8ee;font-size:13.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.rc time{font-weight:700;color:#157a52;margin-right:7px}
+    .tb{width:100%;border-collapse:collapse;font-size:14px}.tb th{padding:8px 10px;border-bottom:2px solid #13294b;font-size:12.5px;color:#4b5a6d;text-align:left;white-space:nowrap}
+    .tb td{padding:9px 10px;border-bottom:1px solid #e3e8ee;vertical-align:middle}.tb .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tb small{display:block;font-size:12.5px;color:#5d6b7c;font-weight:500}.tb b{color:#13294b}
+    .tb .me{font-size:13px;line-height:1.5;color:#43536a;min-width:150px}.tb tbody tr{cursor:pointer}.tb tbody tr:hover td{background:#f7faf8}.tb tr.hit td{background:#fdf1ea!important}.tb tr.sold{opacity:.55}
+    .nmb{padding:0;border:0;background:none;font:inherit;font-weight:800;color:#13294b;cursor:pointer}.nmb:hover{text-decoration:underline}
+    .sale{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:#e3ecfa;color:#25549c;font-size:12px;font-weight:800}
+    .ss{min-height:34px;padding:0 6px;border:1px solid transparent;border-radius:9px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}.s0{background:#fdf0c8;color:#7a5200}.s1{background:#d9f0e4;color:#0c5b3b}.s2{background:#fbe0da;color:#953a22}.s3{background:#e6eaee;color:#4b5a6d}
+    .ap textarea{width:100%;min-height:110px;padding:11px 14px;border:1px solid #c3cedb;border-radius:11px;font:inherit;font-size:14.5px;line-height:1.65;resize:vertical;box-sizing:border-box}
+    .cl{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:30px;align-items:start}
+    .rt{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.rt button[aria-pressed=true]{background:#13294b;border-color:#13294b;color:#fff!important}
+    .rw .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.rw select{flex:0 1 auto;max-width:100%;min-height:36px;border:1px solid #c3cedb;border-radius:10px;background:#fff;font:inherit;font-size:13.5px;padding:0 8px}.rw textarea{min-height:76px}
+    .rl{margin:12px 0 0;padding:0;list-style:none;border-top:2px solid #13294b}.rl li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #e3e8ee}
+    .rl time{font-size:13.5px;font-weight:700;color:#157a52}.rl b{font-size:14px;color:#13294b}.rl b a{margin-left:8px;font-weight:600}.rl p{white-space:pre-line;margin:3px 0 0}.rl .au,.rl .au b{color:#5d6b7c}
+    .ct{margin:0 0 24px}.ct ul{margin:0 0 8px;padding:0;list-style:none}.ct li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #e3e8ee;font-size:14px}.ct li b{color:#13294b}.ct li a{margin-left:auto;font-weight:700;white-space:nowrap}
+    .ct .x{border:0;background:none;min-width:28px;min-height:28px;font:inherit;font-size:16px;color:#8a96a5;cursor:pointer}.ct input{width:100%;box-sizing:border-box;min-height:38px;padding:0 12px;border:1px solid #c3cedb;border-radius:10px;font:inherit;font-size:13.5px}.cf{display:grid;gap:6px;margin-top:8px}.cf .bt{white-space:normal;min-height:40px;padding:6px 12px}
+    #note{min-height:250px}
+    .in{display:grid;grid-template-columns:1fr 1fr;gap:28px 34px}.in .w{grid-column:1/-1}.in h3{margin-bottom:8px}
+    .dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 24px;margin:0}.dl dt{font-size:12.5px;color:#5d6b7c}.dl dd{margin:2px 0 0;font-size:14px;font-weight:600;line-height:1.55}
+    .ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.6}.ul li{padding:6px 0;border-top:1px solid #edf1f4}.ul time{display:inline-block;min-width:88px;font-weight:700;color:#157a52}
+    .ap details{border-top:1px solid #dbe3ee}.ap summary{padding:13px 2px;font-size:15.5px;font-weight:800;color:#13294b;cursor:pointer}.ap details>div{padding-bottom:16px}
     .co{max-height:420px;overflow:auto}.co table{width:100%;border-collapse:collapse;font-size:13.5px}.co td{padding:7px 8px 7px 0;border-bottom:1px solid #edf1f4}
     .lu{display:block;width:100%;border:1px solid #dbe3ee;border-radius:10px}
+    #dlg{width:min(520px,calc(100vw - 32px));padding:22px 24px;border:0;border-radius:16px;color:#26354a;box-sizing:border-box}#dlg::backdrop{background:rgba(19,41,75,.45)}
+    #dlg h3{margin:0 0 14px;font-size:19px;color:#13294b}.fm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fm label{font-size:12.5px;font-weight:700;color:#5d6b7c}.fm .w{grid-column:1/-1}
+    .fm input,.fm select,.fm textarea{display:block;width:100%;box-sizing:border-box;min-height:42px;margin-top:4px;padding:0 11px;border:1px solid #c3cedb;border-radius:10px;background:#fff;color:#26354a;font:inherit;font-size:15px}.fm textarea{min-height:76px;padding:9px 11px;line-height:1.6}
+    .fm-b{display:flex;gap:8px;margin-top:18px}.fm-b .dg{margin-right:auto}
     .msg{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);padding:11px 20px;border-radius:11px;background:#13294b;color:#fff;font-size:14px;font-weight:700;z-index:90}
     .msg.er{background:#a02c1c}.msg[hidden]{display:none}
-    .mg{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:start}
-    .mg .lmap{background:#eef3ee}.mg .lot polygon,.mg .lz.on .lot polygon{opacity:1;fill:#e4e8ec}
-    .mg .m0 polygon{fill:#f5c64f!important}.mg .m1 polygon{fill:#4fb287!important}.mg .m2 polygon{fill:#f0907e!important}.mg .m3 polygon{fill:#aab3be!important}
-    .mg .lot.has{cursor:pointer}.lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:13px}.lg i{display:inline-block;width:13px;height:13px;margin-right:5px;border-radius:4px;vertical-align:-1px}
-    .pk1 dl{margin:14px 0 0}.pk1 h4{margin:0;font-size:20px;color:#13294b}.pk1 dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #e3e8ee;font-size:14.5px}.pk1 dt{color:#5d6b7c}.pk1 dd{margin:0;font-weight:700;text-align:right}
-    .rt{display:flex;flex-wrap:wrap;gap:6px}.rt button[aria-pressed=true]{background:#13294b;border-color:#13294b;color:#fff}
-    .rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin:0 0 8px}.rw textarea{min-height:64px}.rw select{min-height:38px;border:1px solid #c3cedb;border-radius:10px;background:#fff;font:inherit;font-size:13.5px;padding:0 8px}
-    .rl{margin:12px 0 0;padding:0;list-style:none;border-top:2px solid #13294b}.rl li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid #e3e8ee}
-    .rl time{font-size:13.5px;font-weight:700;color:#157a52}.rl b{font-size:14px;color:#13294b}.rl b a{margin-left:8px;font-weight:600}.rl p{white-space:pre-line;margin:3px 0 0}.rl .au{color:#5d6b7c}.rl .au b{color:#5d6b7c}
-    .ct{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;font-size:13.5px}.ct span{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 11px;border-radius:9px;background:#dcefe5;color:#0c5b3b;font-weight:700}.ct .x{border:0;background:none;min-width:26px;min-height:26px;font:inherit;color:inherit;cursor:pointer}
-    .ct input{min-height:36px;width:190px;padding:0 11px;border:1px solid #c3cedb;border-radius:9px;font:inherit;font-size:13.5px}.cf{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
-    .lt tr.hit td{background:#fdf1ea}
-    @media(max-width:900px){.mg,.rl li{grid-template-columns:minmax(0,1fr)}.rl li{gap:2px}.ap-g,.two{grid-template-columns:minmax(0,1fr)}.ap-l{position:static;max-height:230px}.ap-d section{padding:16px}}
+    @media(max-width:1000px){.cl,.mg{grid-template-columns:minmax(0,1fr)}.mg .lmap{max-width:420px;margin:0 auto}}
+    @media(max-width:900px){.ap-in{padding:0 12px}.ap-g{grid-template-columns:minmax(0,1fr);gap:12px}.ap-l{position:static;display:flex;gap:4px;max-height:none;overflow-x:auto}.ap-l h2{display:none}.ap-l li{flex:none}.ap-l button{white-space:nowrap}.in{grid-template-columns:minmax(0,1fr)}
+      .top{padding:16px 16px 0}.pn{padding:16px 16px 22px}.tb-n button{flex:1;padding:0 6px;font-size:14px}.rl li{grid-template-columns:minmax(0,1fr);gap:2px}
+      .tb thead{display:none}.tb,.tb tbody{display:block}.tb tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #dbe3ee}.tb td{padding:0;border:0;background:none!important}.tb .r{text-align:left}.tb .c-p{text-align:right}.tb .c-s{order:-1}.tb .c-n{order:-2}.tb .c-s{justify-self:end}.tb .me,.tb .c-o{grid-column:1/-1}.tb .me:empty,.tb .c-o:empty{display:none}.tb .c-o small{display:inline;margin-right:7px}.tb tr.hit,.tb tr.hit td{background:#fdf1ea!important}}
   </style>
 </head>
 <body data-page="admin-parks">
@@ -87,8 +105,9 @@
 
   <main class="ap hidden" id="adminMain"><div class="ap-in">
     <div class="ap-top"><h1>산업단지 상세자료</h1><input type="search" id="q" aria-label="자료 찾기" placeholder="단지, 업종, 회사명, 지번, 메모로 찾기" autocomplete="off" /></div>
-    <div class="ap-g"><ul class="ap-l" id="parkList"></ul><div class="ap-d" id="detail"></div></div>
+    <div class="ap-g"><ul class="ap-l" id="parkList" aria-label="산업단지 목록"></ul><div class="ap-d" id="detail"></div></div>
   </div></main>
+  <dialog id="dlg"></dialog>
   <div class="msg" id="msg" role="status" hidden></div>
 
   <script src="app.js?v=20261228-parks"></script>
@@ -102,66 +121,94 @@
     const norm = (s) => String(s || '').normalize('NFKC').replace(/\s|[()·-]/g, '').replace(/^파주(시)?/, '').replace(/일반산업단지|국가산업단지|산업단지|산단/g, '');
     const ALIAS = { '탄현 국가산단': ['탄현중소기업전용', '탄현국가', '탄현중소기업전용국가'], 선유: ['첨단선유지구'], 탄현: ['탄현', '탄현일반', '탄현통일'], 월롱: ['월롱첨단', '월롱'], 문발1: ['문발1', '문발제1'], 문발2: ['문발2', '문발제2'], '출판문화정보 국가산단': ['출판문화정보', '출판문화정보국가', '출판도시'], 스튜디오시티: ['스튜디오시티', '월롱2'], 콘텐츠월드: ['콘텐츠월드', '파평'], 당동: ['당동', '당동임대'], LCD: ['LCD', '엘씨디'] };
     let parks = [], lots = [], notes = {}, cur = '', sb, timer;
-    const say = (t, er) => { const m = $('#msg'); m.textContent = t; m.className = `msg${er ? ' er' : ''}`; m.hidden = false; clearTimeout(timer); timer = setTimeout(() => { m.hidden = true; }, er ? 5000 : 1600); };
+    const msgEl = $('#msg');
+    const say = (t, er) => { const m = msgEl; ($('#dlg').open ? $('#dlg') : document.body).append(m); m.textContent = t; m.className = `msg${er ? ' er' : ''}`; m.hidden = false; clearTimeout(timer); timer = setTimeout(() => { m.hidden = true; }, er ? 5000 : 1600); };
     const lotsOf = (s) => lots.filter((l) => l.park_slug === s).sort((a, b) => a.sort_order - b.sort_order || a.id - b.id);
     const hay = (p) => [p.n, p.P.officialName, p.P.location, p.P.developer, p.P.hitopComment, ...p.P.industries.map((i) => `${i.name} ${i.code || ''}`), ...p.co.map((c) => `${c.name} ${c.industry} ${c.address}`), ...lotsOf(p.s).map((l) => `${l.lot_name} ${l.jibun} ${l.memo} ${l.status} ${l.deal_type}`), notes[p.s] || ''].join(' ').toLowerCase();
 
     const rate = (l) => { if (!l.price_won || !l.prior_price_won) return ''; const r = (l.price_won / l.prior_price_won - 1) * 100; return Math.abs(r) < 0.5 ? ' (비슷)' : ` (${r > 0 ? '+' : ''}${r.toFixed(1)}%)`; };
     const mapKey = (n) => n.replace(/^(주차장\d+)-1$/, '$1');
     const COLOR = ['#f5c64f', '#4fb287', '#f0907e', '#aab3be'];
-    let mapHtml = '', picked = '';
+    const ORD = [1, 2, 0, 3];
+    let mapHtml = '', picked = '', tab = 'lots', filt = '';
+    const short = (s) => nm(s).replace(/\(.*$/, '').replace(/^파주센트럴밸리\s+/, '').trim() || nm(s);
+    const useName = (l) => l.land_use === '주차장' ? '주차장용지' : `${l.land_use}용지`;
+    const pyung = (l) => l.area_m2 ? num((l.area_m2 * PY).toFixed(1)) : '';
+    const perPy = (l) => l.price_won && l.area_m2 ? `${num(Math.round(l.price_won / (l.area_m2 * PY) / 1e4))}만` : '';
     const card = () => {
-      const l = lotsOf(cur).find((x) => mapKey(x.lot_name) === picked), box = $('#pk1'); if (!box) return;
+      const l = lotsOf(cur).find((q) => mapKey(q.lot_name) === picked), box = $('#pk1'); if (!box) return;
       const d = (a, b) => b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : '';
-      box.innerHTML = !picked ? '<h4>필지를 눌러 보세요</h4><p class="mut">지도에서 색이 있는 필지를 누르면 면적과 가격이 나옵니다.</p>'
+      box.innerHTML = !picked ? '<h4>필지를 눌러 보세요</h4><p class="mut">지도에서 필지를 누르면 면적과 가격이 나옵니다. 아래 표에서는 필지를 누르면 바로 고칠 수 있습니다.</p>'
         : !l ? `<h4>${esc(picked)}</h4><p class="mut">가격표에 없는 필지입니다.</p>`
-        : `<h4>${esc(l.lot_name)}</h4><dl>${d('상태', esc(l.status))}${d('구분', esc(l.deal_type))}${d('지번', esc(l.jibun))}${d('면적', l.area_m2 ? `${num(l.area_m2)}㎡ (${num((l.area_m2 * PY).toFixed(1))}평)` : '')}${d('금액', eok(l.price_won))}${d('평당', l.price_won && l.area_m2 ? `${num(Math.round(l.price_won / (l.area_m2 * PY) / 1e4))}만` : '')}${d('기준일', l.price_won && l.as_of ? l.as_of.replace(/-/g, '.') : '')}${d('이전 가격', l.prior_price_won ? `${eok(l.prior_price_won)}${rate(l)}` : '')}${d('이전 기준일', l.prior_as_of ? l.prior_as_of.replace(/-/g, '.') : '')}${d('메모', esc(l.memo))}</dl>`;
+        : `<h4>${esc(l.lot_name)}${l.deal_type === '매매' ? '<span class="sale">매매</span>' : ''}</h4><span class="big">${eok(l.price_won) || '금액 미정'}</span><dl>${d('상태', esc(l.status))}${d('면적', l.area_m2 ? `${pyung(l)}평 (${num(l.area_m2)}㎡)` : '')}${d('평당', perPy(l))}${d('지번', l.jibun ? `${cur === 'central-valley' ? '봉암리 ' : ''}${esc(l.jibun)}` : '')}${d('이전 가격', l.prior_price_won ? `${eok(l.prior_price_won)}${rate(l)}` : '')}${d('자료 기준일', l.as_of ? dot(l.as_of) : '')}${d('메모', esc(l.memo))}</dl><button type="button" class="bt" data-edit="${l.id}">고치기</button>`;
       document.querySelectorAll('.mg .lot').forEach((g) => g.classList.toggle('sel', g.dataset.lot === picked));
-      document.querySelectorAll('.lt tr[data-id]').forEach((r) => r.classList.toggle('hit', !!l && Number(r.dataset.id) === l.id));
+      document.querySelectorAll('.tb tr[data-id]').forEach((r) => r.classList.toggle('hit', !!l && Number(r.dataset.id) === l.id));
     };
-    const paintMap = () => { const by = new Map(lotsOf(cur).map((l) => [mapKey(l.lot_name), l])); document.querySelectorAll('.mg .lot').forEach((g) => { const l = by.get(g.dataset.lot); g.classList.toggle('has', !!l); if (l) g.classList.add(`m${ST.indexOf(l.status)}`); }); card(); };
     const drawList = () => {
-      const words = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const hit = parks.filter((p) => { const h = hay(p); return words.every((w) => h.includes(w)); });
-      $('#parkList').innerHTML = hit.map((p) => { const n = lotsOf(p.s).filter((l) => l.status === '가능').length; return `<li><button type="button" data-s="${p.s}" aria-current="${p.s === cur}">${esc(p.n)}<small>${n ? `<span class="n">가능 ${n}</span>` : esc(p.P.progress?.stage || p.P.status.split(' ')[0])}</small></button></li>`; }).join('') || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
+      const w = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const hit = parks.filter((p) => { const h = hay(p); return w.every((v) => h.includes(v)); });
+      const li = (p) => { const n = lotsOf(p.s).filter((l) => l.status === '가능').length; return `<li><button type="button" data-s="${p.s}" aria-current="${p.s === cur}">${esc(p.n === '희망프로젝트 2단계' ? '희망프로젝트 2' : p.n === '출판문화정보 국가산단' ? '출판문화정보' : p.n)}<small>${n ? `<span class="n">가능 ${n}</span>` : p.P.progress ? esc(p.P.progress.stage) : ''}</small></button></li>`; };
+      const a = hit.filter((p) => p.P.progress), b = hit.filter((p) => !p.P.progress);
+      $('#parkList').innerHTML = `${a.length ? `<li><h2>진행 중 ${a.length}</h2></li>${a.map(li).join('')}` : ''}${b.length ? `<li><h2>준공 ${b.length}</h2></li>${b.map(li).join('')}` : ''}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       return hit;
     };
-    const lotRow = (l) => { const py = l.area_m2 * PY; return `<tr data-id="${l.id}" class="${l.status === '판매 완료' ? 'sold' : ''}">
-      <td><select data-f="status" class="s${ST.indexOf(l.status)}" aria-label="상태">${ST.map((s) => `<option${s === l.status ? ' selected' : ''}>${s}</option>`).join('')}</select></td>
-      <td><select data-f="deal_type" class="${l.deal_type === '매매' ? 'sale' : ''}" aria-label="분양 또는 매매">${DEAL.map((s) => `<option${s === l.deal_type ? ' selected' : ''}>${s}</option>`).join('')}</select></td>
-      <td><select data-f="land_use" aria-label="용도">${[...new Set([...USES, l.land_use])].map((s) => `<option${s === l.land_use ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select></td>
-      <td><input data-f="lot_name" value="${esc(l.lot_name)}" aria-label="획지" size="8"></td><td><input data-f="jibun" value="${esc(l.jibun)}" aria-label="지번" size="7"></td>
-      <td class="r"><input data-f="area_m2" inputmode="decimal" value="${l.area_m2 ? num(l.area_m2) : ''}" aria-label="면적(㎡)" size="8"></td><td class="r">${l.area_m2 ? num(py.toFixed(1)) : '-'}</td>
-      <td class="r"><input data-f="price_won" inputmode="numeric" value="${l.price_won ? num(l.price_won) : ''}" aria-label="금액(원)" size="13"></td><td class="r"><b>${eok(l.price_won) || '-'}</b></td>
-      <td class="r">${l.price_won && py ? `${num(Math.round(l.price_won / py / 1e4))}만` : '-'}</td><td class="r mut">${l.prior_price_won ? `${eok(l.prior_price_won)}${rate(l)}` : '-'}</td>
-      <td><input data-f="memo" value="${esc(l.memo)}" aria-label="메모" size="22"></td><td><button type="button" class="x" data-del aria-label="${esc(l.lot_name)} 삭제">×</button></td></tr>`; };
+    const lotRow = (l) => `<tr data-id="${l.id}" class="${l.status === '판매 완료' ? 'sold' : ''}">
+      <td class="c-s"><select class="ss s${ST.indexOf(l.status)}" data-st aria-label="${esc(l.lot_name)} 상태">${ST.map((s) => `<option${s === l.status ? ' selected' : ''}>${s}</option>`).join('')}</select></td>
+      <td class="c-n"><button type="button" class="nmb" data-edit="${l.id}">${esc(l.lot_name || '이름 없음')}</button>${l.deal_type === '매매' ? '<span class="sale">매매</span>' : ''}<small>${useName(l)}${l.jibun ? `, ${esc(l.jibun)}` : ''}</small></td>
+      <td class="r">${l.area_m2 ? `${pyung(l)}평<small>${num(l.area_m2)}㎡</small>` : '<span class="mut">면적 미정</span>'}</td>
+      <td class="r c-p">${l.price_won ? `<b>${eok(l.price_won)}</b><small>평당 ${perPy(l) || '-'}</small>` : '<span class="mut">금액 미정</span>'}</td>
+      <td class="r c-o">${l.prior_price_won ? `<small>${l.prior_as_of ? l.prior_as_of.slice(0, 4) + '년 ' : ''}${eok(l.prior_price_won)}</small><small>${rate(l).replace(/[()]/g, '').trim()}</small>` : ''}</td>
+      <td class="me">${esc(l.memo)}</td></tr>`;
+    // 필지 칸만 다시 그린다(메모·통화 칸에 쓰던 글은 건드리지 않는다)
+    const drawLots = () => {
+      const box = $('#pLots'); if (!box) return;
+      const L = lotsOf(cur).sort((a, b) => ORD.indexOf(ST.indexOf(a.status)) - ORD.indexOf(ST.indexOf(b.status)) || a.sort_order - b.sort_order), show = filt ? L.filter((l) => l.status === filt) : L;
+      const ok = L.filter((l) => l.status === '가능'), sum = (t) => { const a = ok.filter((l) => l.deal_type === t); return a.length ? `${t} <b>${a.length}필지, ${eok(a.reduce((s, l) => s + (Number(l.price_won) || 0), 0))}</b>` : ''; };
+      const dates = L.map((l) => l.as_of).filter(Boolean).sort(), map = cur === 'central-valley' && mapHtml;
+      box.innerHTML = L.length ? `<div class="hd"><div class="fl" role="group" aria-label="상태로 골라 보기"><button type="button" data-fl="" aria-pressed="${!filt}">전체 ${L.length}</button>${ORD.map((i) => { const n = L.filter((l) => l.status === ST[i]).length; return n ? `<button type="button" data-fl="${ST[i]}" aria-pressed="${filt === ST[i]}"><i style="background:${COLOR[i]}"></i>${ST[i]} ${n}</button>` : ''; }).join('')}</div><button type="button" class="bt" data-add>필지 추가</button></div>
+        <p class="sm mut">${[sum('분양'), sum('매매')].filter(Boolean).join(' · ') || '가능한 필지가 없습니다.'}${dates.length ? ` · ${dot(dates[dates.length - 1])} 자료 · 손님에게 보이지 않습니다` : ''}</p>
+        ${map ? `<div class="mg">${mapHtml}<div><div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
+        <table class="tb"><thead><tr><th>상태</th><th>필지</th><th class="r">면적</th><th class="r">금액</th><th class="r">이전 가격</th><th>메모</th></tr></thead><tbody>${show.map(lotRow).join('')}</tbody></table>`
+        : '<p class="mut">등록한 필지가 없습니다.</p><p><button type="button" class="bt" data-add>필지 추가</button></p>';
+      const by = new Map(L.map((l) => [mapKey(l.lot_name), l]));
+      document.querySelectorAll('.mg .lot').forEach((g) => { const l = by.get(g.dataset.lot); if (l) { g.classList.add('has', `m${ST.indexOf(l.status)}`); if (filt && l.status !== filt) g.classList.add('dim'); } });
+      card(); drawBrief();
+    };
+    const drawBrief = () => {
+      const box = $('#rc'); if (!box || !rec || rec.error) return;
+      const all = [...rec.calls.map((d) => [d.created_at, dot(d.date).slice(5), `<b>${esc(short(d.customer_name))}</b> ${esc(String(d.content || d.title || '').replace(/\s+/g, ' '))}`]), ...grouped(rec.changes).map((c) => [c.created_at, dot(kst(c.created_at)).slice(5), `${esc(c.lots.length > 3 ? `${c.lots.slice(0, 2).join(', ')} 외 ${c.lots.length - 2}필지` : c.lots.join(', '))} ${c.field === '상태' ? '' : esc(c.field) + ' '}${esc(val(c, c.old_value))} → ${esc(val(c, c.new_value))}`])].sort((a, b) => new Date(b[0]) - new Date(a[0]));
+      box.innerHTML = all.length ? `<div class="hd"><h3>최근 기록</h3><button type="button" class="bt" data-tab="rec">모두 보기</button></div><ul>${all.slice(0, 4).map((r) => `<li><time>${r[1]}</time>${r[2]}</li>`).join('')}</ul>` : '';
+    };
+    const drawTabs = () => {
+      const n = lotsOf(cur).length, T = [['lots', '필지·가격', n], ['rec', '통화·메모', rec && !rec.error ? rec.calls.length : 0], ['info', '단지 자료', 0]];
+      $('#tabs').innerHTML = T.map(([k, t, c]) => `<button type="button" role="tab" id="tab-${k}" aria-controls="pn-${k}" aria-selected="${tab === k}" data-tab="${k}">${t}${c ? `<i>${c}</i>` : ''}</button>`).join('');
+      ['lots', 'rec', 'info'].forEach((k) => { $(`#pn-${k}`).hidden = tab !== k; });
+    };
+    const drawWho = () => { const w = $('#who'); if (w) w.innerHTML = rec && rec.contacts ? rec.contacts.map((c) => `<span>${esc(short(c.name))}<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></span>`).join('') : ''; };
     const draw = () => {
-      const p = parks.find((x) => x.s === cur); if (!p) { $('#detail').innerHTML = ''; return; }
-      const P = p.P, L = lotsOf(cur), ok = L.filter((l) => l.status === '가능'), sum = (t) => { const a = ok.filter((l) => l.deal_type === t); return a.length ? `${t} ${a.length}필지 ${eok(a.reduce((s, l) => s + (Number(l.price_won) || 0), 0))}` : ''; };
-      const dates = L.map((l) => l.as_of).filter(Boolean).sort(); const d = (a, b) => b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : '';
-      const land = Object.entries(P.landUse || {}).filter(([, v]) => v);
-      $('#detail').innerHTML = `
-        <section><div class="hd"><h2>${esc(P.officialName)}</h2><a class="bt" href="/park/${cur}.html" target="_blank" rel="noopener">손님용 페이지</a></div>
-          <dl class="dl">${d('상태', esc(P.progress?.stage || P.status))}${d('위치', esc(P.location))}${d('규모', `${num(Math.round(P.areaM2))}㎡ (약 ${num(Math.round(P.areaM2 * PY))}평)`)}${d('사업기간', esc(P.period))}${d('시행자', esc(P.developer))}${(P.contacts || []).map((c) => d(esc(c.label), `<a href="tel:${esc(c.tel)}">${esc(c.tel)}</a>`)).join('')}${(P.occupancy || []).map((o) => d(esc(o.label), `${esc(o.value)} <span class="mut" style="font-weight:400">${esc(o.source || '')}</span>`)).join('')}</dl></section>
-        <section><div class="hd"><h3>필지와 가격 <span>(손님에게 보이지 않음)</span></h3><span>${L.length ? [`가능 ${ok.length}필지`, sum('분양'), sum('매매'), dates.length ? `${dates[dates.length - 1].replace(/-/g, '.')} 자료` : ''].filter(Boolean).join(', ') : ''}</span></div>
-          ${cur === 'central-valley' && mapHtml ? `<p class="lg">${ST.map((s, i) => `<span><i style="background:${COLOR[i]}"></i>${s}</span>`).join('')}<span><i style="background:#e4e8ec"></i>가격표에 없음</span></p><div class="mg" style="margin-bottom:22px">${mapHtml}<div class="pk1" id="pk1"></div></div>` : ''}
-          ${L.length ? `<div class="tw"><table class="lt"><thead><tr><th>상태</th><th>구분</th><th>용도</th><th>획지</th><th>지번</th><th class="r">면적(㎡)</th><th class="r">평</th><th class="r">금액(원)</th><th class="r">억 단위</th><th class="r">평당</th><th class="r">이전 가격</th><th>메모</th><th></th></tr></thead><tbody>${L.map(lotRow).join('')}</tbody></table></div>` : '<p class="mut">등록한 필지가 없습니다.</p>'}
-          <p><button type="button" class="bt" data-add>필지 추가</button></p></section>
-        <section id="rec"><p class="mut">기록을 불러오는 중입니다.</p></section>
-        <section><div class="hd"><h3>내 메모</h3><button type="button" class="bt m" data-note>메모 저장</button></div><textarea id="note" aria-label="내 메모" placeholder="담당자 연락처처럼 잘 바뀌지 않는 내용">${esc(notes[cur] || '')}</textarea></section>
-        <section class="two"><div><h3>들어올 수 있는 업종</h3><ul class="ul">${P.industries.map((i) => `<li>${esc(i.name)} <span class="mut">${esc(i.code || '')}</span></li>`).join('') || '<li class="mut">확인된 자료가 없습니다.</li>'}</ul></div>
-          <div><h3>진행 경과</h3><ul class="ul">${(P.history || []).map((h) => `<li><time>${esc(h.date)}</time> ${esc(h.text)} <span class="mut">${esc(h.notice || '')}</span></li>`).join('')}</ul></div></section>
-        ${land.length || P.traffic || P.infra ? `<section><h3>용지·교통·기반시설</h3><dl class="dl">${land.map(([a, v]) => d(esc(a), `${num(Math.round(v))}㎡`)).join('')}${[...(P.traffic || []), ...(P.infra || [])].map((t) => d(esc(t.label), esc(t.text))).join('')}</dl></section>` : ''}
-        ${P.landUseImage ? `<section><h3>토지이용계획도</h3><a href="/${P.landUseImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.landUseImage}" alt="토지이용계획도"></a></section>` : ''}
-        ${p.co.length ? `<section><h3>등록공장 ${p.co.length}곳</h3><div class="co"><table>${p.co.map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.industry)}</td><td>${esc(c.address.replace(/^경기도 파주시 /, ''))}</td></tr>`).join('')}</table></div></section>` : ''}
-        <section><h3>자료 출처</h3><ul class="ul">${(P.sources || []).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>${P.occupancyNote ? `<p class="mut">${esc(P.occupancyNote)}</p>` : ''}</section>`;
-      paintMap(); drawRec();
+      const p = parks.find((q) => q.s === cur); if (!p) { $('#detail').innerHTML = ''; return; }
+      const P = p.P, d = (a, b) => b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : '', stage = P.progress?.stage || P.status.split(' ')[0], land = Object.entries(P.landUse || {}).filter(([, v]) => v);
+      const si = ['용지 분양', '분양 중', '조성 중', '계획 중'].indexOf(stage);
+      $('#detail').innerHTML = `<div class="top"><div class="top-r"><h2>${esc(p.n)}</h2><em class="st st${si < 0 ? 3 : si}">${esc(stage)}</em><span class="mut">약 ${num(Math.round(P.areaM2 * PY / 100) * 100)}평</span><a class="bt" href="/park/${cur}.html" target="_blank" rel="noopener">손님용 페이지</a></div><div class="who" id="who"></div><div class="tb-n" role="tablist" id="tabs"></div></div>
+        <div class="pn" id="pn-lots" role="tabpanel" aria-labelledby="tab-lots"><div id="pLots"></div></div>
+        <div class="pn" id="pn-rec" role="tabpanel" aria-labelledby="tab-rec"><div class="cl"><div id="rec"><p class="mut">기록을 불러오는 중입니다.</p></div><div><div class="ct" id="ct"></div><div class="hd"><h3>내 메모</h3><button type="button" class="bt m" data-note>저장</button></div><textarea id="note" aria-label="내 메모" placeholder="담당자 연락처처럼 잘 바뀌지 않는 내용">${esc(notes[cur] || '')}</textarea></div></div></div>
+        <div class="pn" id="pn-info" role="tabpanel" aria-labelledby="tab-info"><div class="in">
+          <div class="w"><h3>${esc(P.officialName)}</h3><dl class="dl">${d('위치', esc(P.location))}${d('면적', `${num(Math.round(P.areaM2))}㎡`)}${d('사업기간', esc(P.period))}${d('시행자', esc(P.developer))}${(P.contacts || []).map((c) => d(esc(c.label), `<a href="tel:${esc(c.tel)}">${esc(c.tel)}</a>`)).join('')}${(P.occupancy || []).filter((o) => !['단계', '사업시행자'].includes(o.label)).map((o) => d(esc(o.label), esc(o.value))).join('')}</dl>${P.occupancyNote ? `<p class="mut">${esc(P.occupancyNote)}</p>` : ''}</div>
+          <div><h3>들어올 수 있는 업종</h3><ul class="ul">${P.industries.map((i) => `<li>${esc(i.name)} <span class="mut">${esc(i.code || '')}</span></li>`).join('') || '<li class="mut">확인된 자료가 없습니다.</li>'}</ul></div>
+          <div><h3>진행 경과</h3><ul class="ul">${(P.history || []).map((h) => `<li><time>${esc(h.date)}</time> ${esc(h.text)} <span class="mut">${esc(h.notice || '')}</span></li>`).join('')}</ul></div></div>
+          <div style="margin-top:26px">
+          ${P.landUseImage ? `<details><summary>지구단위계획도</summary><div><a href="/${P.landUseImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.landUseImage}" alt="지구단위계획도 크게 보기"></a></div></details>` : ''}
+          ${land.length ? `<details><summary>용지 면적</summary><div><dl class="dl">${land.map(([a, v]) => d(esc(a), `${num(Math.round(v))}㎡`)).join('')}</dl></div></details>` : ''}
+          ${P.traffic || P.infra ? `<details><summary>교통·기반시설</summary><div><dl class="dl">${[...(P.traffic || []), ...(P.infra || [])].map((t) => d(esc(t.label), esc(t.text))).join('')}</dl></div></details>` : ''}
+          ${p.co.length ? `<details><summary>등록공장 ${p.co.length}곳</summary><div class="co"><table>${p.co.map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.industry)}</td><td>${esc(c.address.replace(/^경기도 파주시 /, ''))}</td></tr>`).join('')}</table></div></details>` : ''}
+          <details><summary>자료 출처</summary><div><ul class="ul">${(P.sources || []).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul></div></details></div></div>`;
+      drawTabs(); drawLots(); drawRec();
     };
     // ── 통화·변경 기록: 업무일지(work_diary)를 그대로 읽고 쓴다. 따로 복사해 두지 않는다. ──
     const DIARY = 'https://haitop-realestate-diary.vercel.app/';
     const UNIQUE = ['센트럴밸리', '운정테크노밸리', '캠프스탠턴', '콘텐츠월드', '스튜디오시티', '희망프로젝트 2단계', '출판문화정보 국가산단'];
     const words = (n) => n === '센트럴밸리' ? ['센트럴밸리', '센트럴 밸리'] : n === '출판문화정보 국가산단' ? ['출판문화정보', '출판단지'] : n === '희망프로젝트 2단계' ? ['희망프로젝트 2', '희망프로젝트2'] : UNIQUE.includes(n) ? [n] : [`${n}산업단지`, `${n} 산업단지`, `${n}산단`, `${n} 산단`];
-    let rec = null, recTab = 'call', recMore = false, draft = '', found = null;
+    let rec = null, recTab = 'call', recMore = false, draft = '', found = null, whoSel = '';
     const kst = (t) => new Date(new Date(t).getTime() + 9 * 36e5).toISOString().slice(0, 10);
     const dot = (d) => String(d || '').replace(/-/g, '.');
     const nm = (s) => String(s || '').replace(/^#+/, '').trim();
@@ -186,19 +233,19 @@
     const val = (c, v) => c.field === '금액' ? (v ? eok(Number(v)) : '없음') : (v || '없음');
     const diaryItem = (d) => { const t = String(d.title || '').trim(), body = String(d.content || '').trim(); return `<li><time>${dot(d.date)}</time><div><b>${esc(nm(d.customer_name) || '이름 없음')}${d.customer_phone ? `<a href="tel:${esc(d.customer_phone)}">${esc(d.customer_phone)}</a>` : ''}</b>${t && !body.startsWith(t) ? `<p><strong>${esc(t)}</strong></p>` : ''}<p>${esc(body)}</p></div></li>`; };
     function drawRec() {
-      const box = $('#rec'); if (!box || !rec) return;
-      if (rec.error) { box.innerHTML = '<h3>통화·변경 기록</h3><p class="mut">기록을 불러오지 못했습니다. <button type="button" class="bt" data-recre>다시 불러오기</button></p>'; return; }
-      const asks = [...rec.ask.map((d) => [d.created_at, diaryItem(d)]), ...rec.cards.map((c) => { const m = String(c.name).match(/20\d{6}/), d = m ? `${m[0].slice(0, 4)}-${m[0].slice(4, 6)}-${m[0].slice(6)}` : ''; return [d ? `${d}T00:00:00` : '2000', `<li><time>${d ? dot(d) : '날짜 없음'}</time><div><b>${esc(nm(c.name))}${c.phone ? `<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : ''}</b><p class="mut">${esc(c.memo || '고객관리에 등록된 손님')}</p></div></li>`]; })];
-      const mine = [...rec.calls.map((d) => [d.created_at, diaryItem(d)]), ...grouped(rec.changes).map((c) => [c.created_at, `<li class="au"><time>${dot(kst(c.created_at))}</time><div><b>자동 기록</b><p>${esc(c.lots.join(', '))} ${esc(c.field)} ${esc(val(c, c.old_value))} → <strong>${esc(val(c, c.new_value))}</strong></p></div></li>`])];
+      const box = $('#rec'); if (!box || !rec) return; drawWho(); drawTabs(); drawBrief();
+      if (rec.error) { $('#ct').innerHTML = ''; box.innerHTML = '<h3>통화·변경 기록</h3><p class="mut">기록을 불러오지 못했습니다. <button type="button" class="bt" data-recre>다시 불러오기</button></p>'; return; }
+      const asks = [...rec.ask.map((d) => [d.created_at, diaryItem(d)]), ...rec.cards.map((c) => { const m = String(c.name).match(/20\d{6}/), d = m ? `${m[0].slice(0, 4)}-${m[0].slice(4, 6)}-${m[0].slice(6)}` : ''; return [d ? `${d}T00:00:00` : '2000', `<li><time>${d ? dot(d) : '날짜 없음'}</time><div><b>${esc(nm(c.name).replace(/\s*20\d{6}/, ''))}${c.phone ? `<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : ''}</b>${c.memo ? `<p class="mut">${esc(c.memo)}</p>` : ''}</div></li>`]; })];
+      const mine = [...rec.calls.map((d) => [d.created_at, diaryItem(d)]), ...grouped(rec.changes).map((c) => [c.created_at, `<li class="au"><time>${dot(kst(c.created_at))}</time><div><p style="margin:0">${esc(c.lots.join(', '))} ${esc(c.field)} ${esc(val(c, c.old_value))} → <strong>${esc(val(c, c.new_value))}</strong></p></div></li>`])];
       const list = (recTab === 'call' ? mine : asks).sort((a, b) => (new Date(b[0]) - new Date(a[0]))), show = recMore ? list : list.slice(0, 10);
+      $('#ct').innerHTML = `<div class="hd"><h3>담당자</h3></div><ul>${rec.contacts.map((c) => `<li><b>${esc(short(c.name))}</b><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a><button type="button" class="x" data-ctdel="${c.id}" aria-label="${esc(short(c.name))} 연결 끊기">×</button></li>`).join('')}</ul><input id="ctq" type="search" placeholder="고객관리에서 담당자 찾아 연결" aria-label="담당자 찾기" autocomplete="off">${found ? `<div class="cf">${found.map((c) => `<button type="button" class="bt" data-ctadd="${c.id}">${esc(nm(c.name))} ${esc(c.phone || '')}</button>`).join('') || '<span class="mut">찾는 이름이 고객관리에 없습니다.</span>'}</div>` : ''}`;
       box.innerHTML = `<div class="hd"><h3>통화·변경 기록</h3><a class="bt" href="${DIARY}" target="_blank" rel="noopener">업무일지 열기</a></div>
-        <div class="ct">담당자 ${rec.contacts.map((c) => `<span>${esc(nm(c.name))}<button type="button" class="x" data-ctdel="${c.id}" aria-label="${esc(nm(c.name))} 연결 끊기">×</button></span>`).join('') || '<em class="mut" style="font-style:normal">아직 없습니다.</em>'}<input id="ctq" type="search" placeholder="고객관리에서 담당자 찾기" aria-label="담당자 찾기" autocomplete="off">${found ? `<div class="cf">${found.map((c) => `<button type="button" class="bt" data-ctadd="${c.id}">${esc(nm(c.name))} ${esc(c.phone || '')}</button>`).join('') || '<em class="mut" style="font-style:normal">찾는 이름이 고객관리에 없습니다.</em>'}</div>` : ''}</div>
-        ${rec.contacts.length ? `<div class="rw"><textarea id="recText" aria-label="통화 메모" placeholder="통화 내용을 적으면 업무일지에도 함께 저장됩니다">${esc(draft)}</textarea><div style="display:grid;gap:6px">${rec.contacts.length > 1 ? `<select id="recWho" aria-label="누구와 통화했는지">${rec.contacts.map((c) => `<option value="${c.id}">${esc(nm(c.name))}</option>`).join('')}</select>` : ''}<button type="button" class="bt m" data-recadd>기록 추가</button></div></div>` : '<p class="mut">담당자를 연결하면 그분과의 업무일지 메모가 여기에 나옵니다.</p>'}
+        ${rec.contacts.length ? `<div class="rw"><textarea id="recText" aria-label="통화 메모" placeholder="통화 내용을 적으면 업무일지에도 함께 저장됩니다">${esc(draft)}</textarea><div class="go">${rec.contacts.length > 1 ? `<select id="recWho" aria-label="누구와 통화했는지">${rec.contacts.map((c) => `<option value="${c.id}"${c.id === whoSel ? ' selected' : ''}>${esc(short(c.name))}</option>`).join('')}</select>` : ''}<button type="button" class="bt m" data-recadd>기록 추가</button></div></div>` : '<p class="mut">담당자를 연결하면 그분과의 업무일지 메모가 여기에 나옵니다.</p>'}
         <div class="rt" role="group" aria-label="기록 종류"><button type="button" class="bt" data-rectab="call" aria-pressed="${recTab === 'call'}">통화·변경 ${mine.length}</button><button type="button" class="bt" data-rectab="ask" aria-pressed="${recTab === 'ask'}">문의 손님 ${asks.length}</button></div>
-        ${show.length ? `<ul class="rl">${show.map((i) => i[1]).join('')}</ul>` : '<p class="mut">아직 기록이 없습니다.</p>'}${list.length > show.length ? `<p><button type="button" class="bt" data-recmore>나머지 ${list.length - show.length}개 보기</button></p>` : ''}`;
+        ${show.length ? `<ul class="rl">${show.map((r) => r[1]).join('')}</ul>` : '<p class="mut">아직 기록이 없습니다.</p>'}${list.length > show.length ? `<p><button type="button" class="bt" data-recmore>나머지 ${list.length - show.length}개 보기</button></p>` : ''}`;
     }
     const recClick = async (e) => {
-      const b = e.target.closest('#rec button'); if (!b) return; draft = $('#recText')?.value || ''; const d = b.dataset;
+      const b = e.target.closest('#rec button, #ct button'); if (!b) return; draft = $('#recText')?.value || ''; whoSel = $('#recWho')?.value || ''; const d = b.dataset;
       if (d.rectab) { recTab = d.rectab; recMore = false; drawRec(); }
       else if ('recmore' in d) { recMore = true; drawRec(); }
       else if ('recre' in d) loadRec();
@@ -215,42 +262,60 @@
     };
     let ctTimer; const recFind = (e) => { if (e.target.id !== 'ctq') return; clearTimeout(ctTimer); const q = e.target.value.trim().replace(/[%"\\,()]/g, ''); ctTimer = setTimeout(async () => {
       if (q.length < 2) return; const { data } = await sb.from('customers').select('id,name,phone').ilike('name', `%${q}%`).limit(8); if (!$('#ctq')) return;
-      draft = $('#recText')?.value || ''; found = data || []; drawRec(); $('#ctq').value = q; $('#ctq').focus(); }, 350); };
-    const open = (s) => { cur = s; picked = ''; rec = null; loadRec(); drawList(); draw(); history.replaceState(null, '', `#${s}`); };
+      draft = $('#recText')?.value || ''; whoSel = $('#recWho')?.value || ''; found = data || []; drawRec(); $('#ctq').value = q; $('#ctq').focus(); }, 350); };
+    const open = (s) => { cur = s; picked = ''; filt = ''; rec = null; whoSel = ''; tab = lotsOf(s).length ? 'lots' : 'info'; loadRec(); drawList(); draw(); history.replaceState(null, '', `#${s}`); };
 
     $('#q').addEventListener('input', () => { const h = drawList(); if (h.length === 1 && h[0].s !== cur) { cur = h[0].s; drawList(); draw(); } });
     $('#parkList').addEventListener('click', (e) => { const b = e.target.closest('button[data-s]'); if (b && leaveOk()) { open(b.dataset.s); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } });
     const leaveOk = () => { const rt = $('#recText'); if (rt && rt.value.trim() && !confirm('저장하지 않은 통화 메모가 있습니다. 그대로 이동할까요?')) return false; draft = ''; found = null; recMore = false; recTab = 'call'; const t = $('#note'); return !t || t.value === (notes[cur] || '') || confirm('저장하지 않은 메모가 있습니다. 그대로 이동할까요?'); };
-    const keepNote = (fn) => { const t = $('#note')?.value; draft = $('#recText')?.value || ''; fn(); if (t !== undefined && $('#note')) $('#note').value = t; };
+    // 필지 고치기 창
+    const plain = (v) => String(v || '').replace(/[,\s]/g, '');
+    const edit = (l) => {
+      const opt = (a, v) => [...new Set([...a, v])].map((s) => `<option${s === v ? ' selected' : ''}>${esc(s)}</option>`).join(''), g = $('#dlg');
+      g.innerHTML = `<form method="dialog"><h3>${l.id ? `${esc(l.lot_name)} 고치기` : '필지 추가'}</h3><div class="fm">
+        <label>필지 이름<input name="lot_name" value="${esc(l.lot_name)}" placeholder="예: 지원1-1" autocomplete="off"></label><label>지번<input name="jibun" value="${esc(l.jibun)}" autocomplete="off"></label>
+        <label>상태<select name="status">${opt(ST, l.status)}</select></label><label>분양·매매<select name="deal_type">${opt(DEAL, l.deal_type)}</select></label>
+        <label>용도<select name="land_use">${opt(USES, l.land_use)}</select></label><label>면적(㎡)<input name="area_m2" inputmode="decimal" value="${l.area_m2 ? num(l.area_m2) : ''}" autocomplete="off"></label>
+        <label class="w">금액(원)<input name="price_won" inputmode="numeric" value="${l.price_won ? num(l.price_won) : ''}" autocomplete="off"><span id="fmE" class="mut">${eok(l.price_won)}</span></label>
+        <label class="w">메모<textarea name="memo">${esc(l.memo)}</textarea></label></div>
+        <div class="fm-b">${l.id ? '<button type="button" class="bt dg" data-x="del">삭제</button>' : ''}<button type="button" class="bt" data-x="no"${l.id ? '' : ' style="margin-left:auto"'}>취소</button><button type="submit" class="bt m">저장</button></div></form>`;
+      const fm = $('form', g);
+      fm.price_won.addEventListener('input', () => { $('#fmE').textContent = eok(Number(plain(fm.price_won.value)) || 0); });
+      g.onclick = async (e) => {
+        const k = e.target.dataset?.x; if (k === 'no') g.close();
+        if (k === 'del') { if (!confirm(`${l.lot_name || '이 필지'} 자료를 지울까요? 되돌릴 수 없습니다.`)) return; const { error } = await sb.from('park_private_lots').delete().eq('id', l.id); if (error) return say('지우지 못했습니다. 다시 시도해 주세요.', 1); lots = lots.filter((q) => q.id !== l.id); picked = ''; g.close(); drawList(); drawTabs(); drawLots(); say('지웠습니다.'); }
+      };
+      fm.onsubmit = async (e) => {
+        e.preventDefault(); const v = Object.fromEntries(new FormData(fm)); v.lot_name = v.lot_name.trim(); v.jibun = v.jibun.trim(); v.memo = v.memo.trim();
+        if (!v.lot_name) return say('필지 이름을 적어 주세요.', 1);
+        for (const k of ['area_m2', 'price_won']) { const n = plain(v[k]); if (n && !(Number(n) >= 0)) return say(`${k === 'area_m2' ? '면적' : '금액'}은 숫자로 적어 주세요.`, 1); v[k] = n ? Number(n) : null; }
+        if (v.price_won) v.price_won = Math.round(v.price_won); v.updated_at = new Date().toISOString();
+        const priceNew = Number(l.price_won || 0) !== Number(v.price_won || 0); if (!l.id || priceNew) v.as_of = kst(Date.now());
+        const q = l.id ? sb.from('park_private_lots').update(v).eq('id', l.id) : sb.from('park_private_lots').insert({ ...v, park_slug: cur, sort_order: Math.max(0, ...lotsOf(cur).map((o) => o.sort_order)) + 1 });
+        const { data, error } = await q.select().single(); if (error) return say('저장하지 못했습니다. 다시 시도해 주세요.', 1);
+        if (l.id) Object.assign(l, data); else lots.push(data);
+        picked = mapKey(data.lot_name); g.close(); drawList(); drawTabs(); drawLots(); say('저장했습니다.'); reRec();
+      };
+      g.showModal();
+    };
+    const reRec = () => { draft = $('#recText')?.value || ''; whoSel = $('#recWho')?.value || ''; loadRec(); };
     $('#detail').addEventListener('change', async (e) => {
-      const f = e.target.dataset.f; if (!f) return;
-      const l = lots.find((x) => x.id === Number(e.target.closest('tr').dataset.id)); let v = e.target.value.trim();
-      if (f === 'area_m2' || f === 'price_won') { v = v.replace(/,/g, ''); if (v && !(Number(v) >= 0)) { say('숫자로 적어 주세요.', 1); e.target.value = l[f] ? num(l[f]) : ''; return; } v = v ? Number(v) : null; if (f === 'price_won' && v) v = Math.round(v); }
-      const { data, error } = await sb.from('park_private_lots').update({ [f]: v, updated_at: new Date().toISOString() }).eq('id', l.id).select().single();
-      if (error) { say('저장하지 못했습니다. 다시 시도해 주세요.', 1); return; }
-      Object.assign(l, data); keepNote(() => { drawList(); draw(); }); if (['status', 'price_won', 'deal_type'].includes(f)) loadRec(); say('저장했습니다.');
+      if (!('st' in e.target.dataset)) return;
+      const l = lots.find((q) => q.id === Number(e.target.closest('tr').dataset.id)), was = l.status;
+      const { data, error } = await sb.from('park_private_lots').update({ status: e.target.value, updated_at: new Date().toISOString() }).eq('id', l.id).select().single();
+      if (error) { e.target.value = was; return say('저장하지 못했습니다. 다시 시도해 주세요.', 1); }
+      Object.assign(l, data); drawList(); drawLots(); say(`${l.lot_name}: ${l.status}`); reRec();
     });
     $('#detail').addEventListener('click', async (e) => {
-      const lot = e.target.closest('.mg .lot'); if (lot) { picked = lot.dataset.lot; card(); return; }
-      if (e.target.closest('[data-add]')) {
-        const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
-        const { data, error } = await sb.from('park_private_lots').insert({ park_slug: cur, as_of: today, sort_order: Math.max(0, ...lotsOf(cur).map((l) => l.sort_order)) + 1 }).select().single();
-        if (error) return say('추가하지 못했습니다. 다시 시도해 주세요.', 1);
-        lots.push(data); keepNote(() => { drawList(); draw(); }); $(`tr[data-id="${data.id}"] [data-f=lot_name]`)?.focus();
-      } else if (e.target.closest('[data-del]')) {
-        const id = Number(e.target.closest('tr').dataset.id), l = lots.find((x) => x.id === id);
-        if (!confirm(`${l.lot_name || '이 필지'} 자료를 지울까요? 되돌릴 수 없습니다.`)) return;
-        const { error } = await sb.from('park_private_lots').delete().eq('id', id);
-        if (error) return say('지우지 못했습니다. 다시 시도해 주세요.', 1);
-        lots = lots.filter((x) => x.id !== id); keepNote(() => { drawList(); draw(); }); say('지웠습니다.');
-      } else if (e.target.closest('[data-note]')) {
-        const memo = $('#note').value;
-        const { error } = await sb.from('park_private_notes').upsert({ park_slug: cur, memo, updated_at: new Date().toISOString() });
-        if (error) return say('메모를 저장하지 못했습니다. 다시 시도해 주세요.', 1);
-        notes[cur] = memo; say('메모를 저장했습니다.');
-      }
+      const t = e.target, b = t.closest('button');
+      if (b?.dataset.tab) { tab = b.dataset.tab; drawTabs(); return; }
+      if (b && 'fl' in b.dataset) { filt = b.dataset.fl; drawLots(); return; }
+      if (b?.dataset.edit) return edit(lots.find((q) => q.id === Number(b.dataset.edit)));
+      if (b && 'add' in b.dataset) return edit({ lot_name: '', jibun: '', status: '확인 필요', deal_type: '분양', land_use: '상업', memo: '' });
+      if (b && 'note' in b.dataset) { const memo = $('#note').value, { error } = await sb.from('park_private_notes').upsert({ park_slug: cur, memo, updated_at: new Date().toISOString() }); if (error) return say('메모를 저장하지 못했습니다. 다시 시도해 주세요.', 1); notes[cur] = memo; return say('메모를 저장했습니다.'); }
+      const g = t.closest('.mg .lot'); if (g) { picked = g.dataset.lot; card(); return; }
+      const tr = t.closest('.tb tr[data-id]'); if (tr && !t.closest('select')) { const l = lots.find((q) => q.id === Number(tr.dataset.id)); picked = mapKey(l.lot_name); card(); edit(l); }
     });
-
     $('#detail').addEventListener('click', recClick); $('#detail').addEventListener('input', recFind);
     $('#detail').addEventListener('keydown', (e) => { const g = e.target.closest?.('.mg .lot'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); picked = g.dataset.lot; card(); } });
     const start = async () => {
