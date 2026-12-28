@@ -10,7 +10,7 @@ const read = (f) => readFile(path.join(root, f), 'utf8');
 const SITE = 'https://hitoprealty.com';
 const TEL = '031-949-8969';
 const KAKAO = 'https://open.kakao.com/o/snAYglwi';
-const V = '20261223b';
+const V = '20261228a';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ko-KR');
@@ -75,7 +75,7 @@ const HW = smooth('402,765 430,900 465,1010 455,1060 480,1130 515,1250 520,1350 
 const mapSvg = (names, { on = '', link = false, cls = '' } = {}) => {
   const pins = Object.entries(POS).map(([n, [x, y, dx, dy, a = 'start']]) => {
     const body = `<circle class="hit" r="30"/><circle class="dot" r="14"/><text x="${dx}" y="${dy}" text-anchor="${a}">${SHORT[n] || n}</text>`;
-    const at = `class="pin${n === on ? ' on' : ''}" data-n="${n}" transform="translate(${x} ${y})"`;
+    const at = `class="pin${n === on ? ' on' : ''}${data.parks[n].progress ? ' live' : ''}" data-n="${n}" transform="translate(${x} ${y})"`;
     return [n === on, link ? `<a href="/park/${data.parks[n].slug}.html" aria-label="${FULL(n)}" ${at}>${body}</a>` : `<g ${at}>${body}</g>`];
   }).sort((a, b) => a[0] - b[0]).map((x) => x[1]).join('');
   return `<svg class="gmap ${cls}" viewBox="${link ? '-70 110 1140 1390' : '-110 50 1360 1450'}" role="${link ? 'group' : 'img'}" aria-label="파주 산업단지 위치 약도${on ? `, ${FULL(on)} 표시` : ''}"><path class="land" d="${LAND}Z"/><g class="road">${ROADS.map((d) => `<path d="${d}"/>`).join('')}<path class="hw" d="${HW}"/></g><g class="rn"><text x="135" y="1190">자유로</text><text x="560" y="1215">1번국도</text><text x="560" y="300" text-anchor="end">37번국도</text><text x="535" y="1400">서울문산고속도로</text></g>${pins}</svg>`;
@@ -127,6 +127,55 @@ const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.
 const parks = Object.entries(data.parks).map(([n, P]) => ({ n, P, kinds: kindsOf(n, P), state: stateOf(P), area: areaOf(P), co: companiesOf(n), url: `/park/${P.slug}.html` }));
 const occ = (P, l) => (P.occupancy || []).find((o) => o.label === l)?.value;
 
+// ── 진행 중인 단지(분양·조성·계획) ───────────────
+const STAGE = ['용지 분양', '분양 중', '조성 중', '계획 중'];
+const live = parks.filter((k) => k.P.progress).sort((a, b) => STAGE.indexOf(a.P.progress.stage) - STAGE.indexOf(b.P.progress.stage));
+for (const k of live) if (!STAGE.includes(k.P.progress.stage)) throw new Error(`단계 이름 확인: ${k.n}`);
+const stageTag = (s) => `<em class="st st${STAGE.indexOf(s)}">${s}</em>`;
+const liveHtml = `<section class="lv"><div class="m-z"><h2>지금 진행 중인 산업단지 <span class="big">${live.length}곳</span></h2><p>분양, 공사, 계획 단계에 있는 곳입니다. 누르면 단지 자료가 열립니다.</p></div>
+        <ul>${live.map((k) => `<li><a href="${k.url}${k.P.progress.link || ''}">${stageTag(k.P.progress.stage)}<b>${esc(SHORT[k.n] || k.n)}</b><span>${esc(k.P.progress.news)}</span><time>${esc(k.P.progress.date || '')}</time></a></li>`).join('')}</ul></section>`;
+
+// ── 센트럴밸리 상업·준주거·지원시설 용지 안내 ──────────
+// 구역 모양: 지구단위계획결정종합도(변경)를 따라 그렸다. 가격과 남은 필지는 공개하지 않는다(관리자 화면에서만 본다).
+const LZ = [
+  ['c', '상업용지', '70% 이하', '700% 이하', '10층 이하', '근린생활시설, 판매시설, 업무시설, 의료시설, 교육연구시설, 문화·집회시설, 운동시설', '정신병원과 격리병원은 안 됩니다.', [231, 282],
+    ['130,186 138,178 171,178 171,277 131,277', '185,178 224,178 231,186 231,277 185,277', '131,287 171,287 179,387 153,391 143,383', '184,287 231,287 231,372 224,383 190,387', '247,184 253,176 319,176 320,275 249,275', '249,286 320,286 320,362 260,376 252,370']],
+  ['r', '준주거용지', '60% 이하', '준주거1 300%, 준주거2~4 250% 이하', '준주거1 9층, 준주거2~4 5층 이하', '단독주택, 공동주택, 근린생활시설, 업무시설, 의료시설, 교육연구시설', '아파트, 단란주점, 안마시술소, 요양병원은 안 됩니다. 준주거2~4는 판매·업무시설 면적 제한이 있습니다.', [228, 98],
+    ['140,48 160,43 318,36 326,46 324,146 122,150', '146,414 316,392 326,402 328,446 340,495 146,530 140,506 146,470', '88,424 122,410 128,420 118,500 130,526 104,528 98,500']],
+  ['s', '지원시설용지', '80% 이하', '400% 이하', '10층 이하', '기숙사, 근린생활시설, 판매시설, 업무시설, 의료시설, 교육연구시설', '단란주점, 안마시술소, 요양병원은 안 됩니다. 일부 필지는 근린생활시설을 1·2층에만 둘 수 있습니다.', [372, 770],
+    ['256,720 422,682 480,722 603,784 600,796 540,840 432,866 424,860 396,757 268,784', '276,802 392,772 402,778 416,868 408,882 306,902 292,894']],
+  ['p', '주차장용지', '90% 이하', '구역별 400~700% 이하', '4층 이하', '노외주차장(주차전용건축물과 부속용도)', '주택과 단란주점, 안마시술소, 장의사는 안 됩니다.', [208, 800],
+    ['100,124 106,166 104,264 24,268 20,246', '162,742 240,722 264,842 190,862']],
+];
+const landSvg = () => `<svg class="lmap" viewBox="-70 14 700 920" role="group" aria-label="센트럴밸리 북쪽 용지 약도. 파주역 앞에 상업용지와 준주거용지가 있고 공원 남쪽에 지원시설용지가 있습니다">
+          <path class="lb" d="M140,40L320,30L330,46L326,390L342,490Q360,590 424,680L470,716L630,790L630,934L186,934L78,542L104,534L72,436L130,408L92,300L104,268L14,272L14,240L100,118L122,146Z"/>
+          <path class="lw" d="M78,542L342,495Q352,560 376,617Q240,630 108,680Z"/><path class="lg" d="M124,676Q250,628 376,618L420,682L146,744Z"/>
+          <path class="li" d="M312,934L306,920L470,884Q560,860 630,806L630,934Z"/>
+          <path class="lr" d="M-40,14Q-20,200 10,330Q40,480 66,600Q100,760 150,934"/>
+          <g class="lst" transform="translate(28 352)"><circle r="15"/><circle class="i" r="6"/><text y="46">파주역</text></g>
+          <text class="lt" x="226" y="596">하천</text><text class="lt" x="272" y="690">공원</text><text class="lt" x="500" y="908">산업시설용지</text>
+          ${LZ.map(([id, n, , , , , , [x, y], ps]) => `<g class="lz lz-${id}" data-z="${id}" tabindex="0" role="button" aria-label="${n} 자세히 보기">${ps.map((p) => `<polygon points="${p}"/>`).join('')}<text x="${x}" y="${y}">${n.replace('용지', '')}</text></g>`).join('')}
+        </svg>`;
+const landSection = () => `
+      <section class="land" id="land"><h2>파주역 앞 상업·준주거용지 안내</h2>
+        <p class="land-p">센트럴밸리 북쪽에는 공장용지가 아닌 상업, 준주거, 지원시설, 주차장 용지가 모여 있습니다. 용지를 누르면 지을 수 있는 건물을 볼 수 있습니다.</p>
+        <div class="land-g"><figure>${landSvg()}<figcaption>지구단위계획도를 바탕으로 그린 약도입니다. 파주역 위치는 대략적인 방향입니다.</figcaption></figure>
+        <div><ul class="lk">${LZ.map(([id, n, bc, fa, fl, ok, no], i) => `<li class="lk-${id}" data-z="${id}"><button type="button" aria-expanded="${i === 0}">${n}</button><div${i ? ' hidden' : ''}><dl><div><dt>건폐율</dt><dd>${bc}</dd></div><div><dt>용적률</dt><dd>${fa}</dd></div><div><dt>층수</dt><dd>${fl}</dd></div></dl><p>${ok} 등을 지을 수 있습니다.</p><p class="no">${no}</p></div></li>`).join('')}</ul>
+          <div class="land-c"><b>미분양 필지와 분양 조건은 연락 주세요</b><p>필지마다 상황이 달라 문의하신 시점의 자료로 안내해 드립니다.</p><div class="g-btns"><a class="b1" href="tel:${TEL}">전화 ${TEL}</a><a class="b2" href="${KAKAO}" target="_blank" rel="noopener noreferrer">카카오 상담</a></div></div>
+        </div></div>
+        <p class="p-note">건축 기준은 지구단위계획결정종합도(변경) 기준이며, 필지별 허용 용도는 계약 전에 파주시에서 다시 확인해야 합니다.</p>
+      </section>`;
+const landScript = `
+    <script>
+      (function(){
+        var L=[].slice.call(document.querySelectorAll('.lk li')),G=[].slice.call(document.querySelectorAll('.lz'));
+        function pick(z){L.forEach(function(l){var o=l.dataset.z===z;l.lastElementChild.hidden=!o;l.firstElementChild.setAttribute('aria-expanded',o)});G.forEach(function(g){g.classList.toggle('on',g.dataset.z===z)})}
+        L.forEach(function(l){l.firstElementChild.addEventListener('click',function(){pick(l.dataset.z)})});
+        G.forEach(function(g){g.addEventListener('click',function(){pick(g.dataset.z)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.z)}})});
+        pick('c');
+      })();
+    </script>`;
+
 // ── 단지별 페이지 ───────────────────────────────
 const dl = (rows) => `<dl class="p-dl">${rows.filter((r) => r && r[1]).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
 const wait = (t) => `<p class="p-wait">${t}</p>`;
@@ -150,13 +199,16 @@ const page = (k) => {
           <h1>${full}</h1>
           <p class="g-lead">${esc(P.location)}${kindText ? `<br><strong>${kindText}</strong>` : ''}</p>
           <div class="p-facts">${facts.map(([a, b, c]) => `<div><span>${a}</span><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join('')}</div>
-          <div class="g-btns"><a class="b1" href="tel:${TEL}">전화 ${TEL}</a><a class="b2" href="${KAKAO}" target="_blank" rel="noopener noreferrer">카카오 상담</a></div>
+          <div class="g-btns"><a class="b1" href="tel:${TEL}">전화 ${TEL}</a><a class="b2" href="${KAKAO}" target="_blank" rel="noopener noreferrer">카카오 상담</a>${P.landSale ? '<a class="b4" href="#land">상업·준주거용지 보기</a>' : ''}</div>
         </div>
         ${POS[n] ? `<figure class="g-map">${mapSvg(parks, { on: n, cls: 'one' })}<figcaption>파주시 산업단지 위치도를 바탕으로 그린 약도입니다.</figcaption></figure>` : `<div class="p-nomap"><b>${planned ? '아직 계획 단계입니다' : '위치 확인 중'}</b><p>세부 구역이 고시되면 지도에 표시하겠습니다.</p></div>`}
       </div>
     </div></div>
     <main class="g-main">
       <section class="p-say"><h2>하이탑이 보는 ${esc(SHORT[n] || n)}</h2><p>${esc(P.hitopComment)}</p></section>
+${P.landSale ? landSection() : ''}
+${P.progress && !P.landSale ? `
+      <section class="split"><h2>지금 단계</h2><div>${dl([['단계', P.progress.stage], ['최근 소식', `${P.progress.news}${P.progress.date ? ` (${P.progress.date})` : ''}`], ['다음 일정', P.progress.next]])}</div></section>` : ''}
 
       <section class="split"><h2>들어올 수 있는 업종</h2><div>
         ${P.industries.length ? `<ul class="p-ind">${P.industries.map((i) => { const [a, b] = i.name.split(' · 배치 ').length > 1 ? i.name.split(' · 배치 ') : i.name.split(/ · (?=[\d통산])/); return `<li>${esc(a)}${b ? ` <b>${esc(b)}</b>` : ''}${i.code ? `<small>${esc(i.code)}</small>` : ''}</li>`; }).join('')}</ul>` : wait(planned ? '산업단지계획이 승인된 뒤에 정해집니다.' : '공개된 자료에서 유치업종을 찾지 못했습니다. 관리기본계획으로 확인해 드립니다.')}
@@ -201,7 +253,7 @@ ${co.length ? `
 
       <aside class="g-src"><h2>자료 출처</h2><ul>${(P.sources || []).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}${co.length ? '<li><a href="https://www.data.go.kr/data/15127647/fileData.do" target="_blank" rel="noopener noreferrer">공공데이터포털 파주시 등록공장 자료</a></li>' : ''}</ul><p>일반 정보이며, 입주 가능 여부는 필지별 관리기본계획과 관리기관 확인으로 최종 결정됩니다.</p></aside>
     </main>`;
-  return shell({ title: `${full} 업종·위치·입주기업`, desc, url: SITE + k.url, image: OG, body,
+  return shell({ title: `${full} 업종·위치·입주기업`, desc, url: SITE + k.url, image: OG, body, script: P.landSale ? landScript : '',
     ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'Place', name: P.officialName, address: `경기도 ${P.location}`, description: P.hitopComment, url: SITE + k.url }, crumbLd([['홈', `${SITE}/`], ['산업단지', `${SITE}/industrial-parks.html`], [full, SITE + k.url]])] } });
 };
 
@@ -390,10 +442,12 @@ const maps = addHub(shell({
   ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: '파주 지도·산업단지', url: `${SITE}/maps.html` }, crumbLd([['홈', `${SITE}/`], ['파주 지도·산업단지', `${SITE}/maps.html`]])] },
   body: `    ${bandHtml('/maps.html', '<h1>파주를 지도로 보세요</h1>', '산업단지와 공장이 모인 동네를 이름이나 업종으로 찾을 수 있습니다.')}
     <main class="g-main">
+      ${liveHtml}
+
       <section class="m2">
         ${mapSvg(parks, { link: true, cls: 'hub' })}
-        <div><h2>산업단지 <span class="big">${parks.length}곳</span></h2><p>지도나 이름을 누르면 가능 업종, 교통, 등록공장 명단이 열립니다.</p>
-          <ul class="pk">${[...parks].sort((a, b) => (a.state === '준공' ? 0 : 1) - (b.state === '준공' ? 0 : 1) || b.P.areaM2 - a.P.areaM2).map((p) => `<li><a href="${p.url}">${esc(SHORT[p.n] || p.n)}<span>${p.state === '준공' ? pyText(p.P.areaM2) : p.state}</span></a></li>`).join('')}</ul>
+        <div><h2>산업단지 <span class="big">${parks.length}곳</span></h2><p>지도나 이름을 누르면 가능 업종, 교통, 등록공장 명단이 열립니다. 주황 점은 진행 중인 단지입니다.</p>
+          <ul class="pk">${[...parks].sort((a, b) => (a.state === '준공' ? 0 : 1) - (b.state === '준공' ? 0 : 1) || b.P.areaM2 - a.P.areaM2).map((p) => `<li><a href="${p.url}">${esc(SHORT[p.n] || p.n)}<span${p.P.progress ? ' class="lvt"' : ''}>${p.P.progress ? p.P.progress.stage : pyText(p.P.areaM2)}</span></a></li>`).join('')}</ul>
           <a class="go" href="/industrial-parks.html">업종으로 골라 보기</a></div>
       </section>
 
