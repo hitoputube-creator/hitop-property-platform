@@ -50,8 +50,14 @@
     .mg .m0 polygon{fill:#f5c64f!important}.mg .m1 polygon{fill:#4fb287!important}.mg .m2 polygon{fill:#f0907e!important}.mg .m3 polygon{fill:#aab3be!important}
     .mg .lot.has{cursor:pointer}.lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:13px}.lg i{display:inline-block;width:13px;height:13px;margin-right:5px;border-radius:4px;vertical-align:-1px}
     .pk1 dl{margin:14px 0 0}.pk1 h4{margin:0;font-size:20px;color:#13294b}.pk1 dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #e3e8ee;font-size:14.5px}.pk1 dt{color:#5d6b7c}.pk1 dd{margin:0;font-weight:700;text-align:right}
+    .rt{display:flex;flex-wrap:wrap;gap:6px}.rt button[aria-pressed=true]{background:#13294b;border-color:#13294b;color:#fff}
+    .rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin:0 0 8px}.rw textarea{min-height:64px}.rw select{min-height:38px;border:1px solid #c3cedb;border-radius:10px;background:#fff;font:inherit;font-size:13.5px;padding:0 8px}
+    .rl{margin:12px 0 0;padding:0;list-style:none;border-top:2px solid #13294b}.rl li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid #e3e8ee}
+    .rl time{font-size:13.5px;font-weight:700;color:#157a52}.rl b{font-size:14px;color:#13294b}.rl b a{margin-left:8px;font-weight:600}.rl p{white-space:pre-line;margin:3px 0 0}.rl .au{color:#5d6b7c}.rl .au b{color:#5d6b7c}
+    .ct{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;font-size:13.5px}.ct span{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 11px;border-radius:9px;background:#dcefe5;color:#0c5b3b;font-weight:700}.ct .x{border:0;background:none;min-width:26px;min-height:26px;font:inherit;color:inherit;cursor:pointer}
+    .ct input{min-height:36px;width:190px;padding:0 11px;border:1px solid #c3cedb;border-radius:9px;font:inherit;font-size:13.5px}.cf{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
     .lt tr.hit td{background:#fdf1ea}
-    @media(max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}.ap-g,.two{grid-template-columns:minmax(0,1fr)}.ap-l{position:static;max-height:230px}.ap-d section{padding:16px}}
+    @media(max-width:900px){.mg,.rl li{grid-template-columns:minmax(0,1fr)}.rl li{gap:2px}.ap-g,.two{grid-template-columns:minmax(0,1fr)}.ap-l{position:static;max-height:230px}.ap-d section{padding:16px}}
   </style>
 </head>
 <body data-page="admin-parks">
@@ -141,28 +147,88 @@
           ${cur === 'central-valley' && mapHtml ? `<p class="lg">${ST.map((s, i) => `<span><i style="background:${COLOR[i]}"></i>${s}</span>`).join('')}<span><i style="background:#e4e8ec"></i>가격표에 없음</span></p><div class="mg" style="margin-bottom:22px">${mapHtml}<div class="pk1" id="pk1"></div></div>` : ''}
           ${L.length ? `<div class="tw"><table class="lt"><thead><tr><th>상태</th><th>구분</th><th>용도</th><th>획지</th><th>지번</th><th class="r">면적(㎡)</th><th class="r">평</th><th class="r">금액(원)</th><th class="r">억 단위</th><th class="r">평당</th><th class="r">이전 가격</th><th>메모</th><th></th></tr></thead><tbody>${L.map(lotRow).join('')}</tbody></table></div>` : '<p class="mut">등록한 필지가 없습니다.</p>'}
           <p><button type="button" class="bt" data-add>필지 추가</button></p></section>
-        <section><div class="hd"><h3>내 메모</h3><button type="button" class="bt m" data-note>메모 저장</button></div><textarea id="note" aria-label="내 메모" placeholder="담당자 연락처, 납부 조건, 통화 내용 등">${esc(notes[cur] || '')}</textarea></section>
+        <section id="rec"><p class="mut">기록을 불러오는 중입니다.</p></section>
+        <section><div class="hd"><h3>내 메모</h3><button type="button" class="bt m" data-note>메모 저장</button></div><textarea id="note" aria-label="내 메모" placeholder="담당자 연락처처럼 잘 바뀌지 않는 내용">${esc(notes[cur] || '')}</textarea></section>
         <section class="two"><div><h3>들어올 수 있는 업종</h3><ul class="ul">${P.industries.map((i) => `<li>${esc(i.name)} <span class="mut">${esc(i.code || '')}</span></li>`).join('') || '<li class="mut">확인된 자료가 없습니다.</li>'}</ul></div>
           <div><h3>진행 경과</h3><ul class="ul">${(P.history || []).map((h) => `<li><time>${esc(h.date)}</time> ${esc(h.text)} <span class="mut">${esc(h.notice || '')}</span></li>`).join('')}</ul></div></section>
         ${land.length || P.traffic || P.infra ? `<section><h3>용지·교통·기반시설</h3><dl class="dl">${land.map(([a, v]) => d(esc(a), `${num(Math.round(v))}㎡`)).join('')}${[...(P.traffic || []), ...(P.infra || [])].map((t) => d(esc(t.label), esc(t.text))).join('')}</dl></section>` : ''}
         ${P.landUseImage ? `<section><h3>토지이용계획도</h3><a href="/${P.landUseImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.landUseImage}" alt="토지이용계획도"></a></section>` : ''}
         ${p.co.length ? `<section><h3>등록공장 ${p.co.length}곳</h3><div class="co"><table>${p.co.map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.industry)}</td><td>${esc(c.address.replace(/^경기도 파주시 /, ''))}</td></tr>`).join('')}</table></div></section>` : ''}
         <section><h3>자료 출처</h3><ul class="ul">${(P.sources || []).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>${P.occupancyNote ? `<p class="mut">${esc(P.occupancyNote)}</p>` : ''}</section>`;
-      paintMap();
+      paintMap(); drawRec();
     };
-    const open = (s) => { cur = s; picked = ''; drawList(); draw(); history.replaceState(null, '', `#${s}`); };
+    // ── 통화·변경 기록: 업무일지(work_diary)를 그대로 읽고 쓴다. 따로 복사해 두지 않는다. ──
+    const DIARY = 'https://haitop-realestate-diary.vercel.app/';
+    const UNIQUE = ['센트럴밸리', '운정테크노밸리', '캠프스탠턴', '콘텐츠월드', '스튜디오시티', '희망프로젝트 2단계', '출판문화정보 국가산단'];
+    const words = (n) => n === '센트럴밸리' ? ['센트럴밸리', '센트럴 밸리'] : n === '출판문화정보 국가산단' ? ['출판문화정보', '출판단지'] : n === '희망프로젝트 2단계' ? ['희망프로젝트 2', '희망프로젝트2'] : UNIQUE.includes(n) ? [n] : [`${n}산업단지`, `${n} 산업단지`, `${n}산단`, `${n} 산단`];
+    let rec = null, recTab = 'call', recMore = false, draft = '', found = null;
+    const kst = (t) => new Date(new Date(t).getTime() + 9 * 36e5).toISOString().slice(0, 10);
+    const dot = (d) => String(d || '').replace(/-/g, '.');
+    const nm = (s) => String(s || '').replace(/^#+/, '').trim();
+    async function loadRec() {
+      const slug = cur, p = parks.find((x) => x.s === slug), like = (c) => words(p.n).map((w) => `${c}.ilike."%${w}%"`);
+      try {
+        const c = await sb.from('park_private_contacts').select('customer_id, customers(id,name,phone)').eq('park_slug', slug); if (c.error) throw c.error;
+        const contacts = (c.data || []).map((x) => x.customers).filter(Boolean), ids = contacts.map((x) => x.id), COL = 'id,date,created_at,title,content,customer_id,customer_name,customer_phone,relation_type';
+        const [calls, changes, ask, cards] = await Promise.all([
+          ids.length ? sb.from('work_diary').select(COL).in('customer_id', ids).order('created_at', { ascending: false }).limit(200) : { data: [] },
+          sb.from('park_private_changes').select('*').eq('park_slug', slug).order('created_at', { ascending: false }).limit(300),
+          sb.from('work_diary').select(COL).or([...like('content'), ...like('title'), ...like('customer_name')].join(',')).order('created_at', { ascending: false }).limit(100),
+          sb.from('customers').select('id,name,phone,memo,created_at').or(like('name').join(',')).limit(100)]);
+        const bad = [calls, changes, ask, cards].find((q) => q.error); if (bad) throw bad.error;
+        if (slug !== cur) return;
+        const inDiary = new Set((ask.data || []).map((d) => d.customer_id).filter(Boolean));
+        rec = { contacts, calls: calls.data || [], changes: changes.data || [], ask: (ask.data || []).filter((d) => !ids.includes(d.customer_id)), cards: (cards.data || []).filter((d) => !ids.includes(d.id) && !inDiary.has(d.id)) };
+      } catch (_) { if (slug === cur) rec = { error: true }; }
+      if (slug === cur) drawRec();
+    }
+    const grouped = (list) => { const m = new Map(); list.forEach((c) => { const k = [c.created_at.slice(0, 16), c.field, c.old_value, c.new_value].join('|'); if (!m.has(k)) m.set(k, { ...c, lots: [] }); m.get(k).lots.push(c.lot_name || '이름 없는 필지'); }); return [...m.values()]; };
+    const val = (c, v) => c.field === '금액' ? (v ? eok(Number(v)) : '없음') : (v || '없음');
+    const diaryItem = (d) => { const t = String(d.title || '').trim(), body = String(d.content || '').trim(); return `<li><time>${dot(d.date)}</time><div><b>${esc(nm(d.customer_name) || '이름 없음')}${d.customer_phone ? `<a href="tel:${esc(d.customer_phone)}">${esc(d.customer_phone)}</a>` : ''}</b>${t && !body.startsWith(t) ? `<p><strong>${esc(t)}</strong></p>` : ''}<p>${esc(body)}</p></div></li>`; };
+    function drawRec() {
+      const box = $('#rec'); if (!box || !rec) return;
+      if (rec.error) { box.innerHTML = '<h3>통화·변경 기록</h3><p class="mut">기록을 불러오지 못했습니다. <button type="button" class="bt" data-recre>다시 불러오기</button></p>'; return; }
+      const asks = [...rec.ask.map((d) => [d.created_at, diaryItem(d)]), ...rec.cards.map((c) => { const m = String(c.name).match(/20\d{6}/), d = m ? `${m[0].slice(0, 4)}-${m[0].slice(4, 6)}-${m[0].slice(6)}` : ''; return [d ? `${d}T00:00:00` : '2000', `<li><time>${d ? dot(d) : '날짜 없음'}</time><div><b>${esc(nm(c.name))}${c.phone ? `<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>` : ''}</b><p class="mut">${esc(c.memo || '고객관리에 등록된 손님')}</p></div></li>`]; })];
+      const mine = [...rec.calls.map((d) => [d.created_at, diaryItem(d)]), ...grouped(rec.changes).map((c) => [c.created_at, `<li class="au"><time>${dot(kst(c.created_at))}</time><div><b>자동 기록</b><p>${esc(c.lots.join(', '))} ${esc(c.field)} ${esc(val(c, c.old_value))} → <strong>${esc(val(c, c.new_value))}</strong></p></div></li>`])];
+      const list = (recTab === 'call' ? mine : asks).sort((a, b) => (new Date(b[0]) - new Date(a[0]))), show = recMore ? list : list.slice(0, 10);
+      box.innerHTML = `<div class="hd"><h3>통화·변경 기록</h3><a class="bt" href="${DIARY}" target="_blank" rel="noopener">업무일지 열기</a></div>
+        <div class="ct">담당자 ${rec.contacts.map((c) => `<span>${esc(nm(c.name))}<button type="button" class="x" data-ctdel="${c.id}" aria-label="${esc(nm(c.name))} 연결 끊기">×</button></span>`).join('') || '<em class="mut" style="font-style:normal">아직 없습니다.</em>'}<input id="ctq" type="search" placeholder="고객관리에서 담당자 찾기" aria-label="담당자 찾기" autocomplete="off">${found ? `<div class="cf">${found.map((c) => `<button type="button" class="bt" data-ctadd="${c.id}">${esc(nm(c.name))} ${esc(c.phone || '')}</button>`).join('') || '<em class="mut" style="font-style:normal">찾는 이름이 고객관리에 없습니다.</em>'}</div>` : ''}</div>
+        ${rec.contacts.length ? `<div class="rw"><textarea id="recText" aria-label="통화 메모" placeholder="통화 내용을 적으면 업무일지에도 함께 저장됩니다">${esc(draft)}</textarea><div style="display:grid;gap:6px">${rec.contacts.length > 1 ? `<select id="recWho" aria-label="누구와 통화했는지">${rec.contacts.map((c) => `<option value="${c.id}">${esc(nm(c.name))}</option>`).join('')}</select>` : ''}<button type="button" class="bt m" data-recadd>기록 추가</button></div></div>` : '<p class="mut">담당자를 연결하면 그분과의 업무일지 메모가 여기에 나옵니다.</p>'}
+        <div class="rt" role="group" aria-label="기록 종류"><button type="button" class="bt" data-rectab="call" aria-pressed="${recTab === 'call'}">통화·변경 ${mine.length}</button><button type="button" class="bt" data-rectab="ask" aria-pressed="${recTab === 'ask'}">문의 손님 ${asks.length}</button></div>
+        ${show.length ? `<ul class="rl">${show.map((i) => i[1]).join('')}</ul>` : '<p class="mut">아직 기록이 없습니다.</p>'}${list.length > show.length ? `<p><button type="button" class="bt" data-recmore>나머지 ${list.length - show.length}개 보기</button></p>` : ''}`;
+    }
+    const recClick = async (e) => {
+      const b = e.target.closest('#rec button'); if (!b) return; draft = $('#recText')?.value || ''; const d = b.dataset;
+      if (d.rectab) { recTab = d.rectab; recMore = false; drawRec(); }
+      else if ('recmore' in d) { recMore = true; drawRec(); }
+      else if ('recre' in d) loadRec();
+      else if (d.ctadd) { const { error } = await sb.from('park_private_contacts').insert({ park_slug: cur, customer_id: d.ctadd }); if (error && error.code !== '23505') return say('연결하지 못했습니다. 다시 시도해 주세요.', 1); found = null; say('담당자를 연결했습니다.'); loadRec(); }
+      else if (d.ctdel) { if (!confirm('이 담당자 연결을 끊을까요? 업무일지와 고객관리 자료는 그대로 남습니다.')) return; const { error } = await sb.from('park_private_contacts').delete().eq('park_slug', cur).eq('customer_id', d.ctdel); if (error) return say('연결을 끊지 못했습니다. 다시 시도해 주세요.', 1); loadRec(); }
+      else if ('recadd' in d) {
+        const text = draft.trim(); if (!text) return say('내용을 적어 주세요.', 1);
+        const who = rec.contacts.find((c) => c.id === ($('#recWho')?.value || rec.contacts[0].id)), last = rec.calls.find((c) => c.customer_id === who.id);
+        b.disabled = true;
+        const { error } = await sb.from('work_diary').insert({ content: text, title: text.split('\n')[0].slice(0, 40), date: kst(Date.now()), writer: '주현희', tags: ['토지'], record_type: '일반메모', customer_id: who.id, customer_name: who.name, customer_phone: who.phone, relation_type: last?.relation_type || '기타' });
+        b.disabled = false; if (error) return say('저장하지 못했습니다. 다시 시도해 주세요.', 1);
+        draft = ''; recTab = 'call'; if ($('#recText')) $('#recText').value = ''; say('업무일지에도 함께 저장했습니다.'); loadRec();
+      }
+    };
+    let ctTimer; const recFind = (e) => { if (e.target.id !== 'ctq') return; clearTimeout(ctTimer); const q = e.target.value.trim().replace(/[%"\\,()]/g, ''); ctTimer = setTimeout(async () => {
+      if (q.length < 2) return; const { data } = await sb.from('customers').select('id,name,phone').ilike('name', `%${q}%`).limit(8); if (!$('#ctq')) return;
+      draft = $('#recText')?.value || ''; found = data || []; drawRec(); $('#ctq').value = q; $('#ctq').focus(); }, 350); };
+    const open = (s) => { cur = s; picked = ''; rec = null; loadRec(); drawList(); draw(); history.replaceState(null, '', `#${s}`); };
 
     $('#q').addEventListener('input', () => { const h = drawList(); if (h.length === 1 && h[0].s !== cur) { cur = h[0].s; drawList(); draw(); } });
     $('#parkList').addEventListener('click', (e) => { const b = e.target.closest('button[data-s]'); if (b && leaveOk()) { open(b.dataset.s); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } });
-    const leaveOk = () => { const t = $('#note'); return !t || t.value === (notes[cur] || '') || confirm('저장하지 않은 메모가 있습니다. 그대로 이동할까요?'); };
-    const keepNote = (fn) => { const t = $('#note')?.value; fn(); if (t !== undefined && $('#note')) $('#note').value = t; };
+    const leaveOk = () => { const rt = $('#recText'); if (rt && rt.value.trim() && !confirm('저장하지 않은 통화 메모가 있습니다. 그대로 이동할까요?')) return false; draft = ''; found = null; recMore = false; recTab = 'call'; const t = $('#note'); return !t || t.value === (notes[cur] || '') || confirm('저장하지 않은 메모가 있습니다. 그대로 이동할까요?'); };
+    const keepNote = (fn) => { const t = $('#note')?.value; draft = $('#recText')?.value || ''; fn(); if (t !== undefined && $('#note')) $('#note').value = t; };
     $('#detail').addEventListener('change', async (e) => {
       const f = e.target.dataset.f; if (!f) return;
       const l = lots.find((x) => x.id === Number(e.target.closest('tr').dataset.id)); let v = e.target.value.trim();
       if (f === 'area_m2' || f === 'price_won') { v = v.replace(/,/g, ''); if (v && !(Number(v) >= 0)) { say('숫자로 적어 주세요.', 1); e.target.value = l[f] ? num(l[f]) : ''; return; } v = v ? Number(v) : null; if (f === 'price_won' && v) v = Math.round(v); }
       const { data, error } = await sb.from('park_private_lots').update({ [f]: v, updated_at: new Date().toISOString() }).eq('id', l.id).select().single();
       if (error) { say('저장하지 못했습니다. 다시 시도해 주세요.', 1); return; }
-      Object.assign(l, data); keepNote(() => { drawList(); draw(); }); say('저장했습니다.');
+      Object.assign(l, data); keepNote(() => { drawList(); draw(); }); if (['status', 'price_won', 'deal_type'].includes(f)) loadRec(); say('저장했습니다.');
     });
     $('#detail').addEventListener('click', async (e) => {
       const lot = e.target.closest('.mg .lot'); if (lot) { picked = lot.dataset.lot; card(); return; }
@@ -185,6 +251,7 @@
       }
     });
 
+    $('#detail').addEventListener('click', recClick); $('#detail').addEventListener('input', recFind);
     $('#detail').addEventListener('keydown', (e) => { const g = e.target.closest?.('.mg .lot'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); picked = g.dataset.lot; card(); } });
     const start = async () => {
       if (window.__hitopSsoPending) await window.__hitopSsoPending;
