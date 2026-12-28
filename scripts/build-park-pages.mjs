@@ -112,7 +112,7 @@ const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype
 ${header}
 ${body}
 ${footer}
-    <script src="/app.js?v=20261224-slim2"></script>${script}
+    <script src="/app.js?v=20261228-land1"></script>${script}
   </body>
 </html>
 `;

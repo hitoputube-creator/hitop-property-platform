@@ -83,7 +83,8 @@ const normalizeListing = (row) => {
     title: row.title ?? data.title ?? '',
     address: row.display_address ?? data.displayAddress ?? data.publicAddress ?? row.address ?? data.address ?? '',
     category1: row.category1 ?? data.category1 ?? '',
-    category2: row.category2 ?? data.category2 ?? '',
+    // 시행부지는 매물관리 내부 구분 — 손님용 페이지·공유 이미지에는 '토지'로 표시한다
+    category2: (row.category2 ?? data.category2 ?? '').replace(/^시행부지$/, '토지'),
     dealType: row.deal_type ?? data.dealType ?? data.deal_type ?? '',
     status: row.status ?? data.status ?? '',
     description: row.detail_description ?? row.description ?? data.detailDescription ?? data.description ?? '',

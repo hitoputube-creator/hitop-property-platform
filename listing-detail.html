@@ -159,7 +159,7 @@
     </footer>
 
     <!-- ══ 매물 카드/모달 렌더링 공용 로직(openModal, 이미지/가격/면적 헬퍼 등) 재사용 ══ -->
-    <script src="app.js?v=20261224-slim2"></script>
+    <script src="app.js?v=20261228-land1"></script>
 
     <!-- ══ 검색노출용 SEO 메타(title/description/keywords/canonical/og/JSON-LD) +
          listing-detail.html 전용 데이터 로딩·거래상태 배지·미니맵 렌더링.
@@ -270,12 +270,14 @@
         // 캡션과 공용) — meta keywords에는 가능하면 10개 전체가 들어가도록 앞쪽에 push
         getSeoKeywords(item).forEach(push);
 
-        if (city && item.category2) {
-          push(`${city} ${item.category2} ${dealType}`.trim());
-          push(`${city} ${item.category2}`);
+        // 시행부지는 내부 구분이라 손님 화면에는 '토지'로 쓴다
+        const publicCat2 = item.category2 === '시행부지' ? '토지' : item.category2;
+        if (city && publicCat2) {
+          push(`${city} ${publicCat2} ${dealType}`.trim());
+          push(`${city} ${publicCat2}`);
         }
         if (city && catLabel && dealType) push(`${city} ${catLabel} ${dealType}`);
-        if (item.category2) push(item.category2);
+        if (publicCat2) push(publicCat2);
         if (catLabel && dealType) push(`${catLabel} ${dealType}`);
 
         (CAT_GENERIC_KEYWORDS[cat1] || []).forEach(push);

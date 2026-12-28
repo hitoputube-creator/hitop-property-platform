@@ -582,6 +582,7 @@ const CATEGORY_MAP = {
   ],
   "\ud1a0\uc9c0": [
     "\ud1a0\uc9c0",
+    "시행부지",
     "\uc784\uc57c",
     "\ub18d\uc9c0",
     "\ud0dd\uc9c0"
@@ -2454,7 +2455,8 @@ const setupListingsPage = () => {
       key: '토지',
       match: (i) => getCategory1(i) === '토지',
       children: [
-        { key: '토지',     match: (i) => getCategory1(i) === '토지' && getCategory2(i) === '토지' },
+        // 일반토지·시행부지·농지 등 택지를 뺀 토지는 손님 화면에서 모두 '토지'로 묶는다
+        { key: '토지',     match: (i) => getCategory1(i) === '토지' && getCategory2(i) !== '택지' },
         { key: '단독택지', match: (i) => getCategory1(i) === '토지' && getCategory2(i) === '택지' },
       ],
     },
