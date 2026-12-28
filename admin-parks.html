@@ -36,7 +36,8 @@
     .tb-n button[aria-selected=true]{color:#13294b;border-color:#157a52}.tb-n i{font-style:normal;font-size:13px;color:#157a52;margin-left:4px}
     .pn{padding:20px 24px 26px}
     .fl{display:flex;flex-wrap:wrap;gap:6px}.fl button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border:1px solid #d5dde6;border-radius:10px;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:#26354a;cursor:pointer}
-    .fl button[aria-pressed=true]{background:#13294b;border-color:#13294b;color:#fff}.fl i{width:11px;height:11px;border-radius:4px}
+    .fl button[aria-pressed=true]{background:#13294b;border-color:#13294b;color:#fff}.fl i{width:11px;height:11px;border-radius:4px}.fl button:disabled{opacity:.45;cursor:default}
+    .fu{align-items:center}.fu>b{margin-right:4px;font-size:13px;color:#5b6b7f}
     .sm{margin:10px 0 16px!important;font-size:13.5px!important}.sm b{color:#13294b}
     .mg{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:26px;align-items:start;margin-bottom:24px}
     .mg .lmap{background:#eef3ee}.mg .lot{cursor:default}.mg .lot polygon,.mg .lz.on .lot polygon{opacity:1;fill:#e4e8ec}
@@ -131,7 +132,7 @@
     const mapKey = (n) => n.replace(/^(주차장\d+)-1$/, '$1');
     const COLOR = ['#f5c64f', '#4fb287', '#f0907e', '#aab3be'];
     const ORD = [1, 2, 0, 3];
-    let mapHtml = '', picked = '', tab = 'lots', filt = '';
+    let mapHtml = '', picked = '', tab = 'lots', filt = '', useF = '';
     const short = (s) => nm(s).replace(/\(.*$/, '').replace(/^파주센트럴밸리\s+/, '').trim() || nm(s);
     const useName = (l) => l.land_use === '주차장' ? '주차장용지' : `${l.land_use}용지`;
     const pyung = (l) => l.area_m2 ? num((l.area_m2 * PY).toFixed(1)) : '';
@@ -163,16 +164,20 @@
     // 필지 칸만 다시 그린다(메모·통화 칸에 쓰던 글은 건드리지 않는다)
     const drawLots = () => {
       const box = $('#pLots'); if (!box) return;
-      const L = lotsOf(cur).sort((a, b) => ORD.indexOf(ST.indexOf(a.status)) - ORD.indexOf(ST.indexOf(b.status)) || a.sort_order - b.sort_order), show = filt ? L.filter((l) => l.status === filt) : L;
-      const ok = L.filter((l) => l.status === '가능'), sum = (t) => { const a = ok.filter((l) => l.deal_type === t); return a.length ? `${t} <b>${a.length}필지, ${eok(a.reduce((s, l) => s + (Number(l.price_won) || 0), 0))}</b>` : ''; };
+      const L = lotsOf(cur).sort((a, b) => ORD.indexOf(ST.indexOf(a.status)) - ORD.indexOf(ST.indexOf(b.status)) || a.sort_order - b.sort_order), inU = (l) => !useF || l.land_use === useF, inS = (l) => !filt || l.status === filt;
+      if (useF && !L.some(inU)) useF = ''; if (filt && !L.some(inS)) filt = '';
+      const show = L.filter((l) => inU(l) && inS(l)), uses = [...new Set([...USES, ...L.map((l) => l.land_use)])].filter((u) => L.some((l) => l.land_use === u));
+      const want = filt || '가능', ok = L.filter((l) => inU(l) && l.status === want), sum = (t) => { const a = ok.filter((l) => l.deal_type === t), w = a.reduce((s, l) => s + (Number(l.price_won) || 0), 0), z = a.filter((l) => !l.price_won).length; return a.length ? `${t} <b>${a.length}필지${w ? `, ${eok(w)}` : ''}</b>${z ? ` (금액 미정 ${z}필지${w ? ' 제외' : ''})` : ''}` : ''; };
+      const fb = (k, v, t, n, on, c) => `<button type="button" data-${k}="${esc(v)}" aria-pressed="${on}"${n || on ? '' : ' disabled'}>${c ? `<i style="background:${c}"></i>` : ''}${esc(t)} ${n}</button>`;
       const dates = L.map((l) => l.as_of).filter(Boolean).sort(), map = cur === 'central-valley' && mapHtml;
-      box.innerHTML = L.length ? `<div class="hd"><div class="fl" role="group" aria-label="상태로 골라 보기"><button type="button" data-fl="" aria-pressed="${!filt}">전체 ${L.length}</button>${ORD.map((i) => { const n = L.filter((l) => l.status === ST[i]).length; return n ? `<button type="button" data-fl="${ST[i]}" aria-pressed="${filt === ST[i]}"><i style="background:${COLOR[i]}"></i>${ST[i]} ${n}</button>` : ''; }).join('')}</div><button type="button" class="bt" data-add>필지 추가</button></div>
-        <p class="sm mut">${[sum('분양'), sum('매매')].filter(Boolean).join(' · ') || '가능한 필지가 없습니다.'}${dates.length ? ` · ${dot(dates[dates.length - 1])} 자료 · 손님에게 보이지 않습니다` : ''}</p>
+      box.innerHTML = L.length ? `<div class="hd"><div class="fl" role="group" aria-label="상태로 골라 보기">${fb('fl', '', '전체', L.filter(inU).length, !filt)}${ORD.filter((i) => L.some((l) => l.status === ST[i])).map((i) => fb('fl', ST[i], ST[i], L.filter((l) => inU(l) && l.status === ST[i]).length, filt === ST[i], COLOR[i])).join('')}</div><button type="button" class="bt" data-add>필지 추가</button></div>
+        ${uses.length > 1 ? `<div class="fl fu" role="group" aria-label="용지 종류로 골라 보기"><b>용지</b>${fb('us', '', '전체', L.filter(inS).length, !useF)}${uses.map((u) => fb('us', u, u, L.filter((l) => inS(l) && l.land_use === u).length, useF === u)).join('')}</div>` : ''}
+        <p class="sm mut">${useF || filt ? `${esc([useF, want].filter(Boolean).join(' '))}: ` : ''}${[sum('분양'), sum('매매')].filter(Boolean).join(' · ') || `${want === '가능' ? '가능한' : want} 필지가 없습니다.`}${dates.length ? ` · ${dot(dates[dates.length - 1])} 자료 · 손님에게 보이지 않습니다` : ''}</p>
         ${map ? `<div class="mg">${mapHtml}<div><div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
-        <table class="tb"><thead><tr><th>상태</th><th>필지</th><th class="r">면적</th><th class="r">금액</th><th class="r">이전 가격</th><th>메모</th></tr></thead><tbody>${show.map(lotRow).join('')}</tbody></table>`
+        <table class="tb"><thead><tr><th>상태</th><th>필지</th><th class="r">면적</th><th class="r">금액</th><th class="r">이전 가격</th><th>메모</th></tr></thead><tbody>${show.map(lotRow).join('') || '<tr><td colspan="6" class="mut">조건에 맞는 필지가 없습니다.</td></tr>'}</tbody></table>`
         : '<p class="mut">등록한 필지가 없습니다.</p><p><button type="button" class="bt" data-add>필지 추가</button></p>';
       const by = new Map(L.map((l) => [mapKey(l.lot_name), l]));
-      document.querySelectorAll('.mg .lot').forEach((g) => { const l = by.get(g.dataset.lot); if (l) { g.classList.add('has', `m${ST.indexOf(l.status)}`); if (filt && l.status !== filt) g.classList.add('dim'); } });
+      document.querySelectorAll('.mg .lot').forEach((g) => { const l = by.get(g.dataset.lot); if (l) { g.classList.add('has', `m${ST.indexOf(l.status)}`); g.classList.toggle('dim', !(inU(l) && inS(l))); } });
       card(); drawBrief();
     };
     const drawBrief = () => {
@@ -264,7 +269,7 @@
     let ctTimer; const recFind = (e) => { if (e.target.id !== 'ctq') return; clearTimeout(ctTimer); const q = e.target.value.trim().replace(/[%"\\,()]/g, ''); ctTimer = setTimeout(async () => {
       if (q.length < 2) return; const { data } = await sb.from('customers').select('id,name,phone').ilike('name', `%${q}%`).limit(8); if (!$('#ctq')) return;
       draft = $('#recText')?.value || ''; whoSel = $('#recWho')?.value || ''; found = data || []; drawRec(); $('#ctq').value = q; $('#ctq').focus(); }, 350); };
-    const open = (s) => { cur = s; picked = ''; filt = ''; rec = null; whoSel = ''; tab = lotsOf(s).length ? 'lots' : 'info'; loadRec(); drawList(); draw(); history.replaceState(null, '', `#${s}`); };
+    const open = (s) => { cur = s; picked = ''; filt = ''; useF = ''; rec = null; whoSel = ''; tab = lotsOf(s).length ? 'lots' : 'info'; loadRec(); drawList(); draw(); history.replaceState(null, '', `#${s}`); };
 
     $('#q').addEventListener('input', () => { const h = drawList(); if (h.length === 1 && h[0].s !== cur) { cur = h[0].s; drawList(); draw(); } });
     $('#parkList').addEventListener('click', (e) => { const b = e.target.closest('button[data-s]'); if (b && leaveOk()) { open(b.dataset.s); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } });
@@ -311,6 +316,7 @@
       const t = e.target, b = t.closest('button');
       if (b?.dataset.tab) { tab = b.dataset.tab; drawTabs(); return; }
       if (b && 'fl' in b.dataset) { filt = b.dataset.fl; drawLots(); return; }
+      if (b && 'us' in b.dataset) { useF = b.dataset.us; drawLots(); return; }
       if (b?.dataset.edit) return edit(lots.find((q) => q.id === Number(b.dataset.edit)));
       if (b && 'add' in b.dataset) return edit({ lot_name: '', jibun: '', status: '확인 필요', deal_type: '분양', land_use: '상업', memo: '' });
       if (b && 'note' in b.dataset) { const memo = $('#note').value, { error } = await sb.from('park_private_notes').upsert({ park_slug: cur, memo, updated_at: new Date().toISOString() }); if (error) return say('메모를 저장하지 못했습니다. 다시 시도해 주세요.', 1); notes[cur] = memo; return say('메모를 저장했습니다.'); }
