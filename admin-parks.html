@@ -9,7 +9,7 @@
   <title>하이탑부동산 | 산업단지 상세자료</title>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=20261224-side1" />
-  <link rel="stylesheet" href="/park/park.css?v=20261229e" />
+  <link rel="stylesheet" href="/park/park.css?v=20261229f" />
   <style>
     .ap{background:#f3f5f4;padding:22px 0 64px;min-height:calc(100vh - 180px);color:#26354a}
     .ap-in{max-width:1360px;margin:0 auto;padding:0 20px}
@@ -50,7 +50,7 @@
     .mg .m0 polygon{fill:#f5c64f!important}.mg .m1 polygon{fill:#4fb287!important}.mg .m2 polygon{fill:#f0907e!important}.mg .m3 polygon{fill:#aab3be!important}
     .mg .lot.has{cursor:pointer}.mg .lot.dim polygon{fill:#e4e8ec!important}
     .mg-w,.mg-w>div:last-child{grid-template-columns:minmax(0,1fr)}.mg-w{gap:18px}.mg-w>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}.mg-w .rc{margin-top:0}
-    .mg-s{overflow-x:auto;border-radius:18px}.mg-w .lmap{max-width:none;min-width:780px;margin:0}.mg-w .lot polygon{stroke-width:1.6}.mg-w .lot.sel polygon,.mg-w .lot:focus-visible polygon{stroke-width:4}.mg-w .lot text{font-weight:700}
+    .mg-s{overflow-x:auto;border-radius:18px}.mg-w .lmap{max-width:none;min-width:780px;margin:0}.mg-w .lot polygon{stroke-width:1.6}.mg-w .lot.sel polygon,.mg-w .lot:focus-visible polygon{stroke-width:4}.mg .lot text{font-weight:600;fill:#33435a}.mg .lmap-b2 .lot text{font-size:24px!important}.mg .lmap-b2 .u-s text{font-size:18px!important}.mg .lmap-b1.lmap .lot text{font-size:36px!important}.mg .lmap-w .lot text{font-size:min(var(--f,12px),12px)!important}
     .lmap .cb{fill:#fff;stroke:#c9d3ce;stroke-width:1.5}.lmap .cr{fill:#fff}.lmap .cf{fill:#f1f1ef}.lmap .cx{fill:#e4e8ec}.lmap .cg{fill:#c3dcb4}.lmap .ct{font-size:11.5px;font-weight:600;fill:#4a5b57}.lmap .ce{font-size:14px;font-weight:700;fill:#13294b}.lmap .cn path{fill:#13294b}.lmap .cn text{font-size:14px;font-weight:700;fill:#13294b}
     .mp-l{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:-8px 0 0!important;font-size:12.5px!important}
     .pk1{padding:18px 20px;border-radius:14px;background:#f5f8f6}.pk1 h4{margin:0;font-size:19px;color:#13294b;letter-spacing:-.02em}.pk1 .big{display:block;margin:6px 0 2px;font-size:25px;font-weight:800;color:#13294b;letter-spacing:-.03em}
@@ -86,7 +86,7 @@
     .fm-b{display:flex;gap:8px;margin-top:18px}.fm-b .dg{margin-right:auto}
     .msg{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);padding:11px 20px;border-radius:11px;background:#13294b;color:#fff;font-size:14px;font-weight:700;z-index:90}
     .msg.er{background:#a02c1c}.msg[hidden]{display:none}
-    .mg .lot[data-use]{cursor:pointer}.mg-w .ky{grid-column:1/-1}.mg .lmap-ch .lot text{font-size:var(--f)!important}.mg .lmap-ch .lot polygon{fill:var(--c);stroke:#7d8a99;stroke-width:1.2}.mg .lmap-ch .lot.sel polygon{stroke:#e0562f;stroke-width:5}.mg .lmap-b1 .lot polygon{fill:var(--c)}.mg .lmap-b1 .lot.sel polygon{stroke:#e0562f;stroke-width:8}.ky{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;padding:0;list-style:none;font-size:13px;font-weight:600;color:#26354a}.ky i{display:inline-block;width:13px;height:13px;margin-right:6px;border-radius:4px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(19,41,75,.25)}.mg:not(.mg-w) .mp-l{order:3;grid-column:1/-1;margin:0}.mg-o{position:relative}.mg-o .lot{cursor:pointer}.mg-o .lmap{min-width:0;width:100%}.mg-o .mg-s{aspect-ratio:auto}
+    .mg .lot[data-use]{cursor:pointer}.mg-w .ky{grid-column:1/-1}.mg .lmap-ch.lmap .lot text{font-size:min(var(--f),15px)!important}.mg .lmap-ch .lot polygon{fill:var(--c);stroke:#7d8a99;stroke-width:1.2}.mg .lmap-ch .lot.sel polygon{stroke:#e0562f;stroke-width:5}.mg .lmap-b1 .lot polygon{fill:var(--c)}.mg .lmap-b1 .lot.sel polygon{stroke:#e0562f;stroke-width:8}.ky{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;padding:0;list-style:none;font-size:13px;font-weight:600;color:#26354a}.ky i{display:inline-block;width:13px;height:13px;margin-right:6px;border-radius:4px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(19,41,75,.25)}.mg:not(.mg-w) .mp-l{order:3;grid-column:1/-1;margin:0}.mg-o{position:relative}.mg-o .lot{cursor:pointer}.mg-o .lmap{min-width:0;width:100%}.mg-o .mg-s{aspect-ratio:auto}
     @media(min-width:701px){.mg-o .pk1{position:absolute;left:18px;top:18px;width:42%;max-height:380px;overflow:auto;background:#fff}.mg-n .pk1{width:35%;max-height:300px;padding:14px 16px}.mg-n .pk1 dl div{font-size:13px;gap:10px;padding:6px 0}}
     @media(max-width:700px){.mg-o .lmap{min-width:560px}.mg-w>div:last-child{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:1000px){.cl,.mg{grid-template-columns:minmax(0,1fr)}.mg:not(.mg-w) .lmap{max-width:420px;margin:0 auto}}

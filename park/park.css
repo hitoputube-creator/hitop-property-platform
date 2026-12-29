@@ -177,5 +177,9 @@
 .lots-k .k-m::before{background:#86de5c}.lots-k .k-w::before{background:#fbfbfa;box-shadow:0 0 0 1px #9aa6b4}
 .lots .lots-ch{margin:22px 0 8px;font-size:13px;font-weight:600;color:#56657a}
 .lots-c{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:5px 16px;font-size:13px;line-height:1.5;color:#26354a}.lots-c li{display:flex;gap:7px}.lots-c i{flex:none;width:13px;height:13px;margin-top:3px;border-radius:4px;box-shadow:0 0 0 1px rgba(19,41,75,.18)}
-.lots .lmap-ch .lot text{font-size:var(--f)!important;font-weight:700}.lots .lmap-ch .lot polygon{stroke-width:1.6}.lots .lmap-ch .lot.sel polygon,.lots .lmap-ch .lot:focus-visible polygon{stroke-width:5}.lmap-ch .cb{stroke-width:2}
+.lots .lmap-ch .lot text{font-size:min(var(--f),17px)!important}.lots .lmap-ch .lot polygon{stroke-width:1.6}.lots .lmap-ch .lot.sel polygon,.lots .lmap-ch .lot:focus-visible polygon{stroke-width:5}.lmap-ch .cb{stroke-width:2}
 @media(max-width:600px){.lots .lmap-ch{min-width:720px}}
+/* 번호는 필지보다 눈에 띄지 않게 작고 가늘게 */
+.lots .lot text{font-weight:600;fill:#33435a}.lots .lmap-b2 .u-i text{font-size:29px!important}.lots .lmap-b2 .u-s text{font-size:22px!important}.lots .lmap-b2 .u-p text{font-size:24px!important}
+.lots .lmap-b2 [data-lot="지원1-8"] text,.lots .lmap-b2 [data-lot="지원1-9"] text,.lots .lmap-b2 [data-lot="지원1-10"] text,.lots .lmap-b2 [data-lot^="지원2-"] text{font-size:18px!important}.lots .lmap-b2 [data-lot="산업10-1"] text{font-size:24px!important}
+.lots .lmap-b1.lmap .lot text{font-size:34px!important}.lots .lmap-ch.lmap .lot text{font-size:min(var(--f),17px)!important}
