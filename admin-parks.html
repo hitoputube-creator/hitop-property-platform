@@ -191,6 +191,46 @@
         note: '업종은 경기도 고시 제2026-117호(2026.05.08), 면적은 토지대장(2026.12.29 조회) 기준입니다. 숫자는 가월리 지번, 흰 필지는 지원시설, 연회색(1849, 1849-22, 1853, 1855-6, 1855-7)은 주차장이고 그림은 약도입니다. 1852-7(40.3㎡)은 너무 작아 그리지 않았습니다.',
         base: { 산업시설: '건폐율 80%, 용적률 350%, 높이 15~30m(구역별 확인)', 지원시설: '건폐율 80%, 용적률 400%, 높이 20m(1849-10은 15m)', 주차장: '건폐율 80%, 용적률 400%, 높이 15~20m(구역별 확인)' },
         imgs: [['업종배치도', '/images/parks/jeokseong-industry.jpg'], ['토지이용계획도', '/images/parks/jeokseong-landuse.jpg']] },
+      'keumpa': { svg: '/park/keumpa-lots.svg?v=20261230a', side: true, key: 'auto', pre: '금파리 ',
+        note: '업종은 경기도 고시 제2024-194호(2024.06.28), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 숫자는 금파리 지번입니다. 고시에 "준공 후 전 제조업" 문구가 있어 다른 업종은 파주시 확인이 필요합니다.',
+        base: {},
+        imgs: [['업종배치도', '/images/parks/keumpa-industry.jpg'], ['토지이용계획도', '/images/parks/keumpa-landuse.jpg']] },
+      'osan': { svg: '/park/osan-lots.svg?v=20261230a', side: true, key: 'auto', pre: '오산리 ',
+        note: '업종은 경기도 고시 제2023-343호(2023.12.08), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 필지별 업종 구분 없이 단지 전체 공통이고, 플라스틱·창고는 인쇄업체 부수 업종으로 연면적 30%까지입니다. 396-17, 396-19, 397-15(합계 184.4㎡)는 경계 자투리라 그리지 않았습니다.',
+        base: {},
+        imgs: [['토지이용계획도', '/images/parks/osan-landuse.jpg']] },
+      'tanhyeon': { svg: '/park/tanhyeon-lots.svg?v=20261230a', side: true, key: 'auto', pre: (n) => parseInt(n, 10) > 1000 ? '법흥리 ' : '성동리 ',
+        note: '업종은 경기도 고시 제2024-434호(2025.01.06), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 고시에 필지별 배치도가 없어 업종별 면적만 정해져 있습니다. 필지별 업종은 파주시 확인이 필요합니다.',
+        base: {},
+        imgs: [['토지이용계획도', '/images/parks/tanhyeon-landuse.jpg']] },
+      'tanhyeon-national': { svg: '/park/tanhyeon-national-lots.svg?v=20261230a', side: true, key: 'auto', pre: '금승리 ',
+        note: '업종은 산업통상자원부 고시 제2015-279호(2015.12.31), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 입주 대상은 전 제조업(중소기업만)이고 색은 배치 구역입니다. 입주계약은 한국산업단지공단(070-8895-7484). 등록공장 자료에 이 단지는 따로 분류되어 있지 않아 업체는 나오지 않습니다.',
+        base: {},
+        imgs: [['업종별 배치계획도', '/images/parks/tanhyeon-national-industry.jpg'], ['용도별구획 평면도', '/images/parks/tanhyeon-national-landuse.jpg']] },
+      'chukhyeon2': { svg: '/park/chukhyeon2-lots.svg?v=20261230a', side: true, key: 'auto', pre: (n) => parseInt(n, 10) > 1000 ? '축현리 ' : '금승리 ',
+        note: '파주시 고시 제2020-146호(2020.06.11) 기준. 기업 한 곳이 쓰는 단지입니다. 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다.',
+        base: { 산업시설: '건폐율 80%, 용적률 250%, 높이 20m', 지원시설: '건폐율 70%, 용적률 280%, 5층 20m', 주차장: '건폐율 70%, 용적률 250%, 4층 20m' },
+        imgs: [['도시계획시설결정도', '/images/parks/chukhyeon2-plan.jpg']] },
+      'studio-city': { svg: '/park/studio-city-lots.svg?v=20261230a', side: true, key: 'auto', pre: '내포리 ',
+        note: '업종은 파주시 고시 제2026-264호(2026.06.26), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 가구(C32)는 영상 제작용만 됩니다. 관리기본계획(2025-84호)에는 목재(C16)로 적혀 있어 입주 전 파주시 확인이 필요합니다. 2025.02 고시 때 미분양은 1660, 지원시설 3필지, 주차장이었습니다(면적으로 확인).',
+        base: { 산업시설: '건폐율 70%, 용적률 200%, 5층 30m', 지원시설: '건폐율 50%, 용적률 200%, 7층 30m (1656 호텔은 10층)', 주차장: '건폐율 20%, 용적률 20%, 1층' },
+        imgs: [['가구 및 획지 결정도', '/images/parks/studio-city-plan.jpg']] },
+      'moonbal1': { svg: '/park/moonbal1-lots.svg?v=20261230a', side: true, thin: true, key: 'auto', pre: (n) => { const b = parseInt(n, 10); return b >= 900 ? '다율동 ' : b >= 695 ? '신촌동 ' : '문발동 '; },
+        note: '업종은 경기도 고시 제2026-109호(2026.04.24), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 회색은 문발Ⅱ입니다. 484(643.4㎡), 487-1(597.5㎡), 481(88.1㎡)은 괄호 안 면적만 문발Ⅰ이고 나머지는 문발Ⅱ입니다(고시 면적으로 계산). 등록공장 자료에는 이 단지로 분류된 공장이 1곳뿐이라 다른 필지의 업체는 나오지 않습니다.',
+        base: {},
+        imgs: [['업종배치도', '/images/parks/moonbal-industry.jpg'], ['토지이용계획도', '/images/parks/moonbal2-landuse.jpg']] },
+      'moonbal2': { svg: '/park/moonbal2-lots.svg?v=20261230a', side: true, thin: true, key: 'auto', pre: (n) => { const b = parseInt(n, 10); return b >= 900 ? '다율동 ' : b >= 695 ? '신촌동 ' : '문발동 '; },
+        note: '업종은 경기도 고시 제2026-109호 배치도와 제2026-43호(2026.02.04), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 회색은 문발Ⅰ입니다. 484(4,219.5㎡), 487-1(1,783.5㎡), 481(3,540.9㎡)은 괄호 안 면적만 문발Ⅱ입니다(고시 면적으로 계산). 등록공장 자료에는 이 단지로 분류된 공장이 1곳뿐이라 다른 필지의 업체는 나오지 않습니다.',
+        base: {},
+        imgs: [['업종배치도', '/images/parks/moonbal-industry.jpg'], ['토지이용계획도', '/images/parks/moonbal2-landuse.jpg']] },
+      'book-city': { svg: '/park/book-city-lots.svg?v=20261230a', side: true, key: 'auto', pre: (n) => { const b = parseInt(n, 10); return b >= 728 ? '신촌동 ' : b >= 469 && b <= 474 ? '서패동 ' : '문발동 '; },
+        note: '업종은 산업통상자원부 고시 제2020-156호(2020.09.29), 필지선은 2013년 도면, 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. IT·연구개발·디자인은 물류용지를 뺀 모든 산업용지에 됩니다. 문발동 668(917.3㎡)은 지목이 도로라 그리지 않았습니다. 등록공장 자료에 이 단지는 따로 분류되어 있지 않아 업체는 나오지 않습니다.',
+        base: {},
+        imgs: [['토지이용계획도', '/images/parks/book-city-landuse.jpg']] },
+      'lcd': { svg: '/park/lcd-lots.svg?v=20261230a', side: true, key: 'auto', pre: '덕은리 ',
+        note: '업종은 경기도 고시 제2025-138호(2025.03.25), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 지원시설 1305는 지원14 구역(건폐율 80%, 용적률 250%, 7층)이고, 나머지 구역 번호는 고시 별표에서 확인해야 합니다.',
+        base: { 지원시설: '구역마다 다름. 건폐율 60~80%, 용적률 200~400%, 4~20층', 주차장: '건폐율 80%, 용적률 400%, 7층' },
+        imgs: [['업종별 배치계획도', '/images/parks/lcd-industry.jpg'], ['토지이용계획도', '/images/parks/lcd-landuse.jpg']] },
       'beobwon2': { svg: '/park/beobwon2-lots.svg?v=20261229d', wide: true, over: true,
         note: '경기도 고시 제2025-200호 도면으로 그린 약도입니다. 평수는 도면으로 잰 추정이라 계약에 쓸 수 없습니다.',
         alias: [[/^물류 약 5,900평/, '물류1']], // 단지 안 물류용지는 물류1 한 곳뿐
@@ -229,7 +269,7 @@
     const pyung = (l) => l.area_m2 ? num((l.area_m2 * PY).toFixed(1)) : '';
     const perPy = (l) => l.price_won && l.area_m2 ? `${num(Math.round(l.price_won / (l.area_m2 * PY) / 1e4))}만` : '';
     // 지도에 업종·추정 평수가 들어 있는 단지(법원2)는 가격표에 없는 필지도 보여 준다
-    const IND = { C10: '식품', C11: '음료', C13: '섬유', C14: '의복', C16: '목재', C17: '종이', C18: '인쇄', C20: '화학', C21: '의약품', C22: '플라스틱·고무', C23: '유리·비금속', C24: '1차 금속', C25: '금속가공', C26: '전자부품', C27: '의료·정밀기기', C28: '전기장비', C29: '기계', C30: '자동차', C31: '운송장비', C32: '가구', C33: '기타 제품', C34: '기계 수리', E38: '폐기물·재활용', H52: '창고·물류', J58: '출판', J59: '영상·오디오' };
+    const IND = { C10: '식품', C11: '음료', C13: '섬유', C14: '의복', C16: '목재', C17: '종이', C18: '인쇄', C20: '화학', C21: '의약품', C22: '플라스틱·고무', C23: '유리·비금속', C24: '1차 금속', C25: '금속가공', C26: '전자부품', C27: '의료·정밀기기', C28: '전기장비', C29: '기계', C30: '자동차', C31: '운송장비', C32: '가구', C33: '기타 제품', C34: '기계 수리', E38: '폐기물·재활용', H52: '창고·물류', J58: '출판', J59: '영상·오디오', J60: '방송', J582: '소프트웨어', J63: '정보서비스', R90: '공연·전시' };
     const BASE = { 산업시설: '건폐율 80%, 용적률 350%, 5층(30m) 이하', 물류시설: '건폐율 80%, 용적률 350%, 5층(30m) 이하', 지원시설: '건폐율 80%, 용적률 400%, 30m 이하', 주차장: '건폐율 80%, 용적률 400%, 5층(30m) 이하' };
     const lotInfo = (inner) => {
       const g = [...document.querySelectorAll('.mg .lot')].find((x) => x.dataset.lot === picked); if (!g?.dataset.use) return '';
@@ -240,7 +280,7 @@
     const coBox = () => {
       const p = parks.find((x) => x.s === cur); if (!p?.co.some((c) => c.jibun)) return '';
       const L = p.co.filter((c) => c.jibun && preOf(c.jibun) + c.jibun === picked), known = Object.values(roads[cur]).some((j) => preOf(j) + j === picked);
-      if (!L.length && !document.querySelector(`.mg .lot[data-lot="${picked}"][data-use="산업시설"]`)) return '';
+      if (!L.length && (PLAN[cur]?.thin || !document.querySelector(`.mg .lot[data-lot="${picked}"][data-use="산업시설"]`))) return '';
       return `<div class="lco"><b>등록공장 ${L.length ? `${L.length}곳` : ''}</b>${L.length ? `<ul>${L.map((c) => `<li><strong>${esc(c.name)}</strong><span>${esc(c.industry)}</span></li>`).join('')}</ul><small>${esc(L[0].address.replace(/^경기도 파주시 /, ''))} · ${dot(coDate)} 등록 자료</small>` : `<p class="mut">${known ? '이 주소로 등록된 공장이 없습니다.' : '이 지번으로 된 건물 주소가 없습니다. 옆 필지와 함께 쓰는지 확인해 보세요.'}</p>`}</div>`;
     };
     const card = () => {
@@ -250,6 +290,7 @@
         : !l ? `<h4>${esc(picked)}</h4>${lotInfo()}${coBox()}<p class="mut">가격표에 없는 필지입니다.</p>`
         : `<h4>${esc(l.lot_name)}${l.deal_type === '매매' ? '<span class="sale">매매</span>' : ''}</h4><span class="big">${eok(l.price_won) || '금액 미정'}</span><dl>${d('상태', esc(l.status))}${d('면적', l.area_m2 ? `${pyung(l)}평 (${num(l.area_m2)}㎡)` : '')}${d('평당', perPy(l))}${d('지번', l.jibun ? `${cur === 'central-valley' ? '봉암리 ' : PLAN[cur]?.dong ? `${PLAN[cur].dong(l.jibun)} ` : ''}${esc(l.jibun)}` : '')}${rr ? d('건폐율', `${rr[3]}% 이하${l.area_m2 ? `<small>건축면적 ${maxPy(l, rr[3])}</small>` : ''}`) + d('용적률', `${rr[4]}% 이하${l.area_m2 ? `<small>지상 연면적 ${maxPy(l, farMax(rr))}</small>` : ''}`) + d('층수', `${rr[5]}층 이하`) + d('고도', highOf(l) ? `${highOf(l)}m 이하<small>넘으면 군부대 협의</small>` : '확인 필요') : ''}${d('이전 가격', l.prior_price_won ? `${eok(l.prior_price_won)}${rate(l)}` : '')}${d('자료 기준일', l.as_of ? dot(l.as_of) : '')}${lotInfo(1)}${d('메모', esc(l.memo))}</dl>${rr ? `<p class="mut rn">${farMax(rr) < rr[4] ? `${rr[5]}층까지만 지을 수 있어 연면적은 ${farMax(rr)}%로 계산했습니다. ` : ''}면적은 최대치이며 주차·높이 제한에 따라 줄 수 있습니다.${HIGH_NOTE[cur]?.[l.lot_name] ? ` <b class="wn">${HIGH_NOTE[cur][l.lot_name]}</b>` : ''}</p>` : ''}${coBox()}<button type="button" class="bt" data-edit="${l.id}">고치기</button>`;
       document.querySelectorAll('.mg .lot').forEach((g) => g.classList.toggle('sel', g.dataset.lot === picked));
+      const on = document.querySelector('.mg .lot.sel'); if (on && on !== document.activeElement) { const t = on.parentNode.querySelector('.nt'); on.parentNode.insertBefore(on, t); } // 고른 필지 테두리가 옆 필지에 가리지 않게
       document.querySelectorAll('.tb tr[data-id]').forEach((r) => r.classList.toggle('hit', !!l && Number(r.dataset.id) === l.id));
     };
     const drawList = () => {

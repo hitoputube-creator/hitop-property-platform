@@ -10,7 +10,7 @@ const read = (f) => readFile(path.join(root, f), 'utf8');
 const SITE = 'https://hitoprealty.com';
 const TEL = '031-949-8969';
 const KAKAO = 'https://open.kakao.com/o/snAYglwi';
-const V = '20261230a';
+const V = '20261230b';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ko-KR');
@@ -199,10 +199,12 @@ const landScript = `
     </script>`;
 
 // ── 필지를 눌러 보는 지도(업종 안내) ── P.lotMap에 SVG 경로가 있는 단지만. 평수 추정값(data-py)은 손님 화면에서 뺀다.
-const LOT_IND = { C10: '식품', C11: '음료', C13: '섬유', C14: '의복', C16: '목재', C17: '종이', C18: '인쇄', C20: '화학', C21: '의약품', C22: '플라스틱·고무', C23: '유리·비금속', C24: '1차 금속', C25: '금속가공', C26: '전자부품', C27: '의료·정밀기기', C28: '전기장비', C29: '기계', C30: '자동차', C31: '운송장비', C32: '가구', C33: '기타 제품', C34: '기계 수리', E38: '폐기물·재활용', H52: '창고·물류', J58: '출판', J59: '영상·오디오' };
+const LOT_IND = { C10: '식품', C11: '음료', C13: '섬유', C14: '의복', C16: '목재', C17: '종이', C18: '인쇄', C20: '화학', C21: '의약품', C22: '플라스틱·고무', C23: '유리·비금속', C24: '1차 금속', C25: '금속가공', C26: '전자부품', C27: '의료·정밀기기', C28: '전기장비', C29: '기계', C30: '자동차', C31: '운송장비', C32: '가구', C33: '기타 제품', C34: '기계 수리', E38: '폐기물·재활용', H52: '창고·물류', J58: '출판', J59: '영상·오디오', J60: '방송', J582: '소프트웨어', J63: '정보서비스', R90: '공연·전시' };
 const lotSection = (P, svg) => {
   const rule = Object.fromEntries((P.rules.find((r) => r.title === '건축 기준')?.rows || []).map((r) => [r.label, r.text]));
-  const info = { ind: LOT_IND, 산업시설: rule['산업시설·물류시설'], 물류시설: rule['산업시설·물류시설'], 지원시설: rule['지원시설'], 주차장: rule['주차장'], ok: rule['지원시설 허용용도'] };
+  const ind = rule['산업시설·물류시설'] || rule['산업시설'];
+  const ok = rule['지원시설 허용용도'] || P.rules.find((r) => r.title === '지원시설')?.rows.find((r) => r.label === '지을 수 있는 건물')?.text;
+  const info = { ind: LOT_IND, 산업시설: ind, 물류시설: ind, 지원시설: rule['지원시설'], 주차장: rule['주차장'], ok };
   const col = Object.fromEntries([...svg.matchAll(/style="--c:(#\w+)"[^>]*data-ind="([^"]+)"/g)].map((m) => [m[2], m[1]])); // 업종별로 칠한 지도만
   const one = Object.keys(LOT_IND).every((c) => !svg.includes(c) || col[c]); // 업종마다 자기 색이 있으면 버튼에도 색을 붙인다
   const mix = svg.includes('#86de5c'); // 법원1: 네 업종 함께 가능한 블록을 한 색으로 칠한 지도
@@ -228,12 +230,16 @@ const lotScript = `
         function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
         function has(t){return code&&t.dataset.ind.split(' ').indexOf(code)>-1}
         function paint(sel){T.forEach(function(t){t.classList.toggle('hit',!!has(t));t.classList.toggle('dim',!!code&&!has(t));t.classList.toggle('sel',t===sel)});B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===code)})}
+        // 지도가 길어 설명이 화면 밖에 있으면 아래에 짧게 띄운다
+        var K=null;function hide(){if(K){K.remove();K=null}}
+        function tip(n,ind,m){hide();var r=I.getBoundingClientRect();if(r.top>=0&&r.top<innerHeight-120)return;K=el('button','');K.type='button';K.className='lots-t';K.append(el('b',n),el('span',[m&&m.split(',').length===1?'약 '+Math.round(m*.3025).toLocaleString()+'평':'',ind.map(function(c){return D.ind[c]}).join(', ')].filter(Boolean).join(' · ')||'자세히 보기'));K.addEventListener('click',function(){hide();I.scrollIntoView({block:'center'})});document.body.append(K)}
+        addEventListener('scroll',function(){if(K){var r=I.getBoundingClientRect();if(r.top>=0&&r.top<innerHeight-120)hide()}},{passive:true});
         function show(t){if(code&&!has(t))code='';var u=t.dataset.use,n=t.dataset.lot,ind=t.dataset.ind?t.dataset.ind.split(' '):[];I.innerHTML='';I.append(el('h3',n),el('p',u+'용지'.replace(u==='주차장'?'용지':'','')));
           if(ind.length){I.append(el('h4','들어올 수 있는 업종'));var ul=el('ul','');ind.forEach(function(c){ul.append(el('li',D.ind[c]))});I.append(ul)}
           if(t.dataset.m2){var m=t.dataset.m2.split(',');I.append(el('h4',m.length>1?'획지 '+m.length+'개':'면적'));var o=el('ol','');o.className='lots-a';m.forEach(function(v,i){o.append(el('li',(m.length>1?n.replace(/^산업/,'')+'-'+(i+1)+'  ':'')+'약 '+Math.round(v*.3025).toLocaleString()+'평 ('+(+v).toLocaleString()+'㎡)'))});I.append(o)}
-          if(u==='지원시설'){I.append(el('h4','지을 수 있는 건물'),el('p',D.ok))}
+          if(u==='지원시설'&&D.ok){I.append(el('h4','지을 수 있는 건물'),el('p',D.ok))}
           if(D[u]){I.append(el('h4','건축 기준'),el('p',D[u]))}
-          say.textContent='고르신 필지는 '+n+'입니다. 전화하실 때 이 번호를 말씀해 주세요.';paint(t);if(t!==t.parentNode.lastElementChild&&document.activeElement!==t)t.parentNode.appendChild(t)}
+          say.textContent='고르신 필지는 '+n+'입니다. 전화하실 때 이 번호를 말씀해 주세요.';paint(t);tip(n,ind,t.dataset.m2);if(t!==t.parentNode.lastElementChild&&document.activeElement!==t)t.parentNode.appendChild(t)}
         B.forEach(function(b){b.addEventListener('click',function(){code=code===b.dataset.c?'':b.dataset.c;I.innerHTML='';say.textContent=base;
           if(code){var L=T.filter(has).map(function(t){return t.dataset.lot});I.append(el('h3',D.ind[code]+' '+L.length+(T[0].dataset.lot.indexOf(' ')<0&&T[0].dataset.m2?'개 블록':'개 필지')),el('p',L.join(', ')))}else{I.append(el('h3','필지를 눌러 보세요'),el('p','필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.'))}paint()})});
         T.forEach(function(t){t.addEventListener('click',function(){show(t)});t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(t)}})});

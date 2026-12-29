@@ -22,8 +22,8 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
     <link rel="stylesheet" href="/style.css?v=20261224-side1" />
-    <link rel="stylesheet" href="/guide/guide.css?v=20261230a" />
-    <link rel="stylesheet" href="/park/park.css?v=20261230a" />
+    <link rel="stylesheet" href="/guide/guide.css?v=20261230b" />
+    <link rel="stylesheet" href="/park/park.css?v=20261230b" />
   </head>
   <body class="guide-page">
     <header class="site-header">
@@ -208,7 +208,7 @@
         </div></div>
         <p class="p-note">업종은 관리기본계획 기준이며, 세부 업종과 배출 조건에 따라 입주가 제한될 수 있습니다. 계약 전에 파주시에서 다시 확인해야 합니다.</p>
       </section>
-      <script type="application/json" id="lot-data">{"ind":{"C10":"식품","C11":"음료","C13":"섬유","C14":"의복","C16":"목재","C17":"종이","C18":"인쇄","C20":"화학","C21":"의약품","C22":"플라스틱·고무","C23":"유리·비금속","C24":"1차 금속","C25":"금속가공","C26":"전자부품","C27":"의료·정밀기기","C28":"전기장비","C29":"기계","C30":"자동차","C31":"운송장비","C32":"가구","C33":"기타 제품","C34":"기계 수리","E38":"폐기물·재활용","H52":"창고·물류","J58":"출판","J59":"영상·오디오"},"ok":"지원 1~4: 단독주택(1필지 1세대), 제1·2종 근린생활시설(단란주점·안마시술소 제외), 문화·집회시설, 종교집회장, 판매시설, 병원(정신병원·요양소 제외), 교육연구시설, 노유자시설, 운동시설(골프연습장 제외), 업무시설, 자동차관련시설(폐차장 제외), 호텔"}</script>
+      <script type="application/json" id="lot-data">{"ind":{"C10":"식품","C11":"음료","C13":"섬유","C14":"의복","C16":"목재","C17":"종이","C18":"인쇄","C20":"화학","C21":"의약품","C22":"플라스틱·고무","C23":"유리·비금속","C24":"1차 금속","C25":"금속가공","C26":"전자부품","C27":"의료·정밀기기","C28":"전기장비","C29":"기계","C30":"자동차","C31":"운송장비","C32":"가구","C33":"기타 제품","C34":"기계 수리","E38":"폐기물·재활용","H52":"창고·물류","J58":"출판","J59":"영상·오디오","J60":"방송","J582":"소프트웨어","J63":"정보서비스","R90":"공연·전시"},"ok":"지원 1~4: 단독주택(1필지 1세대), 제1·2종 근린생활시설(단란주점·안마시술소 제외), 문화·집회시설, 종교집회장, 판매시설, 병원(정신병원·요양소 제외), 교육연구시설, 노유자시설, 운동시설(골프연습장 제외), 업무시설, 자동차관련시설(폐차장 제외), 호텔"}</script>
 
 
       <section class="split"><h2>들어올 수 있는 업종</h2><div>
@@ -289,12 +289,16 @@
         function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
         function has(t){return code&&t.dataset.ind.split(' ').indexOf(code)>-1}
         function paint(sel){T.forEach(function(t){t.classList.toggle('hit',!!has(t));t.classList.toggle('dim',!!code&&!has(t));t.classList.toggle('sel',t===sel)});B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===code)})}
+        // 지도가 길어 설명이 화면 밖에 있으면 아래에 짧게 띄운다
+        var K=null;function hide(){if(K){K.remove();K=null}}
+        function tip(n,ind,m){hide();var r=I.getBoundingClientRect();if(r.top>=0&&r.top<innerHeight-120)return;K=el('button','');K.type='button';K.className='lots-t';K.append(el('b',n),el('span',[m&&m.split(',').length===1?'약 '+Math.round(m*.3025).toLocaleString()+'평':'',ind.map(function(c){return D.ind[c]}).join(', ')].filter(Boolean).join(' · ')||'자세히 보기'));K.addEventListener('click',function(){hide();I.scrollIntoView({block:'center'})});document.body.append(K)}
+        addEventListener('scroll',function(){if(K){var r=I.getBoundingClientRect();if(r.top>=0&&r.top<innerHeight-120)hide()}},{passive:true});
         function show(t){if(code&&!has(t))code='';var u=t.dataset.use,n=t.dataset.lot,ind=t.dataset.ind?t.dataset.ind.split(' '):[];I.innerHTML='';I.append(el('h3',n),el('p',u+'용지'.replace(u==='주차장'?'용지':'','')));
           if(ind.length){I.append(el('h4','들어올 수 있는 업종'));var ul=el('ul','');ind.forEach(function(c){ul.append(el('li',D.ind[c]))});I.append(ul)}
           if(t.dataset.m2){var m=t.dataset.m2.split(',');I.append(el('h4',m.length>1?'획지 '+m.length+'개':'면적'));var o=el('ol','');o.className='lots-a';m.forEach(function(v,i){o.append(el('li',(m.length>1?n.replace(/^산업/,'')+'-'+(i+1)+'  ':'')+'약 '+Math.round(v*.3025).toLocaleString()+'평 ('+(+v).toLocaleString()+'㎡)'))});I.append(o)}
-          if(u==='지원시설'){I.append(el('h4','지을 수 있는 건물'),el('p',D.ok))}
+          if(u==='지원시설'&&D.ok){I.append(el('h4','지을 수 있는 건물'),el('p',D.ok))}
           if(D[u]){I.append(el('h4','건축 기준'),el('p',D[u]))}
-          say.textContent='고르신 필지는 '+n+'입니다. 전화하실 때 이 번호를 말씀해 주세요.';paint(t);if(t!==t.parentNode.lastElementChild&&document.activeElement!==t)t.parentNode.appendChild(t)}
+          say.textContent='고르신 필지는 '+n+'입니다. 전화하실 때 이 번호를 말씀해 주세요.';paint(t);tip(n,ind,t.dataset.m2);if(t!==t.parentNode.lastElementChild&&document.activeElement!==t)t.parentNode.appendChild(t)}
         B.forEach(function(b){b.addEventListener('click',function(){code=code===b.dataset.c?'':b.dataset.c;I.innerHTML='';say.textContent=base;
           if(code){var L=T.filter(has).map(function(t){return t.dataset.lot});I.append(el('h3',D.ind[code]+' '+L.length+(T[0].dataset.lot.indexOf(' ')<0&&T[0].dataset.m2?'개 블록':'개 필지')),el('p',L.join(', ')))}else{I.append(el('h3','필지를 눌러 보세요'),el('p','필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.'))}paint()})});
         T.forEach(function(t){t.addEventListener('click',function(){show(t)});t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(t)}})});
