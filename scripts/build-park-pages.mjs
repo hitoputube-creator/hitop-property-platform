@@ -247,7 +247,8 @@ ${!planned ? `
 ${land.length ? `
       <section class="split"><h2>용지 구성</h2><div>
         <ul class="p-bars">${land.sort((a, b) => b[1] - a[1]).map(([a, v]) => `<li><span>${a}</span><i><em style="width:${(v / tot * 100).toFixed(1)}%"></em></i><b>${(v / tot * 100).toFixed(1)}%</b></li>`).join('')}</ul>
-        ${P.landUseNote ? `<p class="p-note">${esc(P.landUseNote)}</p>` : ''}
+        ${P.landUseNote ? `<p class="p-note">${esc(P.landUseNote)}</p>` : ''}${P.landUseLink ? `
+        <p class="p-note"><a href="${esc(P.landUseLink.url)}" target="_blank" rel="noopener noreferrer">${esc(P.landUseLink.label)} →</a></p>` : ''}
         ${P.landUseImage ? `<a class="p-img" href="/${P.landUseImage}" target="_blank" rel="noopener"><img src="/${P.landUseImage}" loading="lazy" alt="${full} 토지이용계획도" /><span>토지이용계획도 크게 보기</span></a>` : ''}
       </div></section>` : ''}
 ${co.length ? `

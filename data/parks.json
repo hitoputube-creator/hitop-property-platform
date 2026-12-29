@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "note": "단지별 상세 자료. 하이탑부동산이 공식 자료를 확인해 하나씩 채워 넣는다. 항목이 없는 단지는 기존 기본 정보만 보인다.",
   "parks": {
     "문발1": {
@@ -2188,30 +2188,36 @@
       "type": "일반산업단지",
       "status": "조성 중",
       "location": "파주시 법원읍 대능리 150번지 일원",
-      "period": "2008 ~ 2027 (준공 예정)",
-      "areaM2": 305402,
+      "period": "2008 ~ 2030 (사업 완료 목표)",
+      "areaM2": 303723,
       "landUse": {
         "산업시설": 164141,
         "지원시설": 6262,
-        "공공시설": 74014,
-        "녹지": 60985
+        "공공시설": 80284,
+        "녹지": 53036
       },
       "developer": "파주시 (경기주택도시공사 공동사업시행)",
       "industries": [
         {
-          "name": "인쇄"
+          "name": "식료품 제조업"
         },
         {
-          "name": "금속"
+          "name": "인쇄 및 기록매체 복제업"
         },
         {
-          "name": "기계"
+          "name": "금속가공제품 제조업"
         },
         {
-          "name": "식품"
+          "name": "전자부품·컴퓨터 관련 제조업"
+        },
+        {
+          "name": "전기장비 제조업"
+        },
+        {
+          "name": "기계 관련 제조업"
         }
       ],
-      "industriesNote": "파주시 안내에 업종명만 간략히 나와 있습니다. 2023년 산업단지계획 변경 때 유치업종이 바뀌었으니 정확한 업종코드는 고시 원문으로 확인해야 합니다.",
+      "industriesNote": "파주시 단지 안내 및 2026년 시의회 업무보고에 나온 대표 유치업종입니다. 전체 입주업종 코드와 필지별 배치, 제한 조건은 최신 산업단지계획 및 관리기본계획 원문으로 확인해야 합니다.",
       "occupancy": [
         {
           "label": "분양계획",
@@ -2224,7 +2230,7 @@
           "source": "파주시 단지 안내"
         }
       ],
-      "occupancyNote": "파주시 안내의 일정은 2024년 보상, 2025년 착공, 2027년 하반기 준공 예정이며 변경될 수 있습니다. 분양 일정은 하이탑에서 확인해 드립니다.",
+      "occupancyNote": "파주시 단지 안내의 분양계획은 25개 업체입니다. 2026년 시의회 업무보고 기준 2027년 하반기 공사 착공, 2030년 사업 완료 목표이며 일정은 변동될 수 있습니다. 현재 신규 분양 공고는 확인되지 않았습니다.",
       "traffic": [
         {
           "label": "도로",
@@ -2293,8 +2299,22 @@
           "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=625040"
         },
         {
-          "date": "2026.02",
-          "text": "상반기 공사 재개를 위한 현장 공정회의 (언론 보도)"
+          "date": "2026.05.18",
+          "text": "경기도 지방토지수용위원회 수용재결 결정",
+          "notice": "파주시의회 업무보고",
+          "url": "https://www.pajucouncil.go.kr/minutes/xcom/web/appendixDownLoad.php?muid=9758#page=29"
+        },
+        {
+          "date": "2026.12.08",
+          "text": "산업단지계획 및 단지 외 사업 실시계획 변경 승인·지형도면 고시",
+          "notice": "경기도 고시 제2026-330호",
+          "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421722&bcIdx=600&bsIdx=469&menuId=1547"
+        },
+        {
+          "date": "2026.12.17",
+          "text": "남측 진입도로 개설사업 보상협의 공고",
+          "notice": "파주시 공고 원문",
+          "url": "https://www.paju.go.kr/user/board/BD_board.view.do?bbsCd=1022&q_ctgCd=4063&seq=20261217112517917"
         }
       ],
       "contacts": [
@@ -2305,37 +2325,46 @@
       ],
       "sources": [
         {
-          "label": "파주시 단지 안내 원문",
-          "url": "https://www.paju.go.kr/www/www_02/city/city_indus/city_indus_03/city_indus_03_09.jsp"
+          "label": "파주시 법원1 일반산업단지 안내 (용지 구성·분양계획)",
+          "url": "https://www.paju.go.kr/www/www_02/city/city_10/city_indus/city_indus_03/city_indus_03_09.jsp"
         },
         {
-          "label": "파주시 투자유치 산업단지 현황",
-          "url": "https://www.paju.go.kr/www/www_02/industry/industry_atr/industry_atr_01.jsp"
+          "label": "파주시의회 업무보고 29쪽 (사업기간·착공 계획)",
+          "url": "https://www.pajucouncil.go.kr/minutes/xcom/web/appendixDownLoad.php?muid=9758#page=29"
         },
         {
-          "label": "토지이음 2025.10.31 고시",
+          "label": "경기도 고시 제2026-330호 (2026.12.08 변경 승인)",
+          "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=280421722&bcIdx=600&bsIdx=469&menuId=1547"
+        },
+        {
+          "label": "토지이음 제2026-330호 PDF 원문",
+          "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=649335"
+        },
+        {
+          "label": "토지이음 2025.10.31 변경 고시 및 지형도면 첨부",
           "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=625040"
         },
         {
-          "label": "토지이음 고시 원문 검색",
-          "url": "https://www.eum.go.kr/"
-        },
-        {
-          "label": "내외일보 2026.2.25 보도",
-          "url": "https://www.naewoeilbo.com/news/articleView.html?idxno=2312650"
+          "label": "파주시 남측 진입도로 보상협의 공고 (2026.12.17)",
+          "url": "https://www.paju.go.kr/user/board/BD_board.view.do?bbsCd=1022&q_ctgCd=4063&seq=20261217112517917"
         }
       ],
-      "hitopComment": "법원읍 대능리에 조성 중인 약 9.2만평 신규 단지로, 경기도형 지역균형개발산단이라 GH가 공동시행합니다. 2025년 10월 지형도면 고시까지 나왔고 분양 예정 업체는 25개 규모입니다. 신규 분양을 노리시는 분은 분양 공고 시점을 하이탑에서 함께 챙겨 드립니다.",
-      "verified": "2026-12-28",
+      "hitopComment": "파주시와 경기주택도시공사(GH)가 공동으로 조성하는 약 9.2만평 규모의 지역균형개발 산업단지입니다. 2026년 시의회 업무보고에서는 2027년 하반기 착공, 2030년 사업 완료를 목표로 하고 있습니다. 2026년 12월 8일 산업단지계획 변경 고시와 진입도로 보상 공고가 이어졌으며 분양 및 착공 일정은 행정기관의 후속 공고를 확인해야 합니다.",
+      "verified": "2026-12-29",
       "thumb": "images/parks/beobwon1-thumb.jpg",
       "mapImage": "images/parks/paju-parks-overview.jpg",
       "mapCredit": "파주시 (산업단지 위치도)",
       "slug": "beobwon1",
       "progress": {
         "stage": "조성 중",
-        "news": "파주도시공사가 2026년 상반기 공사 재개를 앞두고 현장 공정을 점검했습니다.",
-        "date": "2026.02",
-        "next": "2027년 하반기 준공 예정, 분양 일정 미공개"
+        "news": "경기도 제2026-330호 산업단지계획 변경 승인 및 지형도면 고시. 12월 17일 파주시 남측 진입도로 보상협의 공고.",
+        "date": "2026.12",
+        "next": "2027년 하반기 공사 착공, 2030년 사업 완료 목표(2026년 시의회 업무보고 기준). 분양 일정 미공개."
+      },
+      "landUseNote": "파주시 공개 현황 기준: 산업시설 164,141㎡ · 지원시설 6,262㎡ · 공공시설 80,284㎡ · 녹지 53,036㎡. 총 303,723㎡. 최신 필지별 경계는 변경 고시와 지형도면으로 확인해야 합니다.",
+      "landUseLink": {
+        "label": "2025.10.31 지형도면 첨부 원문 (토지이음)",
+        "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=625040"
       }
     },
     "법원2": {
@@ -2414,7 +2443,7 @@
           "source": "파주시 투자유치 안내"
         }
       ],
-      "occupancyNote": "파주시 공개 자료에 기준일이 표기되어 있지 않습니다. 현재 매물·임대 여부는 하이탑에서 직접 확인해 드립니다.",
+      "occupancyNote": "파주시 투자유치 안내에 분양률 100%로 기재되어 있으나 집계 기준일은 표시되어 있지 않습니다. 최초 분양 현황과 이후 소유권 이전·매각은 별개입니다. 2026년 11월 파주시 산업시설용지 매각공고 접수기간은 종료되었으며 결과 및 현 매물 여부는 별도 확인이 필요합니다.",
       "traffic": [
         {
           "label": "도로",
@@ -2474,6 +2503,24 @@
           "date": "2023.07.28",
           "text": "관리기본계획 변경",
           "notice": "경기도 고시 제2023-216호"
+        },
+        {
+          "date": "2025.05.14",
+          "text": "산업단지계획 변경 승인 및 지형도면 고시",
+          "notice": "경기도 고시 제2025-199호",
+          "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=171142911&bsIdx=469&menuId=1547"
+        },
+        {
+          "date": "2025.05.14",
+          "text": "관리기본계획 변경 승인",
+          "notice": "경기도 고시 제2025-200호",
+          "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=171142910&bsIdx=469&menuId=1547"
+        },
+        {
+          "date": "2026.11.10",
+          "text": "파주시 산업시설용지 매각공고 (공고기간 11.11~11.26 종료, 결과 미확인)",
+          "notice": "파주시 공고 원문",
+          "url": "https://www.paju.go.kr/user/board/BD_board.view.do?bbsCd=1022&q_ctgCd=4063&seq=20261110174124553"
         }
       ],
       "contacts": [
@@ -2496,16 +2543,34 @@
           "url": "https://www.paju.go.kr/www/www_02/industry/industry_atr/industry_atr_01.jsp"
         },
         {
-          "label": "토지이음 고시 원문 검색",
-          "url": "https://www.eum.go.kr/"
+          "label": "경기도 고시 제2025-199호 산업단지계획 변경 (2025.05.14)",
+          "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=171142911&bsIdx=469&menuId=1547"
+        },
+        {
+          "label": "경기도 고시 제2025-200호 관리기본계획 변경 (2025.05.14)",
+          "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=171142910&bsIdx=469&menuId=1547"
+        },
+        {
+          "label": "토지이음 2025.05.14 토지이용계획 변경도 첨부",
+          "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=625000"
+        },
+        {
+          "label": "파주시 산업시설용지 매각공고 (2026.11.10, 기간 종료)",
+          "url": "https://www.paju.go.kr/user/board/BD_board.view.do?bbsCd=1022&q_ctgCd=4063&seq=20261110174124553"
         }
       ],
-      "hitopComment": "2022년 말 준공된 비교적 새 단지(약 10만평)로 신축 공장이 많습니다. 식품·섬유·인쇄·화학·금속·전기·기계·가구·창고 등 12개 업종이 가능하고, 관리기본계획이 2023년에 변경 고시되어 업종 기준이 최신입니다. 국지도56호선을 따라 양주·파주읍 방면 이동이 편합니다.",
-      "verified": "2026-12-18",
+      "hitopComment": "2022년 12월 21일 준공된 약 10만평의 일반산업단지입니다. 국지도 56호선에 인접하며 파주시 단지 안내에는 식품·인쇄·화학·금속·전기·기계·가구·창고 등의 유치업종이 기재되어 있습니다. 2025년 5월 14일 산업단지계획과 관리기본계획이 변경되었으므로 필지별 입주 가능 업종은 해당 고시로 최종 확인해야 합니다.",
+      "verified": "2026-12-29",
       "mapImage": "images/parks/beobwon2-map.jpg",
       "thumb": "images/parks/beobwon2-thumb.jpg",
       "mapCredit": "파주시",
-      "slug": "beobwon2"
+      "slug": "beobwon2",
+      "industriesNote": "파주시 단지 안내에 수록된 12개 업종을 참고용으로 표시했습니다. 2025년 5월 14일 관리기본계획 변경 고시(경기도 제2025-200호)가 있으므로 실제 입주 가능 업종·배치는 최신 고시 원문으로 확인해야 합니다.",
+      "landUseNote": "파주시 단지 안내의 용지 구성: 산업시설 207,765.3㎡ · 지원시설 16,466.4㎡ · 공공시설 73,103.2㎡ · 녹지 32,731.1㎡. 최신 필지별 경계와 용도는 2025.05.14 토지이용계획 변경도 및 관리기본계획을 확인해야 합니다.",
+      "landUseLink": {
+        "label": "2025.05.14 토지이용계획 변경도 첨부 원문 (토지이음)",
+        "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=625000"
+      }
     },
     "축현2": {
       "officialName": "파주 축현2일반산업단지",
