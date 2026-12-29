@@ -255,7 +255,7 @@
           <div><h3>진행 경과</h3><ul class="ul">${(P.history || []).map((h) => `<li><time>${esc(h.date)}</time> ${esc(h.text)} <span class="mut">${esc(h.notice || '')}</span></li>`).join('')}</ul></div></div>
           <div style="margin-top:26px">
           ${(PLAN[cur]?.imgs || []).map(([t, u], i) => `<details${i ? '' : ' open'}><summary>${t}</summary><div><a href="${u}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="${u}" alt="${t} 크게 보기"></a></div></details>`).join('')}
-          ${P.landUseImage ? `<details><summary>지구단위계획도</summary><div><a href="/${P.landUseImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.landUseImage}" alt="지구단위계획도 크게 보기"></a></div></details>` : ''}
+          ${P.landUseImage ? `<details><summary>${P.landSale ? '지구단위계획도' : '토지이용계획도'}</summary><div><a href="/${P.landUseImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.landUseImage}" alt="${P.landSale ? '지구단위계획도' : '토지이용계획도'} 크게 보기"></a></div></details>` : ''}
           ${P.industryPlanImage ? `<details><summary>업종별 배치계획도</summary><div><a href="/${P.industryPlanImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.industryPlanImage}" alt="업종별 배치계획도 크게 보기"></a></div></details>` : ''}
           ${(P.rules || []).map((r) => `<details><summary>${esc(r.title)}</summary><div><dl class="dl">${r.rows.map((t) => d(esc(t.label), esc(t.text))).join('')}</dl>${r.note ? `<p class="mut">${esc(r.note)}</p>` : ''}</div></details>`).join('')}
           ${land.length ? `<details><summary>용지 면적</summary><div><dl class="dl">${land.map(([a, v]) => d(esc(a), `${num(Math.round(v))}㎡`)).join('')}</dl></div></details>` : ''}
