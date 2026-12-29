@@ -10,7 +10,7 @@ const read = (f) => readFile(path.join(root, f), 'utf8');
 const SITE = 'https://hitoprealty.com';
 const TEL = '031-949-8969';
 const KAKAO = 'https://open.kakao.com/o/snAYglwi';
-const V = '20261229g';
+const V = '20261229h';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ko-KR');
@@ -197,7 +197,7 @@ const landScript = `
     </script>`;
 
 // ── 필지를 눌러 보는 지도(업종 안내) ── P.lotMap에 SVG 경로가 있는 단지만. 평수 추정값(data-py)은 손님 화면에서 뺀다.
-const LOT_IND = { C10: '식품', C13: '섬유', C14: '의복', C16: '목재', C17: '종이', C18: '인쇄', C20: '화학', C21: '의약품', C22: '플라스틱·고무', C24: '1차 금속', C25: '금속가공', C26: '전자부품', C27: '의료·정밀기기', C28: '전기장비', C29: '기계', C30: '자동차', C31: '운송장비', C32: '가구', C33: '기타 제품', E38: '폐기물·재활용', H52: '창고·물류', J58: '출판', J59: '영상·오디오' };
+const LOT_IND = { C10: '식품', C11: '음료', C13: '섬유', C14: '의복', C16: '목재', C17: '종이', C18: '인쇄', C20: '화학', C21: '의약품', C22: '플라스틱·고무', C23: '유리·비금속', C24: '1차 금속', C25: '금속가공', C26: '전자부품', C27: '의료·정밀기기', C28: '전기장비', C29: '기계', C30: '자동차', C31: '운송장비', C32: '가구', C33: '기타 제품', E38: '폐기물·재활용', H52: '창고·물류', J58: '출판', J59: '영상·오디오' };
 const lotSection = (P, svg) => {
   const rule = Object.fromEntries((P.rules.find((r) => r.title === '건축 기준')?.rows || []).map((r) => [r.label, r.text]));
   const info = { ind: LOT_IND, 산업시설: rule['산업시설·물류시설'], 물류시설: rule['산업시설·물류시설'], 지원시설: rule['지원시설'], 주차장: rule['주차장'], ok: rule['지원시설 허용용도'] };
@@ -210,7 +210,7 @@ const lotSection = (P, svg) => {
         <p class="land-p">하시는 업종을 고르면 들어갈 수 있는 필지가 진하게 표시됩니다. 지도에서 필지를 바로 눌러도 됩니다.</p>
         <div class="lc" role="group" aria-label="업종으로 필지 찾기">${Object.entries(LOT_IND).filter(([c]) => has.has(c)).map(([c, t]) => `<button type="button" data-c="${c}" aria-pressed="false">${one ? `<i style="background:${col[c]}"></i>` : ''}${t}</button>`).join('')}</div>
         <div class="land-g"><figure><div class="lots-m">${svg.replace(/ data-py="[^"]*"/g, '')}</div><p class="lots-h">지도를 옆으로 밀면 나머지 필지가 보입니다.</p><figcaption>${esc(P.lotMapNote)}</figcaption></figure>
-        <div><p class="lots-k">${one ? '<span class="k-m">식품·금속가공·기계·가구 함께 가능</span>' : ''}<span class="k-w">지원시설</span><span class="k-p">주차장</span></p><div class="lots-i" id="lot-info" aria-live="polite"><h3>필지를 눌러 보세요</h3><p>필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.</p></div>
+        <div><p class="lots-k">${one ? '<span class="k-m">식품·금속가공·기계·가구 함께 가능</span>' : ''}${/u-s"/.test(svg) ? '<span class="k-w">지원시설</span>' : ''}${/u-p"/.test(svg) ? '<span class="k-p">주차장</span>' : ''}</p><div class="lots-i" id="lot-info" aria-live="polite"><h3>필지를 눌러 보세요</h3><p>필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.</p></div>
           <div class="land-c"><b>${P.status === '준공' ? '매물과 가격은 연락 주세요' : '분양 소식은 연락 주세요'}</b><p id="lot-say">필지 번호나 업종을 알려주시면 ${P.status === '준공' ? '지금 거래할 수 있는 자리를 확인해' : '분양 일정이 나올 때 알려'} 드립니다.</p><div class="g-btns"><a class="b1" href="tel:${TEL}">전화 ${TEL}</a><a class="b2" href="${KAKAO}" target="_blank" rel="noopener noreferrer">카카오 상담</a></div></div>${key.length ? `
           <h4 class="lots-ch">지도 색 안내</h4><ul class="lots-c">${key.map(([k, c]) => `<li><i style="background:${c}"></i>${k.split(' ').map((x) => LOT_IND[x]).join(', ')}</li>`).join('')}</ul>` : ''}
         </div></div>

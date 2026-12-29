@@ -9,7 +9,7 @@
   <title>하이탑부동산 | 산업단지 상세자료</title>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=20261224-side1" />
-  <link rel="stylesheet" href="/park/park.css?v=20261229g" />
+  <link rel="stylesheet" href="/park/park.css?v=20261229h" />
   <style>
     .ap{background:#f3f5f4;padding:22px 0 64px;min-height:calc(100vh - 180px);color:#26354a}
     .ap-in{max-width:1360px;margin:0 auto;padding:0 20px}
@@ -57,6 +57,8 @@
     .pk1 dl{margin:10px 0 0}.pk1 dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid #dfe7e2;font-size:14px}.pk1 dt{color:#5d6b7c;flex:none}.pk1 dd{margin:0;font-weight:700;text-align:right}.pk1 .bt{margin-top:12px}
     @media(min-width:1001px){.mg.mg-sd{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:start}.mg-sd>div:last-of-type{position:sticky;top:12px}}.mg-sd .lmap{min-width:0;max-width:none!important}.mg-sd .pk1{margin-bottom:14px}.mg-sd>div:last-of-type{display:flex;flex-direction:column}.mg-sd .pk1{order:-1}@media(max-width:700px){.mg-sd .lmap{min-width:720px}}
     @media(min-width:701px){.mg.mg-n .pk1:has(.lco){max-height:326px;padding:12px 16px}.mg-n .pk1:has(.lco) h4{font-size:17px}.mg-n .pk1:has(.lco) dl{margin-top:6px}.mg-n .pk1:has(.lco) dl div{padding:4px 0}.mg-n .pk1 .lco{margin-top:6px;padding-top:8px;font-size:13px}.mg-n .pk1 .lco ul{margin:2px 0}.mg-n .pk1 .lco li{padding:2px 0;line-height:1.35}.mg-n .pk1 .lco li span,.mg-n .pk1 .lco small{font-size:12px}.mg-n .pk1 .lco~.mut{margin:4px 0 0;font-size:12px}}
+    /* 지도 오른쪽 아래 빈 자리에 카드 */
+    @media(min-width:701px){.mg.mg-br{grid-template-rows:auto}.mg.mg-br>div:last-child{display:contents}.mg.mg-br .pk1{grid-row:1/2;grid-column:1/2;left:auto;top:auto;right:16px;bottom:16px;width:36%}.mg.mg-br .pk1:has(.lco){max-height:300px}.mg-br .ky{order:4}.mg-br .rc{order:5}}
     .lco{margin-top:12px;padding-top:12px;border-top:1px solid #dfe7e2;font-size:14px}.lco>b{color:#13294b}.lco ul{margin:6px 0;padding:0;list-style:none}.lco li{padding:5px 0;line-height:1.45}.lco li strong{color:#26354a}.lco li span{display:block;font-size:12.5px;color:#5d6b7c}.lco small{color:#5d6b7c}
     .pk1 dd small{display:block;font-size:12.5px;font-weight:600;color:#0c6b45}.pk1 .rn{font-size:12.5px;line-height:1.55}.pk1 .wn{color:#953a22}.tb .ru{color:#0c6b45}
     .rb{margin:0 0 18px;padding:4px 16px;border-radius:12px;background:#f5f8f6}.rb p{display:flex;flex-wrap:wrap;gap:2px 12px;margin:0;padding:10px 0;font-size:13.5px;line-height:1.6}.rb p+p{border-top:1px solid #dfe7e2}.rb b{color:#13294b}.rb strong{color:#0c6b45}.rb span{flex:1 1 100%}.rb .no{color:#953a22}
@@ -153,7 +155,8 @@
     const hay = (p) => [p.n, AKA[p.n] || '', '파평산단'.repeat(p.n === '콘텐츠월드'), p.P.officialName, p.P.location, p.P.developer, p.P.hitopComment, ...p.P.industries.map((i) => `${i.name} ${i.code || ''}`), ...p.co.map((c) => `${c.name} ${c.industry} ${c.address} ${c.jibun}`), ...lotsOf(p.s).map((l) => `${l.lot_name} ${l.jibun} ${l.memo} ${l.status} ${l.deal_type}`), notes[p.s] || ''].join(' ').toLowerCase();
 
     const rate = (l) => { if (!l.price_won || !l.prior_price_won) return ''; const r = (l.price_won / l.prior_price_won - 1) * 100; return Math.abs(r) < 0.5 ? ' (비슷)' : ` (${r > 0 ? '+' : ''}${r.toFixed(1)}%)`; };
-    const mapKey = (n) => (PLAN[cur]?.alias || []).find((a) => a[0].test(n))?.[1] || (PLAN[cur]?.pre && /^\d/.test(n) ? PLAN[cur].pre + n : n.replace(/^(주차장\d+)-1$/, '$1'));
+    const preOf = (n) => { const p = PLAN[cur]?.pre; return typeof p === 'function' ? p(n) : p || ''; }; // 리가 둘인 단지는 번지로 리를 고른다
+    const mapKey = (n) => (PLAN[cur]?.alias || []).find((a) => a[0].test(n))?.[1] || (PLAN[cur]?.pre && /^\d/.test(n) ? preOf(n) + n : n.replace(/^(주차장\d+)-1$/, '$1'));
     const COLOR = ['#f5c64f', '#4fb287', '#f0907e', '#aab3be'];
     const ORD = [1, 2, 0, 3];
     // 단지별 도면. svg: 눌러 보는 필지 지도(필지 이름은 필지 표의 이름과 같아야 색이 칠해진다), imgs: 원본 도면
@@ -174,6 +177,9 @@
       'sinchon': { svg: '/park/sinchon-lots.svg?v=20261229h', side: true, key: 'auto', pre: '신촌동 ', base: {},
         note: '업종은 경기도 고시 제2026-192호(2026.08.03), 면적은 토지대장(2026.12.29 조회) 기준입니다. 숫자는 신촌동 지번이고 그림은 약도입니다. 건폐율·용적률은 파주시에 확인하세요.',
         imgs: [['업종배치도(최신)', '/images/parks/sinchon-industry.jpg'], ['용도별구획도', '/images/parks/sinchon-landuse.jpg']] },
+      'seonyu': { svg: '/park/seonyu-lots.svg?v=20261229h', wide: true, over: true, slim: true, corner: true, key: 'auto', base: {}, pre: (n) => parseInt(n, 10) > 1000 ? '선유리 ' : '향양리 ',
+        note: '업종은 경기도 고시 제2025-363호(2025.10.31), 면적은 토지대장(2026.12.29 조회) 기준입니다. 1372~1380은 선유리, 697~701은 향양리 지번입니다. 그림은 약도이고, 건폐율·용적률은 파주시에 확인하세요.',
+        imgs: [['업종배치도', '/images/parks/seonyu-industry.jpg'], ['토지이용계획도', '/images/parks/seonyu-landuse.jpg']] },
       'beobwon2': { svg: '/park/beobwon2-lots.svg?v=20261229d', wide: true, over: true,
         note: '경기도 고시 제2025-200호 도면으로 그린 약도입니다. 평수는 도면으로 잰 추정이라 계약에 쓸 수 없습니다.',
         alias: [[/^물류 약 5,900평/, '물류1']], // 단지 안 물류용지는 물류1 한 곳뿐
@@ -212,7 +218,7 @@
     const pyung = (l) => l.area_m2 ? num((l.area_m2 * PY).toFixed(1)) : '';
     const perPy = (l) => l.price_won && l.area_m2 ? `${num(Math.round(l.price_won / (l.area_m2 * PY) / 1e4))}만` : '';
     // 지도에 업종·추정 평수가 들어 있는 단지(법원2)는 가격표에 없는 필지도 보여 준다
-    const IND = { C10: '식품', C13: '섬유', C14: '의복', C16: '목재', C17: '종이', C18: '인쇄', C20: '화학', C21: '의약품', C22: '플라스틱·고무', C24: '1차 금속', C25: '금속가공', C26: '전자부품', C27: '의료·정밀기기', C28: '전기장비', C29: '기계', C30: '자동차', C31: '운송장비', C32: '가구', C33: '기타 제품', E38: '폐기물·재활용', H52: '창고·물류', J58: '출판', J59: '영상·오디오' };
+    const IND = { C10: '식품', C11: '음료', C13: '섬유', C14: '의복', C16: '목재', C17: '종이', C18: '인쇄', C20: '화학', C21: '의약품', C22: '플라스틱·고무', C23: '유리·비금속', C24: '1차 금속', C25: '금속가공', C26: '전자부품', C27: '의료·정밀기기', C28: '전기장비', C29: '기계', C30: '자동차', C31: '운송장비', C32: '가구', C33: '기타 제품', E38: '폐기물·재활용', H52: '창고·물류', J58: '출판', J59: '영상·오디오' };
     const BASE = { 산업시설: '건폐율 80%, 용적률 350%, 5층(30m) 이하', 물류시설: '건폐율 80%, 용적률 350%, 5층(30m) 이하', 지원시설: '건폐율 80%, 용적률 400%, 30m 이하', 주차장: '건폐율 80%, 용적률 400%, 5층(30m) 이하' };
     const lotInfo = (inner) => {
       const g = [...document.querySelectorAll('.mg .lot')].find((x) => x.dataset.lot === picked); if (!g?.dataset.use) return '';
@@ -221,8 +227,8 @@
     };
     // 필지에 있는 등록공장. 도로명주소를 지번으로 바꾼 표(data/road-jibun.json)가 있는 단지만 나온다
     const coBox = () => {
-      const p = parks.find((x) => x.s === cur), pre = PLAN[cur]?.pre || ''; if (!p?.co.some((c) => c.jibun)) return '';
-      const L = p.co.filter((c) => c.jibun && pre + c.jibun === picked), known = Object.values(roads[cur]).some((j) => pre + j === picked);
+      const p = parks.find((x) => x.s === cur); if (!p?.co.some((c) => c.jibun)) return '';
+      const L = p.co.filter((c) => c.jibun && preOf(c.jibun) + c.jibun === picked), known = Object.values(roads[cur]).some((j) => preOf(j) + j === picked);
       if (!L.length && !document.querySelector(`.mg .lot[data-lot="${picked}"][data-use="산업시설"]`)) return '';
       return `<div class="lco"><b>등록공장 ${L.length ? `${L.length}곳` : ''}</b>${L.length ? `<ul>${L.map((c) => `<li><strong>${esc(c.name)}</strong><span>${esc(c.industry)}</span></li>`).join('')}</ul><small>${esc(L[0].address.replace(/^경기도 파주시 /, ''))} · ${dot(coDate)} 등록 자료</small>` : `<p class="mut">${known ? '이 주소로 등록된 공장이 없습니다.' : '이 지번으로 된 건물 주소가 없습니다. 옆 필지와 함께 쓰는지 확인해 보세요.'}</p>`}</div>`;
     };
@@ -265,7 +271,7 @@
       const keep = [...box.querySelectorAll('.fs,.fs .fl')].map((x) => x.scrollLeft); // 다시 그려도 옆으로 민 버튼 줄은 그 자리에
       box.innerHTML = L.length || map ? `<div class="hd fb"><div class="fs"><div class="fl" role="group" aria-label="상태로 골라 보기">${fb('fl', '', '전체', L.filter(inU).length, !filt)}${ORD.filter((i) => L.some((l) => l.status === ST[i])).map((i) => fb('fl', ST[i], ST[i], L.filter((l) => inU(l) && l.status === ST[i]).length, filt === ST[i], COLOR[i])).join('')}</div>${uses.length > 1 ? `<div class="fl fu" role="group" aria-label="용지 종류로 골라 보기"><b>용지</b>${fb('us', '', '전체', L.filter(inS).length, !useF)}${uses.map((u) => fb('us', u, u, L.filter((l) => inS(l) && l.land_use === u).length, useF === u)).join('')}</div>` : ''}</div><button type="button" class="bt" data-add>필지 추가</button></div>
         <p class="sm mut">${useF || filt ? `${esc([useF, want].filter(Boolean).join(' '))}: ` : ''}${[sum('분양'), sum('매매')].filter(Boolean).join(' · ') || `${want === '가능' ? '가능한' : want} 필지가 없습니다.`}${dates.length ? ` · ${dot(dates[dates.length - 1])} 자료 · 손님에게 보이지 않습니다` : ''}</p>${ruleBox()}
-        ${map ? `<div class="mg${plan.wide ? ' mg-w' : ''}${plan.over ? ' mg-o' : ''}${plan.slim ? ' mg-n' : ''}${plan.side ? ' mg-sd' : ''}">${plan.wide || plan.side ? `<div class="mg-s">${mapHtml}</div>` : mapHtml}${plan.note ? `<p class="mut mp-l">${plan.note}${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>` : ''}<div>${plan.key ? `<ul class="ky">${(plan.key === 'auto' ? [...new Map([...mapHtml.matchAll(/--c:\s?(#\w+)[^>]*?data-ind="([^"]+)"/g)].map((m) => [m[2], m[1]]))].sort((a, b) => a[0].split(' ').length - b[0].split(' ').length || a[0].localeCompare(b[0])).map(([k, c]) => [c, k.split(' ').map((x) => IND[x]).join('+')]) : plan.key).map(([c, t]) => `<li><i style="background:${c}"></i>${t}</li>`).join('')}</ul>` : ''}<div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
+        ${map ? `<div class="mg${plan.wide ? ' mg-w' : ''}${plan.over ? ' mg-o' : ''}${plan.slim ? ' mg-n' : ''}${plan.side ? ' mg-sd' : ''}${plan.corner ? ' mg-br' : ''}">${plan.wide || plan.side ? `<div class="mg-s">${mapHtml}</div>` : mapHtml}${plan.note ? `<p class="mut mp-l">${plan.note}${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>` : ''}<div>${plan.key ? `<ul class="ky">${(plan.key === 'auto' ? [...new Map([...mapHtml.matchAll(/--c:\s?(#\w+)[^>]*?data-ind="([^"]+)"/g)].map((m) => [m[2], m[1]]))].sort((a, b) => a[0].split(' ').length - b[0].split(' ').length || a[0].localeCompare(b[0])).map(([k, c]) => [c, k.split(' ').map((x) => IND[x]).join('+')]) : plan.key).map(([c, t]) => `<li><i style="background:${c}"></i>${t}</li>`).join('')}</ul>` : ''}<div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
         <table class="tb"><thead><tr><th>상태</th><th>필지</th><th class="r">면적</th><th class="r">금액</th><th class="r">이전 가격</th><th>메모</th></tr></thead><tbody>${show.map(lotRow).join('') || '<tr><td colspan="6" class="mut">조건에 맞는 필지가 없습니다.</td></tr>'}</tbody></table>`
         : '<p class="mut">등록한 필지가 없습니다.</p><p><button type="button" class="bt" data-add>필지 추가</button></p>';
       box.querySelectorAll('.fs,.fs .fl').forEach((x, i) => { x.scrollLeft = keep[i] || 0; });

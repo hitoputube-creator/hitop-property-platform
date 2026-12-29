@@ -184,3 +184,4 @@
 .lots .lmap-b2 [data-lot="지원1-8"] text,.lots .lmap-b2 [data-lot="지원1-9"] text,.lots .lmap-b2 [data-lot="지원1-10"] text,.lots .lmap-b2 [data-lot^="지원2-"] text{font-size:18px!important}.lots .lmap-b2 [data-lot="산업10-1"] text{font-size:24px!important}
 .lots .lmap-b1.lmap .lot text{font-size:34px!important}.lots .lmap-ch.lmap .lot text{font-size:min(var(--f),17px)!important}
 .lmap-sc .nt{font-size:15px;font-weight:600;fill:#4a6b52}.lmap-sc .gs{fill:#f2b8a0;stroke:#7d8a99}
+.lmap .cs{fill:#ebe8e0}
