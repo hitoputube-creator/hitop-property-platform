@@ -232,9 +232,11 @@ ${P.progress && !P.landSale ? `
       <section class="split"><h2>들어올 수 있는 업종</h2><div>
         ${P.industries.length ? `<ul class="p-ind">${P.industries.map((i) => { const [a, b] = i.name.split(' · 배치 ').length > 1 ? i.name.split(' · 배치 ') : i.name.split(/ · (?=[\d통산])/); return `<li>${esc(a)}${b ? ` <b>${esc(b)}</b>` : ''}${i.code ? `<small>${esc(i.code)}</small>` : ''}</li>`; }).join('')}</ul>` : wait(planned ? '산업단지계획이 승인된 뒤에 정해집니다.' : '공개된 자료에서 유치업종을 찾지 못했습니다. 관리기본계획으로 확인해 드립니다.')}
         ${P.industriesNote && P.industries.length ? `<p class="p-note">${esc(P.industriesNote)}</p>` : ''}
-        ${P.industries.length ? '<p class="p-note">유치업종에 들어 있어도 폐수·소음 같은 조건 때문에 입주가 제한될 수 있습니다.</p>' : ''}
+        ${P.industries.length ? '<p class="p-note">유치업종에 들어 있어도 폐수·소음 같은 조건 때문에 입주가 제한될 수 있습니다.</p>' : ''}${P.industryPlanImage ? `
+        <a class="p-img" href="/${P.industryPlanImage}" target="_blank" rel="noopener"><img src="/${P.industryPlanImage}" loading="lazy" alt="${full} 업종별 배치계획도" /><span>업종별 배치계획도 크게 보기</span></a>` : ''}
       </div></section>
-${co.length >= 10 ? `
+${(P.rules || []).map((r) => `
+      <section class="split"><h2>${esc(r.title)}</h2><div>${dl(r.rows.map((t) => [t.label, t.text]))}${r.note ? `<p class="p-note">${esc(r.note)}</p>` : ''}</div></section>`).join('')}${co.length >= 10 ? `
       <section class="split"><h2>실제로 많은 업종</h2><div>
         <ul class="p-bars">${groups.slice(0, 6).map(([g, c]) => `<li><span>${g}</span><i><em style="width:${Math.round(c / groups[0][1] * 100)}%"></em></i><b>${c}곳</b></li>`).join('')}</ul>
         <p class="p-note">등록공장 ${co.length}곳을 업종명 기준으로 하이탑부동산이 묶었습니다.</p>
