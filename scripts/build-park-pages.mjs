@@ -10,7 +10,7 @@ const read = (f) => readFile(path.join(root, f), 'utf8');
 const SITE = 'https://hitoprealty.com';
 const TEL = '031-949-8969';
 const KAKAO = 'https://open.kakao.com/o/snAYglwi';
-const V = '20261229d';
+const V = '20261229e';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ko-KR');
@@ -197,7 +197,7 @@ const landScript = `
     </script>`;
 
 // ── 필지를 눌러 보는 지도(업종 안내) ── P.lotMap에 SVG 경로가 있는 단지만. 평수 추정값(data-py)은 손님 화면에서 뺀다.
-const LOT_IND = { C10: '식품', C13: '섬유', C14: '의복', C17: '종이', C18: '인쇄', C20: '화학', C22: '플라스틱·고무', C24: '1차 금속', C25: '금속가공', C26: '전자부품', C28: '전기장비', C29: '기계', C30: '자동차', C32: '가구', H52: '창고·물류' };
+const LOT_IND = { C10: '식품', C13: '섬유', C14: '의복', C16: '목재', C17: '종이', C18: '인쇄', C20: '화학', C22: '플라스틱·고무', C24: '1차 금속', C25: '금속가공', C26: '전자부품', C28: '전기장비', C29: '기계', C30: '자동차', C31: '운송장비', C32: '가구', C33: '기타 제품', E38: '폐기물·재활용', H52: '창고·물류', J58: '출판' };
 const lotSection = (P, svg) => {
   const rule = Object.fromEntries((P.rules.find((r) => r.title === '건축 기준')?.rows || []).map((r) => [r.label, r.text]));
   const info = { ind: LOT_IND, 산업시설: rule['산업시설·물류시설'], 물류시설: rule['산업시설·물류시설'], 지원시설: rule['지원시설'], 주차장: rule['주차장'], ok: rule['지원시설 허용용도'] };
