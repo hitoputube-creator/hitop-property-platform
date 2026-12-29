@@ -39,6 +39,8 @@ N={'산업2':{1:(1056,396),2:(1066,484),3:(1133,432),4:(1168,360),5:(1239,346),6
 '지원1':{1:(1345,893),2:(1385,845),3:(1418,796),4:(1441,747),5:(1469,703),6:(1505,668),7:(1545,624),8:(1520,577),9:(1501,551),10:(1482,527)},'지원2':{1:(943,1272),2:(954,1216),3:(996,1204)}}
 IND={'산업2-1':'C22 C24 C25 C29','산업2-5':'C22','산업4-1':'C10','산업5-1':'C10 C22 C25','산업5-3':'C10 C22 C25','산업5-2':'C22 C25','산업5-4':'C22 C25','산업6-1':'C10','산업6-2':'C10','산업6-3':'C20','산업7-1':'C13 C14','산업8-1':'C18','산업9-2':'C24','산업9-4':'C18 C20','산업10-2':'C17 C18 C25 C28 C29 C32','산업10-4':'C17 C18 C25 C28 C29 C32'}
 DEF={'산업2':'C24 C25 C29','산업3':'C10','산업7':'C13'}
+# 색은 업종별 배치계획도의 범례를 따른다(글자가 보이게 조금 옅게)
+COL={'C10':'#f9ee7c','C13':'#e2f59a','C13 C14':'#bdcd6c','C18':'#f8b0ab','C18 C20':'#86dcc6','C20':'#ddae44','C22':'#cdf5f4','C22 C25':'#cfa8fa','C10 C22 C25':'#ae90dd','C24':'#8bdc5c','C24 C25 C29':'#7ae6ef','C22 C24 C25 C29':'#85abee','C25 C28 C29 C32':'#6ee6a8','C17 C18 C25 C28 C29 C32':'#a6ccb2','H52':'#f9c793'}
 cells=[]
 for p in pur+ora:
     near_=[l for l in lines if l.intersects(p)]
@@ -76,7 +78,7 @@ for n,u,p,i in lots:
     c=p.centroid if p.contains(p.centroid) else p.representative_point()
     t=n.replace('산업','').replace('지원','') if u in('산업시설','지원시설') else n
     fs=22 if u=='지원시설' else 30
-    o.append(f'<g class="lot u-{ {"산업시설":"i","물류시설":"i","지원시설":"s","주차장":"p"}[u] }" data-lot="{n}" data-use="{u}" data-ind="{i}" data-py="{round(a/10)*10}" tabindex="0" role="button" aria-label="{n}"><polygon points="{pt(p)}"/><text x="{c.x:.0f}" y="{c.y+fs*.36:.0f}" style="font-size:{fs}px">{t}</text></g>')
+    o.append(f'<g class="lot u-{ {"산업시설":"i","물류시설":"i","지원시설":"s","주차장":"p"}[u] }" style="--c:{COL[i] if i else "#fbfbfa" if u=="지원시설" else "#dfe3e8"}" data-lot="{n}" data-use="{u}" data-ind="{i}" data-py="{round(a/10)*10}" tabindex="0" role="button" aria-label="{n}"><polygon points="{pt(p)}"/><text x="{c.x:.0f}" y="{c.y+fs*.36:.0f}" style="font-size:{fs}px">{t}</text></g>')
 o.append('</svg>'); open('park/beobwon2-lots.svg','w',encoding='utf-8').write('\n'.join(o)+'\n')
 
 
