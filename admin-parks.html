@@ -21,6 +21,9 @@
     .ap-l{margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;max-height:calc(100vh - 110px);overflow:auto;position:sticky;top:90px;scrollbar-width:thin}
     .ap-l h2{margin:0;padding:10px 10px 4px;font-size:12px;font-weight:700;color:#5d6b7c}
     .ap-l button{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:13.5px;font-weight:700;color:#26354a;text-align:left;cursor:pointer}
+    .dt{flex:none;display:inline-block;width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:2px solid #b3bdc9}.dt.d2{border-color:#17855a;background:#17855a}.dt.d1{border-color:#e0a32a;background:#e0a32a}
+    .ap-l .lnm{line-height:1.4}.ap-l button[aria-current=true] .d2{border-color:#4fd09a;background:#4fd09a}
+    .ap-l .lg{display:flex;flex-direction:column;gap:3px;margin:0 4px 6px;padding:8px 8px 10px;border-bottom:1px solid #e3e9e6;font-size:12.5px;color:#56657a}.ap-l .lg span{display:flex;align-items:center;gap:8px;white-space:nowrap}
     .ap-l button:hover{background:#f1f5f3}.ap-l button[aria-current=true]{background:#13294b;color:#fff}
     .ap-l small{margin-left:auto;font-size:11.5px;font-weight:600;color:#5d6b7c;white-space:nowrap}.ap-l .n{color:#0c6b45;font-weight:800}
     .ap-l button[aria-current=true] small,.ap-l button[aria-current=true] .n{color:#cfe6da}
@@ -87,7 +90,7 @@
     @media(min-width:701px){.mg-o .pk1{position:absolute;left:18px;top:18px;width:42%;max-height:380px;overflow:auto;background:#fff}}
     @media(max-width:700px){.mg-o .lmap{min-width:560px}.mg-w>div:last-child{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:1000px){.cl,.mg{grid-template-columns:minmax(0,1fr)}.mg:not(.mg-w) .lmap{max-width:420px;margin:0 auto}}
-    @media(max-width:900px){.ap-in{padding:0 12px}.ap-g{grid-template-columns:minmax(0,1fr);gap:12px}.ap-l{position:static;display:flex;gap:4px;max-height:none;overflow-x:auto}.ap-l h2{display:none}.ap-l li{flex:none}.ap-l button{white-space:nowrap}.in{grid-template-columns:minmax(0,1fr)}
+    @media(max-width:900px){.ap-l .lg{border-bottom:0;margin:0;padding:6px 8px}.ap-in{padding:0 12px}.ap-g{grid-template-columns:minmax(0,1fr);gap:12px}.ap-l{position:static;display:flex;gap:4px;max-height:none;overflow-x:auto}.ap-l h2{display:none}.ap-l li{flex:none}.ap-l button{white-space:nowrap}.in{grid-template-columns:minmax(0,1fr)}
       .top{padding:16px 16px 0}.pn{padding:16px 16px 22px}.tb-n button{flex:1;padding:0 6px;font-size:14px}.rl li{grid-template-columns:minmax(0,1fr);gap:2px}
       .tb thead{display:none}.tb,.tb tbody{display:block}.tb tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #dbe3ee}.tb td{padding:0;border:0;background:none!important}.tb .r{text-align:left}.tb .c-p{text-align:right}.tb .c-s{order:-1}.tb .c-n{order:-2}.tb .c-s{justify-self:end}.tb .me,.tb .c-o{grid-column:1/-1}.tb .me:empty,.tb .c-o:empty{display:none}.tb .c-o small{display:inline;margin-right:7px}.tb tr.hit,.tb tr.hit td{background:#fdf1ea!important}}
     body.hitop-has-nav .msg{bottom:calc(82px + env(safe-area-inset-bottom))}
@@ -215,9 +218,12 @@
     const drawList = () => {
       const w = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       const hit = parks.filter((p) => { const h = hay(p); return w.every((v) => h.includes(v)); });
-      const li = (p) => { const n = lotsOf(p.s).filter((l) => l.status === '가능').length; return `<li><button type="button" data-s="${p.s}" aria-current="${p.s === cur}">${esc(p.n === '희망프로젝트 2단계' ? '희망프로젝트 2' : p.n === '출판문화정보 국가산단' ? '출판문화정보' : p.n)}${AKA[p.n] ? `<br>(${AKA[p.n]})` : ''}<small>${n ? `<span class="n">가능 ${n}</span>` : p.P.progress ? esc(p.P.progress.stage) : ''}</small></button></li>`; };
+      // 자료 표시: 2 누르는 지도, 1 도면 그림만, 0 도면 없음(기본 정보만)
+      const LV = ['도면 없음', '도면만', '누르는 지도'], lv = (p) => PLAN[p.s] ? 2 : p.P.landUseImage ? 1 : 0;
+      const li = (p) => { const n = lotsOf(p.s).filter((l) => l.status === '가능').length; return `<li><button type="button" data-s="${p.s}" aria-current="${p.s === cur}" title="${LV[lv(p)]}"><i class="dt d${lv(p)}" role="img" aria-label="${LV[lv(p)]}"></i><span class="lnm">${esc(p.n === '희망프로젝트 2단계' ? '희망프로젝트 2' : p.n === '출판문화정보 국가산단' ? '출판문화정보' : p.n)}${AKA[p.n] ? `<br>(${AKA[p.n]})` : ''}</span><small>${n ? `<span class="n">가능 ${n}</span>` : p.P.progress ? esc(p.P.progress.stage) : ''}</small></button></li>`; };
       const a = hit.filter((p) => p.P.progress), b = hit.filter((p) => !p.P.progress);
-      $('#parkList').innerHTML = `${a.length ? `<li><h2>진행 중 ${a.length}</h2></li>${a.map(li).join('')}` : ''}${b.length ? `<li><h2>준공 ${b.length}</h2></li>${b.map(li).join('')}` : ''}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
+      $('#parkList').innerHTML = `<li class="lg">${[2, 1, 0].map((i) => `<span><i class="dt d${i}"></i>${LV[i]} ${parks.filter((p) => lv(p) === i).length}</span>`).join('')}</li>${a.length ? `<li><h2>진행 중 ${a.length}</h2></li>${a.map(li).join('')}` : ''}${b.length ? `<li><h2>준공 ${b.length}</h2></li>${b.map(li).join('')}` : ''}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
+      if (!hit.length) $('#parkList').innerHTML = '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       return hit;
     };
     const lotRow = (l) => `<tr data-id="${l.id}" class="${l.status === '판매 완료' ? 'sold' : ''}">
