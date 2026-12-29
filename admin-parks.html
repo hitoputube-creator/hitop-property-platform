@@ -428,7 +428,7 @@
       const { data: s } = await sb.auth.getSession();
       if (!s.session) { sessionStorage.removeItem('hitopAdminLoggedIn'); location.reload(); return; }
       await Promise.all(Object.entries(PLAN).map(async ([k, v]) => { mapOf[k] = await fetch(v.svg).then((r) => r.ok ? r.text() : '').then((t) => new DOMParser().parseFromString(t, 'text/html').querySelector('svg.lmap')?.outerHTML || '').catch(() => ''); }));
-      const [a, b, rj, l, n] = await Promise.all([fetch('/data/parks.json').then((r) => r.json()), fetch('/data/park-companies.json').then((r) => r.json()), fetch('/data/road-jibun.json').then((r) => r.json()).catch(() => ({})), sb.from('park_private_lots').select('*'), sb.from('park_private_notes').select('*')]);
+      const [a, b, rj, l, n] = await Promise.all([fetch('/data/parks.json').then((r) => r.json()), fetch('/data/park-companies.json').then((r) => r.json()), fetch('/data/road-jibun.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})), sb.from('park_private_lots').select('*'), sb.from('park_private_notes').select('*')]);
       roads = rj; coDate = b.date;
       parks = Object.entries(a.parks).map(([k, P]) => ({ n: k, s: P.slug, P: { industries: [], ...P }, co: b.items.filter((c) => (ALIAS[k] || [k]).map(norm).includes(norm(c.park))).map((c) => ({ ...c, jibun: rj[P.slug] ? rj[P.slug][c.address.replace(/^경기도 파주시 /, '')] || c.address.match(/리 ([\d-]+)$/)?.[1] || '' : '' })).sort((x, y) => x.name.localeCompare(y.name, 'ko')) }));
       const rank = (p) => (p.P.progress ? 0 : 1);
