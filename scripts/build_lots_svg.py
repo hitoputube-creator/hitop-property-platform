@@ -34,6 +34,7 @@ def build(slug):
             a,b=s.split('-'); two=min(15,w/(len(a)*.57),h/2.1)
             if two>one: ls=[a,'-'+b]; one=two
         fs=max(6,int(one)); c='i' if u in('산업시설','물류시설') else 'p' if u=='주차장' else 's'
+        if one<5.5: ls=[] # 자투리 필지는 번호 생략(누르면 나온다)
         tx=''.join(f'<tspan x="{x:.0f}" y="{y+fs*.36+(i-(len(ls)-1)/2)*fs*1.02:.0f}">{v}</tspan>' for i,v in enumerate(ls))
         fill=col[k] if k else '#dfe3e8' if c=='p' else '#fbfbfa'
         o.append(f'<g class="lot u-{c}" style="--c:{fill}" data-lot="{n}" data-use="{u}" data-ind="{k}"'+(f' data-m2="{m}"' if m else '')+f' tabindex="0" role="button" aria-label="{n}"><polygon points="{t(p)}"/><text style="--f:{fs}px;font-size:{fs}px">{tx}</text></g>')
