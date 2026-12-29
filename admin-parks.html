@@ -183,6 +183,10 @@
       'dangdong': { svg: '/park/dangdong-lots.svg?v=20261229h', wide: true, over: true, slim: true, key: 'auto', base: {}, pre: '당동리 ',
         note: '산업시설용지는 전부 외국인투자지역입니다(경기주택도시공사 관리, 031-221-6474). 업종은 경기도 고시 제2026-203호(2026.08.19), 면적은 토지대장(2026.12.29 조회) 기준이고 그림은 약도입니다.',
         imgs: [['업종배치계획도', '/images/parks/dangdong-industry.jpg'], ['토지이용계획도', '/images/parks/dangdong-landuse.jpg']] },
+      'wollong': { svg: '/park/wollong-lots.svg?v=20261229h', side: true, key: 'auto', pre: (n) => parseInt(n, 10) > 1000 ? '내포리 ' : '능산리 ',
+        note: '업종은 경기도 고시 제2024-85호(2024.02.26), 면적은 토지대장(2026.12.29 조회) 기준입니다. 1633~1636은 내포리, 657~664는 능산리 지번입니다. 흰 필지는 지원시설, 회색은 주차장이고 그림은 약도입니다.',
+        base: { 지원시설: '건폐율 80%, 용적률 400%, 7층 이하', 주차장: '건폐율 80%, 용적률 400%, 7층 이하' },
+        imgs: [['업종배치도', '/images/parks/wollong-industry.jpg'], ['토지이용계획도', '/images/parks/wollong-landuse.jpg']] },
       'beobwon2': { svg: '/park/beobwon2-lots.svg?v=20261229d', wide: true, over: true,
         note: '경기도 고시 제2025-200호 도면으로 그린 약도입니다. 평수는 도면으로 잰 추정이라 계약에 쓸 수 없습니다.',
         alias: [[/^물류 약 5,900평/, '물류1']], // 단지 안 물류용지는 물류1 한 곳뿐
