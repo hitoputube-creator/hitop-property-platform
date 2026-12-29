@@ -9,7 +9,7 @@
   <title>하이탑부동산 | 산업단지 상세자료</title>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=20261224-side1" />
-  <link rel="stylesheet" href="/park/park.css?v=20261229f" />
+  <link rel="stylesheet" href="/park/park.css?v=20261229g" />
   <style>
     .ap{background:#f3f5f4;padding:22px 0 64px;min-height:calc(100vh - 180px);color:#26354a}
     .ap-in{max-width:1360px;margin:0 auto;padding:0 20px}
@@ -168,6 +168,9 @@
         note: '경기도 고시 제2025-187호 도면으로 그린 약도입니다. 숫자는 축현리 지번입니다. ‘도면 추정’ 평수는 계약에 쓸 수 없습니다.',
         base: { 지원시설: '건폐율 80%, 용적률 400%, 7층 이하', 주차장: '건폐율 80%, 용적률 400%, 4층 이하' },
         imgs: [['업종배치계획도', '/images/parks/chukhyeon-industry.jpg'], ['토지이용계획도', '/images/parks/chukhyeon-landuse.jpg']] },
+      'sinchon': { svg: '/park/sinchon-lots.svg?v=20261229g', wide: true, key: 'auto', pre: '신촌동 ', base: {},
+        note: '업종은 경기도 고시 제2026-192호(2026.08.03), 면적은 토지대장(2026.12.29 조회) 기준입니다. 숫자는 신촌동 지번이고 그림은 약도입니다. 건폐율·용적률은 파주시에 확인하세요.',
+        imgs: [['업종배치도(최신)', '/images/parks/sinchon-industry.jpg'], ['용도별구획도', '/images/parks/sinchon-landuse.jpg']] },
       'beobwon2': { svg: '/park/beobwon2-lots.svg?v=20261229d', wide: true, over: true,
         note: '경기도 고시 제2025-200호 도면으로 그린 약도입니다. 평수는 도면으로 잰 추정이라 계약에 쓸 수 없습니다.',
         alias: [[/^물류 약 5,900평/, '물류1']], // 단지 안 물류용지는 물류1 한 곳뿐
@@ -205,7 +208,7 @@
     const pyung = (l) => l.area_m2 ? num((l.area_m2 * PY).toFixed(1)) : '';
     const perPy = (l) => l.price_won && l.area_m2 ? `${num(Math.round(l.price_won / (l.area_m2 * PY) / 1e4))}만` : '';
     // 지도에 업종·추정 평수가 들어 있는 단지(법원2)는 가격표에 없는 필지도 보여 준다
-    const IND = { C10: '식품', C13: '섬유', C14: '의복', C16: '목재', C17: '종이', C18: '인쇄', C20: '화학', C22: '플라스틱·고무', C24: '1차 금속', C25: '금속가공', C26: '전자부품', C28: '전기장비', C29: '기계', C30: '자동차', C31: '운송장비', C32: '가구', C33: '기타 제품', E38: '폐기물·재활용', H52: '창고·물류', J58: '출판' };
+    const IND = { C10: '식품', C13: '섬유', C14: '의복', C16: '목재', C17: '종이', C18: '인쇄', C20: '화학', C21: '의약품', C22: '플라스틱·고무', C24: '1차 금속', C25: '금속가공', C26: '전자부품', C27: '의료·정밀기기', C28: '전기장비', C29: '기계', C30: '자동차', C31: '운송장비', C32: '가구', C33: '기타 제품', E38: '폐기물·재활용', H52: '창고·물류', J58: '출판', J59: '영상·오디오' };
     const BASE = { 산업시설: '건폐율 80%, 용적률 350%, 5층(30m) 이하', 물류시설: '건폐율 80%, 용적률 350%, 5층(30m) 이하', 지원시설: '건폐율 80%, 용적률 400%, 30m 이하', 주차장: '건폐율 80%, 용적률 400%, 5층(30m) 이하' };
     const lotInfo = (inner) => {
       const g = [...document.querySelectorAll('.mg .lot')].find((x) => x.dataset.lot === picked); if (!g?.dataset.use) return '';
