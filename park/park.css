@@ -15,6 +15,10 @@
 .h-tabs{grid-template-columns:repeat(4,1fr)}
 .h-res{margin-top:14px!important;font-size:15.5px;font-weight:700;color:#13294b}
 .h-res b{color:#157a52;font-size:18.5px;margin-left:4px}
+.h-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px!important}
+.h-go a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #13294b;border-radius:12px;color:#13294b;font-size:13.5px;font-weight:700;text-decoration:none}
+.h-go a:first-child{background:#13294b;color:#fff}
+.h-go a:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
 .h-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin-bottom:8px}
 .h-head h2{margin:0}
 .h-f{display:flex;gap:8px}
@@ -90,6 +94,7 @@
 .f-2 .p-bars li{grid-template-columns:86px 1fr 52px;gap:8px}.f-2 .p-bars i{height:10px}
 .g-main .h-guide+.h-guide{margin-top:11px}
 @media(max-width:980px){.p-top{grid-template-columns:1fr}}
+@media(max-width:480px){.h-go a{flex:1 1 0;padding:0 8px;white-space:nowrap}}
 @media(max-width:700px){
 .h-tabs{grid-template-columns:repeat(2,1fr)}.h-tabs .tab:first-child{grid-column:1/-1}
 .gmap.hub{width:calc(100% + 28px);max-width:none;margin:0 -14px}.gmap.hub .pin .dot{r:15px}.gmap.hub .pin.on .dot{r:20px}.gmap.hub .rn text{font-size:27px}

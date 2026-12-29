@@ -10,7 +10,7 @@ const read = (f) => readFile(path.join(root, f), 'utf8');
 const SITE = 'https://hitoprealty.com';
 const TEL = '031-949-8969';
 const KAKAO = 'https://open.kakao.com/o/snAYglwi';
-const V = '20261229h';
+const V = '20261230a';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ko-KR');
@@ -24,6 +24,8 @@ const info = await read('info.html');
 const cut = (a, b) => info.slice(info.indexOf(a), info.indexOf(b));
 const abs = (s) => s.replace(/href="(listings|info|forms|write-consult|admin)\.html/g, 'href="/$1.html');
 const header = abs(cut('    <header class="site-header">', '    <section class="info-hero-v2">'));
+const parkHeader = header.replace(/ aria-current="page"/g, '').replace('<a href="/industrial-parks.html">', '<a href="/industrial-parks.html" aria-current="page">');
+if (parkHeader === header) throw new Error('info.html 상단 메뉴에서 산업단지를 찾지 못했습니다');
 const footer = abs(info.slice(info.indexOf('    <footer class="site-footer-v2">'), info.indexOf('    </footer>') + 14));
 if (header.length < 500 || footer.length < 500) throw new Error('info.html 머리글/바닥글을 찾지 못했습니다');
 
@@ -111,7 +113,7 @@ const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype
     <link rel="stylesheet" href="/park/park.css?v=${V}" />
   </head>
   <body class="guide-page">
-${header}
+${/\/(industrial-parks\.html|park\/)/.test(url) ? parkHeader : header}
 ${body}
 ${footer}
     <script src="/app.js?v=20261228-land1"></script>${script}
@@ -255,7 +257,7 @@ const page = (k) => {
   const row = (c) => `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.industry)}</td><td>${esc(c.address.replace(/^경기도 파주시 /, ''))}</td></tr>`;
   const occNum = parseInt((occ(P, '입주업체') || occ(P, '입주공장') || '').replace(/\D/g, ''), 10);
   const body = `    <div class="g-hero"><div class="g-in">
-      <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/maps.html">파주 지도·산업단지</a> › <a href="/industrial-parks.html">산업단지</a></nav>
+      <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/maps.html">파주 지도</a> › <a href="/industrial-parks.html">산업단지</a></nav>
       <div class="g-top p-top">
         <div>
           <h1>${full}</h1>
@@ -333,13 +335,14 @@ const hub = shell({
   url: `${SITE}/industrial-parks.html`, image: OG,
   ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: '파주 산업단지 종합정보', url: `${SITE}/industrial-parks.html` }, { '@type': 'ItemList', itemListElement: parks.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: FULL(p.n), url: SITE + p.url })) }, crumbLd([['홈', `${SITE}/`], ['부동산정보', `${SITE}/info.html`], ['산업단지', `${SITE}/industrial-parks.html`]])] },
   body: `    <div class="g-hero"><div class="g-in">
-      <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/maps.html">파주 지도·산업단지</a> › 산업단지</nav>
+      <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/maps.html">파주 지도</a> › 산업단지</nav>
       <div class="g-top">
         <div>
           <h1>파주 산업단지<br>${parks.length}곳, 지도에서<br>찾으세요</h1>
           <p class="g-lead">만드시는 것을 고르면 들어갈 수 있는 단지가 지도에 켜집니다. 단지를 누르면 자세한 자료가 열립니다.</p>
           <div class="tabs h-tabs" role="group" aria-label="업종 선택"><button type="button" class="tab" data-k="" aria-pressed="true">전체</button>${KIND.map(([k]) => `<button type="button" class="tab" data-k="${k}" aria-pressed="false">${k}</button>`).join('')}</div>
           <p class="h-res" id="res" aria-live="polite">전체 <b>${parks.length}곳</b></p>
+          <p class="h-go"><a href="/factory-warehouse.html">공장·창고 매물 보기</a><a href="/factory-map.html">산업단지 밖 공장 지도</a></p>
         </div>
         <figure class="g-map">${mapSvg(parks, { link: true, cls: 'hub' })}<figcaption>파주시 산업단지 위치도를 바탕으로 그린 약도입니다. 계획 중인 ${cnt('계획 중')}곳은 구역이 확정되면 표시합니다.</figcaption></figure>
       </div>
@@ -430,7 +433,7 @@ const factoryMap = shell({
   url: `${SITE}/factory-map.html`, image: `${SITE}/images/guide/paju-factory-map.png`,
   ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'Article', headline: '파주 공장 분포 지도, 업종별로 모인 지역', dateModified: data.updated, author: { '@type': 'Organization', name: '하이탑부동산공인중개사사무소' }, mainEntityOfPage: `${SITE}/factory-map.html` }, crumbLd([['홈', `${SITE}/`], ['부동산정보', `${SITE}/info.html`], ['공장 분포 지도', `${SITE}/factory-map.html`]])] },
   body: `    <div class="g-hero"><div class="g-in">
-      <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/maps.html">파주 지도·산업단지</a> › 공장 분포 지도</nav>
+      <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/maps.html">파주 지도</a> › 공장 분포 지도</nav>
       <div class="g-top">
         <div>
           <h1>파주 공장은<br>어디에 모여<br>있을까?</h1>
@@ -488,7 +491,7 @@ await writeFile(path.join(root, 'factory-map.html'), factoryMap);
 const findBox = `<div class="find"><form role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input type="search" aria-label="자료 찾기" placeholder="예: 권리금, 식품 공장" autocomplete="off" enterkeyhint="search" /><button type="submit">찾기</button></form>
           <div class="res" aria-live="polite" hidden></div>
           <p class="hot">많이 찾는 자료 <button type="button">권리금</button><button type="button">산업단지</button><button type="button">수익률</button><button type="button">토지</button><button type="button">중개보수</button></p></div>`;
-const hubNav = (on) => `<nav class="hub" aria-label="부동산정보 구분">${[['/guides.html', '계약 가이드'], ['/maps.html', '파주 지도·산업단지'], ['/unj3-land-map.html', '운정 단독택지'], ['/info.html', '부동산 소식'], ['/forms.html', '서식모음']].map(([u, t]) => `<a href="${u}"${u === on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
+const hubNav = (on) => `<nav class="hub" aria-label="부동산정보 구분">${[['/guides.html', '계약 가이드'], ['/maps.html', '파주 지도'], ['/unj3-land-map.html', '운정 단독택지'], ['/info.html', '부동산 소식'], ['/forms.html', '서식모음']].map(([u, t]) => `<a href="${u}"${u === on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
 const bandHtml = (on, h, lead) => `<div class="band"><div class="band-map" aria-hidden="true"><i></i></div><div class="band-in">
         ${hubNav(on)}
         ${h}
@@ -505,7 +508,7 @@ const KINDTAB = ['인쇄·제책', '식품', '화장품·화학', '금속·주�
 const maps = addHub(shell({
   title: '파주 부동산 지도, 산업단지·공장·단독택지', desc: `파주 산업단지 ${parks.length}곳, 산업단지 밖 공장 ${num(fTotal)}곳의 분포, 운정 단독택지 지도를 한곳에서 바로 찾으세요.`,
   url: `${SITE}/maps.html`, image: OG,
-  ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: '파주 지도·산업단지', url: `${SITE}/maps.html` }, crumbLd([['홈', `${SITE}/`], ['파주 지도·산업단지', `${SITE}/maps.html`]])] },
+  ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: '파주 지도', url: `${SITE}/maps.html` }, crumbLd([['홈', `${SITE}/`], ['파주 지도', `${SITE}/maps.html`]])] },
   body: `    ${bandHtml('/maps.html', '<h1>파주를 지도로 보세요</h1>', '산업단지와 공장이 모인 동네를 이름이나 업종으로 찾을 수 있습니다.')}
     <main class="g-main">
       ${liveHtml}
