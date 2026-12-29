@@ -46,6 +46,10 @@
     .mg .lmap{background:#eef3ee}.mg .lot{cursor:default}.mg .lot polygon,.mg .lz.on .lot polygon{opacity:1;fill:#e4e8ec}
     .mg .m0 polygon{fill:#f5c64f!important}.mg .m1 polygon{fill:#4fb287!important}.mg .m2 polygon{fill:#f0907e!important}.mg .m3 polygon{fill:#aab3be!important}
     .mg .lot.has{cursor:pointer}.mg .lot.dim polygon{fill:#e4e8ec!important}
+    .mg-w,.mg-w>div:last-child{grid-template-columns:minmax(0,1fr)}.mg-w{gap:18px}.mg-w>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}.mg-w .rc{margin-top:0}
+    .mg-s{overflow-x:auto;border-radius:18px}.mg-w .lmap{max-width:none;min-width:780px;margin:0}.mg-w .lot polygon{stroke-width:1.6}.mg-w .lot.sel polygon,.mg-w .lot:focus-visible polygon{stroke-width:4}.mg-w .lot text{font-weight:700}
+    .lmap .cb{fill:#fff;stroke:#c9d3ce;stroke-width:1.5}.lmap .cr{fill:#fff}.lmap .cf{fill:#f1f1ef}.lmap .cx{fill:#e4e8ec}.lmap .cg{fill:#c3dcb4}.lmap .ct{font-size:11.5px;font-weight:600;fill:#4a5b57}.lmap .ce{font-size:14px;font-weight:700;fill:#13294b}.lmap .cn path{fill:#13294b}.lmap .cn text{font-size:14px;font-weight:700;fill:#13294b}
+    .mp-l{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:-8px 0 0!important;font-size:12.5px!important}
     .pk1{padding:18px 20px;border-radius:14px;background:#f5f8f6}.pk1 h4{margin:0;font-size:19px;color:#13294b;letter-spacing:-.02em}.pk1 .big{display:block;margin:6px 0 2px;font-size:25px;font-weight:800;color:#13294b;letter-spacing:-.03em}
     .pk1 dl{margin:10px 0 0}.pk1 dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid #dfe7e2;font-size:14px}.pk1 dt{color:#5d6b7c;flex:none}.pk1 dd{margin:0;font-weight:700;text-align:right}.pk1 .bt{margin-top:12px}
     .rc{margin-top:22px}.rc ul{margin:0;padding:0;list-style:none}.rc li{padding:8px 0 0;margin:0 0 8px;border-top:1px solid #e3e8ee;font-size:13.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.rc time{font-weight:700;color:#157a52;margin-right:7px}
@@ -77,7 +81,8 @@
     .fm-b{display:flex;gap:8px;margin-top:18px}.fm-b .dg{margin-right:auto}
     .msg{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);padding:11px 20px;border-radius:11px;background:#13294b;color:#fff;font-size:14px;font-weight:700;z-index:90}
     .msg.er{background:#a02c1c}.msg[hidden]{display:none}
-    @media(max-width:1000px){.cl,.mg{grid-template-columns:minmax(0,1fr)}.mg .lmap{max-width:420px;margin:0 auto}}
+    @media(max-width:700px){.mg-w>div:last-child{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:1000px){.cl,.mg{grid-template-columns:minmax(0,1fr)}.mg:not(.mg-w) .lmap{max-width:420px;margin:0 auto}}
     @media(max-width:900px){.ap-in{padding:0 12px}.ap-g{grid-template-columns:minmax(0,1fr);gap:12px}.ap-l{position:static;display:flex;gap:4px;max-height:none;overflow-x:auto}.ap-l h2{display:none}.ap-l li{flex:none}.ap-l button{white-space:nowrap}.in{grid-template-columns:minmax(0,1fr)}
       .top{padding:16px 16px 0}.pn{padding:16px 16px 22px}.tb-n button{flex:1;padding:0 6px;font-size:14px}.rl li{grid-template-columns:minmax(0,1fr);gap:2px}
       .tb thead{display:none}.tb,.tb tbody{display:block}.tb tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #dbe3ee}.tb td{padding:0;border:0;background:none!important}.tb .r{text-align:left}.tb .c-p{text-align:right}.tb .c-s{order:-1}.tb .c-n{order:-2}.tb .c-s{justify-self:end}.tb .me,.tb .c-o{grid-column:1/-1}.tb .me:empty,.tb .c-o:empty{display:none}.tb .c-o small{display:inline;margin-right:7px}.tb tr.hit,.tb tr.hit td{background:#fdf1ea!important}}
@@ -140,6 +145,15 @@
     const mapKey = (n) => n.replace(/^(주차장\d+)-1$/, '$1');
     const COLOR = ['#f5c64f', '#4fb287', '#f0907e', '#aab3be'];
     const ORD = [1, 2, 0, 3];
+    // 단지별 도면. svg: 눌러 보는 필지 지도(필지 이름은 필지 표의 이름과 같아야 색이 칠해진다), imgs: 원본 도면
+    const PLAN = {
+      'central-valley': { svg: '/park/central-valley.html' },
+      'contents-world': { svg: '/park/contents-world-lots.svg?v=20261229a', wide: true,
+        note: '업종배치계획도를 바탕으로 그린 약도입니다. 실제 경계와 다를 수 있습니다.',
+        dong: (j) => /^8\d\d(-|$)/.test(j) ? '적성면 답곡리' : '파평면 장파리',
+        imgs: [['업종배치계획도 (원본)', '/images/parks/contents-world-plan.jpg'], ['산업12 위치도', '/images/parks/contents-world-lot12.jpg']] },
+    };
+    const mapOf = {};
     let mapHtml = '', picked = '', tab = 'lots', filt = '', useF = '';
     const short = (s) => nm(s).replace(/\(.*$/, '').replace(/^파주센트럴밸리\s+/, '').trim() || nm(s);
     const useName = (l) => l.land_use === '주차장' ? '주차장용지' : `${l.land_use}용지`;
@@ -150,7 +164,7 @@
       const d = (a, b) => b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : '';
       box.innerHTML = !picked ? '<h4>필지를 눌러 보세요</h4><p class="mut">지도에서 필지를 누르면 면적과 가격이 나옵니다. 아래 표에서는 필지를 누르면 바로 고칠 수 있습니다.</p>'
         : !l ? `<h4>${esc(picked)}</h4><p class="mut">가격표에 없는 필지입니다.</p>`
-        : `<h4>${esc(l.lot_name)}${l.deal_type === '매매' ? '<span class="sale">매매</span>' : ''}</h4><span class="big">${eok(l.price_won) || '금액 미정'}</span><dl>${d('상태', esc(l.status))}${d('면적', l.area_m2 ? `${pyung(l)}평 (${num(l.area_m2)}㎡)` : '')}${d('평당', perPy(l))}${d('지번', l.jibun ? `${cur === 'central-valley' ? '봉암리 ' : ''}${esc(l.jibun)}` : '')}${d('이전 가격', l.prior_price_won ? `${eok(l.prior_price_won)}${rate(l)}` : '')}${d('자료 기준일', l.as_of ? dot(l.as_of) : '')}${d('메모', esc(l.memo))}</dl><button type="button" class="bt" data-edit="${l.id}">고치기</button>`;
+        : `<h4>${esc(l.lot_name)}${l.deal_type === '매매' ? '<span class="sale">매매</span>' : ''}</h4><span class="big">${eok(l.price_won) || '금액 미정'}</span><dl>${d('상태', esc(l.status))}${d('면적', l.area_m2 ? `${pyung(l)}평 (${num(l.area_m2)}㎡)` : '')}${d('평당', perPy(l))}${d('지번', l.jibun ? `${cur === 'central-valley' ? '봉암리 ' : PLAN[cur]?.dong ? `${PLAN[cur].dong(l.jibun)} ` : ''}${esc(l.jibun)}` : '')}${d('이전 가격', l.prior_price_won ? `${eok(l.prior_price_won)}${rate(l)}` : '')}${d('자료 기준일', l.as_of ? dot(l.as_of) : '')}${d('메모', esc(l.memo))}</dl><button type="button" class="bt" data-edit="${l.id}">고치기</button>`;
       document.querySelectorAll('.mg .lot').forEach((g) => g.classList.toggle('sel', g.dataset.lot === picked));
       document.querySelectorAll('.tb tr[data-id]').forEach((r) => r.classList.toggle('hit', !!l && Number(r.dataset.id) === l.id));
     };
@@ -177,11 +191,11 @@
       const show = L.filter((l) => inU(l) && inS(l)), uses = [...new Set([...USES, ...L.map((l) => l.land_use)])].filter((u) => L.some((l) => l.land_use === u));
       const want = filt || '가능', ok = L.filter((l) => inU(l) && l.status === want), sum = (t) => { const a = ok.filter((l) => l.deal_type === t), w = a.reduce((s, l) => s + (Number(l.price_won) || 0), 0), z = a.filter((l) => !l.price_won).length; return a.length ? `${t} <b>${a.length}필지${w ? `, ${eok(w)}` : ''}</b>${z ? ` (금액 미정 ${z}필지${w ? ' 제외' : ''})` : ''}` : ''; };
       const fb = (k, v, t, n, on, c) => `<button type="button" data-${k}="${esc(v)}" aria-pressed="${on}"${n || on ? '' : ' disabled'}>${c ? `<i style="background:${c}"></i>` : ''}${esc(t)} ${n}</button>`;
-      const dates = L.map((l) => l.as_of).filter(Boolean).sort(), map = cur === 'central-valley' && mapHtml;
+      const dates = L.map((l) => l.as_of).filter(Boolean).sort(), plan = PLAN[cur] || {}, map = mapHtml = mapOf[cur] || '';
       const keep = [...box.querySelectorAll('.fs,.fs .fl')].map((x) => x.scrollLeft); // 다시 그려도 옆으로 민 버튼 줄은 그 자리에
       box.innerHTML = L.length ? `<div class="hd fb"><div class="fs"><div class="fl" role="group" aria-label="상태로 골라 보기">${fb('fl', '', '전체', L.filter(inU).length, !filt)}${ORD.filter((i) => L.some((l) => l.status === ST[i])).map((i) => fb('fl', ST[i], ST[i], L.filter((l) => inU(l) && l.status === ST[i]).length, filt === ST[i], COLOR[i])).join('')}</div>${uses.length > 1 ? `<div class="fl fu" role="group" aria-label="용지 종류로 골라 보기"><b>용지</b>${fb('us', '', '전체', L.filter(inS).length, !useF)}${uses.map((u) => fb('us', u, u, L.filter((l) => inS(l) && l.land_use === u).length, useF === u)).join('')}</div>` : ''}</div><button type="button" class="bt" data-add>필지 추가</button></div>
         <p class="sm mut">${useF || filt ? `${esc([useF, want].filter(Boolean).join(' '))}: ` : ''}${[sum('분양'), sum('매매')].filter(Boolean).join(' · ') || `${want === '가능' ? '가능한' : want} 필지가 없습니다.`}${dates.length ? ` · ${dot(dates[dates.length - 1])} 자료 · 손님에게 보이지 않습니다` : ''}</p>
-        ${map ? `<div class="mg">${mapHtml}<div><div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
+        ${map ? `<div class="mg${plan.wide ? ' mg-w' : ''}">${plan.wide ? `<div class="mg-s">${mapHtml}</div>` : mapHtml}${plan.note ? `<p class="mut mp-l">${plan.note}${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>` : ''}<div><div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
         <table class="tb"><thead><tr><th>상태</th><th>필지</th><th class="r">면적</th><th class="r">금액</th><th class="r">이전 가격</th><th>메모</th></tr></thead><tbody>${show.map(lotRow).join('') || '<tr><td colspan="6" class="mut">조건에 맞는 필지가 없습니다.</td></tr>'}</tbody></table>`
         : '<p class="mut">등록한 필지가 없습니다.</p><p><button type="button" class="bt" data-add>필지 추가</button></p>';
       box.querySelectorAll('.fs,.fs .fl').forEach((x, i) => { x.scrollLeft = keep[i] || 0; });
@@ -212,6 +226,7 @@
           <div><h3>들어올 수 있는 업종</h3><ul class="ul">${P.industries.map((i) => `<li>${esc(i.name)} <span class="mut">${esc(i.code || '')}</span></li>`).join('') || '<li class="mut">확인된 자료가 없습니다.</li>'}</ul></div>
           <div><h3>진행 경과</h3><ul class="ul">${(P.history || []).map((h) => `<li><time>${esc(h.date)}</time> ${esc(h.text)} <span class="mut">${esc(h.notice || '')}</span></li>`).join('')}</ul></div></div>
           <div style="margin-top:26px">
+          ${(PLAN[cur]?.imgs || []).map(([t, u], i) => `<details${i ? '' : ' open'}><summary>${t}</summary><div><a href="${u}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="${u}" alt="${t} 크게 보기"></a></div></details>`).join('')}
           ${P.landUseImage ? `<details><summary>지구단위계획도</summary><div><a href="/${P.landUseImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.landUseImage}" alt="지구단위계획도 크게 보기"></a></div></details>` : ''}
           ${land.length ? `<details><summary>용지 면적</summary><div><dl class="dl">${land.map(([a, v]) => d(esc(a), `${num(Math.round(v))}㎡`)).join('')}</dl></div></details>` : ''}
           ${P.traffic || P.infra ? `<details><summary>교통·기반시설</summary><div><dl class="dl">${[...(P.traffic || []), ...(P.infra || [])].map((t) => d(esc(t.label), esc(t.text))).join('')}</dl></div></details>` : ''}
@@ -340,7 +355,7 @@
       sb = window.__hitopSupabase = window.__TEST_SB || (await import('./supabase-config.js')).supabase; // 아래 공통 메뉴도 이 로그인으로 관리자인지 확인한다
       const { data: s } = await sb.auth.getSession();
       if (!s.session) { sessionStorage.removeItem('hitopAdminLoggedIn'); location.reload(); return; }
-      mapHtml = await fetch('/park/central-valley.html').then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'text/html').querySelector('svg.lmap')?.outerHTML || '').catch(() => '');
+      await Promise.all(Object.entries(PLAN).map(async ([k, v]) => { mapOf[k] = await fetch(v.svg).then((r) => r.ok ? r.text() : '').then((t) => new DOMParser().parseFromString(t, 'text/html').querySelector('svg.lmap')?.outerHTML || '').catch(() => ''); }));
       const [a, b, l, n] = await Promise.all([fetch('/data/parks.json').then((r) => r.json()), fetch('/data/park-companies.json').then((r) => r.json()), sb.from('park_private_lots').select('*'), sb.from('park_private_notes').select('*')]);
       parks = Object.entries(a.parks).map(([k, P]) => ({ n: k, s: P.slug, P: { industries: [], ...P }, co: b.items.filter((c) => (ALIAS[k] || [k]).map(norm).includes(norm(c.park))).sort((x, y) => x.name.localeCompare(y.name, 'ko')) }));
       const rank = (p) => (p.P.progress ? 0 : 1);

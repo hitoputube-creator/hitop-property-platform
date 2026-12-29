@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lmap lmap-w" viewBox="75 132 1006 556" role="group" aria-label="콘텐츠월드(파평) 산업단지 필지 지도. 업종배치계획도를 바탕으로 그린 약도">
+<path class="cr" d="M392,178 380,128H424L434,172Z"/><polygon class="cb" points="170,248 200,230 230,216 236,210 250,205 310,193 350,192 372,181 410,176 453,170 480,177 535,186 580,182 603,176 620,181 700,187 780,192 850,195 885,202 900,208 935,221 945,225 980,228 997,268 999,274 1018,266 1030,282 1055,278 1068,283 1071,290 1066,315 1052,335 1042,409 998,422 975,436 905,497 897,505 810,548 785,566 745,600 722,617 702,655 640,677 609,664 617,652 608,640 545,642 523,634 490,605 443,563 438,543 382,546 381,460 378,455 345,454 340,460 297,455 296,447 240,440 205,421 190,419 175,409 165,410 150,403 120,386 103,384 85,353 100,335 113,330 119,321 155,321 200,313 203,305 195,283 185,265 180,250"/>
+<polygon class="cf" points="388,449 393,443 440,431 452,431 474,517 443,524 390,538"/><text class="ct" x="426" y="488">저류지</text><polygon class="cf" points="452,431 467,426 473,430 481,457 461,461"/><text class="ct" x="466" y="448">오수</text><polygon class="cf" points="472,189 537,201 540,212 482,227"/><text class="ct" x="502" y="211">주차장1</text><polygon class="cf" points="555,312 571,308 589,382 572,387 566,383 550,318"/><text class="ct" x="569" y="352" transform="rotate(75 569 348)">주차장2</text><polygon class="cf" points="897,441 945,428 949,445 907,480 899,458"/><text class="ct" x="921" y="454">주차장3</text><polygon class="cg" points="571,308 632,291 636,296 652,360 648,367 589,382"/><text class="ct" x="612" y="340">근린공원</text><polygon class="cg" points="787,269 832,272 839,278 848,310 844,317 802,327 793,295"/><text class="ct" x="817" y="300">소공원2</text><polygon class="cg" points="377,355 410,347 423,346 443,340 449,344 453,361 384,379"/><text class="ct" x="414" y="363">소공원1</text><polygon class="cx" points="461,461 481,457 488,480 467,484"/><polygon class="cx" points="467,484 488,480 495,511 474,517"/><polygon class="cx" points="517,380 557,370 561,386 559,391 523,401"/>
+<g class="lot" data-lot="산업5"><polygon points="200,249 219,238 255,223 285,212 307,208 350,207 375,196 410,191 421,234 418,241 380,254 365,258 300,274 212,297"/><text x="309" y="249" style="font-size:20px">산업5</text></g>
+<g class="lot" data-lot="산업4"><polygon points="429,188 449,185 472,189 482,227 462,229 448,234 439,230"/><text x="455" y="213" style="font-size:14px">산업4</text></g>
+<g class="lot" data-lot="산업3-1"><polygon points="552,222 605,207 613,212 620,240 562,255"/><text x="586" y="236" style="font-size:14px">3-1</text></g>
+<g class="lot" data-lot="산업3-2"><polygon points="494,237 552,222 562,255 503,270"/><text x="528" y="251" style="font-size:14px">3-2</text></g>
+<g class="lot" data-lot="산업3-3"><polygon points="451,250 480,242 494,237 503,270 455,282 448,257"/><text x="475" y="265" style="font-size:14px">3-3</text></g>
+<g class="lot" data-lot="산업3-6"><polygon points="455,282 503,270 511,306 489,309 468,315 461,311"/><text x="483" y="298" style="font-size:14px">3-6</text></g>
+<g class="lot" data-lot="산업3-5"><polygon points="503,270 562,255 570,291 511,306"/><text x="536" y="286" style="font-size:14px">3-5</text></g>
+<g class="lot" data-lot="산업3-4"><polygon points="562,255 620,240 628,268 625,276 570,291"/><text x="595" y="270" style="font-size:14px">3-4</text></g>
+<g class="lot" data-lot="산업1-7"><polygon points="620,191 671,198 687,260 647,270 640,267"/><text x="654" y="235" style="font-size:14px">1-7</text></g>
+<g class="lot" data-lot="산업1-6"><polygon points="671,198 724,204 735,250 720,252 687,260"/><text x="703" y="233" style="font-size:14px">1-6</text></g>
+<g class="lot" data-lot="산업1-5"><polygon points="724,204 780,204 791,254 735,250"/><text x="758" y="233" style="font-size:14px">1-5</text></g>
+<g class="lot" data-lot="산업1-4"><polygon points="780,204 835,205 848,258 791,254"/><text x="814" y="235" style="font-size:14px">1-4</text></g>
+<g class="lot" data-lot="산업1-3"><polygon points="835,205 888,214 909,299 869,310 862,306 848,258"/><text x="873" y="262" style="font-size:14px">1-3</text></g>
+<g class="lot" data-lot="산업1-2"><polygon points="888,214 936,229 951,288 909,299"/><text x="920" y="263" style="font-size:14px">1-2</text></g>
+<g class="lot" data-lot="산업1-1"><polygon points="936,229 945,233 975,236 992,278 951,288"/><text x="963" y="264" style="font-size:14px">1-1</text></g>
+<g class="lot" data-lot="산업2-3"><polygon points="651,284 692,273 702,314 656,325 647,292"/><text x="674" y="304" style="font-size:14px">2-3</text></g>
+<g class="lot" data-lot="산업2-2"><polygon points="692,273 728,264 740,264 749,302 702,314"/><text x="720" y="293" style="font-size:14px">2-2</text></g>
+<g class="lot" data-lot="산업2-1"><polygon points="740,264 787,269 793,295 749,304"/><text x="766" y="288" style="font-size:14px">2-1</text></g>
+<g class="lot" data-lot="산업2-6"><polygon points="656,325 702,314 712,351 671,361 664,357"/><text x="684" y="343" style="font-size:14px">2-6</text></g>
+<g class="lot" data-lot="산업2-5"><polygon points="702,314 749,302 758,338 712,351"/><text x="730" y="331" style="font-size:14px">2-5</text></g>
+<g class="lot" data-lot="산업2-4"><polygon points="749,304 793,295 802,327 758,338"/><text x="775" y="321" style="font-size:14px">2-4</text></g>
+<g class="lot" data-lot="산업6-1"><polygon points="354,274 390,264 400,263 420,258 428,262 435,290 363,308"/><text x="394" y="287" style="font-size:14px">6-1</text></g>
+<g class="lot" data-lot="산업6-2"><polygon points="331,280 354,274 363,308 339,315"/><text x="347" y="299" style="font-size:11.5px">6-2</text></g>
+<g class="lot" data-lot="산업6-3"><polygon points="308,286 331,280 339,315 317,320"/><text x="324" y="305" style="font-size:11.5px">6-3</text></g>
+<g class="lot" data-lot="산업6-4"><polygon points="277,293 308,286 317,320 285,329"/><text x="297" y="312" style="font-size:11.5px">6-4</text></g>
+<g class="lot" data-lot="산업6-5"><polygon points="230,306 277,293 285,329 233,342 225,312"/><text x="255" y="323" style="font-size:14px">6-5</text></g>
+<g class="lot" data-lot="산업6-9"><polygon points="233,342 285,329 294,364 249,376 241,372"/><text x="264" y="358" style="font-size:14px">6-9</text></g>
+<g class="lot" data-lot="산업6-8"><polygon points="285,329 334,316 342,352 294,364"/><text x="314" y="345" style="font-size:14px">6-8</text></g>
+<g class="lot" data-lot="산업6-7"><polygon points="334,316 363,308 372,343 342,352"/><text x="353" y="335" style="font-size:11.5px">6-7</text></g>
+<g class="lot" data-lot="산업6-6"><polygon points="363,308 435,290 442,317 438,324 410,332 400,337 372,343"/><text x="403" y="321" style="font-size:14px">6-6</text></g>
+<g class="lot" data-lot="산업7-5"><polygon points="100,354 110,345 123,340 127,335 160,335 195,328 208,323 214,316 227,364 149,385 125,374 110,371"/><text x="167" y="359" style="font-size:14px">7-5</text></g>
+<g class="lot" data-lot="산업7-4"><polygon points="149,385 227,364 244,432 180,395 156,390"/><text x="207" y="398" style="font-size:14px">7-4</text></g>
+<g class="lot" data-lot="산업7-3"><polygon points="235,391 285,378 300,439 247,433"/><text x="268" y="415" style="font-size:14px">7-3</text></g>
+<g class="lot" data-lot="산업7-2"><polygon points="285,378 377,355 398,434 365,443 340,443 300,439"/><text x="343" y="408" style="font-size:14px">7-2</text></g>
+<g class="lot" data-lot="산업7-1"><polygon points="384,379 453,361 461,380 469,409 464,417 398,434"/><text x="427" y="402" style="font-size:14px">7-1</text></g>
+<g class="lot" data-lot="산업8"><polygon points="1026,298 1055,290 1060,312 1048,330 1047,336 1038,336"/><text x="1044" y="316" style="font-size:11.5px">산업8</text></g>
+<g class="lot" data-lot="산업9-4"><polygon points="871,321 911,312 917,336 873,348 868,330"/><text x="892" y="335" style="font-size:11.5px">9-4</text></g>
+<g class="lot" data-lot="산업9-3"><polygon points="911,312 941,303 948,329 917,336"/><text x="929" y="325" style="font-size:11.5px">9-3</text></g>
+<g class="lot" data-lot="산업9-2"><polygon points="941,303 973,295 979,320 948,329"/><text x="960" y="317" style="font-size:11.5px">9-2</text></g>
+<g class="lot" data-lot="산업9-1"><polygon points="973,295 1005,286 1010,288 1017,310 979,320"/><text x="995" y="308" style="font-size:11.5px">9-1</text></g>
+<g class="lot" data-lot="산업9-5"><polygon points="979,320 1017,310 1022,332 1020,336 985,345"/><text x="1001" y="333" style="font-size:11.5px">9-5</text></g>
+<g class="lot" data-lot="산업9-6"><polygon points="948,329 979,320 985,345 954,353"/><text x="967" y="342" style="font-size:11.5px">9-6</text></g>
+<g class="lot" data-lot="산업9-7"><polygon points="917,336 948,329 954,353 922,361"/><text x="935" y="350" style="font-size:11.5px">9-7</text></g>
+<g class="lot" data-lot="산업9-8"><polygon points="873,348 917,336 922,361 885,372 878,368"/><text x="898" y="359" style="font-size:11.5px">9-8</text></g>
+<g class="lot" data-lot="산업10-2"><polygon points="964,363 992,356 1005,407 990,411 979,421"/><text x="984" y="391" style="font-size:14px">10-2</text></g>
+<g class="lot" data-lot="산업10-1"><polygon points="992,356 1038,344 1033,399 1005,407"/><text x="1017" y="379" style="font-size:14px">10-1</text></g>
+<g class="lot" data-lot="산업11-2"><polygon points="889,383 930,373 938,402 890,415 884,391"/><text x="910" y="399" style="font-size:11.5px">11-2</text></g>
+<g class="lot" data-lot="산업11-3"><polygon points="890,415 938,402 945,428 897,441"/><text x="918" y="426" style="font-size:11.5px">11-3</text></g>
+<g class="lot" data-lot="산업11-1"><polygon points="930,373 963,365 979,421 949,445 945,428 938,402"/><text x="955" y="406" style="font-size:14px">11-1</text></g>
+<g class="lot" data-lot="산업12"><polygon points="670,379 674,372 846,327 854,333 881,440 877,449 781,494 711,513 703,508"/><text x="775" y="425" style="font-size:20px">산업12</text></g>
+<g class="lot" data-lot="산업13"><polygon points="490,429 494,422 520,416 540,408 650,379 658,384 692,511 688,519 530,560 522,555"/><text x="591" y="477" style="font-size:20px">산업13</text></g>
+<g class="lot" data-lot="산업14-2"><polygon points="513,579 640,544 780,510 790,507 827,490 836,524 767,557 712,614 692,650 639,670 629,665 622,640 609,630 547,629 528,623 499,597"/><text x="663" y="589" style="font-size:20px">산업14-2</text></g>
+<g class="lot" data-lot="산업14-1"><polygon points="827,490 885,461 891,461 899,491 836,522"/><text x="863" y="495" style="font-size:14px">14-1</text></g>
+<g class="lot" data-lot="산업14-3"><polygon points="452,556 504,543 513,579 499,597"/><text x="489" y="572" style="font-size:14px">14-3</text></g>
+<g class="lot" data-lot="산업14-4"><polygon points="443,524 495,511 504,543 452,556"/><text x="474" y="538" style="font-size:14px">14-4</text></g>
+<g class="lot" data-lot="지원3"><polygon points="471,332 503,325 508,350 473,358 468,340"/><text x="488" y="347" style="font-size:11.5px">지3</text></g>
+<g class="lot" data-lot="지원5"><polygon points="503,325 540,316 544,320 551,352 513,361"/><text x="527" y="343" style="font-size:11.5px">지5</text></g>
+<g class="lot" data-lot="지원2"><polygon points="473,358 508,350 515,376 479,383"/><text x="494" y="372" style="font-size:11.5px">지2</text></g>
+<g class="lot" data-lot="지원4"><polygon points="513,361 551,352 557,370 517,380"/><text x="534" y="371" style="font-size:11.5px">지4</text></g>
+<g class="lot" data-lot="지원1"><polygon points="479,383 515,376 523,401 491,409 482,404"/><text x="500" y="398" style="font-size:11.5px">지1</text></g>
+<text class="ce" x="448" y="152" text-anchor="start">국도 37호선 연결 진입도로</text>
+<g class="cn" transform="translate(125 600)"><path d="M0,-34 9,0 0,-7 -9,0Z"/><text y="20">북</text></g>
+</svg>
