@@ -139,7 +139,8 @@
     const msgEl = $('#msg');
     const say = (t, er) => { const m = msgEl; ($('#dlg').open ? $('#dlg') : document.body).append(m); m.textContent = t; m.className = `msg${er ? ' er' : ''}`; m.hidden = false; clearTimeout(timer); timer = setTimeout(() => { m.hidden = true; }, er ? 5000 : 1600); };
     const lotsOf = (s) => lots.filter((l) => l.park_slug === s).sort((a, b) => a.sort_order - b.sort_order || a.id - b.id);
-    const hay = (p) => [p.n, p.P.officialName, p.P.location, p.P.developer, p.P.hitopComment, ...p.P.industries.map((i) => `${i.name} ${i.code || ''}`), ...p.co.map((c) => `${c.name} ${c.industry} ${c.address}`), ...lotsOf(p.s).map((l) => `${l.lot_name} ${l.jibun} ${l.memo} ${l.status} ${l.deal_type}`), notes[p.s] || ''].join(' ').toLowerCase();
+    const AKA = { 콘텐츠월드: '파평산업단지' }; // 이름이 두 개인 단지
+    const hay = (p) => [p.n, AKA[p.n] || '', '파평산단'.repeat(p.n === '콘텐츠월드'), p.P.officialName, p.P.location, p.P.developer, p.P.hitopComment, ...p.P.industries.map((i) => `${i.name} ${i.code || ''}`), ...p.co.map((c) => `${c.name} ${c.industry} ${c.address}`), ...lotsOf(p.s).map((l) => `${l.lot_name} ${l.jibun} ${l.memo} ${l.status} ${l.deal_type}`), notes[p.s] || ''].join(' ').toLowerCase();
 
     const rate = (l) => { if (!l.price_won || !l.prior_price_won) return ''; const r = (l.price_won / l.prior_price_won - 1) * 100; return Math.abs(r) < 0.5 ? ' (비슷)' : ` (${r > 0 ? '+' : ''}${r.toFixed(1)}%)`; };
     const mapKey = (n) => n.replace(/^(주차장\d+)-1$/, '$1');
@@ -171,7 +172,7 @@
     const drawList = () => {
       const w = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       const hit = parks.filter((p) => { const h = hay(p); return w.every((v) => h.includes(v)); });
-      const li = (p) => { const n = lotsOf(p.s).filter((l) => l.status === '가능').length; return `<li><button type="button" data-s="${p.s}" aria-current="${p.s === cur}">${esc(p.n === '희망프로젝트 2단계' ? '희망프로젝트 2' : p.n === '출판문화정보 국가산단' ? '출판문화정보' : p.n)}<small>${n ? `<span class="n">가능 ${n}</span>` : p.P.progress ? esc(p.P.progress.stage) : ''}</small></button></li>`; };
+      const li = (p) => { const n = lotsOf(p.s).filter((l) => l.status === '가능').length; return `<li><button type="button" data-s="${p.s}" aria-current="${p.s === cur}">${esc(p.n === '희망프로젝트 2단계' ? '희망프로젝트 2' : p.n === '출판문화정보 국가산단' ? '출판문화정보' : p.n)}${AKA[p.n] ? `<br>(${AKA[p.n]})` : ''}<small>${n ? `<span class="n">가능 ${n}</span>` : p.P.progress ? esc(p.P.progress.stage) : ''}</small></button></li>`; };
       const a = hit.filter((p) => p.P.progress), b = hit.filter((p) => !p.P.progress);
       $('#parkList').innerHTML = `${a.length ? `<li><h2>진행 중 ${a.length}</h2></li>${a.map(li).join('')}` : ''}${b.length ? `<li><h2>준공 ${b.length}</h2></li>${b.map(li).join('')}` : ''}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       return hit;
@@ -218,7 +219,7 @@
       const p = parks.find((q) => q.s === cur); if (!p) { $('#detail').innerHTML = ''; return; }
       const P = p.P, d = (a, b) => b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : '', stage = P.progress?.stage || P.status.split(' ')[0], land = Object.entries(P.landUse || {}).filter(([, v]) => v);
       const si = ['용지 분양', '분양 중', '조성 중', '계획 중'].indexOf(stage);
-      $('#detail').innerHTML = `<div class="top"><div class="top-r"><h2>${esc(p.n)}</h2><em class="st st${si < 0 ? 3 : si}">${esc(stage)}</em><span class="mut">약 ${num(Math.round(P.areaM2 * PY / 100) * 100)}평</span><a class="bt" href="/park/${cur}.html" target="_blank" rel="noopener">손님용 페이지</a></div><div class="who" id="who"></div><div class="tb-n" role="tablist" id="tabs"></div></div>
+      $('#detail').innerHTML = `<div class="top"><div class="top-r"><h2>${esc(p.n)}${AKA[p.n] ? `(${AKA[p.n]})` : ''}</h2><em class="st st${si < 0 ? 3 : si}">${esc(stage)}</em><span class="mut">약 ${num(Math.round(P.areaM2 * PY / 100) * 100)}평</span><a class="bt" href="/park/${cur}.html" target="_blank" rel="noopener">손님용 페이지</a></div><div class="who" id="who"></div><div class="tb-n" role="tablist" id="tabs"></div></div>
         <div class="pn" id="pn-lots" role="tabpanel" aria-labelledby="tab-lots"><div id="pLots"></div></div>
         <div class="pn" id="pn-rec" role="tabpanel" aria-labelledby="tab-rec"><div class="cl"><div id="rec"><p class="mut">기록을 불러오는 중입니다.</p></div><div><div class="ct" id="ct"></div><div class="hd"><h3>내 메모</h3><button type="button" class="bt m" data-note>저장</button></div><textarea id="note" aria-label="내 메모" placeholder="담당자 연락처처럼 잘 바뀌지 않는 내용">${esc(notes[cur] || '')}</textarea></div></div></div>
         <div class="pn" id="pn-info" role="tabpanel" aria-labelledby="tab-info"><div class="in">
@@ -237,7 +238,7 @@
     // ── 통화·변경 기록: 업무일지(work_diary)를 그대로 읽고 쓴다. 따로 복사해 두지 않는다. ──
     const DIARY = 'https://haitop-realestate-diary.vercel.app/';
     const UNIQUE = ['센트럴밸리', '운정테크노밸리', '캠프스탠턴', '콘텐츠월드', '스튜디오시티', '희망프로젝트 2단계', '출판문화정보 국가산단'];
-    const words = (n) => n === '센트럴밸리' ? ['센트럴밸리', '센트럴 밸리'] : n === '출판문화정보 국가산단' ? ['출판문화정보', '출판단지'] : n === '희망프로젝트 2단계' ? ['희망프로젝트 2', '희망프로젝트2'] : UNIQUE.includes(n) ? [n] : [`${n}산업단지`, `${n} 산업단지`, `${n}산단`, `${n} 산단`];
+    const words = (n) => n === '센트럴밸리' ? ['센트럴밸리', '센트럴 밸리'] : n === '출판문화정보 국가산단' ? ['출판문화정보', '출판단지'] : n === '희망프로젝트 2단계' ? ['희망프로젝트 2', '희망프로젝트2'] : n === '콘텐츠월드' ? [n, '콘텐츠 월드', '파평산업단지', '파평산단'] : UNIQUE.includes(n) ? [n] : [`${n}산업단지`, `${n} 산업단지`, `${n}산단`, `${n} 산단`];
     let rec = null, recTab = 'call', recMore = false, draft = '', found = null, whoSel = '';
     const kst = (t) => new Date(new Date(t).getTime() + 9 * 36e5).toISOString().slice(0, 10);
     const dot = (d) => String(d || '').replace(/-/g, '.');
