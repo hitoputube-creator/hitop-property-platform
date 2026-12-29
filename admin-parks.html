@@ -98,6 +98,13 @@
     @media(max-width:900px){.ap-l .lg{border-bottom:0;margin:0;padding:6px 8px}.ap-in{padding:0 12px}.ap-g{grid-template-columns:minmax(0,1fr);gap:12px}.ap-l{position:static;display:flex;gap:4px;max-height:none;overflow-x:auto}.ap-l h2{display:none}.ap-l li{flex:none}.ap-l button{white-space:nowrap}.in{grid-template-columns:minmax(0,1fr)}
       .top{padding:16px 16px 0}.pn{padding:16px 16px 22px}.tb-n button{flex:1;padding:0 6px;font-size:14px}.rl li{grid-template-columns:minmax(0,1fr);gap:2px}
       .tb thead{display:none}.tb,.tb tbody{display:block}.tb tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #dbe3ee}.tb td{padding:0;border:0;background:none!important}.tb .r{text-align:left}.tb .c-p{text-align:right}.tb .c-s{order:-1}.tb .c-n{order:-2}.tb .c-s{justify-self:end}.tb .me,.tb .c-o{grid-column:1/-1}.tb .me:empty,.tb .c-o:empty{display:none}.tb .c-o small{display:inline;margin-right:7px}.tb tr.hit,.tb tr.hit td{background:#fdf1ea!important}}
+    /* 확인할 필지 */
+    .ap-l .ckb{border:1px solid #dbe3ee;margin-bottom:6px}.ck-t{display:flex;flex-direction:column;gap:10px;margin:16px 0 14px}
+    .ck{margin:0;padding:0;list-style:none;border-top:2px solid #13294b}.ck li{display:grid;grid-template-columns:minmax(150px,1.1fr) 84px minmax(150px,1.2fr) 118px minmax(170px,1.6fr);gap:6px 14px;align-items:center;padding:11px 4px;border-bottom:1px solid #e3e8ee;font-size:14px}
+    .ck .nmb{text-align:left}.ck small{display:block;font-size:12.5px;line-height:1.5;color:#5d6b7c}.ck .a{text-align:right;white-space:nowrap;font-weight:800;color:#13294b;font-variant-numeric:tabular-nums}
+    .ck select{min-height:38px;width:100%}.ck input{width:100%;min-height:38px;box-sizing:border-box;padding:0 11px;border:1px solid #c3cedb;border-radius:9px;font:inherit;font-size:14px}.ck .cp{padding:0;border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:#0c6b45;cursor:pointer}
+    .k0{background:#eef2f6;color:#3d4c60}.k1{background:#fdf0c8;color:#7a5200}.k2{background:#d9f0e4;color:#0c5b3b}.k3,.k4{background:#e6e9ed;color:#56657a}
+    @media(max-width:1100px){.ck li{grid-template-columns:minmax(0,1fr) auto}.ck .h{grid-column:1/-1}.ck li>select{grid-column:1/-1}.ck input{grid-column:1/-1}}
     body.hitop-has-nav .msg{bottom:calc(82px + env(safe-area-inset-bottom))}
   </style>
 </head>
@@ -287,7 +294,7 @@
       const l = lotsOf(cur).find((q) => mapKey(q.lot_name) === picked), box = $('#pk1'); if (!box) return;
       const rr = l && ruleOf(l), d = (a, b) => b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : '';
       box.innerHTML = !picked ? '<h4>필지를 눌러 보세요</h4><p class="mut">지도에서 필지를 누르면 면적과 가격이 나옵니다. 아래 표에서는 필지를 누르면 바로 고칠 수 있습니다.</p>'
-        : !l ? `<h4>${esc(picked)}</h4>${lotInfo()}${coBox()}<p class="mut">가격표에 없는 필지입니다.</p>`
+        : !l ? `<h4>${esc(picked)}</h4>${lotInfo()}${coBox()}${((c) => c ? `<p><b>${esc(c.result)}</b>${c.memo ? ` ${esc(c.memo)}` : ''}</p>` : '')(checks[ckKey(cur, picked)])}<p class="mut">가격표에 없는 필지입니다.</p>`
         : `<h4>${esc(l.lot_name)}${l.deal_type === '매매' ? '<span class="sale">매매</span>' : ''}</h4><span class="big">${eok(l.price_won) || '금액 미정'}</span><dl>${d('상태', esc(l.status))}${d('면적', l.area_m2 ? `${pyung(l)}평 (${num(l.area_m2)}㎡)` : '')}${d('평당', perPy(l))}${d('지번', l.jibun ? `${cur === 'central-valley' ? '봉암리 ' : PLAN[cur]?.dong ? `${PLAN[cur].dong(l.jibun)} ` : ''}${esc(l.jibun)}` : '')}${rr ? d('건폐율', `${rr[3]}% 이하${l.area_m2 ? `<small>건축면적 ${maxPy(l, rr[3])}</small>` : ''}`) + d('용적률', `${rr[4]}% 이하${l.area_m2 ? `<small>지상 연면적 ${maxPy(l, farMax(rr))}</small>` : ''}`) + d('층수', `${rr[5]}층 이하`) + d('고도', highOf(l) ? `${highOf(l)}m 이하<small>넘으면 군부대 협의</small>` : '확인 필요') : ''}${d('이전 가격', l.prior_price_won ? `${eok(l.prior_price_won)}${rate(l)}` : '')}${d('자료 기준일', l.as_of ? dot(l.as_of) : '')}${lotInfo(1)}${d('메모', esc(l.memo))}</dl>${rr ? `<p class="mut rn">${farMax(rr) < rr[4] ? `${rr[5]}층까지만 지을 수 있어 연면적은 ${farMax(rr)}%로 계산했습니다. ` : ''}면적은 최대치이며 주차·높이 제한에 따라 줄 수 있습니다.${HIGH_NOTE[cur]?.[l.lot_name] ? ` <b class="wn">${HIGH_NOTE[cur][l.lot_name]}</b>` : ''}</p>` : ''}${coBox()}<button type="button" class="bt" data-edit="${l.id}">고치기</button>`;
       document.querySelectorAll('.mg .lot').forEach((g) => g.classList.toggle('sel', g.dataset.lot === picked));
       const on = document.querySelector('.mg .lot.sel'); if (on && on !== document.activeElement) { const t = on.parentNode.querySelector('.nt'); on.parentNode.insertBefore(on, t); } // 고른 필지 테두리가 옆 필지에 가리지 않게
@@ -300,7 +307,8 @@
       const LV = ['도면 없음', '도면만', '누르는 지도'], lv = (p) => PLAN[p.s] ? 2 : p.P.landUseImage ? 1 : 0;
       const li = (p) => { const n = lotsOf(p.s).filter((l) => l.status === '가능').length; return `<li><button type="button" data-s="${p.s}" aria-current="${p.s === cur}" title="${LV[lv(p)]}"><i class="dt d${lv(p)}" role="img" aria-label="${LV[lv(p)]}"></i><span class="lnm">${esc(p.n === '희망프로젝트 2단계' ? '희망프로젝트 2' : p.n === '출판문화정보 국가산단' ? '출판문화정보' : p.n)}${AKA[p.n] ? `<br>(${AKA[p.n]})` : ''}</span><small>${n ? `<span class="n">가능 ${n}</span>` : p.P.progress ? esc(p.P.progress.stage) : ''}</small></button></li>`; };
       const a = hit.filter((p) => p.P.progress), b = hit.filter((p) => !p.P.progress);
-      $('#parkList').innerHTML = `<li class="lg">${[2, 1, 0].map((i) => `<span><i class="dt d${i}"></i>${LV[i]} ${parks.filter((p) => lv(p) === i).length}</span>`).join('')}</li>${a.length ? `<li><h2>진행 중 ${a.length}</h2></li>${a.map(li).join('')}` : ''}${b.length ? `<li><h2>준공 ${b.length}</h2></li>${b.map(li).join('')}` : ''}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
+      const ckN = ckLots().filter((x) => ckOf(x).result === CK[0]).length;
+      $('#parkList').innerHTML = `<li><button type="button" class="ckb" data-ckopen aria-current="${!cur}"><span class="lnm">확인할 필지</span><small>${ckN ? `<span class="n">남음 ${ckN}</span>` : '모두 확인'}</small></button></li><li class="lg">${[2, 1, 0].map((i) => `<span><i class="dt d${i}"></i>${LV[i]} ${parks.filter((p) => lv(p) === i).length}</span>`).join('')}</li>${a.length ? `<li><h2>진행 중 ${a.length}</h2></li>${a.map(li).join('')}` : ''}${b.length ? `<li><h2>준공 ${b.length}</h2></li>${b.map(li).join('')}` : ''}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       if (!hit.length) $('#parkList').innerHTML = '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       return hit;
     };
@@ -426,8 +434,57 @@
     const open = (s) => { cur = s; picked = ''; filt = ''; useF = ''; rec = null; whoSel = ''; tab = lotsOf(s).length || mapOf[s] ? 'lots' : 'info'; loadRec(); drawList(); draw(); history.replaceState(null, '', `#${s}`); };
 
     $('#q').addEventListener('input', () => { const h = drawList(); if (h.length === 1 && h[0].s !== cur) { cur = h[0].s; drawList(); draw(); } });
-    $('#parkList').addEventListener('click', (e) => { const b = e.target.closest('button[data-s]'); if (b && leaveOk()) { open(b.dataset.s); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } });
+    $('#parkList').addEventListener('click', (e) => { if (e.target.closest('[data-ckopen]')) { if (cur && leaveOk()) { openCk(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } const b = e.target.closest('button[data-s]'); if (b && leaveOk()) { open(b.dataset.s); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } });
     const leaveOk = () => { const rt = $('#recText'); if (rt && rt.value.trim() && !confirm('저장하지 않은 통화 메모가 있습니다. 그대로 이동할까요?')) return false; draft = ''; found = null; recMore = false; recTab = 'call'; const t = $('#note'); return !t || t.value === (notes[cur] || '') || confirm('저장하지 않은 메모가 있습니다. 그대로 이동할까요?'); };
+    // ── 확인할 필지: 산업용지인데 등록공장이 없는 필지. 결과와 메모는 park_private_checks 에 저장한다(관리자만) ──
+    // 등록 자료가 적거나 한 공장이 여러 지번을 쓰는 단지(문발1·2, LCD, 월롱)는 빈 필지를 가릴 수 없어 넣지 않는다
+    const CK_PARKS = ['osan', 'keumpa', 'tanhyeon', 'seonyu', 'sinchon', 'chukhyeon', 'jeokseong'], CK = ['아직 안 봄', '확인 중', '비어 있음', '사용 중', '제외'];
+    const EUP = { 오산리: '조리읍', 금파리: '파평면', 성동리: '탄현면', 축현리: '탄현면', 선유리: '문산읍', 향양리: '파주읍', 가월리: '적성면' };
+    let checks = {}, ckErr = false, ckP = '', ckS = '', ckQ = Promise.resolve(), ckAll = null;
+    const ckKey = (s, n) => `${s}|${n}`, ckOf = (x) => checks[ckKey(x.s, x.n)] || { result: CK[0], memo: '' };
+    const ckLots = () => ckAll ||= CK_PARKS.flatMap((s) => {
+      const p = parks.find((x) => x.s === s); if (!p || !mapOf[s] || !roads[s]) return [];
+      const used = new Set(p.co.map((c) => c.jibun).filter(Boolean)), addr = new Set(Object.values(roads[s]));
+      return [...new DOMParser().parseFromString(mapOf[s], 'text/html').querySelectorAll('.lot[data-use="산업시설"]')].map((g) => {
+        const n = g.dataset.lot, j = n.split(' ').pop(), m2 = (g.dataset.m2 || '').split(',').reduce((a, b) => a + Number(b), 0);
+        return { s, n, park: p.n, py: m2 ? Math.round(m2 * PY) : Number(g.dataset.py) || 0, est: !m2, ind: (g.dataset.ind || '').split(' ').filter(Boolean).map((c) => IND[c]).join(', '), addr: addr.has(j), used: used.has(j) };
+      }).filter((x) => !x.used || checks[ckKey(s, x.n)]);
+    });
+    const ckTop = () => {
+      const all = ckLots(), inP = (x) => !ckP || x.s === ckP, inS = (x) => !ckS || ckOf(x).result === ckS;
+      const bt = (k, v, t, n, on) => `<button type="button" data-${k}="${v}" aria-pressed="${on}"${n || on ? '' : ' disabled'}>${t} ${n}</button>`;
+      return `<div class="fl" role="group" aria-label="단지로 골라 보기">${bt('ckp', '', '전체', all.filter(inS).length, !ckP)}${CK_PARKS.map((s) => bt('ckp', s, esc(parks.find((p) => p.s === s)?.n || s), all.filter((x) => x.s === s && inS(x)).length, ckP === s)).join('')}</div>
+        <div class="fl" role="group" aria-label="확인 결과로 골라 보기">${bt('cks', '', '전체', all.filter(inP).length, !ckS)}${CK.map((c) => bt('cks', c, c, all.filter((x) => inP(x) && ckOf(x).result === c).length, ckS === c)).join('')}</div>`;
+    };
+    const drawCk = () => {
+      const all = ckLots(), inP = (x) => !ckP || x.s === ckP, inS = (x) => !ckS || ckOf(x).result === ckS, show = all.filter((x) => inP(x) && inS(x)).sort((a, b) => b.py - a.py);
+      $('#detail').innerHTML = `<div class="top"><div class="top-r"><h2>확인할 필지</h2><span class="mut">손님에게 보이지 않습니다</span></div></div><div class="pn" style="padding-top:8px">
+        <p>공장을 지을 수 있는 땅인데 등록된 공장이 없는 필지입니다. 큰 필지부터 나옵니다. 옆 공장이 함께 쓰거나 등록 없이 쓰는 곳도 있으니 등기와 현장으로 확인해 주세요.</p>
+        <div class="ck-t">${ckTop()}</div>
+        ${ckErr ? '<p class="wn"><b>저장된 확인 결과를 불러오지 못했습니다. 새로고침한 뒤 적어 주세요.</b></p>' : ''}
+        <ul class="ck">${show.map((x) => { const c = ckOf(x), id = esc(ckKey(x.s, x.n)); return `<li data-ck="${id}"><div><button type="button" class="nmb" data-ckgo>${esc(x.n)}</button><small>${esc(x.park)} · <button type="button" class="cp" data-ckcp>주소 복사</button></small></div><div class="a">${x.py ? `${x.est ? '약 ' : ''}${num(x.py)}평` : '면적 미정'}</div><div class="h"><small>${x.used ? '이제 등록공장이 있습니다' : x.addr ? '건물 주소 있음, 등록공장 없음' : '건물 주소 없음, 빈 땅이거나 옆 필지와 함께 사용'}</small><small>${esc(x.ind)}</small></div><select class="ss k${CK.indexOf(c.result)}" data-ckr aria-label="${esc(x.n)} 확인 결과"${ckErr ? ' disabled' : ''}>${CK.map((v) => `<option${v === c.result ? ' selected' : ''}>${v}</option>`).join('')}</select><input data-ckm value="${esc(c.memo)}" placeholder="소유자, 통화 내용" aria-label="${esc(x.n)} 메모" autocomplete="off"${ckErr ? ' disabled' : ''}></li>`; }).join('') || '<li class="mut">조건에 맞는 필지가 없습니다.</li>'}</ul>
+        <p class="mut">${dot(coDate)} 등록공장 자료 기준입니다. 문발1, 문발2, LCD, 월롱은 등록 자료가 적거나 한 공장이 여러 지번을 함께 써서 넣지 않았습니다. "약"이 붙은 평수는 도면에서 잰 값입니다.</p></div>`;
+    };
+    const openCk = () => { cur = ''; picked = ''; rec = null; drawList(); drawCk(); history.replaceState(null, '', '#check'); };
+    // 메모와 결과를 잇달아 고쳐도 순서대로 저장한다
+    const ckSave = (key, part) => ckQ = ckQ.then(async () => {
+      const [park_slug, lot_name] = key.split('|'), was = checks[key], v = { park_slug, lot_name, result: was?.result || CK[0], memo: was?.memo || '', ...part, updated_at: new Date().toISOString() };
+      const { error } = await sb.from('park_private_checks').upsert(v); if (error) throw error;
+      checks[key] = v; drawList(); if ($('.ck-t')) $('.ck-t').innerHTML = ckTop(); say('저장했습니다.'); return true;
+    }).catch(() => { say('저장하지 못했습니다. 다시 시도해 주세요.', 1); return false; });
+    $('#detail').addEventListener('change', async (e) => {
+      const li = e.target.closest('li[data-ck]'); if (!li) return; const key = li.dataset.ck;
+      if ('ckm' in e.target.dataset) { await ckSave(key, { memo: e.target.value.trim() }); return; }
+      if ('ckr' in e.target.dataset) { const el = e.target, ok = await ckSave(key, { result: el.value }), v = checks[key]?.result || CK[0]; if (!ok) el.value = v; el.className = `ss k${CK.indexOf(v)}`; }
+    });
+    $('#detail').addEventListener('click', async (e) => {
+      const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+      if ('ckp' in d) { ckP = d.ckp; await ckQ; return drawCk(); }
+      if ('cks' in d) { ckS = d.cks; await ckQ; return drawCk(); }
+      const li = b.closest('li[data-ck]'); if (!li) return; const [s, n] = li.dataset.ck.split('|');
+      if ('ckgo' in d) { await ckQ; open(s); picked = n; card(); $('.mg')?.scrollIntoView({ block: 'nearest' }); }
+      if ('ckcp' in d) { const ri = n.split(' ')[0], a = `경기도 파주시 ${EUP[ri] ? `${EUP[ri]} ` : ''}${n}`; try { await navigator.clipboard.writeText(a); say(`복사했습니다: ${a}`); } catch (_) { say(a); } }
+    });
     // 필지 고치기 창
     const plain = (v) => String(v || '').replace(/[,\s]/g, '');
     const edit = (l) => {
@@ -486,14 +543,15 @@
       const { data: s } = await sb.auth.getSession();
       if (!s.session) { sessionStorage.removeItem('hitopAdminLoggedIn'); location.reload(); return; }
       await Promise.all(Object.entries(PLAN).map(async ([k, v]) => { mapOf[k] = await fetch(v.svg).then((r) => r.ok ? r.text() : '').then((t) => new DOMParser().parseFromString(t, 'text/html').querySelector('svg.lmap')?.outerHTML || '').catch(() => ''); }));
-      const [a, b, rj, l, n] = await Promise.all([fetch('/data/parks.json').then((r) => r.json()), fetch('/data/park-companies.json').then((r) => r.json()), fetch('/data/road-jibun.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})), sb.from('park_private_lots').select('*'), sb.from('park_private_notes').select('*')]);
+      const [a, b, rj, l, n, k] = await Promise.all([fetch('/data/parks.json').then((r) => r.json()), fetch('/data/park-companies.json').then((r) => r.json()), fetch('/data/road-jibun.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})), sb.from('park_private_lots').select('*'), sb.from('park_private_notes').select('*'), sb.from('park_private_checks').select('*')]);
+      ckErr = !!k.error; (k.data || []).forEach((x) => { checks[ckKey(x.park_slug, x.lot_name)] = x; });
       roads = rj; coDate = b.date;
       parks = Object.entries(a.parks).map(([k, P]) => ({ n: k, s: P.slug, P: { industries: [], ...P }, co: b.items.filter((c) => (ALIAS[k] || [k]).map(norm).includes(norm(c.park))).map((c) => ({ ...c, jibun: rj[P.slug] ? rj[P.slug][c.address.replace(/^경기도 파주시 /, '')] || c.address.match(/리 ([\d-]+)$/)?.[1] || '' : '' })).sort((x, y) => x.name.localeCompare(y.name, 'ko')) }));
       const rank = (p) => (p.P.progress ? 0 : 1);
       if (l.error || n.error) say('가격과 메모를 불러오지 못했습니다. 새로고침해 주세요.', 1);
       lots = l.data || []; (n.data || []).forEach((x) => { notes[x.park_slug] = x.memo; });
       parks.sort((x, y) => (lotsOf(y.s).length > 0) - (lotsOf(x.s).length > 0) || rank(x) - rank(y) || x.n.localeCompare(y.n, 'ko'));
-      const h = decodeURIComponent(location.hash.slice(1)); open(parks.some((p) => p.s === h) ? h : parks[0].s);
+      const h = decodeURIComponent(location.hash.slice(1)); if (h === 'check') return openCk(); open(parks.some((p) => p.s === h) ? h : parks[0].s);
     };
     start().catch(() => say('자료를 불러오지 못했습니다. 새로고침해 주세요.', 1));
   </script>
