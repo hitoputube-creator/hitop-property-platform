@@ -145,3 +145,27 @@
 .land-c{margin-top:20px;padding:20px 22px;border-radius:16px;background:#fdf1ea}
 .land-c b{font-size:17px;color:#13294b;letter-spacing:-.02em}.g-main .land-c p{margin:4px 0 0;font-size:14px}
 @media(max-width:980px){.land-g{grid-template-columns:minmax(0,1fr);gap:20px}.lmap{max-width:460px;margin:0 auto}}
+
+/* 필지를 눌러 보는 지도(업종 안내) */
+.lmap .cb{fill:#fff;stroke:#c5d0cb;stroke-width:3}.lmap .cg{fill:#c3dcb4}.lmap .cw{fill:#c9e6ee}
+.lots .land-g{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.lmap-b2 .lot{cursor:pointer;outline:0}.lmap-b2 .lot polygon{opacity:1;stroke:#fff;stroke-width:4;stroke-linejoin:round}
+.lmap-b2 .u-i polygon{fill:#bcd9f0}.lmap-b2 .u-s polygon{fill:#f8dba6}.lmap-b2 .u-p polygon{fill:#d3d8de}
+.lmap-b2 .lot:hover polygon{filter:brightness(.94)}
+.lots .lot.dim polygon{fill:#eceff1}.lots .lot.dim text{fill:#8a95a2}
+.lots .lot.hit polygon{fill:#1f6fb2}.lots .lot.hit text{fill:#fff}
+.lots .lot.sel polygon,.lots .lot:focus-visible polygon{stroke:#e0562f;stroke-width:8}
+.lots .lmap{max-width:none}
+.lc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.lc button{min-height:40px;padding:0 15px;border:1px solid #c6d2e0;border-radius:20px;background:#fff;color:#13294b;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.lc button[aria-pressed=true]{border-color:#1f6fb2;background:#1f6fb2;color:#fff}
+.lots-i{padding:4px 0 18px;border-bottom:1px solid #dbe3ee}
+.lots-i h3{margin:0;font-size:22px;color:#13294b;letter-spacing:-.02em}.lots-i h4{margin:16px 0 6px;font-size:13px;color:#56657a;font-weight:600}
+.g-main .lots-i p{margin:3px 0 0;font-size:14.5px;line-height:1.65}
+.lots-i ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.lots-i li{padding:5px 12px;border-radius:14px;background:#e4eff8;color:#14507f;font-size:14px;font-weight:700}
+@media(max-width:980px){.lots .land-g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lots-m{overflow-x:auto;border-radius:18px}.lots .lmap{min-width:560px}}
+.lots .u-i text{font-size:37px!important}.lots .u-s text{font-size:27px!important}.lots .u-p text{font-size:30px!important}
+.lots .lots-k{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;font-size:13px;color:#56657a}.lots-k span::before{content:"";display:inline-block;width:13px;height:13px;margin-right:6px;border-radius:4px;vertical-align:-2px;background:#bcd9f0}.lots-k .k-s::before{background:#f8dba6}.lots-k .k-p::before{background:#d3d8de}
+.lots [data-lot="산업10-1"] text{font-size:27px!important}.lots [data-lot="지원1-8"] text,.lots [data-lot="지원1-9"] text,.lots [data-lot="지원1-10"] text,.lots [data-lot^="지원2-"] text{font-size:21px!important}
+.lots-h{display:none}@media(max-width:600px){.g-main .lots-h{display:block;margin:8px 0 0;font-size:13px;color:#56657a}}

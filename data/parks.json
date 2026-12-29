@@ -2823,7 +2823,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lotMap": "park/beobwon2-lots.svg"
     },
     "축현2": {
       "officialName": "파주 축현2일반산업단지",

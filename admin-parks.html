@@ -9,7 +9,7 @@
   <title>하이탑부동산 | 산업단지 상세자료</title>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=20261224-side1" />
-  <link rel="stylesheet" href="/park/park.css?v=20261228b" />
+  <link rel="stylesheet" href="/park/park.css?v=20261229a" />
   <style>
     .ap{background:#f3f5f4;padding:22px 0 64px;min-height:calc(100vh - 180px);color:#26354a}
     .ap-in{max-width:1360px;margin:0 auto;padding:0 20px}
@@ -83,7 +83,9 @@
     .fm-b{display:flex;gap:8px;margin-top:18px}.fm-b .dg{margin-right:auto}
     .msg{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);padding:11px 20px;border-radius:11px;background:#13294b;color:#fff;font-size:14px;font-weight:700;z-index:90}
     .msg.er{background:#a02c1c}.msg[hidden]{display:none}
-    @media(max-width:700px){.mg-w>div:last-child{grid-template-columns:minmax(0,1fr)}}
+    .mg-o{position:relative}.mg-o .lot{cursor:pointer}.mg-o .lmap{min-width:0;width:100%}.mg-o .mg-s{aspect-ratio:auto}
+    @media(min-width:701px){.mg-o .pk1{position:absolute;left:18px;top:18px;width:42%;max-height:380px;overflow:auto;background:#fff}}
+    @media(max-width:700px){.mg-o .lmap{min-width:560px}.mg-w>div:last-child{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:1000px){.cl,.mg{grid-template-columns:minmax(0,1fr)}.mg:not(.mg-w) .lmap{max-width:420px;margin:0 auto}}
     @media(max-width:900px){.ap-in{padding:0 12px}.ap-g{grid-template-columns:minmax(0,1fr);gap:12px}.ap-l{position:static;display:flex;gap:4px;max-height:none;overflow-x:auto}.ap-l h2{display:none}.ap-l li{flex:none}.ap-l button{white-space:nowrap}.in{grid-template-columns:minmax(0,1fr)}
       .top{padding:16px 16px 0}.pn{padding:16px 16px 22px}.tb-n button{flex:1;padding:0 6px;font-size:14px}.rl li{grid-template-columns:minmax(0,1fr);gap:2px}
@@ -145,7 +147,7 @@
     const hay = (p) => [p.n, AKA[p.n] || '', '파평산단'.repeat(p.n === '콘텐츠월드'), p.P.officialName, p.P.location, p.P.developer, p.P.hitopComment, ...p.P.industries.map((i) => `${i.name} ${i.code || ''}`), ...p.co.map((c) => `${c.name} ${c.industry} ${c.address}`), ...lotsOf(p.s).map((l) => `${l.lot_name} ${l.jibun} ${l.memo} ${l.status} ${l.deal_type}`), notes[p.s] || ''].join(' ').toLowerCase();
 
     const rate = (l) => { if (!l.price_won || !l.prior_price_won) return ''; const r = (l.price_won / l.prior_price_won - 1) * 100; return Math.abs(r) < 0.5 ? ' (비슷)' : ` (${r > 0 ? '+' : ''}${r.toFixed(1)}%)`; };
-    const mapKey = (n) => n.replace(/^(주차장\d+)-1$/, '$1');
+    const mapKey = (n) => (PLAN[cur]?.alias || []).find((a) => a[0].test(n))?.[1] || n.replace(/^(주차장\d+)-1$/, '$1');
     const COLOR = ['#f5c64f', '#4fb287', '#f0907e', '#aab3be'];
     const ORD = [1, 2, 0, 3];
     // 단지별 도면. svg: 눌러 보는 필지 지도(필지 이름은 필지 표의 이름과 같아야 색이 칠해진다), imgs: 원본 도면
@@ -155,6 +157,10 @@
         note: '업종배치계획도를 바탕으로 그린 약도입니다. 실제 경계와 다를 수 있습니다.',
         dong: (j) => /^8\d\d(-|$)/.test(j) ? '적성면 답곡리' : '파평면 장파리',
         imgs: [['업종배치계획도 (원본)', '/images/parks/contents-world-plan.jpg'], ['산업12 위치도', '/images/parks/contents-world-lot12.jpg']] },
+      'beobwon2': { svg: '/park/beobwon2-lots.svg?v=20261229a', wide: true, over: true,
+        note: '경기도 고시 제2025-200호 도면으로 그린 약도입니다. 평수는 도면으로 잰 추정이라 계약에 쓸 수 없습니다.',
+        alias: [[/^물류 약 5,900평/, '물류1']], // 단지 안 물류용지는 물류1 한 곳뿐
+        imgs: [['업종별 배치계획도', '/images/parks/beobwon2-industry.jpg'], ['토지이용계획도', '/images/parks/beobwon2-landuse.jpg']] },
     };
     // 단지별 건축 기준: [표시 이름, 필지 이름 규칙, 용지, 건폐율, 용적률, 최고 층수, 지을 수 있는 용도, 조건, 고도]
     // 센트럴밸리 값은 지구단위계획결정종합도(변경) 도면(images/parks/centralvalley-landuse.jpg)에서 옮겨 적었다.
@@ -187,12 +193,20 @@
     const useName = (l) => l.land_use === '주차장' ? '주차장용지' : `${l.land_use}용지`;
     const pyung = (l) => l.area_m2 ? num((l.area_m2 * PY).toFixed(1)) : '';
     const perPy = (l) => l.price_won && l.area_m2 ? `${num(Math.round(l.price_won / (l.area_m2 * PY) / 1e4))}만` : '';
+    // 지도에 업종·추정 평수가 들어 있는 단지(법원2)는 가격표에 없는 필지도 보여 준다
+    const IND = { C10: '식품', C13: '섬유', C14: '의복', C17: '종이', C18: '인쇄', C20: '화학', C22: '플라스틱·고무', C24: '1차 금속', C25: '금속가공', C28: '전기장비', C29: '기계', C32: '가구', H52: '창고·물류' };
+    const BASE = { 산업시설: '건폐율 80%, 용적률 350%, 5층(30m) 이하', 물류시설: '건폐율 80%, 용적률 350%, 5층(30m) 이하', 지원시설: '건폐율 80%, 용적률 400%, 30m 이하', 주차장: '건폐율 80%, 용적률 400%, 5층(30m) 이하' };
+    const lotInfo = (inner) => {
+      const g = [...document.querySelectorAll('.mg .lot')].find((x) => x.dataset.lot === picked); if (!g?.dataset.use) return '';
+      const r = [['용지', g.dataset.use], ['업종', g.dataset.ind ? g.dataset.ind.split(' ').map((c) => `${IND[c]}(${c})`).join(', ') : ''], ['도면 추정', `약 ${num(g.dataset.py)}평`], ['건축 기준', BASE[g.dataset.use]]].filter((x) => x[1] && !(inner && x[0] === '용지')).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+      return inner ? r : `<dl>${r}</dl>`;
+    };
     const card = () => {
       const l = lotsOf(cur).find((q) => mapKey(q.lot_name) === picked), box = $('#pk1'); if (!box) return;
       const rr = l && ruleOf(l), d = (a, b) => b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : '';
       box.innerHTML = !picked ? '<h4>필지를 눌러 보세요</h4><p class="mut">지도에서 필지를 누르면 면적과 가격이 나옵니다. 아래 표에서는 필지를 누르면 바로 고칠 수 있습니다.</p>'
-        : !l ? `<h4>${esc(picked)}</h4><p class="mut">가격표에 없는 필지입니다.</p>`
-        : `<h4>${esc(l.lot_name)}${l.deal_type === '매매' ? '<span class="sale">매매</span>' : ''}</h4><span class="big">${eok(l.price_won) || '금액 미정'}</span><dl>${d('상태', esc(l.status))}${d('면적', l.area_m2 ? `${pyung(l)}평 (${num(l.area_m2)}㎡)` : '')}${d('평당', perPy(l))}${d('지번', l.jibun ? `${cur === 'central-valley' ? '봉암리 ' : PLAN[cur]?.dong ? `${PLAN[cur].dong(l.jibun)} ` : ''}${esc(l.jibun)}` : '')}${rr ? d('건폐율', `${rr[3]}% 이하${l.area_m2 ? `<small>건축면적 ${maxPy(l, rr[3])}</small>` : ''}`) + d('용적률', `${rr[4]}% 이하${l.area_m2 ? `<small>지상 연면적 ${maxPy(l, farMax(rr))}</small>` : ''}`) + d('층수', `${rr[5]}층 이하`) + d('고도', highOf(l) ? `${highOf(l)}m 이하<small>넘으면 군부대 협의</small>` : '확인 필요') : ''}${d('이전 가격', l.prior_price_won ? `${eok(l.prior_price_won)}${rate(l)}` : '')}${d('자료 기준일', l.as_of ? dot(l.as_of) : '')}${d('메모', esc(l.memo))}</dl>${rr ? `<p class="mut rn">${farMax(rr) < rr[4] ? `${rr[5]}층까지만 지을 수 있어 연면적은 ${farMax(rr)}%로 계산했습니다. ` : ''}면적은 최대치이며 주차·높이 제한에 따라 줄 수 있습니다.${HIGH_NOTE[cur]?.[l.lot_name] ? ` <b class="wn">${HIGH_NOTE[cur][l.lot_name]}</b>` : ''}</p>` : ''}<button type="button" class="bt" data-edit="${l.id}">고치기</button>`;
+        : !l ? `<h4>${esc(picked)}</h4>${lotInfo()}<p class="mut">가격표에 없는 필지입니다.</p>`
+        : `<h4>${esc(l.lot_name)}${l.deal_type === '매매' ? '<span class="sale">매매</span>' : ''}</h4><span class="big">${eok(l.price_won) || '금액 미정'}</span><dl>${d('상태', esc(l.status))}${d('면적', l.area_m2 ? `${pyung(l)}평 (${num(l.area_m2)}㎡)` : '')}${d('평당', perPy(l))}${d('지번', l.jibun ? `${cur === 'central-valley' ? '봉암리 ' : PLAN[cur]?.dong ? `${PLAN[cur].dong(l.jibun)} ` : ''}${esc(l.jibun)}` : '')}${rr ? d('건폐율', `${rr[3]}% 이하${l.area_m2 ? `<small>건축면적 ${maxPy(l, rr[3])}</small>` : ''}`) + d('용적률', `${rr[4]}% 이하${l.area_m2 ? `<small>지상 연면적 ${maxPy(l, farMax(rr))}</small>` : ''}`) + d('층수', `${rr[5]}층 이하`) + d('고도', highOf(l) ? `${highOf(l)}m 이하<small>넘으면 군부대 협의</small>` : '확인 필요') : ''}${d('이전 가격', l.prior_price_won ? `${eok(l.prior_price_won)}${rate(l)}` : '')}${d('자료 기준일', l.as_of ? dot(l.as_of) : '')}${lotInfo(1)}${d('메모', esc(l.memo))}</dl>${rr ? `<p class="mut rn">${farMax(rr) < rr[4] ? `${rr[5]}층까지만 지을 수 있어 연면적은 ${farMax(rr)}%로 계산했습니다. ` : ''}면적은 최대치이며 주차·높이 제한에 따라 줄 수 있습니다.${HIGH_NOTE[cur]?.[l.lot_name] ? ` <b class="wn">${HIGH_NOTE[cur][l.lot_name]}</b>` : ''}</p>` : ''}<button type="button" class="bt" data-edit="${l.id}">고치기</button>`;
       document.querySelectorAll('.mg .lot').forEach((g) => g.classList.toggle('sel', g.dataset.lot === picked));
       document.querySelectorAll('.tb tr[data-id]').forEach((r) => r.classList.toggle('hit', !!l && Number(r.dataset.id) === l.id));
     };
@@ -223,7 +237,7 @@
       const keep = [...box.querySelectorAll('.fs,.fs .fl')].map((x) => x.scrollLeft); // 다시 그려도 옆으로 민 버튼 줄은 그 자리에
       box.innerHTML = L.length ? `<div class="hd fb"><div class="fs"><div class="fl" role="group" aria-label="상태로 골라 보기">${fb('fl', '', '전체', L.filter(inU).length, !filt)}${ORD.filter((i) => L.some((l) => l.status === ST[i])).map((i) => fb('fl', ST[i], ST[i], L.filter((l) => inU(l) && l.status === ST[i]).length, filt === ST[i], COLOR[i])).join('')}</div>${uses.length > 1 ? `<div class="fl fu" role="group" aria-label="용지 종류로 골라 보기"><b>용지</b>${fb('us', '', '전체', L.filter(inS).length, !useF)}${uses.map((u) => fb('us', u, u, L.filter((l) => inS(l) && l.land_use === u).length, useF === u)).join('')}</div>` : ''}</div><button type="button" class="bt" data-add>필지 추가</button></div>
         <p class="sm mut">${useF || filt ? `${esc([useF, want].filter(Boolean).join(' '))}: ` : ''}${[sum('분양'), sum('매매')].filter(Boolean).join(' · ') || `${want === '가능' ? '가능한' : want} 필지가 없습니다.`}${dates.length ? ` · ${dot(dates[dates.length - 1])} 자료 · 손님에게 보이지 않습니다` : ''}</p>${ruleBox()}
-        ${map ? `<div class="mg${plan.wide ? ' mg-w' : ''}">${plan.wide ? `<div class="mg-s">${mapHtml}</div>` : mapHtml}${plan.note ? `<p class="mut mp-l">${plan.note}${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>` : ''}<div><div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
+        ${map ? `<div class="mg${plan.wide ? ' mg-w' : ''}${plan.over ? ' mg-o' : ''}">${plan.wide ? `<div class="mg-s">${mapHtml}</div>` : mapHtml}${plan.note ? `<p class="mut mp-l">${plan.note}${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>` : ''}<div><div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
         <table class="tb"><thead><tr><th>상태</th><th>필지</th><th class="r">면적</th><th class="r">금액</th><th class="r">이전 가격</th><th>메모</th></tr></thead><tbody>${show.map(lotRow).join('') || '<tr><td colspan="6" class="mut">조건에 맞는 필지가 없습니다.</td></tr>'}</tbody></table>`
         : '<p class="mut">등록한 필지가 없습니다.</p><p><button type="button" class="bt" data-add>필지 추가</button></p>';
       box.querySelectorAll('.fs,.fs .fl').forEach((x, i) => { x.scrollLeft = keep[i] || 0; });

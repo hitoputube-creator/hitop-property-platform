@@ -10,7 +10,7 @@ const read = (f) => readFile(path.join(root, f), 'utf8');
 const SITE = 'https://hitoprealty.com';
 const TEL = '031-949-8969';
 const KAKAO = 'https://open.kakao.com/o/snAYglwi';
-const V = '20261228b';
+const V = '20261229a';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ko-KR');
@@ -127,6 +127,7 @@ const cta = (h, p) => `<section class="g-cta" aria-label="상담 안내">
 const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
 
 const parks = Object.entries(data.parks).map(([n, P]) => ({ n, P, kinds: kindsOf(n, P), state: stateOf(P), area: areaOf(P), co: companiesOf(n), url: `/park/${P.slug}.html` }));
+for (const k of parks) if (k.P.lotMap) k.lotSvg = (await read(k.P.lotMap)).trim();
 const occ = (P, l) => (P.occupancy || []).find((o) => o.label === l)?.value;
 
 // ── 진행 중인 단지(분양·조성·계획) ───────────────
@@ -195,6 +196,42 @@ const landScript = `
       })();
     </script>`;
 
+// ── 필지를 눌러 보는 지도(업종 안내) ── P.lotMap에 SVG 경로가 있는 단지만. 평수 추정값(data-py)은 손님 화면에서 뺀다.
+const LOT_IND = { C10: '식품', C13: '섬유', C14: '의복', C17: '종이', C18: '인쇄', C20: '화학', C22: '플라스틱·고무', C24: '1차 금속', C25: '금속가공', C28: '전기장비', C29: '기계', C32: '가구', H52: '창고·물류' };
+const lotSection = (P, svg) => {
+  const rule = Object.fromEntries((P.rules.find((r) => r.title === '건축 기준')?.rows || []).map((r) => [r.label, r.text]));
+  const info = { ind: LOT_IND, 산업시설: rule['산업시설·물류시설'], 물류시설: rule['산업시설·물류시설'], 지원시설: rule['지원시설'], 주차장: rule['주차장'], ok: rule['지원시설 허용용도'] };
+  const has = new Set([...svg.matchAll(/data-ind="([^"]*)"/g)].flatMap((m) => m[1].split(' ')));
+  return `
+      <section class="land lots" id="lots"><h2>필지별로 들어올 수 있는 업종</h2>
+        <p class="land-p">하시는 업종을 고르면 들어갈 수 있는 필지가 진하게 표시됩니다. 지도에서 필지를 바로 눌러도 됩니다.</p>
+        <div class="lc" role="group" aria-label="업종으로 필지 찾기">${Object.entries(LOT_IND).filter(([c]) => has.has(c)).map(([c, t]) => `<button type="button" data-c="${c}" aria-pressed="false">${t}</button>`).join('')}</div>
+        <div class="land-g"><figure><div class="lots-m">${svg.replace(/ data-py="[^"]*"/g, '')}</div><p class="lots-h">지도를 옆으로 밀면 나머지 필지가 보입니다.</p><figcaption>경기도 고시 제2025-200호 도면을 바탕으로 그린 약도입니다. 실제 경계와 다를 수 있습니다.</figcaption></figure>
+        <div><p class="lots-k"><span class="k-i">산업·물류</span><span class="k-s">지원시설</span><span class="k-p">주차장</span></p><div class="lots-i" id="lot-info" aria-live="polite"><h3>필지를 눌러 보세요</h3><p>필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.</p></div>
+          <div class="land-c"><b>매물과 가격은 연락 주세요</b><p id="lot-say">필지 번호나 업종을 알려주시면 지금 거래할 수 있는 자리를 확인해 드립니다.</p><div class="g-btns"><a class="b1" href="tel:${TEL}">전화 ${TEL}</a><a class="b2" href="${KAKAO}" target="_blank" rel="noopener noreferrer">카카오 상담</a></div></div>
+        </div></div>
+        <p class="p-note">업종은 관리기본계획 기준이며, 세부 업종과 배출 조건에 따라 입주가 제한될 수 있습니다. 계약 전에 파주시에서 다시 확인해야 합니다.</p>
+      </section>
+      <script type="application/json" id="lot-data">${JSON.stringify(info)}</script>`;
+};
+const lotScript = `
+    <script>
+      (function(){
+        var D=JSON.parse(document.getElementById('lot-data').textContent),A=function(s){return [].slice.call(document.querySelectorAll(s))},T=A('.lots .lot'),B=A('.lc button'),I=document.getElementById('lot-info'),say=document.getElementById('lot-say'),base=say.textContent,code='';
+        function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
+        function has(t){return code&&t.dataset.ind.split(' ').indexOf(code)>-1}
+        function paint(sel){T.forEach(function(t){t.classList.toggle('hit',!!has(t));t.classList.toggle('dim',!!code&&!has(t));t.classList.toggle('sel',t===sel)});B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===code)})}
+        function show(t){if(code&&!has(t))code='';var u=t.dataset.use,n=t.dataset.lot,ind=t.dataset.ind?t.dataset.ind.split(' '):[];I.innerHTML='';I.append(el('h3',n),el('p',u+'용지'.replace(u==='주차장'?'용지':'','')));
+          if(ind.length){I.append(el('h4','들어올 수 있는 업종'));var ul=el('ul','');ind.forEach(function(c){ul.append(el('li',D.ind[c]))});I.append(ul)}
+          if(u==='지원시설'){I.append(el('h4','지을 수 있는 건물'),el('p',D.ok))}
+          if(D[u]){I.append(el('h4','건축 기준'),el('p',D[u]))}
+          say.textContent='고르신 필지는 '+n+'입니다. 전화하실 때 이 번호를 말씀해 주세요.';paint(t);if(t!==t.parentNode.lastElementChild&&document.activeElement!==t)t.parentNode.appendChild(t)}
+        B.forEach(function(b){b.addEventListener('click',function(){code=code===b.dataset.c?'':b.dataset.c;I.innerHTML='';say.textContent=base;
+          if(code){var L=T.filter(has).map(function(t){return t.dataset.lot});I.append(el('h3',D.ind[code]+' '+L.length+'개 필지'),el('p',L.join(', ')))}else{I.append(el('h3','필지를 눌러 보세요'),el('p','필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.'))}paint()})});
+        T.forEach(function(t){t.addEventListener('click',function(){show(t)});t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(t)}})});
+      })();
+    </script>`;
+
 // ── 단지별 페이지 ───────────────────────────────
 const dl = (rows) => `<dl class="p-dl">${rows.filter((r) => r && r[1]).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
 const wait = (t) => `<p class="p-wait">${t}</p>`;
@@ -226,6 +263,7 @@ const page = (k) => {
     <main class="g-main">
       <section class="p-say"><h2>하이탑이 보는 ${esc(SHORT[n] || n)}</h2><p>${esc(P.hitopComment)}</p></section>
 ${P.landSale ? landSection() : ''}
+${P.lotMap ? lotSection(P, k.lotSvg) : ''}
 ${P.progress && !P.landSale ? `
       <section class="split"><h2>지금 단계</h2><div>${dl([['단계', P.progress.stage], ['최근 소식', `${P.progress.news}${P.progress.date ? ` (${P.progress.date})` : ''}`], ['다음 일정', P.progress.next]])}</div></section>` : ''}
 
@@ -275,7 +313,7 @@ ${co.length ? `
 
       <aside class="g-src"><h2>자료 출처</h2><ul>${(P.sources || []).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}${co.length ? '<li><a href="https://www.data.go.kr/data/15127647/fileData.do" target="_blank" rel="noopener noreferrer">공공데이터포털 파주시 등록공장 자료</a></li>' : ''}</ul><p>일반 정보이며, 입주 가능 여부는 필지별 관리기본계획과 관리기관 확인으로 최종 결정됩니다.</p></aside>
     </main>`;
-  return shell({ title: `${full} 업종·위치·입주기업`, desc, url: SITE + k.url, image: OG, body, script: P.landSale ? landScript : '',
+  return shell({ title: `${full} 업종·위치·입주기업`, desc, url: SITE + k.url, image: OG, body, script: P.landSale ? landScript : P.lotMap ? lotScript : '',
     ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'Place', name: P.officialName, address: `경기도 ${P.location}`, description: P.hitopComment, url: SITE + k.url }, crumbLd([['홈', `${SITE}/`], ['산업단지', `${SITE}/industrial-parks.html`], [full, SITE + k.url]])] } });
 };
 
