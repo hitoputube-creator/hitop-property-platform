@@ -25,6 +25,8 @@ A={'산업1':[2518],'산업2':[2272,2428],'산업3':[2547,2052],'산업4':[4809,
 T={'산업2':4700,'산업3':4599,'산업4':11513,'산업5':8909,'산업7':11997,'산업8':18973,'산업9':24340,'산업10':30382,'산업11':7298,'산업12':14499,'산업13':7768,'산업14':12860}
 IND={'산업1':'C18','산업2':'C18','산업3':'C25','산업4':'C29','산업5':'C30','산업6':'C25','산업7':'C32','산업8':'C26','산업9':'C26','산업10':'C26','산업11':'C28','산업12':'C10 C25 C29 C32','산업13':'C10','산업14':'H52'}
 for k,v in T.items(): assert sum(A[k])==v,(k,sum(A[k]),v)
+# 색은 업종배치계획도의 범례를 따른다(글자가 보이게 조금 옅게)
+COL={'C10':'#f9ee7c','C18':'#a3b8f7','C25':'#fbd596','C26':'#e9b24a','C28':'#dcd68a','C29':'#b9dd58','C30':'#96e6ec','C32':'#e0a8f2','H52':'#5cc3f2','C10 C25 C29 C32':'#86de5c'}
 I={}
 for k,c in IND.items(): I[c]=I.get(c,0)+sum(A[k])
 assert I=={'C18':7218,'C25':8384,'C29':11513,'C30':8909,'C32':11997,'C26':73695,'C28':7298,'C10 C25 C29 C32':14499,'C10':7768,'H52':12860}, I  # 고시 업종배치계획 면적과 같아야 한다
@@ -45,5 +47,5 @@ for k,p in B.items():
     c={'산업시설':'i','물류시설':'i','지원시설':'s','주차장':'p'}[u]
     a2=ar(p)*2; sg=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(p,p[1:]+p[:1]))
     cx=sum((a[0]+b[0])*(a[0]*b[1]-b[0]*a[1]) for a,b in zip(p,p[1:]+p[:1]))/(3*sg); cy=sum((a[1]+b[1])*(a[0]*b[1]-b[0]*a[1]) for a,b in zip(p,p[1:]+p[:1]))/(3*sg)
-    o.append(f'<g class="lot u-{c}" data-lot="{k}" data-use="{u}" data-ind="{IND.get(k,"")}" data-m2="{",".join(map(str,A[k]))}" tabindex="0" role="button" aria-label="{k}"><polygon points="{P(p)}"/><text x="{cx:.0f}" y="{cy+14:.0f}" style="font-size:40px">{k}</text></g>')
+    o.append(f'<g class="lot u-{c}" style="--c:{COL.get(IND.get(k),"#fbfbfa" if u=="지원시설" else "#dfe3e8")}" data-lot="{k}" data-use="{u}" data-ind="{IND.get(k,"")}" data-m2="{",".join(map(str,A[k]))}" tabindex="0" role="button" aria-label="{k}"><polygon points="{P(p)}"/><text x="{cx:.0f}" y="{cy+14:.0f}" style="font-size:40px">{k}</text></g>')
 open('park/beobwon1-lots.svg','w',encoding='utf-8').write('\n'.join(o+['</svg>'])+'\n')

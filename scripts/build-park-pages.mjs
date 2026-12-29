@@ -10,7 +10,7 @@ const read = (f) => readFile(path.join(root, f), 'utf8');
 const SITE = 'https://hitoprealty.com';
 const TEL = '031-949-8969';
 const KAKAO = 'https://open.kakao.com/o/snAYglwi';
-const V = '20261229b';
+const V = '20261229c';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ko-KR');
@@ -201,13 +201,14 @@ const LOT_IND = { C10: '식품', C13: '섬유', C14: '의복', C17: '종이', C1
 const lotSection = (P, svg) => {
   const rule = Object.fromEntries((P.rules.find((r) => r.title === '건축 기준')?.rows || []).map((r) => [r.label, r.text]));
   const info = { ind: LOT_IND, 산업시설: rule['산업시설·물류시설'], 물류시설: rule['산업시설·물류시설'], 지원시설: rule['지원시설'], 주차장: rule['주차장'], ok: rule['지원시설 허용용도'] };
+  const col = Object.fromEntries([...svg.matchAll(/style="--c:(#\w+)"[^>]*data-ind="([^"]+)"/g)].map((m) => [m[2], m[1]])); // 업종별로 칠한 지도만
   const has = new Set([...svg.matchAll(/data-ind="([^"]*)"/g)].flatMap((m) => m[1].split(' ')));
   return `
       <section class="land lots" id="lots"><h2>필지별로 들어올 수 있는 업종</h2>
         <p class="land-p">하시는 업종을 고르면 들어갈 수 있는 필지가 진하게 표시됩니다. 지도에서 필지를 바로 눌러도 됩니다.</p>
-        <div class="lc" role="group" aria-label="업종으로 필지 찾기">${Object.entries(LOT_IND).filter(([c]) => has.has(c)).map(([c, t]) => `<button type="button" data-c="${c}" aria-pressed="false">${t}</button>`).join('')}</div>
+        <div class="lc" role="group" aria-label="업종으로 필지 찾기">${Object.entries(LOT_IND).filter(([c]) => has.has(c)).map(([c, t]) => `<button type="button" data-c="${c}" aria-pressed="false">${col[c] ? `<i style="background:${col[c]}"></i>` : ''}${t}</button>`).join('')}</div>
         <div class="land-g"><figure><div class="lots-m">${svg.replace(/ data-py="[^"]*"/g, '')}</div><p class="lots-h">지도를 옆으로 밀면 나머지 필지가 보입니다.</p><figcaption>${esc(P.lotMapNote)}</figcaption></figure>
-        <div><p class="lots-k"><span class="k-i">산업·물류</span><span class="k-s">지원시설</span><span class="k-p">주차장</span></p><div class="lots-i" id="lot-info" aria-live="polite"><h3>필지를 눌러 보세요</h3><p>필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.</p></div>
+        <div><p class="lots-k">${col.C10 ? `<span class="k-m">식품·금속가공·기계·가구 함께 가능</span><span class="k-w">지원시설</span>` : '<span class="k-i">산업·물류</span><span class="k-s">지원시설</span>'}<span class="k-p">주차장</span></p><div class="lots-i" id="lot-info" aria-live="polite"><h3>필지를 눌러 보세요</h3><p>필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.</p></div>
           <div class="land-c"><b>${P.status === '준공' ? '매물과 가격은 연락 주세요' : '분양 소식은 연락 주세요'}</b><p id="lot-say">필지 번호나 업종을 알려주시면 ${P.status === '준공' ? '지금 거래할 수 있는 자리를 확인해' : '분양 일정이 나올 때 알려'} 드립니다.</p><div class="g-btns"><a class="b1" href="tel:${TEL}">전화 ${TEL}</a><a class="b2" href="${KAKAO}" target="_blank" rel="noopener noreferrer">카카오 상담</a></div></div>
         </div></div>
         <p class="p-note">업종은 ${P.status === '준공' ? '관리기본계획' : '산업단지계획'} 기준이며, 세부 업종과 배출 조건에 따라 입주가 제한될 수 있습니다. 계약 전에 파주시에서 다시 확인해야 합니다.</p>
