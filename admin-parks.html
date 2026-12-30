@@ -295,7 +295,23 @@
     const maxPy = (l, pct) => l.area_m2 ? `약 ${num(Math.round(l.area_m2 * PY * pct / 100))}평` : '';
     const ruleBox = () => { const R = useF ? (RULES[cur] || []).filter((r) => r[2] === useF) : []; return R.length ? `<div class="rb">${R.map((r) => `<p><b>${r[0]}</b><strong>건폐율 ${r[3]}%, 용적률 ${r[4]}%, ${r[5]}층 이하, 고도 ${r[8]}</strong><span>${r[6]}</span><span class="no">${r[7]}</span></p>`).join('')}</div>` : ''; };
     const mapOf = {};
-    let roads = {}, coDate = '';
+    let roads = {}, coDate = '', gpDate = '';
+    const coDay = () => dot(parks.find((p) => p.s === cur)?.city === '김포' ? gpDate : coDate);
+    // 김포 등록공장: 관리자만 읽는 outside_factories를 불러와 도로명주소를 지번으로 바꾸고, 지번으로 단지를 정한다
+    const GP = [['gimpo-hagun', '학운리', 878, 913], ['gimpo-yangchon', '학운리', 2693, 3172], ['gimpo-hagun2', '학운리', 3211, 3450], ['gimpo-hagun4', '학운리', 3453, 3655], ['gimpo-hagun3', '학운리', 3656, 4019], ['gimpo-hagun4-1', '학운리', 4024, 4064], ['gimpo-hagun6', '학운리', 4066, 4280], ['gimpo-hagun5', '학운리', 4290, 4447], ['gimpo-hagun3-1', '학운리', 4450, 4480], ['gimpo-daepo', '대포리', 444, 503], ['gimpo-yulsaeng', '율생리', 836, 857], ['gimpo-sangma', '고양리', 949, 984], ['gimpo-tongjin', '옹정리', 335, 335], ['gimpo-hanggong', '대벽리', 1380, 1400]];
+    const gimpoCo = async (list) => {
+      const t = (await fetch('/data/road-jibun-gimpo.json', { cache: 'no-cache' }).then((r) => r.json())).roads, RI = { d: '대포리', y: '율생리', g: '고양리', b: '대벽리' }, at = {}, rows = [];
+      Object.entries(t).forEach(([r, v]) => v.split(' ').forEach((x) => { const [n, j] = x.split(':'); at[`${r} ${n}`] = RI[j[0]] ? `${RI[j[0]]} ${j.slice(1)}` : `학운리 ${j}`; }));
+      for (let i = 0; i < 9; i++) { const { data, error } = await sb.from('outside_factories').select('id,name,industry,road_address,jibun_address,data_date').eq('city', '김포').or('park.not.is.null,road_address.like.*고양로117번길*,road_address.like.*삼도*').order('id').range(i * 1000, i * 1000 + 999); if (error) throw error; rows.push(...(data || [])); if (!data || data.length < 1000) break; }
+      const by = Object.fromEntries(list.map((p) => [p.s, p]));
+      Object.entries(at).forEach(([a, j]) => { const [ri, n] = j.split(' '), g = GP.find((x) => x[1] === ri && parseInt(n) >= x[2] && parseInt(n) <= x[3]); if (g) (roads[g[0]] ||= {})[a] = n; });
+      rows.forEach((c) => {
+        const m = (c.road_address || '').match(/(\S+(?:로|길)) ?(\d+(?:-\d+)?)(?=[ ,(]|$)/), j = (m && at[`${m[1]} ${m[2]}`]) || (c.jibun_address || '').match(/(\S+리) (\d+(?:-\d+)?)/)?.slice(1).join(' ') || '', [ri, n] = j.split(' '), g = GP.find((x) => x[1] === ri && parseInt(n) >= x[2] && parseInt(n) <= x[3]);
+        if (g && by[g[0]]) by[g[0]].co.push({ name: c.name, industry: c.industry || '', address: c.road_address || c.jibun_address, jibun: n });
+        if (c.data_date > gpDate) gpDate = c.data_date;
+      });
+      list.forEach((p) => p.co.sort((x, y) => x.name.localeCompare(y.name, 'ko')));
+    };
     let mapHtml = '', picked = '', tab = 'lots', filt = '', useF = '';
     const short = (s) => nm(s).replace(/\(.*$/, '').replace(/^파주센트럴밸리\s+/, '').trim() || nm(s);
     const useName = (l) => l.land_use === '주차장' ? '주차장용지' : `${l.land_use}용지`;
@@ -314,7 +330,7 @@
       const p = parks.find((x) => x.s === cur); if (!p?.co.some((c) => c.jibun)) return '';
       const L = p.co.filter((c) => c.jibun && preOf(c.jibun) + c.jibun === picked), known = Object.values(roads[cur]).some((j) => preOf(j) + j === picked);
       if (!L.length && (PLAN[cur]?.thin || !document.querySelector(`.mg .lot[data-lot="${picked}"][data-use="산업시설"]`))) return '';
-      return `<div class="lco"><b>등록공장 ${L.length ? `${L.length}곳` : ''}</b>${L.length ? `<ul>${L.map((c) => `<li><strong>${esc(c.name)}</strong><span>${esc(c.industry)}</span></li>`).join('')}</ul><small>${esc(L[0].address.replace(/^경기도 파주시 /, ''))} · ${dot(coDate)} 등록 자료</small>` : `<p class="mut">${known ? '이 주소로 등록된 공장이 없습니다.' : '이 지번으로 된 건물 주소가 없습니다. 옆 필지와 함께 쓰는지 확인해 보세요.'}</p>`}</div>`;
+      return `<div class="lco"><b>등록공장 ${L.length ? `${L.length}곳` : ''}</b>${L.length ? `<ul${L.length > 12 ? ' style="max-height:300px;overflow:auto" tabindex="0"' : ''}>${L.map((c) => `<li><strong>${esc(c.name)}</strong><span>${esc(c.industry)}</span></li>`).join('')}</ul><small>${esc(L[0].address.replace(/^경기도 (파주|김포)시 /, ''))} · ${coDay()} 등록 자료</small>` : `<p class="mut">${known ? '이 주소로 등록된 공장이 없습니다.' : '이 지번으로 된 건물 주소가 없습니다. 옆 필지와 함께 쓰는지 확인해 보세요.'}</p>`}</div>`;
     };
     const card = () => {
       const l = lotsOf(cur).find((q) => mapKey(q.lot_name) === picked), box = $('#pk1'); if (!box) return;
@@ -394,7 +410,7 @@
           ${(P.rules || []).map((r) => `<details><summary>${esc(r.title)}</summary><div><dl class="dl">${r.rows.map((t) => d(esc(t.label), esc(t.text))).join('')}</dl>${r.note ? `<p class="mut">${esc(r.note)}</p>` : ''}</div></details>`).join('')}
           ${land.length ? `<details><summary>용지 면적</summary><div><dl class="dl">${land.map(([a, v]) => d(esc(a), `${num(Math.round(v))}㎡`)).join('')}</dl></div></details>` : ''}
           ${P.traffic || P.infra ? `<details><summary>교통·기반시설</summary><div><dl class="dl">${[...(P.traffic || []), ...(P.infra || [])].map((t) => d(esc(t.label), esc(t.text))).join('')}</dl></div></details>` : ''}
-          ${p.co.length ? `<details><summary>등록공장 ${p.co.length}곳</summary><div class="co"><table>${p.co.map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.industry)}</td><td>${esc(c.address.replace(/^경기도 파주시 /, ''))}</td></tr>`).join('')}</table></div></details>` : ''}
+          ${p.co.length ? `<details><summary>등록공장 ${p.co.length}곳</summary><div class="co"><table>${p.co.map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.industry)}</td><td>${esc(c.address.replace(/^경기도 (파주|김포)시 /, ''))}</td></tr>`).join('')}</table></div></details>` : ''}
           <details><summary>자료 출처</summary><div><ul class="ul">${(P.sources || []).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul></div></details></div></div>`;
       drawTabs(); drawLots(); drawRec();
     };
@@ -574,6 +590,7 @@
       ckErr = !!k.error; (k.data || []).forEach((x) => { checks[ckKey(x.park_slug, x.lot_name)] = x; });
       roads = rj; coDate = b.date;
       parks = a.map(([k, P, c0]) => ({ n: k, s: P.slug, city: c0, P: { industries: [], ...P }, co: c0 !== '파주' ? [] : b.items.filter((c) => (ALIAS[k] || [k]).map(norm).includes(norm(c.park))).map((c) => ({ ...c, jibun: rj[P.slug] ? rj[P.slug][c.address.replace(/^경기도 파주시 /, '')] || c.address.match(/리 ([\d-]+)$/)?.[1] || '' : '' })).sort((x, y) => x.name.localeCompare(y.name, 'ko')) }));
+      await gimpoCo(parks.filter((p) => p.city === '김포')).catch(() => say('김포 등록공장을 불러오지 못했습니다. 새로고침해 주세요.', 1));
       const rank = (p) => (p.P.progress ? 0 : 1);
       if (l.error || n.error) say('가격과 메모를 불러오지 못했습니다. 새로고침해 주세요.', 1);
       lots = l.data || []; (n.data || []).forEach((x) => { notes[x.park_slug] = x.memo; });
