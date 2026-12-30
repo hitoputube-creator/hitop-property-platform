@@ -22,8 +22,8 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
     <link rel="stylesheet" href="/style.css?v=20261224-side1" />
-    <link rel="stylesheet" href="/guide/guide.css?v=20261230e" />
-    <link rel="stylesheet" href="/park/park.css?v=20261230e" />
+    <link rel="stylesheet" href="/guide/guide.css?v=20261230f" />
+    <link rel="stylesheet" href="/park/park.css?v=20261230f" />
   </head>
   <body class="guide-page">
     <header class="site-header">
@@ -161,7 +161,7 @@
 </svg></div><p class="lots-h">지도를 옆으로 밀면 나머지 필지가 보입니다.</p><figcaption>경기도 고시 제2025-187호 도면을 바탕으로 그린 약도입니다. 숫자는 축현리 지번이고, 실제 경계와 다를 수 있습니다.</figcaption></figure>
         <div><p class="lots-k"><span class="k-w">지원시설</span><span class="k-p">주차장</span></p><div class="lots-i" id="lot-info" aria-live="polite"><h3>필지를 눌러 보세요</h3><p>필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.</p></div>
           <div class="land-c" id="lot-ask"><b>매물과 가격은 연락 주세요</b><p id="lot-say">필지 번호나 업종을 알려주시면 지금 거래할 수 있는 자리를 확인해 드립니다.</p><div class="g-btns"><a class="b1" href="tel:031-949-8969">전화 031-949-8969</a><a class="b2" href="https://open.kakao.com/o/snAYglwi" target="_blank" rel="noopener noreferrer">카카오 상담</a></div><p class="ask-m" id="ask-m" hidden></p></div>
-          <h4 class="lots-ch">지도 색 안내</h4><ul class="lots-c"><li><i style="background:#83c9a2"></i>폐기물·재활용</li><li><i style="background:#d9a6ee"></i>화학</li><li><i style="background:#ffdf7a"></i>종이</li><li><i style="background:#ff9fd6"></i>전자부품</li><li><i style="background:#ffc08a"></i>섬유</li><li><i style="background:#ffc9fb"></i>가구</li><li><i style="background:#8fb0ff"></i>식품</li><li><i style="background:#c9a07a"></i>인쇄</li><li><i style="background:#eeec7c"></i>1차 금속</li><li><i style="background:#83d98a"></i>금속가공</li><li><i style="background:#c4f58c"></i>플라스틱·고무</li><li><i style="background:#ffa184"></i>기타 제품</li><li><i style="background:#cfd2d6"></i>창고·물류</li><li><i style="background:#ffdcb8"></i>출판</li><li><i style="background:#bcbcff"></i>운송장비</li><li><i style="background:#c3a0c6"></i>화학, 폐기물·재활용</li><li><i style="background:#b19be8"></i>화학, 플라스틱·고무</li><li><i style="background:#f7a8f2"></i>화학, 기계</li><li><i style="background:#c9c987"></i>목재, 가구</li><li><i style="background:#b4d9ff"></i>금속가공, 기계</li><li><i style="background:#deb3dc"></i>금속가공, 가구, 기타 제품</li></ul>
+          <div id="lot-key"><h4 class="lots-ch">지도 색 안내</h4><ul class="lots-c"><li><i style="background:#d9a6ee"></i><span>화학</span></li><li><i style="background:#eeec7c"></i><span>1차 금속</span></li><li><i style="background:#83d98a"></i><span>금속가공</span></li><li><i style="background:#83c9a2"></i><span>폐기물·재활용</span></li><li><i style="background:#ffc08a"></i><span>섬유</span></li><li><i style="background:#c9a07a"></i><span>인쇄</span></li><li><i style="background:#deb3dc"></i><span>금속가공, 가구, 기타 제품</span></li><li><i style="background:#ff9fd6"></i><span>전자부품</span></li></ul><details class="lots-more"><summary>나머지 색 13가지 보기</summary><ul class="lots-c"><li><i style="background:#ffc9fb"></i><span>가구</span></li><li><i style="background:#8fb0ff"></i><span>식품</span></li><li><i style="background:#ffa184"></i><span>기타 제품</span></li><li><i style="background:#cfd2d6"></i><span>창고·물류</span></li><li><i style="background:#ffdcb8"></i><span>출판</span></li><li><i style="background:#b19be8"></i><span>화학, 플라스틱·고무</span></li><li><i style="background:#f7a8f2"></i><span>화학, 기계</span></li><li><i style="background:#b4d9ff"></i><span>금속가공, 기계</span></li><li><i style="background:#ffdf7a"></i><span>종이</span></li><li><i style="background:#c4f58c"></i><span>플라스틱·고무</span></li><li><i style="background:#bcbcff"></i><span>운송장비</span></li><li><i style="background:#c3a0c6"></i><span>화학, 폐기물·재활용</span></li><li><i style="background:#c9c987"></i><span>목재, 가구</span></li></ul></details></div>
         </div></div>
         <p class="p-note">업종은 관리기본계획 기준이며, 세부 업종과 배출 조건에 따라 입주가 제한될 수 있습니다. 계약 전에 파주시에서 다시 확인해야 합니다.</p>
       </section>
@@ -258,7 +258,7 @@
         C.querySelector('.b2').addEventListener('click',function(){if(msg&&navigator.clipboard)navigator.clipboard.writeText(msg).then(function(){M.firstElementChild.textContent='문의 글을 복사했습니다. 채팅창에 붙여넣어 주세요'}).catch(function(){})});
         function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
         function has(t){return code&&t.dataset.ind.split(' ').indexOf(code)>-1}
-        function paint(sel){T.forEach(function(t){t.classList.toggle('hit',!!has(t));t.classList.toggle('dim',!!code&&!has(t));t.classList.toggle('sel',t===sel)});B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===code)})}
+        function paint(sel){var k=document.getElementById('lot-key');if(k)k.hidden=!!code;T.forEach(function(t){t.classList.toggle('hit',!!has(t));t.classList.toggle('dim',!!code&&!has(t));t.classList.toggle('sel',t===sel)});B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===code)})}
         // 휴대폰에서는 지도가 화면보다 넓어, 고른 업종의 필지가 가장 많이 보이는 쪽으로 옮긴다
         function slide(){var W=document.querySelector('.lots-m'),w=W.clientWidth;if(W.scrollWidth<=w+4)return;var x0=W.getBoundingClientRect().left-W.scrollLeft,R=T.filter(has).map(function(t){var r=t.getBoundingClientRect();return[r.left-x0,r.right-x0]}),best=null;
           R.forEach(function(a){var s=a[0]-12,In=R.filter(function(b){return b[0]>=s&&b[1]<=s+w});if(!best||In.length>best.length)best=In});

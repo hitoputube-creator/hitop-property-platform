@@ -10,7 +10,7 @@ const read = (f) => readFile(path.join(root, f), 'utf8');
 const SITE = 'https://hitoprealty.com';
 const TEL = '031-949-8969';
 const KAKAO = 'https://open.kakao.com/o/snAYglwi';
-const V = '20261230e';
+const V = '20261230f';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ko-KR');
@@ -209,6 +209,9 @@ const lotSection = (P, svg, name) => {
   const one = Object.keys(LOT_IND).every((c) => !svg.includes(c) || col[c]); // 업종마다 자기 색이 있으면 버튼에도 색을 붙인다
   const mix = svg.includes('#86de5c'); // 법원1: 네 업종 함께 가능한 블록을 한 색으로 칠한 지도
   const key = one && mix ? [] : Object.entries(col).filter(([k]) => !one || k.includes(' ')).sort((a, b) => a[0].split(' ').length - b[0].split(' ').length);
+  const num = {}; for (const m of svg.matchAll(/style="--c:#\w+"[^>]*data-ind="([^"]+)"/g)) num[m[1]] = (num[m[1]] || 0) + 1;
+  const fold = key.length > 10; if (fold) key.sort((a, b) => num[b[0]] - num[a[0]]); // 색이 많은 단지는 필지가 많은 8가지만 먼저 보이고 나머지는 접는다
+  const keyUl = (l) => `<ul class="lots-c">${l.map(([k, c]) => `<li><i style="background:${c}"></i><span>${k.split(' ').map((x) => LOT_IND[x]).join(', ')}</span></li>`).join('')}</ul>`;
   const has = new Set([...svg.matchAll(/data-ind="([^"]*)"/g)].flatMap((m) => m[1].split(' ')));
   return `
       <section class="land lots" id="lots"><h2>필지별로 들어올 수 있는 업종</h2>
@@ -217,7 +220,7 @@ const lotSection = (P, svg, name) => {
         <div class="land-g"><figure><div class="lots-m">${svg.replace(/ data-py="[^"]*"/g, '')}</div><p class="lots-h">지도를 옆으로 밀면 나머지 필지가 보입니다.</p><figcaption>${esc(P.lotMapNote)}</figcaption></figure>
         <div><p class="lots-k">${one && mix ? '<span class="k-m">식품·금속가공·기계·가구 함께 가능</span>' : ''}${/u-s"/.test(svg) ? '<span class="k-w">지원시설</span>' : ''}${/u-p"/.test(svg) ? '<span class="k-p">주차장</span>' : ''}</p><div class="lots-i" id="lot-info" aria-live="polite"><h3>필지를 눌러 보세요</h3><p>필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.</p></div>
           <div class="land-c" id="lot-ask"><b>${P.lotAsk ? esc(P.lotAsk[0]) : P.status === '준공' ? '매물과 가격은 연락 주세요' : '분양 소식은 연락 주세요'}</b><p id="lot-say">${P.lotAsk ? esc(P.lotAsk[1]) : `필지 번호나 업종을 알려주시면 ${P.status === '준공' ? '지금 거래할 수 있는 자리를 확인해' : '분양 일정이 나올 때 알려'} 드립니다.`}</p><div class="g-btns"><a class="b1" href="tel:${TEL}">전화 ${TEL}</a><a class="b2" href="${KAKAO}" target="_blank" rel="noopener noreferrer">카카오 상담</a></div><p class="ask-m" id="ask-m" hidden></p></div>${key.length ? `
-          <h4 class="lots-ch">지도 색 안내</h4><ul class="lots-c">${key.map(([k, c]) => `<li><i style="background:${c}"></i>${k.split(' ').map((x) => LOT_IND[x]).join(', ')}</li>`).join('')}</ul>` : ''}
+          <div id="lot-key"><h4 class="lots-ch">지도 색 안내</h4>${keyUl(fold ? key.slice(0, 8) : key)}${fold ? `<details class="lots-more"><summary>나머지 색 ${key.length - 8}가지 보기</summary>${keyUl(key.slice(8))}</details>` : ''}</div>` : ''}
         </div></div>
         <p class="p-note">업종은 ${P.status === '준공' ? '관리기본계획' : '산업단지계획'} 기준이며, 세부 업종과 배출 조건에 따라 입주가 제한될 수 있습니다. 계약 전에 파주시에서 다시 확인해야 합니다.</p>
       </section>
@@ -232,7 +235,7 @@ const lotScript = `
         C.querySelector('.b2').addEventListener('click',function(){if(msg&&navigator.clipboard)navigator.clipboard.writeText(msg).then(function(){M.firstElementChild.textContent='문의 글을 복사했습니다. 채팅창에 붙여넣어 주세요'}).catch(function(){})});
         function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
         function has(t){return code&&t.dataset.ind.split(' ').indexOf(code)>-1}
-        function paint(sel){T.forEach(function(t){t.classList.toggle('hit',!!has(t));t.classList.toggle('dim',!!code&&!has(t));t.classList.toggle('sel',t===sel)});B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===code)})}
+        function paint(sel){var k=document.getElementById('lot-key');if(k)k.hidden=!!code;T.forEach(function(t){t.classList.toggle('hit',!!has(t));t.classList.toggle('dim',!!code&&!has(t));t.classList.toggle('sel',t===sel)});B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===code)})}
         // 휴대폰에서는 지도가 화면보다 넓어, 고른 업종의 필지가 가장 많이 보이는 쪽으로 옮긴다
         function slide(){var W=document.querySelector('.lots-m'),w=W.clientWidth;if(W.scrollWidth<=w+4)return;var x0=W.getBoundingClientRect().left-W.scrollLeft,R=T.filter(has).map(function(t){var r=t.getBoundingClientRect();return[r.left-x0,r.right-x0]}),best=null;
           R.forEach(function(a){var s=a[0]-12,In=R.filter(function(b){return b[0]>=s&&b[1]<=s+w});if(!best||In.length>best.length)best=In});
