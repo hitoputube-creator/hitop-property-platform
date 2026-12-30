@@ -62,6 +62,17 @@
     .mb{padding:0;border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:#25549c;cursor:pointer}
     .pg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
     .pg button{min-width:36px;min-height:34px;border:1px solid #d5dde6;border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.pg button[aria-current=true]{background:#13294b;border-color:#13294b;color:#fff}
+    /* 읍면동 지도: 왼쪽 시 전체, 가운데 동 지역 확대, 오른쪽 요약 */
+    .rm{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) 288px;gap:14px;align-items:start;margin:0 0 18px}.rm[hidden]{display:none}
+    .rm figure{margin:0;padding:12px;border-radius:14px;background:#f3f6f5}.rm figcaption{margin-bottom:6px;font-size:13.5px;font-weight:800;color:#13294b}.rm figcaption small{margin-left:6px;font-size:12px;font-weight:600;color:#5d6b7c}
+    .rm svg{display:block;width:100%;height:auto;max-height:500px}.rm [data-r]{cursor:pointer;outline:none}.rm .sh{stroke:#fff;stroke-width:4;stroke-linejoin:round}.rm [data-r]:hover .sh{stroke:#13294b}.rm [data-r].on .sh,.rm [data-r]:focus-visible .sh{stroke:#e0562f;stroke-width:7}.rm .ds .sh{stroke-width:2}.rm .ds [data-r].on .sh,.rm .ds [data-r]:focus-visible .sh{stroke-width:4}
+    .rm text{text-anchor:middle;fill:#1d3548;font-weight:700;pointer-events:none}.rm text.w{fill:#fff}.rm text .c{font-weight:800}
+    .rm .lgd{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12px;color:#5d6b7c}.rm .lgd i{flex:0 0 110px;height:9px;border-radius:5px;background:linear-gradient(90deg,#deebe5,#0f6b48)}
+    .rc2{padding:16px;border-radius:14px;background:#f5f8f6}.rc2 h3{margin:0;font-size:18px;letter-spacing:-.02em;color:#13294b}.rc2 .big{margin:3px 0 12px;font-size:14px;color:#5d6b7c}.rc2 .big b{font-size:25px;color:#0c5b3b;font-variant-numeric:tabular-nums}.rc2 h4{margin:14px 0 6px;font-size:13px;color:#4b5a6d}
+    .rc2 ol{margin:0;padding:0;list-style:none}.rc2 li{position:relative;display:flex;justify-content:space-between;gap:10px;margin:3px 0;padding:5px 9px;border-radius:7px;font-size:13.5px;overflow:hidden;background:#fff}.rc2 li i{position:absolute;inset:0 auto 0 0;background:#dcece4}.rc2 li>*{position:relative}.rc2 li>i{position:absolute}.rc2 li b{font-variant-numeric:tabular-nums;color:#13294b}
+    .rc2 button.ln{padding:0;border:0;background:none;font:inherit;font-weight:700;color:#13294b;cursor:pointer}.rc2 button.ln:hover{text-decoration:underline}.rc2 .bt{width:100%;margin-top:14px}
+    .rm .un{grid-column:1/-1;margin:0;font-size:13px;color:#5d6b7c}.rm .un button{padding:0;border:0;background:none;font:inherit;font-weight:700;color:#0c6b45;cursor:pointer}
+    @media(max-width:1000px){.rm{grid-template-columns:repeat(2,minmax(0,1fr))}.rc2{grid-column:1/-1}}@media(max-width:640px){.rm{grid-template-columns:minmax(0,1fr)}}
     .sum td,.sum th{text-align:right}.sum td:first-child,.sum th:first-child{text-align:left}
     .sum tr.tt td{font-weight:800;border-top:2px solid #13294b}
     .sum button{padding:0;border:0;background:none;font:inherit;font-weight:800;color:#13294b;cursor:pointer}.sum button:hover{text-decoration:underline}
@@ -152,7 +163,7 @@
           <div class="tw"><table class="tb ls"><thead id="hd"><tr><th><button type="button" data-col="name" aria-haspopup="true" aria-expanded="false">회사명 · 생산품</button></th><th><button type="button" data-col="kind" aria-haspopup="true" aria-expanded="false">업종</button></th><th class="r"><button type="button" data-col="emp" aria-haspopup="true" aria-expanded="false">종업원</button></th><th><button type="button" data-col="addr" aria-haspopup="true" aria-expanded="false">주소</button></th><th>대표</th><th><button type="button" data-col="phone" aria-haspopup="true" aria-expanded="false">전화 · 팩스</button></th><th><button type="button" data-col="memo" aria-haspopup="true" aria-expanded="false">메모</button></th></tr></thead><tbody id="rows"></tbody></table></div>
           <div class="pg" id="pg"></div>
         </div>
-        <div id="tSum" hidden><div class="tw"><table class="tb sum" id="sum"></table></div><p class="note" style="margin-top:10px">읍면동 이름을 누르면 그 지역 목록으로 바로 갑니다. 위의 업종·규모 조건이 함께 적용됩니다.</p></div>
+        <div id="tSum" hidden><div class="rm" id="rmap" hidden></div><div class="tw"><table class="tb sum" id="sum"></table></div><p class="note" style="margin-top:10px">읍면동 이름을 누르면 그 지역 목록으로 바로 갑니다. 위의 업종·규모 조건이 지도와 표에 함께 적용됩니다. 지도는 통계청 행정구역 경계(2018)를 줄여 그린 약도입니다.</p></div>
         <div id="tDeal" hidden>
           <div class="dl">
             <div><label for="dPeriod">기간</label><select id="dPeriod"><option value="3">최근 3개월</option><option value="6" selected>최근 6개월</option><option value="12">최근 12개월</option></select></div>
@@ -293,8 +304,35 @@
       $('#pg').innerHTML = pages > 1 ? set.map((i, j) => (j && i - set[j - 1] > 1 ? '<span>…</span>' : '') + btn(i)).join('') : '';
       drawSum();
     }
+    // ── 읍면동 지도. 모양은 data/emd-map.json(통계청 행정구역 경계를 줄인 약도), 숫자는 지금 걸린 조건으로 센다
+    let SHP = null, selR = ''; const DONG = '동 지역';
+    const topN = (xs, f, n) => { const m = {}; xs.forEach((x) => { const k = f(x); if (k) m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n); };
+    const mix = (t) => `rgb(${[[222, 15], [235, 107], [229, 72]].map(([a, b]) => Math.round(a + (b - a) * t)).join(',')})`;
+    async function drawMap(base) {
+      const box = $('#rmap'); if (!SHP) { try { SHP = await fetch('/data/emd-map.json?v=20261230a').then((q) => { if (!q.ok) throw 0; return q.json(); }); } catch (_) { box.hidden = true; return; } return drawMap(all.filter((x) => match(x, 'addr'))); }
+      const M = SHP[city]; if (!M || !all.length) { box.hidden = true; return; } box.hidden = false;
+      const by = {}; base.forEach((x) => { (by[x.region] ||= []).push(x); }); const n = (k) => (by[k] || []).length, dn = M.p.map((q) => q[0]), known = new Set([...M.e.map((q) => q.n), ...dn]);
+      if (selR && selR !== DONG && !known.has(selR)) selR = '';
+      const inD = base.filter((x) => dn.includes(x.region)), lost = base.filter((x) => !known.has(x.region)), max = Math.max(1, ...[...known].map(n)), t = (v) => Math.sqrt(v / max), fill = (v) => v ? mix(t(v)) : '#e9eeec', w = (v) => t(v) > .6 ? ' class="w"' : '';
+      const g = (k, v, inner) => `<g data-r="${esc(k)}" tabindex="0" role="button" aria-label="${esc(k)} ${num(v)}곳"${selR === k ? ' class="on"' : ''}>${inner}</g>`;
+      const lab = (k, v, x, y, f, tail = '') => `<text${tail ? '' : w(v)} x="${x}" y="${y}" font-size="${f}">${esc(k)}<tspan class="c" x="${x}" dy="1.15em">${num(v)}</tspan>${tail}</text>`;
+      const on = (a) => [...a].sort((p, q) => (p.k === selR) - (q.k === selR)).map((q) => q.h).join(''); // 고른 곳 테두리가 가리지 않게 맨 위로
+      const E = M.e.map((q) => { const v = n(q.n), f = Math.max(24, Math.min(33, q.c[2] * .5)); return { k: q.n, h: g(q.n, v, `<path class="sh" d="${q.d}" fill="${fill(v)}"/>`), l: lab(q.n, v, q.c[0], q.c[1] - f * .15, f) }; });
+      E.push({ k: DONG, h: g(DONG, inD.length, `<path class="sh" d="${M.d}" fill="#d5dde6"/>`), l: `<text x="${M.dc[0]}" y="${M.dc[1] - 6}" font-size="33">동 지역<tspan class="c" x="${M.dc[0]}" dy="1.15em">${num(inD.length)}</tspan></text>` });
+      const D = M.p.map(([k, x, y]) => { const v = n(k); return { k, h: g(k, v, `<ellipse class="sh" cx="${x}" cy="${y}" rx="28" ry="24" fill="${fill(v)}"/><text${w(v)} x="${x}" y="${y - 2}" font-size="${k.length > 3 ? 11.5 : 13}">${esc(k)}<tspan class="c" x="${x}" dy="1.15em">${num(v)}</tspan></text>`) }; });
+      const [x0, y0, x1, y1] = M.b, keep = document.activeElement?.closest?.('#rmap [data-r]')?.dataset.r;
+      const xs = selR === DONG ? inD : selR ? by[selR] || [] : base, kd = topN(xs, (x) => x.kind, 6), km = kd[0]?.[1] || 1, sub = selR && selR !== DONG ? topN(xs, (x) => x.ri, 6) : topN(selR ? inD : base.filter((x) => known.has(x.region)), (x) => x.region, 6);
+      const bar = ([k, v], m, b) => `<li><i style="width:${(v / m * 100).toFixed(1)}%"></i>${b ? `<button type="button" class="ln" data-${b}="${esc(k)}">${esc(k)}</button>` : `<span>${esc(k)}</span>`}<b>${num(v)}</b></li>`;
+      const cond = [[...st.kinds].join(', '), st.size, st.q && `'${st.q}'`, st.check && '경계 확인', st.memo === 'y' && '메모 있는 곳'].filter(Boolean).join(' · ');
+      box.innerHTML = `<figure><figcaption>${city}시 전체${cond ? `<small>${esc(cond)}</small>` : ''}</figcaption><svg viewBox="-6 -6 1012 ${M.h + 12}" role="group" aria-label="${city} 읍면동별 산업단지 밖 공장 수 지도">${on(E)}${E.map((q) => q.l).join('')}</svg><div class="lgd">적음<i></i>많음 (가장 많은 곳 ${num(max)})</div></figure>
+        <figure class="ds"><figcaption>동 지역 확대<small>동 위치는 대략입니다</small></figcaption><svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" role="group" aria-label="${city} 동별 공장 수"><path d="${M.d}" fill="#e3e9ee"/>${on(D)}</svg></figure>
+        <div class="rc2"><h3>${selR ? esc(selR) : `${city}시 전체`}</h3><p class="big"><b>${num(xs.length)}</b>곳${selR && base.length ? ` · 전체의 ${(xs.length / base.length * 100).toFixed(1)}%` : ''}</p>${st.kinds.size === 1 ? '' : `<h4>많은 업종</h4><ol>${kd.map((q) => bar(q, km)).join('') || '<li>없음</li>'}</ol>`}${sub.length ? `<h4>${selR && selR !== DONG ? '많은 리' : '많은 지역'}</h4><ol>${sub.map((q) => bar(q, sub[0][1], selR && selR !== DONG ? 'ri' : 'pickr')).join('')}</ol>` : ''}${selR && selR !== DONG && xs.length ? `<button type="button" class="bt m" data-golist="${esc(selR)}">${esc(selR)} 공장 목록 보기</button>` : ''}${selR ? '<button type="button" class="bt" data-pickr="">시 전체로</button>' : ''}</div>
+        ${lost.length ? `<p class="un">주소를 확인해야 해서 지도에 넣지 못한 곳: ${topN(lost, (x) => x.region, 9).map(([k, v]) => `<button type="button" data-golist="${esc(k)}">${esc(k)} ${num(v)}곳</button>`).join(', ')}</p>` : ''}`;
+      if (keep) [...box.querySelectorAll('[data-r]')].find((q) => q.dataset.r === keep)?.focus();
+    }
+    const goList = (region, ri) => { st.region = region; st.ri = ''; st.regions.clear(); $('#fRegion').value = region; fillRi(); if (ri) { st.ri = ri; $('#fRi').value = ri; } page = 0; setTab('list'); draw(); };
     function drawSum() {
-      const base = all.filter((x) => match(x, 'addr')), rs = regions(), K = F.KINDS;
+      const base = all.filter((x) => match(x, 'addr')), rs = regions(), K = F.KINDS; drawMap(base);
       const head = `<thead><tr><th>읍면동</th><th>합계</th>${K.map((k) => `<th>${esc(k)}</th>`).join('')}</tr></thead>`;
       const line = (name, xs, btn) => `<tr${btn ? '' : ' class="tt"'}><td>${btn ? `<button type="button" data-region="${esc(name)}">${esc(name)}</button>` : esc(name)}</td><td>${num(xs.length)}</td>${K.map((k) => `<td>${num(xs.filter((x) => x.kind === k).length) || ''}</td>`).join('')}</tr>`;
       $('#sum').innerHTML = head + '<tbody>' + rs.map((r) => base.filter((x) => x.region === r)).map((xs, i) => (xs.length ? line(rs[i], xs, 1) : '')).join('') + line('합계', base) + '</tbody>';
@@ -378,13 +416,16 @@
     $('#fReset').addEventListener('click', reset);
     async function pick(c, only) {
       city = c; try { localStorage.setItem('hitopCity', c); } catch (_) {} drawCity(); if (only) return;
-      deals = []; $('#dOut').hidden = true; $('#dGuide').hidden = true; $('#dRegion').innerHTML = '<option value="">전체</option>';
+      selR = ''; deals = []; $('#dOut').hidden = true; $('#dGuide').hidden = true; $('#dRegion').innerHTML = '<option value="">전체</option>';
       all = []; $('#body').hidden = true; $('#tot').hidden = true; $('#empty').hidden = true; say(`${c} 자료를 불러오는 중입니다.`);
       await loadAll(); if (c !== city) return; reset(); showData(); $('#msg').hidden = true;
     }
     $('#city').addEventListener('click', (e) => { const c = e.target.closest('[data-city]')?.dataset.city; if (c && c !== city) pick(c).catch(() => say('자료를 불러오지 못했습니다. 새로고침해 주세요.', 1)); });
     $('#pg').addEventListener('click', (e) => { const b = e.target.closest('[data-pg]'); if (!b) return; page = +b.dataset.pg; draw(); $('#tList').scrollIntoView({ block: 'start' }); });
     document.querySelector('.tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
+    const pickR = (k) => { selR = selR === k ? '' : k; drawMap(all.filter((x) => match(x, 'addr'))); };
+    $('#rmap').addEventListener('click', (e) => { const b = e.target.closest('button'), g = e.target.closest('[data-r]'); if (g) return pickR(g.dataset.r); if (!b) return; if ('pickr' in b.dataset) { selR = ''; pickR(b.dataset.pickr); } else if (b.dataset.ri) goList(selR, b.dataset.ri); else if (b.dataset.golist) goList(b.dataset.golist); });
+    $('#rmap').addEventListener('keydown', (e) => { const g = e.target.closest('[data-r]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickR(g.dataset.r); } });
     $('#sum').addEventListener('click', (e) => { const b = e.target.closest('[data-region]'); if (!b) return; st.region = b.dataset.region; st.ri = ''; st.regions.clear(); $('#fRegion').value = st.region; fillRi(); page = 0; setTab('list'); draw(); });
     $('#csv').addEventListener('click', exportCsv);
     $('#file').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) importCsv(f).catch(() => say('명부를 불러오지 못했습니다. 다시 시도해 주세요.', 1)); });
