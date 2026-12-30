@@ -40,6 +40,14 @@
     tr.cx td{color:#9aa6b4;text-decoration:line-through}
     .cnt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:14px}.cnt b{color:#13294b}.cnt .bt{margin-left:auto}
     .tw{overflow-x:auto}
+    #hd button{display:inline-flex;align-items:center;gap:5px;margin:-4px -7px;padding:4px 7px;border:0;border-radius:6px;background:none;font:inherit;color:inherit;cursor:pointer}#hd button::after{content:"";width:0;height:0;border:4px solid transparent;border-top-color:#8a98a8;margin-top:4px}
+    #hd button:hover,#hd button[aria-expanded=true]{background:#eaf0ed}#hd button.on{background:#e3efe8;color:#0c5b3b}#hd button.up::after{border-color:transparent transparent #157a52;margin:-4px 0 0}#hd button.dn::after,#hd button.on:not(.up)::after{border-top-color:#157a52}
+    .on{display:inline-flex;flex-wrap:wrap;gap:5px}.on button{min-height:26px;padding:0 9px;border:0;border-radius:7px;background:#e3efe8;color:#0c5b3b;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.on button::after{content:" ×"}
+    #mSort{display:none;min-height:34px;padding:0 8px;border:1px solid #c3cedb;border-radius:9px;background:#fff;font:inherit;font-size:13px}
+    .mn{position:fixed;z-index:80;width:230px;max-width:calc(100vw - 24px);padding:8px;border:1px solid #d5dde6;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(19,41,75,.18);box-sizing:border-box;color:#26354a;font-size:13.5px}.mn[hidden]{display:none}
+    .mn .so{display:flex;gap:5px}.mn .so button{flex:1;min-height:32px;padding:0 4px;border:1px solid #d5dde6;border-radius:8px;background:#fff;font:inherit;font-size:12.5px;font-weight:700;color:#26354a;cursor:pointer}.mn .so button[aria-pressed=true]{background:#13294b;border-color:#13294b;color:#fff}
+    .mn .li{max-height:270px;overflow:auto;margin-top:8px;padding-top:4px;border-top:1px solid #e3e8ee}.mn label{display:flex;align-items:center;gap:8px;padding:6px 5px;border-radius:7px;cursor:pointer}.mn label:hover{background:#f3f6f5}.mn input{width:16px;height:16px;margin:0;accent-color:#157a52}.mn small{margin-left:auto;color:#5d6b7c;font-variant-numeric:tabular-nums}
+    .mn .cl{width:100%;min-height:32px;margin-top:6px;border:0;border-radius:8px;background:#f1f4f6;font:inherit;font-size:12.5px;font-weight:700;color:#26354a;cursor:pointer}
     .tb{width:100%;border-collapse:collapse;font-size:13.5px}
     .tb th{padding:8px 9px;border-bottom:2px solid #13294b;font-size:12.5px;color:#4b5a6d;text-align:left;white-space:nowrap}
     .tb td{padding:9px;border-bottom:1px solid #e3e8ee;vertical-align:top;line-height:1.5}
@@ -65,7 +73,7 @@
     .msg.er{background:#a02c1c}.msg[hidden]{display:none}
     @media(min-width:901px){.tb.ls{table-layout:fixed}.tb.ls th:nth-child(1){width:22%}.tb.ls th:nth-child(2){width:16%}.tb.ls th:nth-child(3){width:7%}.tb.ls th:nth-child(4){width:23%}.tb.ls th:nth-child(5){width:6%}.tb.ls th:nth-child(6){width:15%}.tb.ls th:nth-child(7){width:11%}
       .tb.ls td{overflow-wrap:anywhere}.tb.ls .eum{min-height:20px;line-height:18px;vertical-align:top}.tb.ls .r{padding-right:20px}.tb.ls td:nth-child(4) a{display:inline-block;max-width:100%}.tb.ls td:nth-child(6) a,.tb.ls td:nth-child(6) small{white-space:nowrap}}
-    @media(max-width:900px){.af-in{padding:0 12px}.flt{grid-template-columns:repeat(3,minmax(0,1fr))}.flt input,.flt .chips{grid-column:1/-1}
+    @media(max-width:900px){#mSort{display:block}.af-in{padding:0 12px}.flt{grid-template-columns:repeat(3,minmax(0,1fr))}.flt input,.flt .chips{grid-column:1/-1}
       .tb.ls thead{display:none}.tb.ls,.tb.ls tbody{display:block}.tb.ls tr{display:block;padding:12px 0;border-bottom:1px solid #dbe3ee}.tb.ls td{display:block;padding:2px 0;border:0}}
   </style>
 </head>
@@ -137,8 +145,8 @@
           <button type="button" role="tab" data-tab="info" aria-selected="false">자료 안내</button>
         </div>
         <div id="tList">
-          <div class="cnt"><span><b id="nShown">0</b>곳</span><button type="button" class="bt" id="csv">지금 목록 CSV로 받기</button></div>
-          <div class="tw"><table class="tb ls"><thead><tr><th>회사명 · 생산품</th><th>업종</th><th class="r">종업원</th><th>주소</th><th>대표</th><th>전화 · 팩스</th><th>메모</th></tr></thead><tbody id="rows"></tbody></table></div>
+          <div class="cnt"><span><b id="nShown">0</b>곳</span><span class="on" id="on"></span><select id="mSort" aria-label="정렬"><option value="">기본 순서</option><option value="name1">회사명 가나다순</option><option value="emp-1">종업원 많은 순</option><option value="emp1">종업원 적은 순</option><option value="addr1">주소순</option></select><button type="button" class="bt" id="csv">지금 목록 CSV로 받기</button></div>
+          <div class="tw"><table class="tb ls"><thead id="hd"><tr><th><button type="button" data-col="name" aria-haspopup="true" aria-expanded="false">회사명 · 생산품</button></th><th><button type="button" data-col="kind" aria-haspopup="true" aria-expanded="false">업종</button></th><th class="r"><button type="button" data-col="emp" aria-haspopup="true" aria-expanded="false">종업원</button></th><th><button type="button" data-col="addr" aria-haspopup="true" aria-expanded="false">주소</button></th><th>대표</th><th><button type="button" data-col="phone" aria-haspopup="true" aria-expanded="false">전화 · 팩스</button></th><th><button type="button" data-col="memo" aria-haspopup="true" aria-expanded="false">메모</button></th></tr></thead><tbody id="rows"></tbody></table></div>
           <div class="pg" id="pg"></div>
         </div>
         <div id="tSum" hidden><div class="tw"><table class="tb sum" id="sum"></table></div><p class="note" style="margin-top:10px">읍면동 이름을 누르면 그 지역 목록으로 바로 갑니다. 위의 업종·규모 조건이 함께 적용됩니다.</p></div>
@@ -172,6 +180,7 @@
       </section>
     </div>
   </div></main>
+  <div class="mn" id="mn" role="dialog" aria-label="정렬과 고르기" hidden></div>
   <dialog id="dlg"><h3 id="dT"></h3><p class="note" id="dS"></p><textarea id="dM" aria-label="메모"></textarea><div class="b"><button type="button" class="bt" id="dX">닫기</button><button type="button" class="bt m" id="dOk">저장</button></div></dialog>
   <div class="msg" id="msg" role="status" hidden></div>
 
@@ -197,7 +206,7 @@
       $('#adminMain').classList.toggle('no-ceo', !paju); $('#fQ').placeholder = paju ? '회사명, 생산품, 대표, 전화, 지번' : '회사명, 생산품, 전화, 도로명';
     };
     let sb, all = [], notes = {}, shown = [], page = 0, tab = 'list';
-    const st = { region: '', ri: '', size: '', q: '', kinds: new Set(), check: false, memo: false };
+    const st = { region: '', ri: '', size: '', q: '', kinds: new Set(), regions: new Set(), check: false, memo: '', phone: '', sort: '', dir: 1 };
     const keyOf = (x) => x.name + '|' + (x.jibun_address || x.road_address);
     const ORDER = { 읍: 0, 면: 1, 동: 2 };
     const regions = () => [...new Set(all.map((x) => x.region))].sort((a, b) => (ORDER[a.slice(-1)] ?? 3) - (ORDER[b.slice(-1)] ?? 3) || a.localeCompare(b, 'ko'));
@@ -214,18 +223,55 @@
       $('#fRi').innerHTML = '<option value="">리 전체</option>' + ris.map((r) => `<option value="${esc(r)}">${esc(r)} (${num(all.filter((x) => x.region === st.region && x.ri === r).length)})</option>`).join('');
       $('#fRi').disabled = !ris.length; if (!ris.includes(st.ri)) st.ri = ''; $('#fRi').value = st.ri;
     }
-    function match(x, skipRegion) {
-      if (!skipRegion && st.region && x.region !== st.region) return false;
-      if (!skipRegion && st.ri && x.ri !== st.ri) return false;
-      if (st.size && x.size !== st.size) return false;
-      if (st.kinds.size && !st.kinds.has(x.kind)) return false;
+    // skip: 그 조건만 빼고 본다(제목 메뉴의 건수와 읍면동별 요약용)
+    function match(x, skip) {
+      if (skip !== 'addr') { if (st.region && x.region !== st.region) return false; if (st.ri && x.ri !== st.ri) return false; if (st.regions.size && !st.regions.has(x.region)) return false; }
+      if (skip !== 'emp' && st.size && x.size !== st.size) return false;
+      if (skip !== 'kind' && st.kinds.size && !st.kinds.has(x.kind)) return false;
       if (st.check && !x.check_note) return false;
-      if (st.memo && !notes[keyOf(x)]) return false;
+      if (skip !== 'memo' && st.memo && !!notes[keyOf(x)] !== (st.memo === 'y')) return false;
+      if (skip !== 'phone' && st.phone && telOf(x) !== st.phone) return false;
       if (st.q) { const h = [x.name, x.product, x.industry, x.ceo, x.phone, x.fax, x.road_address, x.jibun_address, x.material, notes[keyOf(x)]].join(' ').toLowerCase(); if (!st.q.toLowerCase().split(/\s+/).every((w) => h.includes(w))) return false; }
       return true;
     }
+    const telOf = (x) => !x.phone ? '번호 없음' : /^01/.test(x.phone.replace(/\D/g, '')) ? '휴대폰' : '일반전화';
+    // ── 정렬: 회사명은 (주)·㈜ 같은 앞 글자를 빼고, 빈 값은 늘 맨 뒤로 보낸다
+    const CO = new Intl.Collator('ko', { numeric: true }), RK = (x) => ORDER[(x.region || '').slice(-1)] ?? 3;
+    const bare = (n) => String(n || '').replace(/^\s*(\((주|유|사|재|합|자)\)|㈜|㈔|주식회사|유한회사|농업회사법인|사단법인)\s*/g, '').trim();
+    const SORT = { name: [(x) => bare(x.name)], emp: [(x) => x.employees], addr: [(x) => (x.jibun_address || x.road_address) && `${RK(x)}${x.region} ${cut(x.jibun_address || x.road_address)}`], kind: [(x) => `${x.kind} ${x.industry}`], phone: [(x) => x.phone], memo: [(x) => notes[keyOf(x)]] };
+    function sortShown() {
+      if (!st.sort) return; const f = SORT[st.sort][0], v = new Map(shown.map((x) => [x, f(x)])), no = (a) => a == null || a === '';
+      shown.sort((a, b) => { const p = v.get(a), q = v.get(b); return no(p) || no(q) ? no(p) - no(q) : (typeof p === 'number' ? p - q : CO.compare(p, q)) * st.dir; });
+    }
+    // 제목 메뉴에서 고른 것과 위쪽 버튼·선택칸을 같은 상태로 맞춘다
+    function sync() {
+      $('#fRegion').value = st.region; $('#fSize').value = st.size; $('#fMemo').setAttribute('aria-pressed', String(st.memo === 'y')); $('#fCheck').setAttribute('aria-pressed', String(st.check));
+      document.querySelectorAll('#fKind [data-kind]').forEach((b) => b.setAttribute('aria-pressed', String(st.kinds.has(b.dataset.kind))));
+      const act = { kind: st.kinds.size, emp: st.size, addr: st.region || st.ri || st.regions.size, phone: st.phone, memo: st.memo };
+      document.querySelectorAll('#hd [data-col]').forEach((b) => { const k = b.dataset.col, so = st.sort === k; b.className = [act[k] || so ? 'on' : '', so ? (st.dir > 0 ? 'up' : 'dn') : ''].join(' ').trim(); b.closest('th').setAttribute('aria-sort', so ? (st.dir > 0 ? 'ascending' : 'descending') : 'none'); });
+      const v = st.sort + (st.sort ? st.dir : ''); $('#mSort').value = [...$('#mSort').options].some((o) => o.value === v) ? v : '';
+      const T = [['addr', [st.region, st.ri, ...st.regions].filter(Boolean).join(', ')], ['kind', [...st.kinds].join(', ')], ['emp', st.size], ['phone', st.phone], ['memo', st.memo && (st.memo === 'y' ? '메모 있음' : '메모 없음')], ['check', st.check && '경계 확인'], ['q', st.q && `'${st.q}'`]].filter((t) => t[1]);
+      $('#on').innerHTML = T.map(([k, t]) => `<button type="button" data-off="${k}" aria-label="${esc(t)} 조건 빼기">${esc(t)}</button>`).join('');
+    }
+    const clear = (k) => { if (k === 'addr') { st.region = ''; st.ri = ''; st.regions.clear(); fillRi(); } else if (k === 'kind') st.kinds.clear(); else if (k === 'emp') st.size = ''; else if (k === 'check') st.check = false; else if (k === 'q') { st.q = ''; $('#fQ').value = ''; } else st[k] = ''; };
+    let col = '';
+    const LBL = { name: ['가나다순', '거꾸로'], emp: ['적은 순', '많은 순'], kind: ['가나다순', '거꾸로'], addr: ['가나다순', '거꾸로'], phone: ['번호순', '거꾸로'] };
+    function menu() {
+      const base = all.filter((x) => match(x, col)), cnt = (f) => { const m = {}; base.forEach((x) => { const k = f(x); m[k] = (m[k] || 0) + 1; }); return m; };
+      let opt = [], on = () => false;
+      if (col === 'kind') { const c = cnt((x) => x.kind); opt = F.KINDS.map((k) => [k, k, c[k] || 0]); on = (v) => st.kinds.has(v); }
+      if (col === 'addr') { const c = cnt((x) => x.region); opt = regions().map((k) => [k, k, c[k] || 0]); on = (v) => st.regions.has(v) || st.region === v; }
+      if (col === 'emp') { const c = cnt((x) => x.size); opt = F.SIZES.map((k) => [k, k, c[k] || 0]); on = (v) => st.size === v; }
+      if (col === 'phone') { const c = cnt(telOf); opt = ['일반전화', '휴대폰', '번호 없음'].map((k) => [k, k, c[k] || 0]); on = (v) => st.phone === v; }
+      if (col === 'memo') { const c = cnt((x) => notes[keyOf(x)] ? 'y' : 'n'); opt = [['y', '메모 있음', c.y || 0], ['n', '메모 없음', c.n || 0]]; on = (v) => st.memo === v; }
+      const y = $('#mn .li')?.scrollTop || 0;
+      $('#mn').innerHTML = (LBL[col] ? `<div class="so">${[1, -1].map((d, i) => `<button type="button" data-dir="${d}" aria-pressed="${st.sort === col && st.dir === d}">${LBL[col][i]}</button>`).join('')}</div>` : '')
+        + (opt.length ? `<div class="li"${LBL[col] ? '' : ' style="margin-top:0;border-top:0"'}>${opt.map(([v, t, n]) => `<label><input type="checkbox" value="${esc(v)}"${on(v) ? ' checked' : ''}>${esc(t)}<small>${num(n)}</small></label>`).join('')}</div>` : '') + '<button type="button" class="cl" data-clear>이 칸 조건 지우기</button>';
+      if ($('#mn .li')) $('#mn .li').scrollTop = y;
+    }
+    const shut = () => { if (!col) return; col = ''; $('#mn').hidden = true; document.querySelectorAll('#hd [aria-expanded=true]').forEach((b) => b.setAttribute('aria-expanded', 'false')); };
     function draw() {
-      shown = all.filter((x) => match(x));
+      shown = all.filter((x) => match(x)); sortShown(); sync();
       $('#nShown').textContent = num(shown.length);
       const pages = Math.max(1, Math.ceil(shown.length / PER)); if (page >= pages) page = pages - 1;
       const tel = (p) => (p ? `<a href="tel:${esc(p.replace(/[^0-9]/g, ''))}">${esc(p)}</a>` : '');
@@ -245,7 +291,7 @@
       drawSum();
     }
     function drawSum() {
-      const base = all.filter((x) => match(x, true)), rs = regions(), K = F.KINDS;
+      const base = all.filter((x) => match(x, 'addr')), rs = regions(), K = F.KINDS;
       const head = `<thead><tr><th>읍면동</th><th>합계</th>${K.map((k) => `<th>${esc(k)}</th>`).join('')}</tr></thead>`;
       const line = (name, xs, btn) => `<tr${btn ? '' : ' class="tt"'}><td>${btn ? `<button type="button" data-region="${esc(name)}">${esc(name)}</button>` : esc(name)}</td><td>${num(xs.length)}</td>${K.map((k) => `<td>${num(xs.filter((x) => x.kind === k).length) || ''}</td>`).join('')}</tr>`;
       $('#sum').innerHTML = head + '<tbody>' + rs.map((r) => base.filter((x) => x.region === r)).map((xs, i) => (xs.length ? line(rs[i], xs, 1) : '')).join('') + line('합계', base) + '</tbody>';
@@ -296,14 +342,36 @@
       a.download = `${city}_산업단지밖_공장_${st.region || '전체'}_${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(a.href);
     }
 
-    $('#fRegion').addEventListener('change', (e) => { st.region = e.target.value; st.ri = ''; page = 0; fillRi(); draw(); });
+    $('#fRegion').addEventListener('change', (e) => { st.region = e.target.value; st.ri = ''; st.regions.clear(); page = 0; fillRi(); draw(); });
     $('#fRi').addEventListener('change', (e) => { st.ri = e.target.value; page = 0; draw(); });
     $('#fSize').addEventListener('change', (e) => { st.size = e.target.value; page = 0; draw(); });
     $('#fQ').addEventListener('input', (e) => { st.q = e.target.value.trim(); page = 0; draw(); });
     $('#fKind').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (!b) return; const k = b.dataset.kind; st.kinds.has(k) ? st.kinds.delete(k) : st.kinds.add(k); b.setAttribute('aria-pressed', String(st.kinds.has(k))); page = 0; draw(); });
-    $('#fCheck').addEventListener('click', (e) => { st.check = !st.check; e.currentTarget.setAttribute('aria-pressed', String(st.check)); page = 0; draw(); });
-    $('#fMemo').addEventListener('click', (e) => { st.memo = !st.memo; e.target.setAttribute('aria-pressed', String(st.memo)); page = 0; draw(); });
-    const reset = () => { Object.assign(st, { region: '', ri: '', size: '', q: '', check: false, memo: false }); st.kinds.clear(); $('#fQ').value = ''; $('#fCheck').setAttribute('aria-pressed', 'false'); $('#fMemo').setAttribute('aria-pressed', 'false'); page = 0; fillFilters(); $('#fRegion').value = ''; $('#fSize').value = ''; draw(); };
+    $('#fCheck').addEventListener('click', (e) => { st.check = !st.check; page = 0; draw(); });
+    $('#fMemo').addEventListener('click', () => { st.memo = st.memo === 'y' ? '' : 'y'; page = 0; draw(); });
+    $('#hd').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-col]'); if (!b) return; const same = col === b.dataset.col; shut(); if (same) return;
+      col = b.dataset.col; b.setAttribute('aria-expanded', 'true'); menu(); const m = $('#mn'), q = b.getBoundingClientRect(); m.hidden = false;
+      m.style.left = `${Math.max(12, Math.min(q.left, innerWidth - m.offsetWidth - 12))}px`; m.style.top = `${Math.max(12, Math.min(q.bottom + 6, innerHeight - m.offsetHeight - 12))}px`;
+    });
+    $('#mn').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return; page = 0;
+      if (b.dataset.dir) { const d = +b.dataset.dir, off = st.sort === col && st.dir === d; st.sort = off ? '' : col; st.dir = off ? 1 : d; draw(); return shut(); }
+      clear(col); if (st.sort === col) { st.sort = ''; st.dir = 1; } draw(); shut();
+    });
+    $('#mn').addEventListener('change', (e) => {
+      const v = e.target.value, on = e.target.checked; page = 0;
+      if (col === 'kind') on ? st.kinds.add(v) : st.kinds.delete(v);
+      else if (col === 'addr') { if (st.region) st.regions.add(st.region); st.region = ''; st.ri = ''; on ? st.regions.add(v) : st.regions.delete(v); if (st.regions.size === 1) { st.region = [...st.regions][0]; st.regions.clear(); } fillRi(); }
+      else st[col === 'emp' ? 'size' : col] = on ? v : '';
+      draw(); menu(); [...document.querySelectorAll('#mn input')].find((x) => x.value === v)?.focus();
+    });
+    document.addEventListener('click', (e) => { if (col && !e.composedPath().some((n) => n.id === 'mn' || n.dataset?.col)) shut(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && col) { const b = document.querySelector(`#hd [data-col=${col}]`); shut(); b.focus(); } });
+    window.addEventListener('scroll', shut, { passive: true }); window.addEventListener('resize', shut);
+    $('#on').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (b) { clear(b.dataset.off); page = 0; draw(); } });
+    $('#mSort').addEventListener('change', (e) => { const m = e.target.value.match(/^([a-z]+)(-?1)$/); st.sort = m ? m[1] : ''; st.dir = m ? +m[2] : 1; page = 0; draw(); });
+    const reset = () => { Object.assign(st, { region: '', ri: '', size: '', q: '', check: false, memo: '', phone: '', sort: '', dir: 1 }); st.kinds.clear(); st.regions.clear(); $('#fQ').value = ''; page = 0; shut(); fillFilters(); draw(); };
     $('#fReset').addEventListener('click', reset);
     async function pick(c, only) {
       city = c; try { localStorage.setItem('hitopCity', c); } catch (_) {} drawCity(); if (only) return;
@@ -314,7 +382,7 @@
     $('#city').addEventListener('click', (e) => { const c = e.target.closest('[data-city]')?.dataset.city; if (c && c !== city) pick(c).catch(() => say('자료를 불러오지 못했습니다. 새로고침해 주세요.', 1)); });
     $('#pg').addEventListener('click', (e) => { const b = e.target.closest('[data-pg]'); if (!b) return; page = +b.dataset.pg; draw(); $('#tList').scrollIntoView({ block: 'start' }); });
     document.querySelector('.tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
-    $('#sum').addEventListener('click', (e) => { const b = e.target.closest('[data-region]'); if (!b) return; st.region = b.dataset.region; st.ri = ''; $('#fRegion').value = st.region; fillRi(); page = 0; setTab('list'); draw(); });
+    $('#sum').addEventListener('click', (e) => { const b = e.target.closest('[data-region]'); if (!b) return; st.region = b.dataset.region; st.ri = ''; st.regions.clear(); $('#fRegion').value = st.region; fillRi(); page = 0; setTab('list'); draw(); });
     $('#csv').addEventListener('click', exportCsv);
     $('#file').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) importCsv(f).catch(() => say('명부를 불러오지 못했습니다. 다시 시도해 주세요.', 1)); });
     // ── 토지이음: 지번을 복사한 뒤 새 창을 연다(새 창이 먼저 열리면 복사가 막힘)
