@@ -32,6 +32,12 @@
     .tabs{display:flex;gap:4px;border-bottom:1px solid #dbe3ee;margin:-4px 0 12px}
     .tabs button{min-height:42px;padding:0 16px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font:inherit;font-size:15px;font-weight:700;color:#5d6b7c;cursor:pointer}
     .tabs button[aria-selected=true]{color:#13294b;border-color:#157a52}
+    .eum{margin-left:6px;min-height:28px;padding:0 8px;border:1px solid #c9d6e6;border-radius:6px;background:#f4f8fc;font:inherit;font-size:12px;color:#13294b;cursor:pointer;vertical-align:middle}
+    .dl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}.dl label{display:block;font-size:13px;color:#5d6b7c;margin-bottom:4px}
+    .dl select{min-height:40px;padding:0 10px;border:1px solid #c9d6e6;border-radius:8px;font:inherit;background:#fff}
+    .dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 12px}.dcards div{background:#f4f8fc;border-radius:10px;padding:10px 14px}.dcards b{display:block;font-size:20px;color:#13294b;font-variant-numeric:tabular-nums}.dcards span{font-size:13px;color:#5d6b7c}
+    .gd{background:#fff8e6;border:1px solid #f0d48a;border-radius:10px;padding:12px 16px;margin-bottom:12px}.gd ol{margin:6px 0 0 18px;padding:0}.gd li{margin:3px 0}
+    tr.cx td{color:#9aa6b4;text-decoration:line-through}
     .cnt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:14px}.cnt b{color:#13294b}.cnt .bt{margin-left:auto}
     .tw{overflow-x:auto}
     .tb{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -130,6 +136,7 @@
         <div class="tabs" role="tablist">
           <button type="button" role="tab" data-tab="list" aria-selected="true">공장 목록</button>
           <button type="button" role="tab" data-tab="sum" aria-selected="false">읍면동별 요약</button>
+          <button type="button" role="tab" data-tab="deal" aria-selected="false">공장·창고 실거래가</button>
           <button type="button" role="tab" data-tab="info" aria-selected="false">자료 안내</button>
         </div>
         <div id="tList">
@@ -138,10 +145,24 @@
           <div class="pg" id="pg"></div>
         </div>
         <div id="tSum" hidden><div class="tw"><table class="tb sum" id="sum"></table></div><p class="note" style="margin-top:10px">읍면동 이름을 누르면 그 지역 목록으로 바로 갑니다. 위의 업종·규모 조건이 함께 적용됩니다.</p></div>
+        <div id="tDeal" hidden>
+          <div class="dl">
+            <div><label for="dPeriod">기간</label><select id="dPeriod"><option value="3">최근 3개월</option><option value="6" selected>최근 6개월</option><option value="12">최근 12개월</option></select></div>
+            <div><label for="dRegion">읍면동</label><select id="dRegion"><option value="">전체</option></select></div>
+            <button type="button" class="bt m" id="dGo">실거래가 불러오기</button>
+          </div>
+          <div class="gd" id="dGuide" hidden></div>
+          <div id="dOut" hidden>
+            <div class="dcards"><div><b id="dN">-</b><span>매매 건수(해제·지분 제외)</span></div><div><b id="dLand">-</b><span>대지 평당가 중간값</span></div><div><b id="dBld">-</b><span>건물 평당가 중간값</span></div></div>
+            <div class="tw"><table class="tb"><thead><tr><th>계약일</th><th>위치</th><th>용도지역 · 건물용도</th><th class="r">대지</th><th class="r">건물</th><th class="r">거래금액</th><th class="r">대지 평당</th><th class="r">건물 평당</th><th class="r">건축년도</th></tr></thead><tbody id="dRows"></tbody></table></div>
+            <p class="note" style="margin-top:10px">출처: 국토교통부 공장·창고 등 매매 실거래가(공공데이터포털), 파주시 전체. 지번은 국토부가 일부만 공개합니다. 평당가는 거래금액을 대지·건물 면적(평)으로 각각 나눈 값이라, 땅과 건물을 따로 나눈 값이 아닙니다. 해제된 거래는 줄을 그어 표시하고 통계에서 뺐습니다.</p>
+          </div>
+        </div>
         <div id="tInfo" hidden>
           <p class="note"><b>출처</b> 공공데이터포털 '경기도 파주시_제조업공장등록현황' (파주시 제공). 파주시는 반기마다 새 명부를 올립니다. 새 파일이 나오면 위의 '명부 새로 불러오기'로 바꾸시면 되고, 공장별 메모는 그대로 남습니다.</p>
           <p class="note"><b>산업단지 안 공장 빼는 방법</b> 명부의 산업단지명 칸이 채워진 곳과, 하이탑이 정리한 단지 필지 목록과 지번이 같은 곳을 뺐습니다. 단지 경계 근처이거나 주소에 산업단지 표기가 있는 곳은 '단지 경계 확인 필요'로 표시했습니다.</p>
           <p class="note"><b>한계</b> 등록공장만 나옵니다. 창고, 무등록 공장, 등록하지 않은 임차 공장은 빠져 있습니다. 명부에 면적 칸이 없어 종업원 수로 규모를 나눴습니다. 출판단지처럼 한국산업단지공단이 관리하는 국가산단 공장은 이 명부에 거의 없습니다.</p>
+          <p class="note"><b>실거래가</b> '공장·창고 실거래가' 탭은 국토교통부 공장·창고 등 매매 실거래가를 서버에서 불러옵니다. 공공데이터포털 키는 서버에만 있고 이 화면이나 저장소에는 들어가지 않습니다. 각 공장 주소 옆 '토지이음' 버튼은 지번을 복사하고 토지이음을 엽니다.</p>
           <p class="note"><b>개인정보</b> 대표자 이름은 명부에서 이미 가려져 나옵니다. 이 화면과 비공개 구글 시트에서만 보이며, 손님용 페이지에는 들어가지 않습니다. 개인사업자 휴대폰으로 영업 문자·전화를 돌리는 것은 개인정보보호법에 걸릴 수 있습니다.</p>
         </div>
       </section>
@@ -197,7 +218,7 @@
         return `<tr><td><span class="nm">${esc(x.name)}</span><small>${esc(x.product)}</small>${x.check_note ? `<span class="ck" title="${esc(x.check_note)}">확인: ${esc(x.check_note)}</span>` : ''}${x.kic ? `<small>지식산업센터 ${esc(x.kic)}</small>` : ''}</td>
           <td><span class="kd">${esc(x.kind)}</span><small>${esc(x.industry)}</small></td>
           <td class="r">${x.employees == null ? '-' : num(x.employees) + '명'}</td>
-          <td>${addr ? `<a href="https://map.naver.com/p/search/${encodeURIComponent(addr.replace(/^경기도 /, ''))}" target="_blank" rel="noopener">${esc(addr.replace(/^경기도 파주시 /, ''))}</a>` : '-'}${x.road_address && x.jibun_address ? `<small>${esc(x.road_address.replace(/^경기도 파주시 /, ''))}</small>` : ''}</td>
+          <td>${addr ? `<a href="https://map.naver.com/p/search/${encodeURIComponent(addr.replace(/^경기도 /, ''))}" target="_blank" rel="noopener">${esc(addr.replace(/^경기도 파주시 /, ''))}</a><button type="button" class="eum" data-eum="${esc((x.jibun_address || addr).replace(/^경기도 /, ''))}" title="지번을 복사하고 토지이음을 엽니다">토지이음</button>` : '-'}${x.road_address && x.jibun_address ? `<small>${esc(x.road_address.replace(/^경기도 파주시 /, ''))}</small>` : ''}</td>
           <td>${esc(x.ceo) || '-'}</td>
           <td>${tel(x.phone) || '-'}${x.fax ? `<small>팩스 ${esc(x.fax)}</small>` : ''}</td>
           <td><button type="button" class="mb" data-memo="${esc(k)}">${m ? '메모 고치기' : '메모'}</button>${m ? `<span class="mm">${esc(m)}</span>` : ''}</td></tr>`;
@@ -215,7 +236,7 @@
     }
     function setTab(t) {
       tab = t; document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
-      $('#tList').hidden = t !== 'list'; $('#tSum').hidden = t !== 'sum'; $('#tInfo').hidden = t !== 'info';
+      $('#tList').hidden = t !== 'list'; $('#tSum').hidden = t !== 'sum'; $('#tInfo').hidden = t !== 'info'; $('#tDeal').hidden = t !== 'deal';
     }
     function showData() {
       const has = all.length > 0; $('#empty').hidden = has; $('#body').hidden = !has; if (!has) return;
@@ -268,6 +289,71 @@
     $('#sum').addEventListener('click', (e) => { const b = e.target.closest('[data-region]'); if (!b) return; st.region = b.dataset.region; st.ri = ''; $('#fRegion').value = st.region; fillRi(); page = 0; setTab('list'); draw(); });
     $('#csv').addEventListener('click', exportCsv);
     $('#file').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) importCsv(f).catch(() => say('명부를 불러오지 못했습니다. 다시 시도해 주세요.', 1)); });
+    // ── 토지이음: 지번을 복사한 뒤 새 창을 연다(새 창이 먼저 열리면 복사가 막힘)
+    function copySync(text) {
+      try { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length); const ok = document.execCommand('copy'); document.body.removeChild(ta); return !!ok; } catch (e) { return false; }
+    }
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-eum]'); if (!b) return;
+      const ok = copySync(b.dataset.eum); window.open('https://www.eum.go.kr/', '_blank', 'noopener');
+      say(ok ? `'${b.dataset.eum}' 지번을 복사했어요. 토지이음 검색칸에 붙여 넣으세요.` : `토지이음에서 '${b.dataset.eum}'을 검색하세요.`);
+    });
+
+    // ── 공장·창고 매매 실거래가 (서버 함수 lookup-real-deals: 키는 서버에만 있고, 관리자 로그인으로만 호출)
+    const PY = 0.3025, dealCache = {}; let deals = [];
+    const ymList = (n) => { const d = new Date(Date.now() + 9 * 3600e3), out = []; let y = d.getUTCFullYear(), m = d.getUTCMonth() + 1; for (let i = 0; i < n; i++) { out.push(`${y}${String(m).padStart(2, '0')}`); if (--m === 0) { m = 12; y--; } } return out; };
+    const toNum = (v) => { const n = Number(String(v ?? '').replace(/,/g, '')); return Number.isFinite(n) && n > 0 ? n : null; };
+    const won = (man) => man == null ? '-' : man >= 10000 ? (man / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '억' : num(man) + '만';
+    const median = (a) => { const s = a.filter((v) => v != null).sort((x, y) => x - y); if (!s.length) return null; const h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+    const GUIDE = `<b>실거래가를 보려면 공공데이터포털 활용신청이 한 번 필요해요.</b><ol>
+      <li>공공데이터포털(data.go.kr)에 건축물대장 조회 때 쓰는 계정으로 로그인합니다.</li>
+      <li>검색칸에 '공장 및 창고 등 부동산 매매 실거래가'를 넣고, 국토교통부 오픈API를 엽니다.</li>
+      <li>'활용신청'을 누르고, 활용목적에 '부동산 중개 시세 확인'을 적어 신청합니다(보통 바로 승인).</li>
+      <li>승인 뒤 1~2시간 지나 이 화면에서 다시 '실거래가 불러오기'를 누르면 됩니다. 키를 따로 넣을 필요는 없어요.</li></ol>`;
+    async function loadDeals() {
+      const months = ymList(+$('#dPeriod').value), need = months.filter((m) => !dealCache[m]);
+      let failMsg = ''; $('#dGuide').hidden = true; $('#dGo').disabled = true; say('국토교통부 실거래가를 불러오는 중입니다.');
+      try {
+        if (need.length) {
+          const { data, error } = await sb.functions.invoke('lookup-real-deals', { body: { kind: 'factory', months: need } });
+          if (error) {
+            let body = null; try { body = await error.context.json(); } catch (_) {}
+            if (body && body.reason === 'NOT_APPROVED') { $('#dGuide').innerHTML = GUIDE; $('#dGuide').hidden = false; $('#dOut').hidden = true; return say('공공데이터포털 활용신청이 필요해요. 안내를 확인해 주세요.', 1); }
+            return say((body && body.error) || '실거래가를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.', 1);
+          }
+          Object.entries(data.months || {}).forEach(([m, list]) => { dealCache[m] = list; });
+          if (data.failed && data.failed.length) failMsg = `${data.failed.join(', ')} 달은 불러오지 못했어요. 다시 누르면 그 달만 다시 가져옵니다.`;
+        }
+        deals = months.flatMap((m) => dealCache[m] || []).map((d) => {
+          const amt = toNum(d.dealAmount), land = toNum(d.plottageAr), bld = toNum(d.buildingAr);
+          const cx = !!(d.cdealType || d.cdealDay), share = /지분/.test(d.shareDealingType || '');
+          return { ...d, amt, land, bld, cx, share, date: `${d.dealYear}.${String(d.dealMonth).padStart(2, '0')}.${String(d.dealDay).padStart(2, '0')}`,
+            lp: amt && land ? amt / (land * PY) : null, bp: amt && bld ? amt / (bld * PY) : null };
+        }).sort((a, b) => b.date.localeCompare(a.date));
+        const sel = $('#dRegion').value || '', rs = [...new Set(deals.map((d) => d.umdNm).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
+        $('#dRegion').innerHTML = '<option value="">전체</option>' + rs.map((r) => `<option value="${esc(r)}">${esc(r)} (${num(deals.filter((d) => d.umdNm === r).length)})</option>`).join('');
+        $('#dRegion').value = rs.includes(sel) ? sel : (rs.includes(st.region) ? st.region : '');
+        drawDeals(); failMsg ? say(failMsg, 1) : say(`${num(deals.length)}건을 불러왔습니다.`);
+      } catch (e) { say('실거래가를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.', 1); }
+      finally { $('#dGo').disabled = false; }
+    }
+    function drawDeals() {
+      const r = $('#dRegion').value, list = deals.filter((d) => !r || d.umdNm === r), ok = list.filter((d) => !d.cx && !d.share);
+      $('#dOut').hidden = false; $('#dN').textContent = num(ok.length);
+      const ml = median(ok.map((d) => d.lp)), mb = median(ok.map((d) => d.bp));
+      $('#dLand').textContent = ml == null ? '-' : num(Math.round(ml)) + '만원'; $('#dBld').textContent = mb == null ? '-' : num(Math.round(mb)) + '만원';
+      const py = (m2) => m2 == null ? '-' : num(Math.round(m2 * PY)) + '평';
+      const tag = (d) => [d.cx ? '해제' : '', d.share ? '지분' : '', d.dealingGbn === '직거래' ? '직거래' : ''].filter(Boolean).join(' · ');
+      $('#dRows').innerHTML = list.map((d) => `<tr${d.cx ? ' class="cx"' : ''}><td>${esc(d.date)}${tag(d) ? `<small>${esc(tag(d))}</small>` : ''}</td>
+        <td>${esc(d.umdNm)} ${esc(d.jibun || '')}</td><td>${esc(d.landUse || '-')}<small>${esc([d.buildingUse, d.buildingType].filter(Boolean).join(' · '))}</small></td>
+        <td class="r">${py(d.land)}</td><td class="r">${py(d.bld)}</td><td class="r">${won(d.amt)}</td>
+        <td class="r">${d.lp == null ? '-' : num(Math.round(d.lp)) + '만'}</td><td class="r">${d.bp == null ? '-' : num(Math.round(d.bp)) + '만'}</td><td class="r">${esc(d.buildYear || '-')}</td></tr>`).join('')
+        || '<tr><td colspan="9" class="note">이 기간·지역에 공장·창고 매매 신고가 없습니다.</td></tr>';
+    }
+    $('#dGo').addEventListener('click', () => loadDeals());
+    $('#dRegion').addEventListener('change', () => { if (deals.length) drawDeals(); });
+    $('#dPeriod').addEventListener('change', () => { if (deals.length) loadDeals(); });
+
     let editing = '';
     $('#rows').addEventListener('click', (e) => {
       const b = e.target.closest('[data-memo]'); if (!b) return; editing = b.dataset.memo; const x = all.find((y) => keyOf(y) === editing);
