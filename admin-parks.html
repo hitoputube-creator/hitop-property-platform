@@ -16,6 +16,8 @@
     .ap [hidden]{display:none!important}
     .ap h1{margin:0;font-size:21px;letter-spacing:-.03em;color:#13294b}
     .ap-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:16px}
+    .ct-t{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:#e3e9ee}.ct-t button{min-height:36px;padding:0 18px;border:0;border-radius:9px;background:none;color:#4b5a6d;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.ct-t button[aria-pressed=true]{background:#13294b;color:#fff}
+    .ap-l .cty{padding:1px 6px;border-radius:5px;background:#eef2f6;color:#3d4c60;font-size:11px}
     .ap-top input{flex:1 1 260px;max-width:460px;min-height:42px;padding:0 15px;border:1px solid #c3cedb;border-radius:11px;background:#fff;font:inherit;font-size:14.5px}
     .ap-g{display:grid;grid-template-columns:212px minmax(0,1fr);gap:20px;align-items:start}
     .ap-l{margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;max-height:calc(100vh - 110px);overflow:auto;position:sticky;top:90px;scrollbar-width:thin}
@@ -137,7 +139,7 @@
   </div>
 
   <main class="ap hidden" id="adminMain"><div class="ap-in">
-    <div class="ap-top"><h1>산업단지 상세자료</h1><input type="search" id="q" aria-label="자료 찾기" placeholder="단지, 업종, 회사명, 지번, 메모로 찾기" autocomplete="off" /></div>
+    <div class="ap-top"><h1>산업단지 상세자료</h1><div class="ct-t" id="city" role="group" aria-label="지역 고르기"></div><input type="search" id="q" aria-label="자료 찾기" placeholder="단지, 업종, 회사명, 지번, 메모로 찾기" autocomplete="off" /></div>
     <div class="ap-g"><ul class="ap-l" id="parkList" aria-label="산업단지 목록"></ul><div class="ap-d" id="detail"></div></div>
   </div></main>
   <dialog id="dlg"></dialog>
@@ -155,6 +157,11 @@
     const eok = (w) => { if (!w) return ''; const m = Math.round(w / 1e4), e = Math.floor(m / 1e4), r = m % 1e4; return `${e ? `${num(e)}억` : ''}${r ? ` ${num(r)}만` : ''}`.trim(); };
     const norm = (s) => String(s || '').normalize('NFKC').replace(/\s|[()·-]/g, '').replace(/^파주(시)?/, '').replace(/일반산업단지|국가산업단지|산업단지|산단/g, '');
     const ALIAS = { '탄현 국가산단': ['탄현중소기업전용', '탄현국가', '탄현중소기업전용국가'], 선유: ['첨단선유지구'], 탄현: ['탄현', '탄현일반', '탄현통일'], 월롱: ['월롱첨단', '월롱'], 문발1: ['문발1', '문발제1'], 문발2: ['문발2', '문발제2'], '출판문화정보 국가산단': ['출판문화정보', '출판문화정보국가', '출판도시'], 스튜디오시티: ['스튜디오시티', '월롱2'], 콘텐츠월드: ['콘텐츠월드', '파평'], 당동: ['당동', '당동임대'], LCD: ['LCD', '엘씨디'] };
+    // 지역: 새 지역은 CITY에 이름과 자료 파일을 더하면 탭이 생긴다. 마지막에 본 지역은 이 브라우저에만 기억한다
+    const CITY = { 파주: '/data/parks.json', 김포: '/data/parks-gimpo.json' };
+    let city = '파주'; try { const c = new URLSearchParams(location.search).get('city') || localStorage.getItem('hitopCity'); if (CITY[c]) city = c; } catch (_) {}
+    const drawCity = () => { $('#city').innerHTML = Object.keys(CITY).map((c) => `<button type="button" data-city="${c}" aria-pressed="${c === city}">${c}</button>`).join(''); };
+    const setCity = (c) => { city = c; try { localStorage.setItem('hitopCity', c); } catch (_) {} drawCity(); };
     let parks = [], lots = [], notes = {}, cur = '', sb, timer;
     const msgEl = $('#msg');
     const say = (t, er) => { const m = msgEl; ($('#dlg').open ? $('#dlg') : document.body).append(m); m.textContent = t; m.className = `msg${er ? ' er' : ''}`; m.hidden = false; clearTimeout(timer); timer = setTimeout(() => { m.hidden = true; }, er ? 5000 : 1600); };
@@ -303,13 +310,13 @@
     };
     const drawList = () => {
       const w = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const hit = parks.filter((p) => { const h = hay(p); return w.every((v) => h.includes(v)); });
+      const hit = parks.filter((p) => { if (!w.length) return p.city === city; const h = `${p.city} ${hay(p)}`; return w.every((v) => h.includes(v)); }); // 찾을 때는 전 지역에서 찾는다
       // 자료 표시: 2 누르는 지도, 1 도면 그림만, 0 도면 없음(기본 정보만)
       const LV = ['도면 없음', '도면만', '누르는 지도'], lv = (p) => PLAN[p.s] ? 2 : p.P.landUseImage ? 1 : 0;
-      const li = (p) => { const n = lotsOf(p.s).filter((l) => l.status === '가능').length; return `<li><button type="button" data-s="${p.s}" aria-current="${p.s === cur}" title="${LV[lv(p)]}"><i class="dt d${lv(p)}" role="img" aria-label="${LV[lv(p)]}"></i><span class="lnm">${esc(p.n === '희망프로젝트 2단계' ? '희망프로젝트 2' : p.n === '출판문화정보 국가산단' ? '출판문화정보' : p.n)}${AKA[p.n] ? `<br>(${AKA[p.n]})` : ''}</span><small>${n ? `<span class="n">가능 ${n}</span>` : p.P.progress ? esc(p.P.progress.stage) : ''}</small></button></li>`; };
+      const li = (p) => { const n = lotsOf(p.s).filter((l) => l.status === '가능').length; return `<li><button type="button" data-s="${p.s}" aria-current="${p.s === cur}" title="${LV[lv(p)]}"><i class="dt d${lv(p)}" role="img" aria-label="${LV[lv(p)]}"></i><span class="lnm">${esc(p.n === '희망프로젝트 2단계' ? '희망프로젝트 2' : p.n === '출판문화정보 국가산단' ? '출판문화정보' : p.n)}${AKA[p.n] ? `<br>(${AKA[p.n]})` : ''}${w.length ? ` <span class="cty">${p.city}</span>` : ''}</span><small>${n ? `<span class="n">가능 ${n}</span>` : p.P.progress ? esc(p.P.progress.stage) : ''}</small></button></li>`; };
       const a = hit.filter((p) => p.P.progress), b = hit.filter((p) => !p.P.progress);
       const ckN = ckLots().filter((x) => ckOf(x).result === CK[0]).length;
-      $('#parkList').innerHTML = `<li><button type="button" class="ckb" data-ckopen aria-current="${!cur}"><span class="lnm">확인할 필지</span><small>${ckN ? `<span class="n">남음 ${ckN}</span>` : '모두 확인'}</small></button></li><li class="lg">${[2, 1, 0].map((i) => `<span><i class="dt d${i}"></i>${LV[i]} ${parks.filter((p) => lv(p) === i).length}</span>`).join('')}</li>${a.length ? `<li><h2>진행 중 ${a.length}</h2></li>${a.map(li).join('')}` : ''}${b.length ? `<li><h2>준공 ${b.length}</h2></li>${b.map(li).join('')}` : ''}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
+      $('#parkList').innerHTML = `${city === '파주' || w.length ? `<li><button type="button" class="ckb" data-ckopen aria-current="${!cur}"><span class="lnm">확인할 필지</span><small>${ckN ? `<span class="n">남음 ${ckN}</span>` : '모두 확인'}</small></button></li>` : ''}<li class="lg">${[2, 1, 0].map((i) => `<span><i class="dt d${i}"></i>${LV[i]} ${hit.filter((p) => lv(p) === i).length}</span>`).join('')}</li>${a.length ? `<li><h2>진행 중 ${a.length}</h2></li>${a.map(li).join('')}` : ''}${b.length ? `<li><h2>준공 ${b.length}</h2></li>${b.map(li).join('')}` : ''}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       if (!hit.length) $('#parkList').innerHTML = '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       return hit;
     };
@@ -355,7 +362,7 @@
       const p = parks.find((q) => q.s === cur); if (!p) { $('#detail').innerHTML = ''; return; }
       const P = p.P, d = (a, b) => b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : '', stage = P.progress?.stage || P.status.split(' ')[0], land = Object.entries(P.landUse || {}).filter(([, v]) => v);
       const si = ['용지 분양', '분양 중', '조성 중', '계획 중'].indexOf(stage);
-      $('#detail').innerHTML = `<div class="top"><div class="top-r"><h2>${esc(p.n)}${AKA[p.n] ? `(${AKA[p.n]})` : ''}</h2><em class="st st${si < 0 ? 3 : si}">${esc(stage)}</em><span class="mut">약 ${num(Math.round(P.areaM2 * PY / 100) * 100)}평</span><a class="bt" href="/park/${cur}.html" target="_blank" rel="noopener">손님용 페이지</a></div><div class="who" id="who"></div><div class="tb-n" role="tablist" id="tabs"></div></div>
+      $('#detail').innerHTML = `<div class="top"><div class="top-r"><h2>${esc(p.n)}${AKA[p.n] ? `(${AKA[p.n]})` : ''}</h2><em class="st st${si < 0 ? 3 : si}">${esc(stage)}</em><span class="mut">약 ${num(Math.round(P.areaM2 * PY / 100) * 100)}평</span>${p.city === '파주' ? `<a class="bt" href="/park/${cur}.html" target="_blank" rel="noopener">손님용 페이지</a>` : `<a class="bt" href="${esc(P.sources[0].url)}" target="_blank" rel="noopener noreferrer">${esc(p.city)}시청 단지 안내</a>`}</div><div class="who" id="who"></div><div class="tb-n" role="tablist" id="tabs"></div></div>
         <div class="pn" id="pn-lots" role="tabpanel" aria-labelledby="tab-lots"><div id="pLots"></div></div>
         <div class="pn" id="pn-rec" role="tabpanel" aria-labelledby="tab-rec"><div class="cl"><div id="rec"><p class="mut">기록을 불러오는 중입니다.</p></div><div><div class="ct" id="ct"></div><div class="hd"><h3>내 메모</h3><button type="button" class="bt m" data-note>저장</button></div><textarea id="note" aria-label="내 메모" placeholder="담당자 연락처처럼 잘 바뀌지 않는 내용">${esc(notes[cur] || '')}</textarea></div></div></div>
         <div class="pn" id="pn-info" role="tabpanel" aria-labelledby="tab-info"><div class="in">
@@ -432,9 +439,10 @@
     let ctTimer; const recFind = (e) => { if (e.target.id !== 'ctq') return; clearTimeout(ctTimer); const q = e.target.value.trim().replace(/[%"\\,()]/g, ''); ctTimer = setTimeout(async () => {
       if (q.length < 2) return; const { data } = await sb.from('customers').select('id,name,phone').ilike('name', `%${q}%`).limit(8); if (!$('#ctq')) return;
       draft = $('#recText')?.value || ''; whoSel = $('#recWho')?.value || ''; found = data || []; drawRec(); $('#ctq').value = q; $('#ctq').focus(); }, 350); };
-    const open = (s) => { cur = s; picked = ''; filt = ''; useF = ''; rec = null; whoSel = ''; tab = lotsOf(s).length || mapOf[s] ? 'lots' : 'info'; loadRec(); drawList(); draw(); history.replaceState(null, '', `#${s}`); };
+    const open = (s) => { cur = s; const c = parks.find((p) => p.s === s)?.city; if (c && c !== city) setCity(c); picked = ''; filt = ''; useF = ''; rec = null; whoSel = ''; tab = lotsOf(s).length || mapOf[s] ? 'lots' : 'info'; loadRec(); drawList(); draw(); history.replaceState(null, '', `#${s}`); };
 
-    $('#q').addEventListener('input', () => { const h = drawList(); if (h.length === 1 && h[0].s !== cur) { cur = h[0].s; drawList(); draw(); } });
+    $('#city').addEventListener('click', (e) => { const c = e.target.closest('[data-city]')?.dataset.city; if (!c || c === city || !leaveOk()) return; $('#q').value = ''; setCity(c); open(parks.find((p) => p.city === c).s); });
+    $('#q').addEventListener('input', () => { const h = drawList(); if (h.length === 1 && h[0].s !== cur) { cur = h[0].s; setCity(h[0].city); drawList(); draw(); } });
     $('#parkList').addEventListener('click', (e) => { if (e.target.closest('[data-ckopen]')) { if (cur && leaveOk()) { openCk(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } const b = e.target.closest('button[data-s]'); if (b && leaveOk()) { open(b.dataset.s); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } });
     const leaveOk = () => { const rt = $('#recText'); if (rt && rt.value.trim() && !confirm('저장하지 않은 통화 메모가 있습니다. 그대로 이동할까요?')) return false; draft = ''; found = null; recMore = false; recTab = 'call'; const t = $('#note'); return !t || t.value === (notes[cur] || '') || confirm('저장하지 않은 메모가 있습니다. 그대로 이동할까요?'); };
     // ── 확인할 필지: 산업용지인데 등록공장이 없는 필지. 결과와 메모는 park_private_checks 에 저장한다(관리자만) ──
@@ -544,15 +552,15 @@
       const { data: s } = await sb.auth.getSession();
       if (!s.session) { sessionStorage.removeItem('hitopAdminLoggedIn'); location.reload(); return; }
       await Promise.all(Object.entries(PLAN).map(async ([k, v]) => { mapOf[k] = await fetch(v.svg).then((r) => r.ok ? r.text() : '').then((t) => new DOMParser().parseFromString(t, 'text/html').querySelector('svg.lmap')?.outerHTML || '').catch(() => ''); }));
-      const [a, b, rj, l, n, k] = await Promise.all([fetch('/data/parks.json').then((r) => r.json()), fetch('/data/park-companies.json').then((r) => r.json()), fetch('/data/road-jibun.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})), sb.from('park_private_lots').select('*'), sb.from('park_private_notes').select('*'), sb.from('park_private_checks').select('*')]);
+      const [a, b, rj, l, n, k] = await Promise.all([Promise.all(Object.entries(CITY).map(([c, u]) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).then((j) => Object.entries(j.parks).map(([k, P]) => [k, P, c])))).then((x) => x.flat()), fetch('/data/park-companies.json').then((r) => r.json()), fetch('/data/road-jibun.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})), sb.from('park_private_lots').select('*'), sb.from('park_private_notes').select('*'), sb.from('park_private_checks').select('*')]);
       ckErr = !!k.error; (k.data || []).forEach((x) => { checks[ckKey(x.park_slug, x.lot_name)] = x; });
       roads = rj; coDate = b.date;
-      parks = Object.entries(a.parks).map(([k, P]) => ({ n: k, s: P.slug, P: { industries: [], ...P }, co: b.items.filter((c) => (ALIAS[k] || [k]).map(norm).includes(norm(c.park))).map((c) => ({ ...c, jibun: rj[P.slug] ? rj[P.slug][c.address.replace(/^경기도 파주시 /, '')] || c.address.match(/리 ([\d-]+)$/)?.[1] || '' : '' })).sort((x, y) => x.name.localeCompare(y.name, 'ko')) }));
+      parks = a.map(([k, P, c0]) => ({ n: k, s: P.slug, city: c0, P: { industries: [], ...P }, co: c0 !== '파주' ? [] : b.items.filter((c) => (ALIAS[k] || [k]).map(norm).includes(norm(c.park))).map((c) => ({ ...c, jibun: rj[P.slug] ? rj[P.slug][c.address.replace(/^경기도 파주시 /, '')] || c.address.match(/리 ([\d-]+)$/)?.[1] || '' : '' })).sort((x, y) => x.name.localeCompare(y.name, 'ko')) }));
       const rank = (p) => (p.P.progress ? 0 : 1);
       if (l.error || n.error) say('가격과 메모를 불러오지 못했습니다. 새로고침해 주세요.', 1);
       lots = l.data || []; (n.data || []).forEach((x) => { notes[x.park_slug] = x.memo; });
       parks.sort((x, y) => (lotsOf(y.s).length > 0) - (lotsOf(x.s).length > 0) || rank(x) - rank(y) || x.n.localeCompare(y.n, 'ko'));
-      const h = decodeURIComponent(location.hash.slice(1)); if (h === 'check') return openCk(); open(parks.some((p) => p.s === h) ? h : parks[0].s);
+      const h = decodeURIComponent(location.hash.slice(1)); const at = parks.find((p) => p.s === h); if (at || h === 'check') setCity(at ? at.city : '파주'); else drawCity(); if (h === 'check') return openCk(); open(at ? h : parks.find((p) => p.city === city).s);
     };
     start().catch(() => say('자료를 불러오지 못했습니다. 새로고침해 주세요.', 1));
   </script>
