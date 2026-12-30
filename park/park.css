@@ -161,8 +161,9 @@
 .lots .lot.hit polygon{fill:#1f6fb2}.lots .lot.hit text{fill:#fff}
 .lots .lot.sel polygon,.lots .lot:focus-visible polygon{stroke:#e0562f;stroke-width:8}
 .lots .lmap{max-width:none}
-.lc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.lc button{min-height:40px;padding:0 15px;border:1px solid #c6d2e0;border-radius:20px;background:#fff;color:#13294b;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.lc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.lc button{min-height:30px;padding:0 11px;border:1px solid #c6d2e0;border-radius:15px;background:#fff;color:#13294b;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+@media(pointer:coarse){.lc{gap:7px}.lc button{min-height:34px;border-radius:17px}}
 .lc button[aria-pressed=true]{border-color:#1f6fb2;background:#1f6fb2;color:#fff}
 .lots-i{padding:4px 0 18px;border-bottom:1px solid #dbe3ee}
 .lots-i h3{margin:0;font-size:22px;color:#13294b;letter-spacing:-.02em}.lots-i h4{margin:16px 0 6px;font-size:13px;color:#56657a;font-weight:600}
@@ -178,7 +179,7 @@
 .lots-m:has(.lmap-b1){background:#eef3ee;border-radius:18px}.lots-m:has(.lmap-b1)~.lots-h{display:none!important}
 .lots-i .lots-a{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 16px;margin:0;padding:0;list-style:none}.lots-i .lots-a li{padding:0;background:none;color:#13294b;font-size:14.5px;font-weight:600;white-space:pre-wrap}
 .lmap-b2 .lot polygon{fill:var(--c)}.lots .lot polygon{stroke:#7d8a99;stroke-width:3}
-.lc button i{display:inline-block;width:13px;height:13px;margin-right:7px;border-radius:4px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(19,41,75,.18)}
+.lc button i{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:4px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(19,41,75,.18)}
 .lots-k .k-m::before{background:#86de5c}.lots-k .k-w::before{background:#fbfbfa;box-shadow:0 0 0 1px #9aa6b4}
 .lots .lots-ch{margin:22px 0 8px;font-size:13px;font-weight:600;color:#56657a}
 .lots-c{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:5px 16px;font-size:13px;line-height:1.5;color:#26354a}.lots-c li{display:flex;gap:7px}.lots-c i{flex:none;width:13px;height:13px;margin-top:3px;border-radius:4px;box-shadow:0 0 0 1px rgba(19,41,75,.18)}
