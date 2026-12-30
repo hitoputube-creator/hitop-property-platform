@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lmap lmap-b2 lmap-ch lmap-sc" viewBox="0 0 1110 690" role="group" aria-label="통진 산업단지 필지 지도. 업종배치계획도와 토지대장을 바탕으로 그린 약도">
+<polygon class="cb" points="26,296 330,262 514,260 660,110 742,26 1070,204 1080,230 910,500 922,578 680,608 520,604 420,590 300,592 156,660 146,634 90,620 56,550"/>
+<polygon class="cg" points="742,26 982,174 954,226 840,150 742,56 696,104 664,108"/>
+<polygon class="cg" points="30,298 330,262 170,320 76,412 90,520 120,604 90,620 56,550"/>
+<g class="lot u-i" style="--c:#c9b6f5" data-lot="옹정리 335" data-use="산업시설" data-ind="C13 C17 C22 C25 C29" data-m2="29376.4" tabindex="0" role="button" aria-label="옹정리 335"><polygon points="76,412 170,320 330,262 514,260 660,110 696,104 742,56 840,150 954,226 1036,256 900,500 920,576 680,608 520,604 420,590 300,592 156,656 146,630 120,604 90,520"/><text style="--f:17px;font-size:17px"><tspan x="564" y="403">335</tspan></text></g>
+<g class="lot u-p" style="--c:#dfe3e8" data-lot="옹정리 335-3" data-use="주차장" data-ind="" data-m2="415" tabindex="0" role="button" aria-label="옹정리 335-3"><polygon points="982,174 1066,216 1036,256 958,222"/><text style="--f:17px;font-size:17px"><tspan x="1010" y="222">335-3</tspan></text></g>
+</svg>

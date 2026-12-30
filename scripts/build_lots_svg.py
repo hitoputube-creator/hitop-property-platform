@@ -1,5 +1,5 @@
 # 필지 지도 공용 도구: scripts/lots/<단지>.json → park/<단지>-lots.svg. 저장소 맨 위에서 `python3 scripts/build_lots_svg.py seonyu`
-# json: title, src(자료 출처), view[x,y,w,h], scale, lots[[이름, ㎡, 업종코드, 용지, [[x,y]…]]], areas{cg 녹지, cw 물, cs 지원·공공}, bound, texts[[x,y,글]]
+# json: title, src(자료 출처), view[x,y,w,h], scale, lots[[이름, ㎡, 업종코드, 용지, [[x,y]…]]], areas{cg 녹지, cw 물, cs 지원·공공}, bound, texts[[x,y,글]], col{업종: 색}(없으면 아래 색)
 import json,sys
 COL={'C10':'#8fb0ff','C10 C11':'#b3c8ff','C13':'#ffc08a','C17':'#ffdf7a','C18':'#d3a67c','C20':'#d9a6ee','C21':'#7fb8e6','C22':'#c4f58c','C23':'#a9d6cf','C24':'#eeec7c','C25':'#83d98a','C26':'#ff9fd6','C27':'#a5eeee','C28':'#f5f07a','C29':'#8fdcff','C30':'#96e6ec','C32':'#ffc9fb','C33':'#ffa184','C34':'#c9d3a0','E38':'#83c9a2','H52':'#cfd2d6','J58':'#ffdcb8'}
 EXTRA=['#e3c58f','#b7b1e8','#c79be0','#e9b48a','#9fd9b4','#dfe07f','#bcd4ff','#93dcc3','#c5b8ff','#f3b8d2','#8ec6d8','#d8b26a','#e8a6a0','#a8c97f','#f0d6a8','#b9c4d6','#d5a3c4','#9bb8e8','#c9e2a6','#e6c9f2','#a7d8e8','#d9cbb0','#f2c1b0','#b0e0c8']
@@ -25,7 +25,7 @@ def build(slug):
     o=[f'<svg xmlns="http://www.w3.org/2000/svg" class="lmap lmap-b2 lmap-ch lmap-sc" viewBox="0 0 {W*K:.0f} {H*K:.0f}" role="group" aria-label="{d["title"]} 필지 지도. 업종배치계획도와 토지대장을 바탕으로 그린 약도">']
     o+=[f'<polygon class="cb" points="{t(p)}"/>' for p in d.get('bound',[])]
     for c in ('cg','cw','cs'): o+=[f'<polygon class="{c}" points="{t(p)}"/>' for p in d['areas'].get(c,[])]
-    ks=sorted({l[2] for l in d['lots'] if l[2]},key=lambda k:(k.count(' '),k)); ex=iter(EXTRA); col={k:COL.get(k) or next(ex) for k in ks}
+    ks=sorted({l[2] for l in d['lots'] if l[2]},key=lambda k:(k.count(' '),k)); ex=iter(EXTRA); col={k:d.get('col',{}).get(k) or COL.get(k) or next(ex) for k in ks}
     for n,m,k,u,p in d['lots']:
         q=f(p);x,y=cen(q)
         if not inside(q,x,y): x,y=max(((sum(a)/3,sum(b)/3) for a,b in [zip(*[q[i],q[(i+1)%len(q)],q[(i+2)%len(q)]]) for i in range(len(q))] if inside(q,sum(a)/3,sum(b)/3)),key=lambda c:span(q,*c,1,0))
