@@ -74,5 +74,6 @@ if not rp.exists() or json.loads(rp.read_text()).get('date','')<=date: rp.write_
 p=pathlib.Path('data/park-companies.json')
 if p.exists() and re.sub(r'\D','',str(json.loads(p.read_text()).get('date','')))>=re.sub(r'\D','',date): raise SystemExit(0)  # Keep the verified snapshot if the source date is not newer.
 p.parent.mkdir(exist_ok=True)
-p.write_text(json.dumps(dict(date=date,items=items,sourceTotal=source_total),ensure_ascii=False))
+# 공개 폴더에는 회사명과 주소를 두지 않는다. 회사 명단은 비공개 저장소 park-files의 data/park-companies-full.json(관리자만)
+p.write_text(json.dumps(dict(date=date,items=[dict(park=i['park'],industry=i['industry']) for i in items],sourceTotal=source_total),ensure_ascii=False))
 print(len(items),date)

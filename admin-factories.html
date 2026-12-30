@@ -185,7 +185,7 @@
   <div class="msg" id="msg" role="status" hidden></div>
 
   <script src="app.js?v=20261230-fac1"></script>
-  <script src="factory-classify.js?v=20261230c"></script>
+  <script src="factory-classify.js?v=20261230p"></script>
   <script type="module">
     const $ = (s) => document.querySelector(s);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -322,7 +322,7 @@
       const rows = F.parseCsv(F.decode(await file.arrayBuffer()));
       const to = F.cityOf(rows);
       if (!to) return say('파주시나 김포시 공장등록현황 CSV가 아닌 것 같습니다. 파일을 다시 확인해 주세요.', 1);
-      const res = to === '김포' ? F.classifyGimpo(rows) : F.classify(rows, await F.loadLots());
+      const res = to === '김포' ? F.classifyGimpo(rows) : F.classify(rows, await F.loadLots(async (p) => { const { data, error } = await sb.storage.from('park-files').download(p); if (error) throw error; return JSON.parse(await data.text()); }));
       if (to !== city) pick(to, 1);
       if (!confirm(`${to} ${res.date || '기준일 미상'} 명부 ${num(res.total)}곳 중 산업단지 안 ${num(res.inside)}곳을 빼고, 바깥 ${num(res.items.length)}곳으로 ${to} 목록을 바꿀까요?\n(다른 지역 목록과 공장별 메모는 그대로 남습니다)`)) return;
       const del = await sb.from('outside_factories').delete().eq('city', to); if (del.error) return say('기존 목록을 지우지 못했습니다. 다시 시도해 주세요.', 1);

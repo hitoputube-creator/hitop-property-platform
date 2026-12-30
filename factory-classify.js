@@ -37,9 +37,9 @@
   const dist = (p, q) => Math.hypot((p[1] - q[1]) * 111000 * Math.cos(37.8 * Math.PI / 180), (p[0] - q[0]) * 111000);
   const phone = (x) => (/^0\d{1,2}-0000-0000$/.test(x || '') ? '' : (x || ''));
 
-  async function loadLots(base = '/scripts/lots/') {
+  async function loadLots(readJson) { // readJson(경로): 비공개 저장소에서 읽는 함수. 하나라도 못 읽으면 분류가 틀어지므로 멈춘다
     const lots = {};
-    await Promise.all(LOT_FILES.map((f) => fetch(base + f + '.json').then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) d.lots.forEach((l) => { lots[l[0].replace('산 ', '산')] = d.title; }); }).catch(() => {})));
+    await Promise.all(LOT_FILES.map((f) => readJson(`scripts/lots/${f}.json`).then((d) => d.lots.forEach((l) => { lots[l[0].replace('산 ', '산')] = d.title; }))));
     return lots;
   }
 

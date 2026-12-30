@@ -14,6 +14,22 @@
     .ap{background:#f3f5f4;padding:22px 0 64px;min-height:calc(100vh - 180px);color:#26354a}
     .ap-in{max-width:1360px;margin:0 auto;padding:0 20px}
     .ap [hidden]{display:none!important}
+    .gmap{display:block;width:100%;height:auto;max-height:640px;font-family:inherit}
+    .gmap .land{fill:#d3e3da}
+    .gmap .road path{fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round}
+    .gmap .road .hw{stroke-width:8;stroke-dasharray:22 14}
+    .gmap .rn text{font-size:25px;font-weight:600;fill:#5d7268}
+    .gmap .ic rect{fill:#13294b}.gmap .ic text{font-size:24px;font-weight:700;fill:#13294b}
+    .pin circle{fill:#94a89d;transition:r .25s,fill .25s}
+    .pin text{display:none;font-size:36px;font-weight:800;fill:#0c5b3b;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}
+    .zm{position:relative;min-width:0}.zm svg{touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}.zm svg.z-on{cursor:grab;touch-action:none}.zm svg.z-on.z-mv,.zm svg.z-on.z-mv *{cursor:grabbing!important}
+    .zb{position:absolute;right:12px;top:12px;z-index:3;display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(19,41,75,.16)}
+    .zb button{min-width:36px;height:36px;padding:0 10px;border:0;border-radius:9px;background:none;color:#13294b;font:inherit;font-size:19px;font-weight:700;line-height:1;cursor:pointer}.zb button:last-child{font-size:13px}.zb button:hover{background:#eef2f6}.zb button:focus-visible{outline:3px solid #2f6fed}
+    .ov{margin-top:12px;padding:10px;border-radius:18px;background:#eaf2ed}.ov svg.gmap.hub{width:100%;max-width:none;height:max(440px,calc(100vh - 330px));max-height:none;margin:0}.ov .pin.ok .dot{stroke:#C9A84C;stroke-width:6}#ovOff .bt{margin:4px 2px}
+    #vw{width:96vw;height:94vh;max-width:none;max-height:none;padding:0;border:0;border-radius:16px;overflow:hidden;background:#fff}#vw::backdrop{background:rgba(10,20,40,.6)}#vw[open]{display:flex;flex-direction:column}
+    .vw-h{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid #dbe3ee;color:#13294b;font-size:14px}.vw-h b{font-size:16px}.vw-h span{color:#5d6b7c}.vw-h a{margin-left:auto;color:#0c6b45;font-weight:700}.vw-h button{min-height:38px;padding:0 16px;border:0;border-radius:10px;background:#13294b;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+    .vw-b{flex:1;min-height:0;background:#eef1f4}.vw-b svg{display:block;width:100%;height:100%}.vw-b p{padding:24px}
+    @media(max-width:700px){.vw-h span{display:none}}
     .ap h1{margin:0;font-size:21px;letter-spacing:-.03em;color:#13294b}
     .ap-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:16px}
     .ct-t{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:#e3e9ee}.ct-t button{min-height:36px;padding:0 18px;border:0;border-radius:9px;background:none;color:#4b5a6d;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.ct-t button[aria-pressed=true]{background:#13294b;color:#fff}
@@ -143,6 +159,7 @@
     <div class="ap-g"><ul class="ap-l" id="parkList" aria-label="산업단지 목록"></ul><div class="ap-d" id="detail"></div></div>
   </div></main>
   <dialog id="dlg"></dialog>
+  <dialog id="vw" aria-label="도면 크게 보기"></dialog>
   <div class="msg" id="msg" role="status" hidden></div>
 
   <script src="app.js?v=20261228-land1"></script>
@@ -324,9 +341,42 @@
     const farMax = (r) => Math.min(r[4], r[3] * r[5]); // 건폐율×층수가 용적률보다 작으면 거기까지만 지을 수 있다
     const maxPy = (l, pct) => l.area_m2 ? `약 ${num(Math.round(l.area_m2 * PY * pct / 100))}평` : '';
     const ruleBox = () => { const R = useF ? (RULES[cur] || []).filter((r) => r[2] === useF) : []; return R.length ? `<div class="rb">${R.map((r) => `<p><b>${r[0]}</b><strong>건폐율 ${r[3]}%, 용적률 ${r[4]}%, ${r[5]}층 이하, 고도 ${r[8]}</strong><span>${r[6]}</span><span class="no">${r[7]}</span></p>`).join('')}</div>` : ''; };
+    // ── 지도 확대·축소: 휠로 확대, 끌어서 이동, 두 번 눌러 확대, 휴대폰은 두 손가락. viewBox만 바꾸므로 글자도 선명하다 ──
+    const ZB = '<div class="zb" role="group" aria-label="지도 확대·축소"><button type="button" data-z="in" aria-label="확대">+</button><button type="button" data-z="out" aria-label="축소">−</button><button type="button" data-z="all">전체</button></div>';
+    const ZMAX = 10, zst = {}; let zdrag = null, zmoved = false; const zpt = new Map();
+    const zbase = (v) => (v._b ||= v.getAttribute('viewBox').split(/[\s,]+/).map(Number));
+    const zcur = (v) => v.getAttribute('viewBox').split(/[\s,]+/).map(Number);
+    const zset = (v, x, y, w) => { const b = zbase(v), W = Math.min(b[2], Math.max(b[2] / ZMAX, w)), H = W * b[3] / b[2]; x = Math.min(Math.max(x, b[0]), b[0] + b[2] - W); y = Math.min(Math.max(y, b[1]), b[1] + b[3] - H); v.setAttribute('viewBox', [x, y, W, H].map((n) => +n.toFixed(2)).join(' ')); const on = W < b[2] - .5; v.classList.toggle('z-on', on); if (v._k) zst[v._k] = on ? [x, y, W] : null; };
+    const zat = (v, cx, cy, k) => { const r = v.getBoundingClientRect(), c = zcur(v), s = Math.min(r.width / c[2], r.height / c[3]), ox = (r.width - c[2] * s) / 2, oy = (r.height - c[3] * s) / 2, px = c[0] + (cx - r.left - ox) / s, py = c[1] + (cy - r.top - oy) / s, w = Math.min(zbase(v)[2], Math.max(zbase(v)[2] / ZMAX, c[2] / k)), q = w / c[2]; zset(v, px - (px - c[0]) * q, py - (py - c[1]) * q, w); };
+    const zoomKeep = (v, k) => { if (!v) return; zbase(v); v._k = k; const s = zst[k]; if (s) zset(v, ...s); };
+    const zsvg = (t) => t.closest?.('.zm') && !t.closest('.zb') ? t.closest('.zm svg') : null;
+    document.addEventListener('wheel', (e) => { const v = zsvg(e.target); if (!v || e.ctrlKey) return; if (e.deltaY > 0 && !v.classList.contains('z-on')) return; e.preventDefault(); zat(v, e.clientX, e.clientY, Math.exp(-Math.max(-120, Math.min(120, e.deltaY * (e.deltaMode ? 30 : 1))) * .0022)); }, { passive: false });
+    document.addEventListener('click', (e) => { const b = e.target.closest?.('.zb button'); if (b) { const v = b.closest('.zm').querySelector('svg'), r = v.getBoundingClientRect(); if (b.dataset.z === 'all') zset(v, ...zbase(v).slice(0, 3)); else zat(v, r.left + r.width / 2, r.top + r.height / 2, b.dataset.z === 'in' ? 1.6 : 1 / 1.6); } });
+    document.addEventListener('click', (e) => { if (zmoved && e.target.closest?.('.zm')) { e.stopPropagation(); e.preventDefault(); } zmoved = false; }, true); // 끌고 난 뒤에는 필지가 눌리지 않게
+    document.addEventListener('pointerdown', (e) => { const v = zsvg(e.target); if (!v || e.button) return; zmoved = false; zpt.set(e.pointerId, [e.clientX, e.clientY]); zdrag = { v, c: zcur(v), x: e.clientX, y: e.clientY }; });
+    document.addEventListener('pointermove', (e) => {
+      if (!zpt.has(e.pointerId) || !zdrag) return; const v = zdrag.v, old = [...zpt.values()]; zpt.set(e.pointerId, [e.clientX, e.clientY]); const now = [...zpt.values()];
+      if (now.length === 2) { const D = (a) => Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); zmoved = true; if (D(old)) zat(v, (now[0][0] + now[1][0]) / 2, (now[0][1] + now[1][1]) / 2, D(now) / D(old)); zdrag = { v, c: zcur(v), x: e.clientX, y: e.clientY }; return; }
+      if (!v.classList.contains('z-on')) return; const dx = e.clientX - zdrag.x, dy = e.clientY - zdrag.y; if (!zmoved && Math.hypot(dx, dy) < 5) return;
+      zmoved = true; v.classList.add('z-mv'); const r = v.getBoundingClientRect(), s = Math.min(r.width / zdrag.c[2], r.height / zdrag.c[3]); zset(v, zdrag.c[0] - dx / s, zdrag.c[1] - dy / s, zdrag.c[2]);
+    });
+    const zend = (e) => { zpt.delete(e.pointerId); if (zdrag) zdrag.v.classList.remove('z-mv'); zdrag = zpt.size && zdrag ? { v: zdrag.v, c: zcur(zdrag.v), x: [...zpt.values()][0][0], y: [...zpt.values()][0][1] } : null; if (zmoved) setTimeout(() => { zmoved = false; }, 60); };
+    document.addEventListener('pointerup', zend); document.addEventListener('pointercancel', zend);
+    document.addEventListener('dragstart', (e) => { if (e.target.closest?.('.zm')) e.preventDefault(); });
+    document.addEventListener('dblclick', (e) => { const v = zsvg(e.target); if (v) { e.preventDefault(); zat(v, e.clientX, e.clientY, 2); } });
+    // 원본 도면 그림: 누르면 큰 창으로 열고, 같은 방법으로 확대한다
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest?.('#detail a[href*="images/parks/"]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
+      const w = $('#vw'), im = new Image(), t = (a.querySelector('img')?.alt || a.textContent).replace(' 크게 보기', '');
+      w.innerHTML = `<div class="vw-h"><b>${esc(t)}</b><span>휠로 확대, 끌어서 이동</span><a href="${esc(a.getAttribute('href'))}" target="_blank" rel="noopener">새 창</a><button type="button" data-vx>닫기</button></div><div class="zm vw-b"><p>도면을 불러오는 중입니다.</p></div>`; w.showModal();
+      im.onload = () => { const b = $('.vw-b', w); if (!b) return; b.innerHTML = `<svg viewBox="0 0 ${im.naturalWidth} ${im.naturalHeight}" role="img" aria-label="${esc(t)}"><image href="${esc(im.src)}" width="${im.naturalWidth}" height="${im.naturalHeight}"/></svg>${ZB}`; };
+      im.onerror = () => { const b = $('.vw-b p', w); if (b) b.textContent = '도면을 불러오지 못했습니다. 화면을 새로고침한 뒤 다시 눌러 주세요.'; };
+      im.src = a.getAttribute('href');
+    });
+    $('#vw').addEventListener('click', (e) => { if (e.target.closest('[data-vx]')) $('#vw').close(); });
     const mapOf = {};
-    // 김포·콘텐츠월드 도면과 상세자료는 공개 폴더에 두지 않고 비공개 저장소(park-files, 관리자만)에서 읽는다. 저장 경로는 예전 파일 경로와 같다
-    const PV = /gimpo|contents-world|road-jibun/, bare = (u) => u.replace(/^\//, '').replace(/\?.*$/, '');
+    // 필지 지도, 도면, 공장 명단은 공개 폴더에 두지 않고 비공개 저장소(park-files, 관리자만)에서 읽는다. 저장 경로는 예전 파일 경로와 같다
+    const PV = /gimpo-|road-jibun|companies-full|-lots\.svg|images\/parks\//, bare = (u) => u.replace(/^\//, '').replace(/\?.*$/, '');
     const readText = async (u) => { if (!PV.test(u)) { const r = await fetch(u, { cache: 'no-cache' }); return r.ok ? r.text() : ''; } const { data, error } = await sb.storage.from('park-files').download(bare(u)); if (error) throw error; return data.text(); };
     const readJson = async (u) => JSON.parse(await readText(u));
     const signImgs = async (lists) => { const L = lists.flat().filter((x) => PV.test(x[1])); if (!L.length) return; const { data, error } = await sb.storage.from('park-files').createSignedUrls([...new Set(L.map((x) => bare(x[1])))], 21600); if (error) throw error; const m = Object.fromEntries(data.map((d) => [d.path, d.signedUrl])); L.forEach((x) => { if (m[bare(x[1])]) x[1] = m[bare(x[1])]; }); };
@@ -408,13 +458,13 @@
       const keep = [...box.querySelectorAll('.fs,.fs .fl')].map((x) => x.scrollLeft); // 다시 그려도 옆으로 민 버튼 줄은 그 자리에
       box.innerHTML = L.length || map ? `<div class="hd fb"><div class="fs"><div class="fl" role="group" aria-label="상태로 골라 보기">${fb('fl', '', '전체', L.filter(inU).length, !filt)}${ORD.filter((i) => L.some((l) => l.status === ST[i])).map((i) => fb('fl', ST[i], ST[i], L.filter((l) => inU(l) && l.status === ST[i]).length, filt === ST[i], COLOR[i])).join('')}</div>${uses.length > 1 ? `<div class="fl fu" role="group" aria-label="용지 종류로 골라 보기"><b>용지</b>${fb('us', '', '전체', L.filter(inS).length, !useF)}${uses.map((u) => fb('us', u, u, L.filter((l) => inS(l) && l.land_use === u).length, useF === u)).join('')}</div>` : ''}</div><button type="button" class="bt" data-add>필지 추가</button></div>
         <p class="sm mut">${useF || filt ? `${esc([useF, want].filter(Boolean).join(' '))}: ` : ''}${[sum('분양'), sum('매매')].filter(Boolean).join(' · ') || `${want === '가능' ? '가능한' : want} 필지가 없습니다.`}${dates.length ? ` · ${dot(dates[dates.length - 1])} 자료 · 손님에게 보이지 않습니다` : ''}</p>${ruleBox()}
-        ${map ? `<div class="mg${plan.wide ? ' mg-w' : ''}${plan.over ? ' mg-o' : ''}${plan.slim ? ' mg-n' : ''}${plan.side ? ' mg-sd' : ''}${plan.corner ? ' mg-br' : ''}">${plan.wide || plan.side ? `<div class="mg-s">${mapHtml}</div>` : mapHtml}${plan.note ? `<p class="mut mp-l">${plan.note}${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>` : ''}<div>${plan.key ? `<ul class="ky">${(plan.key === 'auto' ? [...new Map([...mapHtml.matchAll(/--c:\s?(#\w+)[^>]*?data-ind="([^"]+)"/g)].map((m) => [m[2], m[1]]))].sort((a, b) => a[0].split(' ').length - b[0].split(' ').length || a[0].localeCompare(b[0])).map(([k, c]) => [c, k.split(' ').map((x) => IND[x]).join('+')]) : plan.key).map(([c, t]) => `<li><i style="background:${c}"></i>${t}</li>`).join('')}</ul>` : ''}<div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
+        ${map ? `<div class="mg${plan.wide ? ' mg-w' : ''}${plan.over ? ' mg-o' : ''}${plan.slim ? ' mg-n' : ''}${plan.side ? ' mg-sd' : ''}${plan.corner ? ' mg-br' : ''}"><div class="zm">${plan.wide || plan.side ? `<div class="mg-s">${mapHtml}</div>` : mapHtml}${ZB}</div>${plan.note ? `<p class="mut mp-l">${plan.note}${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>` : ''}<div>${plan.key ? `<ul class="ky">${(plan.key === 'auto' ? [...new Map([...mapHtml.matchAll(/--c:\s?(#\w+)[^>]*?data-ind="([^"]+)"/g)].map((m) => [m[2], m[1]]))].sort((a, b) => a[0].split(' ').length - b[0].split(' ').length || a[0].localeCompare(b[0])).map(([k, c]) => [c, k.split(' ').map((x) => IND[x]).join('+')]) : plan.key).map(([c, t]) => `<li><i style="background:${c}"></i>${t}</li>`).join('')}</ul>` : ''}<div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
         <table class="tb"><thead><tr><th>상태</th><th>필지</th><th class="r">면적</th><th class="r">금액</th><th class="r">이전 가격</th><th>메모</th></tr></thead><tbody>${show.map(lotRow).join('') || '<tr><td colspan="6" class="mut">조건에 맞는 필지가 없습니다.</td></tr>'}</tbody></table>`
         : '<p class="mut">등록한 필지가 없습니다.</p><p><button type="button" class="bt" data-add>필지 추가</button></p>';
       box.querySelectorAll('.fs,.fs .fl').forEach((x, i) => { x.scrollLeft = keep[i] || 0; });
       const by = new Map(L.map((l) => [mapKey(l.lot_name), l]));
       document.querySelectorAll('.mg .lot').forEach((g) => { const l = by.get(g.dataset.lot); if (l) { g.classList.add('has', `m${ST.indexOf(l.status)}`); g.classList.toggle('dim', !(inU(l) && inS(l))); } });
-      card(); drawBrief();
+      zoomKeep($('.mg .lmap'), cur); card(); drawBrief();
     };
     const drawBrief = () => {
       const box = $('#rc'); if (!box || !rec || rec.error) return;
@@ -440,8 +490,8 @@
           <div><h3>진행 경과</h3><ul class="ul">${(P.history || []).map((h) => `<li><time>${esc(h.date)}</time> ${esc(h.text)} <span class="mut">${esc(h.notice || '')}</span></li>`).join('')}</ul></div></div>
           <div style="margin-top:26px">
           ${(PLAN[cur]?.imgs || []).map(([t, u], i) => `<details${i ? '' : ' open'}><summary>${t}</summary><div><a href="${u}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="${u}" alt="${t} 크게 보기"></a></div></details>`).join('')}
-          ${P.landUseImage ? `<details><summary>${P.landSale ? '지구단위계획도' : '토지이용계획도'}</summary><div><a href="/${P.landUseImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.landUseImage}" alt="${P.landSale ? '지구단위계획도' : '토지이용계획도'} 크게 보기"></a></div></details>` : ''}
-          ${P.industryPlanImage ? `<details><summary>업종별 배치계획도</summary><div><a href="/${P.industryPlanImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.industryPlanImage}" alt="업종별 배치계획도 크게 보기"></a></div></details>` : ''}
+          ${P.landUseImage ? `<details><summary>${P.landSale ? '지구단위계획도' : '토지이용계획도'}</summary><div><a href="${P.landUseImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="${P.landUseImage}" alt="${P.landSale ? '지구단위계획도' : '토지이용계획도'} 크게 보기"></a></div></details>` : ''}
+          ${P.industryPlanImage ? `<details><summary>업종별 배치계획도</summary><div><a href="${P.industryPlanImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="${P.industryPlanImage}" alt="업종별 배치계획도 크게 보기"></a></div></details>` : ''}
           ${(P.rules || []).map((r) => `<details><summary>${esc(r.title)}</summary><div><dl class="dl">${r.rows.map((t) => d(esc(t.label), esc(t.text))).join('')}</dl>${r.note ? `<p class="mut">${esc(r.note)}</p>` : ''}</div></details>`).join('')}
           ${land.length ? `<details><summary>용지 면적</summary><div><dl class="dl">${land.map(([a, v]) => d(esc(a), `${num(Math.round(v))}㎡`)).join('')}</dl></div></details>` : ''}
           ${P.traffic || P.infra ? `<details><summary>교통·기반시설</summary><div><dl class="dl">${[...(P.traffic || []), ...(P.infra || [])].map((t) => d(esc(t.label), esc(t.text))).join('')}</dl></div></details>` : ''}
@@ -510,7 +560,21 @@
       draft = $('#recText')?.value || ''; whoSel = $('#recWho')?.value || ''; found = data || []; drawRec(); $('#ctq').value = q; $('#ctq').focus(); }, 350); };
     const open = (s) => { cur = s; const c = parks.find((p) => p.s === s)?.city; if (c && c !== city) setCity(c); picked = ''; filt = ''; useF = ''; rec = null; whoSel = ''; tab = lotsOf(s).length || mapOf[s] ? 'lots' : 'info'; loadRec(); drawList(); draw(); history.replaceState(null, '', `#${s}`); };
 
-    $('#city').addEventListener('click', (e) => { const c = e.target.closest('[data-city]')?.dataset.city; if (!c || c === city || !leaveOk()) return; $('#q').value = ''; setCity(c); open(parks.find((p) => p.city === c).s); });
+    $('#city').addEventListener('click', (e) => { const c = e.target.closest('[data-city]')?.dataset.city; if (!c || !parks.length || (c === city && !cur && $('#ovMap')) || !leaveOk()) return; $('#q').value = ''; openOv(c); });
+    // ── 지역 위치 지도: 손님용 산업단지 페이지의 약도를 그대로 가져와, 단지를 누르면 그 단지 자료를 연다 ──
+    let ovDoc = null;
+    const openOv = async (c) => {
+      setCity(c); cur = ''; rec = null; picked = ''; drawList(); $('#parkList [data-ckopen]')?.setAttribute('aria-current', 'false'); history.replaceState(null, '', `#map-${c === '김포' ? 'gimpo' : 'paju'}`);
+      const L = parks.filter((p) => p.city === c);
+      $('#detail').innerHTML = `<div class="top"><div class="top-r"><h2>${c} 산업단지 위치</h2><span class="mut">${L.length}곳</span></div></div><div class="pn" style="padding-top:10px"><p class="mut">단지를 누르면 상세자료가 열립니다. 마우스 휠로 확대하고, 끌어서 옮깁니다.</p><div class="zm ov" id="ovMap"><p class="mut">지도를 불러오는 중입니다.</p></div><p class="mut" id="ovOff"></p></div>`;
+      try { ovDoc ||= new DOMParser().parseFromString(await fetch('/industrial-parks.html', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }), 'text/html'); } catch (_) { if ($('#ovMap')) $('#ovMap').innerHTML = '<p class="mut">지도를 불러오지 못했습니다. 새로고침해 주세요.</p>'; return; }
+      const box = $('#ovMap'), svg = ovDoc.querySelector(`figure[data-c="${c}"] svg`)?.cloneNode(true); if (!box || cur || city !== c || !svg) return;
+      box.innerHTML = ''; box.append(svg); box.insertAdjacentHTML('beforeend', ZB);
+      const on = new Set();
+      svg.querySelectorAll('a.pin').forEach((a) => { const s = a.getAttribute('href').replace(/^.*[/#]/, '').replace(/\.html$/, ''), p = L.find((x) => x.s === s); if (!p) return; on.add(s); a.dataset.go = s; a.setAttribute('href', `#${s}`); const n = lotsOf(s).filter((l) => l.status === '가능').length; if (n) { a.classList.add('ok'); const t = a.querySelector('text'), k = document.createElementNS('http://www.w3.org/2000/svg', 'title'); k.textContent = `${p.n} 가능 필지 ${n}`; a.prepend(k); t.classList.add('ok'); } });
+      const off = L.filter((p) => !on.has(p.s)); $('#ovOff').innerHTML = off.length ? `아직 위치가 정해지지 않은 단지: ${off.map((p) => `<button type="button" class="bt" data-go="${p.s}">${esc(p.n)}</button>`).join(' ')}` : '';
+    };
+    $('#detail').addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); open(a.dataset.go); scrollTo({ top: 0 }); });
     $('#q').addEventListener('input', () => { const h = drawList(); if (h.length === 1 && h[0].s !== cur) { cur = h[0].s; setCity(h[0].city); drawList(); draw(); } });
     $('#parkList').addEventListener('click', (e) => { if (e.target.closest('[data-ckopen]')) { if (cur && leaveOk()) { openCk(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } const b = e.target.closest('button[data-s]'); if (b && leaveOk()) { open(b.dataset.s); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } });
     const leaveOk = () => { const rt = $('#recText'); if (rt && rt.value.trim() && !confirm('저장하지 않은 통화 메모가 있습니다. 그대로 이동할까요?')) return false; draft = ''; found = null; recMore = false; recTab = 'call'; const t = $('#note'); return !t || t.value === (notes[cur] || '') || confirm('저장하지 않은 메모가 있습니다. 그대로 이동할까요?'); };
@@ -621,17 +685,17 @@
       const { data: s } = await sb.auth.getSession();
       if (!s.session) { sessionStorage.removeItem('hitopAdminLoggedIn'); location.reload(); return; }
       await Promise.all(Object.entries(PLAN).map(async ([k, v]) => { mapOf[k] = await readText(v.svg).then((t) => new DOMParser().parseFromString(t, 'text/html').querySelector('svg.lmap')?.outerHTML || '').catch(() => ''); }));
-      const [a, b, rj, l, n, k] = await Promise.all([Promise.all(Object.entries(CITY).map(([c, u]) => readJson(u).then((j) => Object.entries(j.parks).map(([k, P]) => [k, P, c])))).then((x) => x.flat()), fetch('/data/park-companies.json').then((r) => r.json()), readJson('/data/road-jibun.json').catch(() => ({})), sb.from('park_private_lots').select('*'), sb.from('park_private_notes').select('*'), sb.from('park_private_checks').select('*')]);
+      const [a, b, rj, l, n, k] = await Promise.all([Promise.all(Object.entries(CITY).map(([c, u]) => readJson(u).then((j) => Object.entries(j.parks).map(([k, P]) => [k, P, c])))).then((x) => x.flat()), readJson('/data/park-companies-full.json'), readJson('/data/road-jibun.json').catch(() => ({})), sb.from('park_private_lots').select('*'), sb.from('park_private_notes').select('*'), sb.from('park_private_checks').select('*')]);
       ckErr = !!k.error; (k.data || []).forEach((x) => { checks[ckKey(x.park_slug, x.lot_name)] = x; });
       roads = rj; coDate = b.date;
       parks = a.map(([k, P, c0]) => ({ n: k, s: P.slug, city: c0, P: { industries: [], ...P }, co: c0 !== '파주' ? [] : b.items.filter((c) => (ALIAS[k] || [k]).map(norm).includes(norm(c.park))).map((c) => ({ ...c, jibun: rj[P.slug] ? rj[P.slug][c.address.replace(/^경기도 파주시 /, '')] || c.address.match(/리 ([\d-]+)$/)?.[1] || '' : '' })).sort((x, y) => x.name.localeCompare(y.name, 'ko')) }));
       await gimpoCo(parks.filter((p) => p.city === '김포')).catch(() => say('김포 등록공장을 불러오지 못했습니다. 새로고침해 주세요.', 1));
-      await signImgs([...Object.values(PLAN).map((v) => v.imgs || []), ...parks.map((p) => p.P.planImages || [])]).catch(() => say('도면 그림을 불러오지 못했습니다. 새로고침해 주세요.', 1));
+      await signImgs([...Object.values(PLAN).map((v) => v.imgs || []), ...parks.map((p) => p.P.planImages || []), ...parks.map((p) => ['landUseImage', 'industryPlanImage'].filter((k) => p.P[k]).map((k) => ({ get 1() { return p.P[k]; }, set 1(v) { p.P[k] = v; } })))]).catch(() => say('도면 그림을 불러오지 못했습니다. 새로고침해 주세요.', 1));
       const rank = (p) => (p.P.progress ? 0 : 1);
       if (l.error || n.error) say('가격과 메모를 불러오지 못했습니다. 새로고침해 주세요.', 1);
       lots = l.data || []; (n.data || []).forEach((x) => { notes[x.park_slug] = x.memo; });
       parks.sort((x, y) => (lotsOf(y.s).length > 0) - (lotsOf(x.s).length > 0) || rank(x) - rank(y) || x.n.localeCompare(y.n, 'ko'));
-      const h = decodeURIComponent(location.hash.slice(1)); const at = parks.find((p) => p.s === h); if (at || h === 'check') setCity(at ? at.city : '파주'); else drawCity(); if (h === 'check') return openCk(); open(at ? h : parks.find((p) => p.city === city).s);
+      const h = decodeURIComponent(location.hash.slice(1)); const at = parks.find((p) => p.s === h); if (at || h === 'check') setCity(at ? at.city : '파주'); else drawCity(); if (h === 'check') return openCk(); if (/^map-/.test(h)) return openOv(h === 'map-gimpo' ? '김포' : '파주'); open(at ? h : parks.find((p) => p.city === city).s);
     };
     start().catch(() => say('자료를 불러오지 못했습니다. 새로고침해 주세요.', 1));
   </script>
