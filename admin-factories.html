@@ -305,7 +305,7 @@
       drawSum();
     }
     // ── 읍면동 지도. 모양은 data/emd-map.json(통계청 행정구역 경계를 줄인 약도), 숫자는 지금 걸린 조건으로 센다
-    let SHP = null, selR = ''; const DONG = '동 지역';
+    let SHP = null, selR = ''; const DONG = '동 지역', DN = { 파주: ['운정·교하·금촌'], 김포: ['시내·', '한강신도시'] }, dnm = () => DN[city].join(''); // 읍·면이 아닌 동들을 묶어 부르는 이름
     const topN = (xs, f, n) => { const m = {}; xs.forEach((x) => { const k = f(x); if (k) m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n); };
     const mix = (t) => `rgb(${[[222, 15], [235, 107], [229, 72]].map(([a, b]) => Math.round(a + (b - a) * t)).join(',')})`;
     async function drawMap(base) {
@@ -314,19 +314,19 @@
       const by = {}; base.forEach((x) => { (by[x.region] ||= []).push(x); }); const n = (k) => (by[k] || []).length, dn = M.p.map((q) => q[0]), known = new Set([...M.e.map((q) => q.n), ...dn]);
       if (selR && selR !== DONG && !known.has(selR)) selR = '';
       const inD = base.filter((x) => dn.includes(x.region)), lost = base.filter((x) => !known.has(x.region)), max = Math.max(1, ...[...known].map(n)), t = (v) => Math.sqrt(v / max), fill = (v) => v ? mix(t(v)) : '#e9eeec', w = (v) => t(v) > .6 ? ' class="w"' : '';
-      const g = (k, v, inner) => `<g data-r="${esc(k)}" tabindex="0" role="button" aria-label="${esc(k)} ${num(v)}곳"${selR === k ? ' class="on"' : ''}>${inner}</g>`;
+      const g = (k, v, inner) => `<g data-r="${esc(k)}" tabindex="0" role="button" aria-label="${esc(k === DONG ? dnm() : k)} ${num(v)}곳"${selR === k ? ' class="on"' : ''}>${inner}</g>`;
       const lab = (k, v, x, y, f, tail = '') => `<text${tail ? '' : w(v)} x="${x}" y="${y}" font-size="${f}">${esc(k)}<tspan class="c" x="${x}" dy="1.15em">${num(v)}</tspan>${tail}</text>`;
       const on = (a) => [...a].sort((p, q) => (p.k === selR) - (q.k === selR)).map((q) => q.h).join(''); // 고른 곳 테두리가 가리지 않게 맨 위로
       const E = M.e.map((q) => { const v = n(q.n), f = Math.max(24, Math.min(33, q.c[2] * .5)); return { k: q.n, h: g(q.n, v, `<path class="sh" d="${q.d}" fill="${fill(v)}"/>`), l: lab(q.n, v, q.c[0], q.c[1] - f * .15, f) }; });
-      E.push({ k: DONG, h: g(DONG, inD.length, `<path class="sh" d="${M.d}" fill="#d5dde6"/>`), l: `<text x="${M.dc[0]}" y="${M.dc[1] - 6}" font-size="33">동 지역<tspan class="c" x="${M.dc[0]}" dy="1.15em">${num(inD.length)}</tspan></text>` });
+      E.push({ k: DONG, h: g(DONG, inD.length, `<path class="sh" d="${M.d}" fill="#d5dde6"/>`), l: `<text x="${M.dc[0]}" y="${M.dc[1] - 6 - (DN[city].length - 1) * 16}" font-size="27">${DN[city].map((q, i) => `<tspan x="${M.dc[0]}" dy="${i ? '1.15em' : 0}">${q}</tspan>`).join('')}<tspan class="c" x="${M.dc[0]}" dy="1.1em" font-size="32">${num(inD.length)}</tspan></text>` });
       const D = M.p.map(([k, x, y]) => { const v = n(k); return { k, h: g(k, v, `<ellipse class="sh" cx="${x}" cy="${y}" rx="28" ry="24" fill="${fill(v)}"/><text${w(v)} x="${x}" y="${y - 2}" font-size="${k.length > 3 ? 11.5 : 13}">${esc(k)}<tspan class="c" x="${x}" dy="1.15em">${num(v)}</tspan></text>`) }; });
       const [x0, y0, x1, y1] = M.b, keep = document.activeElement?.closest?.('#rmap [data-r]')?.dataset.r;
       const xs = selR === DONG ? inD : selR ? by[selR] || [] : base, kd = topN(xs, (x) => x.kind, 6), km = kd[0]?.[1] || 1, sub = selR && selR !== DONG ? topN(xs, (x) => x.ri, 6) : topN(selR ? inD : base.filter((x) => known.has(x.region)), (x) => x.region, 6);
       const bar = ([k, v], m, b) => `<li><i style="width:${(v / m * 100).toFixed(1)}%"></i>${b ? `<button type="button" class="ln" data-${b}="${esc(k)}">${esc(k)}</button>` : `<span>${esc(k)}</span>`}<b>${num(v)}</b></li>`;
       const cond = [[...st.kinds].join(', '), st.size, st.q && `'${st.q}'`, st.check && '경계 확인', st.memo === 'y' && '메모 있는 곳'].filter(Boolean).join(' · ');
       box.innerHTML = `<figure><figcaption>${city}시 전체${cond ? `<small>${esc(cond)}</small>` : ''}</figcaption><svg viewBox="-6 -6 1012 ${M.h + 12}" role="group" aria-label="${city} 읍면동별 산업단지 밖 공장 수 지도">${on(E)}${E.map((q) => q.l).join('')}</svg><div class="lgd">적음<i></i>많음 (가장 많은 곳 ${num(max)})</div></figure>
-        <figure class="ds"><figcaption>동 지역 확대<small>동 위치는 대략입니다</small></figcaption><svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" role="group" aria-label="${city} 동별 공장 수"><path d="${M.d}" fill="#e3e9ee"/>${on(D)}</svg></figure>
-        <div class="rc2"><h3>${selR ? esc(selR) : `${city}시 전체`}</h3><p class="big"><b>${num(xs.length)}</b>곳${selR && base.length ? ` · 전체의 ${(xs.length / base.length * 100).toFixed(1)}%` : ''}</p>${st.kinds.size === 1 ? '' : `<h4>많은 업종</h4><ol>${kd.map((q) => bar(q, km)).join('') || '<li>없음</li>'}</ol>`}${sub.length ? `<h4>${selR && selR !== DONG ? '많은 리' : '많은 지역'}</h4><ol>${sub.map((q) => bar(q, sub[0][1], selR && selR !== DONG ? 'ri' : 'pickr')).join('')}</ol>` : ''}${selR && selR !== DONG && xs.length ? `<button type="button" class="bt m" data-golist="${esc(selR)}">${esc(selR)} 공장 목록 보기</button>` : ''}${selR ? '<button type="button" class="bt" data-pickr="">시 전체로</button>' : ''}</div>
+        <figure class="ds"><figcaption>${dnm()} 확대<small>동 위치는 대략입니다</small></figcaption><svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" role="group" aria-label="${city} 동별 공장 수"><path d="${M.d}" fill="#e3e9ee"/>${on(D)}</svg></figure>
+        <div class="rc2"><h3>${selR ? esc(selR === DONG ? dnm() : selR) : `${city}시 전체`}</h3><p class="big"><b>${num(xs.length)}</b>곳${selR && base.length ? ` · 전체의 ${(xs.length / base.length * 100).toFixed(1)}%` : ''}</p>${st.kinds.size === 1 ? '' : `<h4>많은 업종</h4><ol>${kd.map((q) => bar(q, km)).join('') || '<li>없음</li>'}</ol>`}${sub.length ? `<h4>${selR && selR !== DONG ? '많은 리' : selR ? '많은 동' : '많은 지역'}</h4><ol>${sub.map((q) => bar(q, sub[0][1], selR && selR !== DONG ? 'ri' : 'pickr')).join('')}</ol>` : ''}${selR && selR !== DONG && xs.length ? `<button type="button" class="bt m" data-golist="${esc(selR)}">${esc(selR)} 공장 목록 보기</button>` : ''}${selR ? '<button type="button" class="bt" data-pickr="">시 전체로</button>' : ''}</div>
         ${lost.length ? `<p class="un">주소를 확인해야 해서 지도에 넣지 못한 곳: ${topN(lost, (x) => x.region, 9).map(([k, v]) => `<button type="button" data-golist="${esc(k)}">${esc(k)} ${num(v)}곳</button>`).join(', ')}</p>` : ''}`;
       if (keep) [...box.querySelectorAll('[data-r]')].find((q) => q.dataset.r === keep)?.focus();
     }
