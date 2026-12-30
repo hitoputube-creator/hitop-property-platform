@@ -102,6 +102,12 @@
    ],
    "verified": "2026-12-30",
    "slug": "gimpo-yangchon",
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-yangchon-industry.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -169,6 +175,12 @@
    ],
    "verified": "2026-12-30",
    "slug": "gimpo-hagun",
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-hagun-industry.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -298,6 +310,16 @@
     "1공구": 631739,
     "2공구": 2289
    },
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-hagun2-industry.jpg"
+    ],
+    [
+     "지구단위계획 결정도",
+     "/images/parks/gimpo-hagun2-plan.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -424,6 +446,16 @@
    "verified": "2026-12-30",
    "slug": "gimpo-hagun3",
    "occupancyNote": "창고업(H52)과 함께 비주거용 건물 임대업(68112)도 입주대상에 있습니다.",
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-hagun3-industry.jpg"
+    ],
+    [
+     "지구단위계획 결정도",
+     "/images/parks/gimpo-hagun3-plan.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -533,6 +565,16 @@
     "1공구": 379126,
     "2공구": 112874
    },
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-hagun4-industry.jpg"
+    ],
+    [
+     "지구단위계획 결정도",
+     "/images/parks/gimpo-hagun4-plan.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -651,6 +693,16 @@
    "verified": "2026-12-30",
    "slug": "gimpo-hagun5",
    "occupancyNote": "창고업(H52)의 비주거용 건물 임대업(68112)은 산업1, 4블럭만 됩니다(공장 완료신고 뒤).",
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-hagun5-industry.jpg"
+    ],
+    [
+     "토지이용계획도",
+     "/images/parks/gimpo-hagun5-landuse.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -768,6 +820,12 @@
     "1단계": 458542,
     "2단계": 106778
    },
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-hagun6-industry.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -858,7 +916,13 @@
     "지원시설": 17327,
     "공공시설": 42430,
     "녹지": 9230
-   }
+   },
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-hagun7-industry.jpg"
+    ]
+   ]
   },
   "대포": {
    "officialName": "김포 대포일반산업단지",
@@ -961,6 +1025,12 @@
    "verified": "2026-12-30",
    "slug": "gimpo-daepo",
    "occupancyNote": "창고업은 일반·냉장냉동·농산물 창고와 화물운송중개만 됩니다. 1차 금속은 철강관 제조만 됩니다.",
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-daepo-industry.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -1028,6 +1098,12 @@
    ],
    "verified": "2026-12-30",
    "slug": "gimpo-sangma",
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-sangma-industry.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -1096,6 +1172,12 @@
    "verified": "2026-12-30",
    "slug": "gimpo-yulsaeng",
    "occupancyNote": "시청 면적 표기가 \"48,7594㎡\"로 되어 있어 48,759.4㎡로 읽었습니다.",
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-yulsaeng-industry.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -1178,6 +1260,12 @@
    "verified": "2026-12-30",
    "slug": "gimpo-tongjin",
    "occupancyNote": "시청 면적 표기가 \"33,9714㎡\"로 되어 있어 33,971.4㎡로 읽었습니다.",
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-tongjin-industry.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -1247,6 +1335,12 @@
     "1단계": 235097,
     "2단계": 100415
    },
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-hanggong-industry.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -1342,6 +1436,12 @@
     "2공구": 29054,
     "3공구": 6777
    },
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-hagun3-1-industry.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -1456,6 +1556,12 @@
     "2공구": 18727,
     "3공구": 5994
    },
+   "planImages": [
+    [
+     "업종배치계획도",
+     "/images/parks/gimpo-hagun4-1-industry.jpg"
+    ]
+   ],
    "rules": [
     {
      "title": "들어올 수 없는 업종",
@@ -1511,6 +1617,12 @@
    "verified": "2026-12-30",
    "slug": "gimpo-cinepolis",
    "occupancyNote": "시청 투자유치 페이지에 업종 배치가 나와 있지 않습니다. 업종은 시행자나 김포시에 확인이 필요합니다.",
+   "planImages": [
+    [
+     "토지이용계획도",
+     "/images/parks/gimpo-cinepolis-landuse.jpg"
+    ]
+   ],
    "progress": {
     "stage": "조성 중"
    }
