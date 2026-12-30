@@ -125,10 +125,11 @@
     /* 정리된 지도(PLAN 의 tidy): 색은 용지 4가지, 업종은 버튼으로 켠다, 지번은 확대했을 때만 */
     .ix{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 8px}.ix b{margin-right:5px;font-size:13px;color:#13294b}.ix button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border:1px solid #d5dde6;border-radius:9px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#26354a;cursor:pointer}.ix button:hover{background:#f1f5f3}.ix small{font-size:11.5px;font-weight:600;color:#5d6b7c}.ix button[aria-pressed=true]{border-color:#17855a;background:#17855a;color:#fff}.ix button[aria-pressed=true] small{color:#dff3ea}.ix .bt{margin-left:auto;min-height:32px;font-size:12.5px}
     .ix-n{margin:0 0 12px!important;font-size:13.5px!important}.ix-n strong{color:#0c6b45}
-    .mg.mg-td .lmap-ch .lot:not(.has) polygon{fill:#c9d9ee;stroke:#fff;stroke-width:2}.mg.mg-td .lmap-ch .lot[data-use=복합용지]:not(.has) polygon{fill:#f2c49b}.mg.mg-td .lmap-ch .lot.u-s:not(.has):not([data-use=복합용지]) polygon,.mg.mg-td .lmap-ch .lot.u-p:not(.has) polygon,.mg-td .lmap .cs{fill:#dccdea}
-    .mg.mg-td .lmap-ch.ix-on .lot.lot:not(.has):not(.ix-y) polygon{fill:#e1e6ec}.mg.mg-td .lmap-ch.ix-on .lot.ix-y.ix-y:not(.has) polygon{fill:#45ad80}.mg.mg-td .lmap-ch.ix-on .lot.ix-y text{fill:#0b3d29}
-    .mg.mg-td .lmap-ch .lot.sel polygon,.mg.mg-td .lmap-ch .lot:focus-visible polygon{stroke:#e0562f;stroke-width:6}
-    .mg-td .lmap:not(.z-lb) .lot:not(.sel) text{display:none}.mg.mg-td .lmap-ch.lmap:not(.z-lb) .lot.sel text{font-size:30px!important}.mg-td .lmap:not(.z-lb) .nt{font-size:28px!important}
+    .mg.mg-td .lmap .cb{fill:#eef3ee;stroke:none}.mg-td .lmap .cs{fill:#dccdea}
+    .mg.mg-td .lmap-ch .lot polygon{fill:#c9d9ee;stroke:#fff;stroke-width:var(--w,2px);stroke-linejoin:round}.mg.mg-td .lmap-ch .lot.u-s:not([data-use=복합용지]) polygon,.mg.mg-td .lmap-ch .lot.u-p polygon{fill:#dccdea}.mg.mg-td .lmap-ch .lot[data-use=복합용지] polygon{fill:#f2c49b}
+    .mg.mg-td .lmap-ch.ix-on .lot.lot:not(.ix-y) polygon{fill:#e1e6ec}.mg.mg-td .lmap-ch.ix-on .lot.ix-y.ix-y polygon{fill:#45ad80}.mg.mg-td .lmap-ch.ix-on .lot.ix-y text{fill:#0b3d29}
+    .mg.mg-td .lmap-ch .lot.sel polygon,.mg.mg-td .lmap-ch .lot:focus-visible polygon{stroke:#e0562f;stroke-width:calc(var(--w,2px)*2.6)}
+    .mg.mg-td .lmap-ch.lmap .lot text{display:none;font-size:min(var(--g,17px),var(--z,17px))!important;text-anchor:middle}.mg.mg-td .lmap-ch.lmap .lot.lb text{display:inline}.mg.mg-td .lmap-ch.lmap .lot.sel text{display:inline;font-size:var(--z,17px)!important}.mg-td .lmap .nt{font-size:var(--z,17px)!important}
     .mg-td .zb{right:auto;left:12px}.mg-td .ky{margin:0 0 14px}.mg-td .mp-d{order:3;grid-column:1/-1;font-size:13.5px}.mg-td .mp-d summary{color:#5d6b7c;font-weight:700;cursor:pointer}.mg-td .mp-d a{margin-right:14px}
     @media(max-width:700px){.ix{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ix>*{flex:none}.ix .bt{margin-left:0}.mg-td.mg-sd .lmap{min-width:0}}
     @media(min-width:701px){.mg-o .pk1{position:absolute;left:18px;top:18px;width:42%;max-height:380px;overflow:auto;background:#fff}.mg-n .pk1{width:35%;max-height:300px;padding:14px 16px}.mg-n .pk1 dl div{font-size:13px;gap:10px;padding:6px 0}}
@@ -220,117 +221,116 @@
         note: '업종배치계획도를 바탕으로 그린 약도입니다. 실제 경계와 다를 수 있습니다.',
         dong: (j) => /^8\d\d(-|$)/.test(j) ? '적성면 답곡리' : '파평면 장파리',
         imgs: [['업종배치계획도 (원본)', '/images/parks/contents-world-plan.jpg'], ['산업12 위치도', '/images/parks/contents-world-lot12.jpg']] },
-      'beobwon1': { svg: '/park/beobwon1-lots.svg?v=20261229c',
-        key: [['#f9ee7c', '식품 C10'], ['#a3b8f7', '인쇄 C18'], ['#fbd596', '금속가공 C25'], ['#e9b24a', '전자부품 C26'], ['#dcd68a', '전기장비 C28'], ['#b9dd58', '기계 C29'], ['#96e6ec', '자동차 C30'], ['#e0a8f2', '가구 C32'], ['#5cc3f2', '창고·물류 H52'], ['#86de5c', '식품·금속·기계·가구 함께'], ['#fbfbfa', '지원시설'], ['#dfe3e8', '주차장']],
+      'beobwon1': { svg: '/park/beobwon1-lots.svg?v=20261229c', side: true, tidy: true,
         note: '업종배치계획도로 그린 약도입니다. 획지 면적은 경기도 고시 제2026-330호 기준입니다.',
         base: { 산업시설: '건폐율 80%, 용적률 350%, 5층(30m) 이하', 물류시설: '건폐율 80%, 용적률 350%, 5층(30m) 이하', 지원시설: '건폐율 80%, 용적률 400%, 6층(30m) 이하', 주차장: '건폐율 80%, 용적률 400%, 5층(30m) 이하' } },
-      'chukhyeon': { svg: '/park/chukhyeon-lots.svg?v=20261229e', wide: true, over: true, slim: true, key: 'auto', pre: '축현리 ',
+      'chukhyeon': { svg: '/park/chukhyeon-lots.svg?v=20261229e', side: true, tidy: true, pre: '축현리 ',
         note: '경기도 고시 제2025-187호 도면으로 그린 약도입니다. 숫자는 축현리 지번입니다. ‘도면 추정’ 평수는 계약에 쓸 수 없습니다.',
         base: { 지원시설: '건폐율 80%, 용적률 400%, 7층 이하', 주차장: '건폐율 80%, 용적률 400%, 4층 이하' },
         imgs: [['업종배치계획도', '/images/parks/chukhyeon-industry.jpg'], ['토지이용계획도', '/images/parks/chukhyeon-landuse.jpg']] },
-      'sinchon': { svg: '/park/sinchon-lots.svg?v=20261229h', side: true, key: 'auto', pre: '신촌동 ', base: {},
+      'sinchon': { svg: '/park/sinchon-lots.svg?v=20261229h', side: true, tidy: true, pre: '신촌동 ', base: {},
         note: '업종은 경기도 고시 제2026-192호(2026.08.03), 면적은 토지대장(2026.12.29 조회) 기준입니다. 숫자는 신촌동 지번이고 그림은 약도입니다. 건폐율·용적률은 파주시에 확인하세요.',
         imgs: [['업종배치도(최신)', '/images/parks/sinchon-industry.jpg'], ['용도별구획도', '/images/parks/sinchon-landuse.jpg']] },
-      'seonyu': { svg: '/park/seonyu-lots.svg?v=20261229h', wide: true, over: true, slim: true, corner: true, key: 'auto', base: {}, pre: (n) => parseInt(n, 10) > 1000 ? '선유리 ' : '향양리 ',
+      'seonyu': { svg: '/park/seonyu-lots.svg?v=20261229h', side: true, tidy: true, base: {}, pre: (n) => parseInt(n, 10) > 1000 ? '선유리 ' : '향양리 ',
         note: '업종은 경기도 고시 제2025-363호(2025.10.31), 면적은 토지대장(2026.12.29 조회) 기준입니다. 1372~1380은 선유리, 697~701은 향양리 지번입니다. 그림은 약도이고, 건폐율·용적률은 파주시에 확인하세요.',
         imgs: [['업종배치도', '/images/parks/seonyu-industry.jpg'], ['토지이용계획도', '/images/parks/seonyu-landuse.jpg']] },
-      'dangdong': { svg: '/park/dangdong-lots.svg?v=20261229h', wide: true, over: true, slim: true, key: 'auto', base: {}, pre: '당동리 ',
+      'dangdong': { svg: '/park/dangdong-lots.svg?v=20261229h', side: true, tidy: true, base: {}, pre: '당동리 ',
         note: '산업시설용지는 전부 외국인투자지역입니다(경기주택도시공사 관리, 031-221-6474). 업종은 경기도 고시 제2026-203호(2026.08.19), 면적은 토지대장(2026.12.29 조회) 기준이고 그림은 약도입니다.',
         imgs: [['업종배치계획도', '/images/parks/dangdong-industry.jpg'], ['토지이용계획도', '/images/parks/dangdong-landuse.jpg']] },
-      'wollong': { svg: '/park/wollong-lots.svg?v=20261229h', side: true, key: 'auto', pre: (n) => parseInt(n, 10) > 1000 ? '내포리 ' : '능산리 ',
-        note: '업종은 경기도 고시 제2024-85호(2024.02.26), 면적은 토지대장(2026.12.29 조회) 기준입니다. 1633~1636은 내포리, 657~664는 능산리 지번입니다. 흰 필지는 지원시설, 회색은 주차장이고 그림은 약도입니다.',
+      'wollong': { svg: '/park/wollong-lots.svg?v=20261229h', side: true, tidy: true, pre: (n) => parseInt(n, 10) > 1000 ? '내포리 ' : '능산리 ',
+        note: '업종은 경기도 고시 제2024-85호(2024.02.26), 면적은 토지대장(2026.12.29 조회) 기준입니다. 1633~1636은 내포리, 657~664는 능산리 지번입니다. 그림은 약도입니다.',
         base: { 지원시설: '건폐율 80%, 용적률 400%, 7층 이하', 주차장: '건폐율 80%, 용적률 400%, 7층 이하' },
         imgs: [['업종배치도', '/images/parks/wollong-industry.jpg'], ['토지이용계획도', '/images/parks/wollong-landuse.jpg']] },
-      'jeokseong': { svg: '/park/jeokseong-lots.svg?v=20261229h', side: true, key: 'auto', pre: '가월리 ',
-        note: '업종은 경기도 고시 제2026-117호(2026.05.08), 면적은 토지대장(2026.12.29 조회) 기준입니다. 숫자는 가월리 지번, 흰 필지는 지원시설, 연회색(1849, 1849-22, 1853, 1855-6, 1855-7)은 주차장이고 그림은 약도입니다. 1852-7(40.3㎡)은 너무 작아 그리지 않았습니다.',
+      'jeokseong': { svg: '/park/jeokseong-lots.svg?v=20261229h', side: true, tidy: true, pre: '가월리 ',
+        note: '업종은 경기도 고시 제2026-117호(2026.05.08), 면적은 토지대장(2026.12.29 조회) 기준입니다. 숫자는 가월리 지번, 1849, 1849-22, 1853, 1855-6, 1855-7은 주차장이고 그림은 약도입니다. 1852-7(40.3㎡)은 너무 작아 그리지 않았습니다.',
         base: { 산업시설: '건폐율 80%, 용적률 350%, 높이 15~30m(구역별 확인)', 지원시설: '건폐율 80%, 용적률 400%, 높이 20m(1849-10은 15m)', 주차장: '건폐율 80%, 용적률 400%, 높이 15~20m(구역별 확인)' },
         imgs: [['업종배치도', '/images/parks/jeokseong-industry.jpg'], ['토지이용계획도', '/images/parks/jeokseong-landuse.jpg']] },
-      'keumpa': { svg: '/park/keumpa-lots.svg?v=20261230a', side: true, key: 'auto', pre: '금파리 ',
+      'keumpa': { svg: '/park/keumpa-lots.svg?v=20261230a', side: true, tidy: true, pre: '금파리 ',
         note: '업종은 경기도 고시 제2024-194호(2024.06.28), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 숫자는 금파리 지번입니다. 고시에 "준공 후 전 제조업" 문구가 있어 다른 업종은 파주시 확인이 필요합니다.',
         base: {},
         imgs: [['업종배치도', '/images/parks/keumpa-industry.jpg'], ['토지이용계획도', '/images/parks/keumpa-landuse.jpg']] },
-      'osan': { svg: '/park/osan-lots.svg?v=20261230a', side: true, key: 'auto', pre: '오산리 ',
+      'osan': { svg: '/park/osan-lots.svg?v=20261230a', side: true, tidy: true, pre: '오산리 ',
         note: '업종은 경기도 고시 제2023-343호(2023.12.08), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 필지별 업종 구분 없이 단지 전체 공통이고, 플라스틱·창고는 인쇄업체 부수 업종으로 연면적 30%까지입니다. 396-17, 396-19, 397-15(합계 184.4㎡)는 경계 자투리라 그리지 않았습니다.',
         base: {},
         imgs: [['토지이용계획도', '/images/parks/osan-landuse.jpg']] },
-      'tanhyeon': { svg: '/park/tanhyeon-lots.svg?v=20261230a', side: true, key: 'auto', pre: (n) => parseInt(n, 10) > 1000 ? '법흥리 ' : '성동리 ',
+      'tanhyeon': { svg: '/park/tanhyeon-lots.svg?v=20261230a', side: true, tidy: true, pre: (n) => parseInt(n, 10) > 1000 ? '법흥리 ' : '성동리 ',
         note: '업종은 경기도 고시 제2024-434호(2025.01.06), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 고시에 필지별 배치도가 없어 업종별 면적만 정해져 있습니다. 필지별 업종은 파주시 확인이 필요합니다.',
         base: {},
         imgs: [['토지이용계획도', '/images/parks/tanhyeon-landuse.jpg']] },
-      'tanhyeon-national': { svg: '/park/tanhyeon-national-lots.svg?v=20261230a', side: true, key: 'auto', pre: '금승리 ',
-        note: '업종은 산업통상자원부 고시 제2015-279호(2015.12.31), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 입주 대상은 전 제조업(중소기업만)이고 색은 배치 구역입니다. 입주계약은 한국산업단지공단(070-8895-7484). 등록공장 자료에 이 단지는 따로 분류되어 있지 않아 업체는 나오지 않습니다.',
+      'tanhyeon-national': { svg: '/park/tanhyeon-national-lots.svg?v=20261230a', side: true, tidy: true, pre: '금승리 ',
+        note: '업종은 산업통상자원부 고시 제2015-279호(2015.12.31), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 입주 대상은 전 제조업(중소기업만)입니다. 입주계약은 한국산업단지공단(070-8895-7484). 등록공장 자료에 이 단지는 따로 분류되어 있지 않아 업체는 나오지 않습니다.',
         base: {},
         imgs: [['업종별 배치계획도', '/images/parks/tanhyeon-national-industry.jpg'], ['용도별구획 평면도', '/images/parks/tanhyeon-national-landuse.jpg']] },
-      'chukhyeon2': { svg: '/park/chukhyeon2-lots.svg?v=20261230a', side: true, key: 'auto', pre: (n) => parseInt(n, 10) > 1000 ? '축현리 ' : '금승리 ',
+      'chukhyeon2': { svg: '/park/chukhyeon2-lots.svg?v=20261230a', side: true, tidy: true, pre: (n) => parseInt(n, 10) > 1000 ? '축현리 ' : '금승리 ',
         note: '파주시 고시 제2020-146호(2020.06.11) 기준. 기업 한 곳이 쓰는 단지입니다. 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다.',
         base: { 산업시설: '건폐율 80%, 용적률 250%, 높이 20m', 지원시설: '건폐율 70%, 용적률 280%, 5층 20m', 주차장: '건폐율 70%, 용적률 250%, 4층 20m' },
         imgs: [['도시계획시설결정도', '/images/parks/chukhyeon2-plan.jpg']] },
-      'studio-city': { svg: '/park/studio-city-lots.svg?v=20261230a', side: true, key: 'auto', pre: '내포리 ',
+      'studio-city': { svg: '/park/studio-city-lots.svg?v=20261230a', side: true, tidy: true, pre: '내포리 ',
         note: '업종은 파주시 고시 제2026-264호(2026.06.26), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 가구(C32)는 영상 제작용만 됩니다. 관리기본계획(2025-84호)에는 목재(C16)로 적혀 있어 입주 전 파주시 확인이 필요합니다. 2025.02 고시 때 미분양은 1660, 지원시설 3필지, 주차장이었습니다(면적으로 확인).',
         base: { 산업시설: '건폐율 70%, 용적률 200%, 5층 30m', 지원시설: '건폐율 50%, 용적률 200%, 7층 30m (1656 호텔은 10층)', 주차장: '건폐율 20%, 용적률 20%, 1층' },
         imgs: [['가구 및 획지 결정도', '/images/parks/studio-city-plan.jpg']] },
-      'moonbal1': { svg: '/park/moonbal1-lots.svg?v=20261230a', side: true, thin: true, key: 'auto', pre: (n) => { const b = parseInt(n, 10); return b >= 900 ? '다율동 ' : b >= 695 ? '신촌동 ' : '문발동 '; },
+      'moonbal1': { svg: '/park/moonbal1-lots.svg?v=20261230a', side: true, thin: true, tidy: true, pre: (n) => { const b = parseInt(n, 10); return b >= 900 ? '다율동 ' : b >= 695 ? '신촌동 ' : '문발동 '; },
         note: '업종은 경기도 고시 제2026-109호(2026.04.24), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 회색은 문발Ⅱ입니다. 484(643.4㎡), 487-1(597.5㎡), 481(88.1㎡)은 괄호 안 면적만 문발Ⅰ이고 나머지는 문발Ⅱ입니다(고시 면적으로 계산). 등록공장 자료에는 이 단지로 분류된 공장이 1곳뿐이라 다른 필지의 업체는 나오지 않습니다.',
         base: {},
         imgs: [['업종배치도', '/images/parks/moonbal-industry.jpg'], ['토지이용계획도', '/images/parks/moonbal2-landuse.jpg']] },
-      'moonbal2': { svg: '/park/moonbal2-lots.svg?v=20261230a', side: true, thin: true, key: 'auto', pre: (n) => { const b = parseInt(n, 10); return b >= 900 ? '다율동 ' : b >= 695 ? '신촌동 ' : '문발동 '; },
+      'moonbal2': { svg: '/park/moonbal2-lots.svg?v=20261230a', side: true, thin: true, tidy: true, pre: (n) => { const b = parseInt(n, 10); return b >= 900 ? '다율동 ' : b >= 695 ? '신촌동 ' : '문발동 '; },
         note: '업종은 경기도 고시 제2026-109호 배치도와 제2026-43호(2026.02.04), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 회색은 문발Ⅰ입니다. 484(4,219.5㎡), 487-1(1,783.5㎡), 481(3,540.9㎡)은 괄호 안 면적만 문발Ⅱ입니다(고시 면적으로 계산). 등록공장 자료에는 이 단지로 분류된 공장이 1곳뿐이라 다른 필지의 업체는 나오지 않습니다.',
         base: {},
         imgs: [['업종배치도', '/images/parks/moonbal-industry.jpg'], ['토지이용계획도', '/images/parks/moonbal2-landuse.jpg']] },
-      'book-city': { svg: '/park/book-city-lots.svg?v=20261230a', side: true, key: 'auto', pre: (n) => { const b = parseInt(n, 10); return b >= 728 ? '신촌동 ' : b >= 469 && b <= 474 ? '서패동 ' : '문발동 '; },
+      'book-city': { svg: '/park/book-city-lots.svg?v=20261230a', side: true, tidy: true, pre: (n) => { const b = parseInt(n, 10); return b >= 728 ? '신촌동 ' : b >= 469 && b <= 474 ? '서패동 ' : '문발동 '; },
         note: '업종은 산업통상자원부 고시 제2020-156호(2020.09.29), 필지선은 2013년 도면, 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. IT·연구개발·디자인은 물류용지를 뺀 모든 산업용지에 됩니다. 문발동 668(917.3㎡)은 지목이 도로라 그리지 않았습니다. 등록공장 자료에 이 단지는 따로 분류되어 있지 않아 업체는 나오지 않습니다.',
         base: {},
         imgs: [['토지이용계획도', '/images/parks/book-city-landuse.jpg']] },
-      'lcd': { svg: '/park/lcd-lots.svg?v=20261230a', side: true, key: 'auto', pre: '덕은리 ',
+      'lcd': { svg: '/park/lcd-lots.svg?v=20261230a', side: true, tidy: true, pre: '덕은리 ',
         note: '업종은 경기도 고시 제2025-138호(2025.03.25), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 지원시설 1305는 지원14 구역(건폐율 80%, 용적률 250%, 7층)이고, 나머지 구역 번호는 고시 별표에서 확인해야 합니다.',
         base: { 지원시설: '구역마다 다름. 건폐율 60~80%, 용적률 200~400%, 4~20층', 주차장: '건폐율 80%, 용적률 400%, 7층' },
         imgs: [['업종별 배치계획도', '/images/parks/lcd-industry.jpg'], ['토지이용계획도', '/images/parks/lcd-landuse.jpg']] },
-      'gimpo-yangchon': { svg: '/park/gimpo-yangchon-lots.svg?v=20261230g', side: true, key: 'auto', pre: '학운리 ', base: {},
-        note: '업종은 김포시청 업종배치계획도(고시 2026.07.29), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 숫자는 학운리 지번입니다. 흰 필지는 지원·종교·기타용지, 연회색은 주차장입니다. ㉮와 주황색으로 이어진 아래 필지는 토지대장에서 지번을 찾지 못해 면적이 없습니다. 3084-9(300.3㎡)는 너무 작아 그리지 않았습니다.',
+      'gimpo-yangchon': { svg: '/park/gimpo-yangchon-lots.svg?v=20261230g', side: true, tidy: true, pre: '학운리 ', base: {},
+        note: '업종은 김포시청 업종배치계획도(고시 2026.07.29), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 숫자는 학운리 지번입니다. ㉮와 그 아래로 이어진 필지는 토지대장에서 지번을 찾지 못해 면적이 없습니다. 3084-9(300.3㎡)는 너무 작아 그리지 않았습니다.',
         imgs: [['업종배치계획도', '/images/parks/gimpo-yangchon-industry.jpg']] },
-      'gimpo-hagun': { svg: '/park/gimpo-hagun-lots.svg?v=20261230g', side: true, key: 'auto', pre: '학운리 ', base: {},
+      'gimpo-hagun': { svg: '/park/gimpo-hagun-lots.svg?v=20261230g', side: true, tidy: true, pre: '학운리 ', base: {},
         note: '업종은 김포시청 업종배치계획도(고시 2024.11.11), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 숫자는 학운리 지번입니다. 905는 도면에 제조업 표시가 없어 업종을 비워 두었습니다.',
         imgs: [['업종배치계획도', '/images/parks/gimpo-hagun-industry.jpg']] },
-      'gimpo-hagun2': { svg: '/park/gimpo-hagun2-lots.svg?v=20261230g', side: true, key: 'auto', pre: '학운리 ', base: { 산업시설: '건폐율 80%, 용적률 350% 이하' },
-        note: '업종은 김포시청 업종배치계획도(고시 2026.07.07), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 숫자는 학운리 지번입니다. 회색은 업종배치계획을 생략한 필지로, 도면에 적힌 업종(필지를 누르면 나옴)이 모두 됩니다. 지원시설과 주택 필지는 구역으로만 표시했습니다.',
+      'gimpo-hagun2': { svg: '/park/gimpo-hagun2-lots.svg?v=20261230g', side: true, tidy: true, pre: '학운리 ', base: { 산업시설: '건폐율 80%, 용적률 350% 이하' },
+        note: '업종은 김포시청 업종배치계획도(고시 2026.07.07), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 숫자는 학운리 지번입니다. 업종배치계획을 생략한 필지는 도면에 적힌 업종이 모두 되는 것으로 넣었습니다. 지원시설과 주택 필지는 구역으로만 표시했습니다.',
         imgs: [['업종배치계획도', '/images/parks/gimpo-hagun2-industry.jpg'], ['지구단위계획 결정도', '/images/parks/gimpo-hagun2-plan.jpg']] },
-      'gimpo-sangma': { svg: '/park/gimpo-sangma-lots.svg?v=20261230g', side: true, key: 'auto', pre: '고양리 ', base: {},
+      'gimpo-sangma': { svg: '/park/gimpo-sangma-lots.svg?v=20261230g', side: true, tidy: true, pre: '고양리 ', base: {},
         note: '업종은 김포시청 업종배치계획도(고시 2024.11.11), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 숫자는 고양리 지번입니다. 949는 도면에 제조업 표시가 없어 업종을 비워 두었습니다.',
         imgs: [['업종배치계획도', '/images/parks/gimpo-sangma-industry.jpg']] },
-      'gimpo-yulsaeng': { svg: '/park/gimpo-yulsaeng-lots.svg?v=20261230g', side: true, key: 'auto', pre: '율생리 ', base: {},
+      'gimpo-yulsaeng': { svg: '/park/gimpo-yulsaeng-lots.svg?v=20261230g', side: true, tidy: true, pre: '율생리 ', base: {},
         note: '업종은 김포시청 업종배치계획도(고시 2024.11.11), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 숫자는 율생리 지번입니다. 841은 도면에 제조업 표시가 없어 업종을 비워 두었습니다. 855-1(78.1㎡)은 너무 작아 그리지 않았습니다.',
         imgs: [['업종배치계획도', '/images/parks/gimpo-yulsaeng-industry.jpg']] },
-      'gimpo-tongjin': { svg: '/park/gimpo-tongjin-lots.svg?v=20261230g', side: true, key: 'auto', pre: '옹정리 ', base: {},
+      'gimpo-tongjin': { svg: '/park/gimpo-tongjin-lots.svg?v=20261230g', side: true, tidy: true, pre: '옹정리 ', base: {},
         note: '업종은 김포시청 업종배치계획도(고시 2024.11.11), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 공장용지가 한 필지(335)뿐인 단지입니다.',
         imgs: [['업종배치계획도', '/images/parks/gimpo-tongjin-industry.jpg']] },
-      'gimpo-hagun3': { svg: '/park/gimpo-hagun3-lots.svg?v=20261230h', side: true, tidy: true, key: [['#c9d9ee', '산업용지'], ['#f2c49b', '복합용지'], ['#dccdea', '지원·주거·주차장'], ['#c3dcb4', '공원']], pre: '학운리 ', base: {},
+      'gimpo-hagun3': { svg: '/park/gimpo-hagun3-lots.svg?v=20261230h', side: true, tidy: true, pre: '학운리 ', base: {},
         note: '업종은 김포시청 고시(2026.07.03 게시본), 면적은 토지대장, 필지선은 토지이음 확인도면(모두 2026.12.30 조회) 기준이고 그림은 약도입니다. 업종별 면적 합계가 고시 표와 맞습니다. 업종배치를 생략한 필지는 단지 계획 업종이 모두 되는 것으로 넣었습니다. 복합용지는 산업·지원이 반씩이고 의약품(C21)은 여기서만 됩니다. 화학(C20)은 의약품을 뺀 업종입니다. 1607일원은 원래 있던 인쇄공장 부지라 여러 지번이 섞여 있습니다. 단독주택 필지는 구역으로만 표시했습니다.',
         imgs: [['업종배치계획도', '/images/parks/gimpo-hagun3-industry.jpg'], ['토지이용·건축 계획도', '/images/parks/gimpo-hagun3-plan.jpg']] },
-      'gimpo-hagun4': { svg: '/park/gimpo-hagun4-lots.svg?v=20261230h', side: true, key: 'auto', pre: '학운리 ', base: {},
-        note: '업종은 김포시청 고시(2024.11.11 게시본), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 업종별 면적 합계가 고시 표와 맞습니다. 3651(10.3㎡)은 너무 작아 그리지 않았습니다. 산업시설은 모두 분양이 끝난 단지입니다(고시 기준). 흰 필지는 지원시설, 연회색은 주차장입니다.',
+      'gimpo-hagun4': { svg: '/park/gimpo-hagun4-lots.svg?v=20261230h', side: true, tidy: true, pre: '학운리 ', base: {},
+        note: '업종은 김포시청 고시(2024.11.11 게시본), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 업종별 면적 합계가 고시 표와 맞습니다. 3651(10.3㎡)은 너무 작아 그리지 않았습니다. 산업시설은 모두 분양이 끝난 단지입니다(고시 기준).',
         imgs: [['업종배치계획도', '/images/parks/gimpo-hagun4-industry.jpg'], ['지구단위계획 결정도', '/images/parks/gimpo-hagun4-plan.jpg']] },
-      'gimpo-hagun4-1': { svg: '/park/gimpo-hagun4-1-lots.svg?v=20261230h', side: true, key: 'auto', pre: '학운리 ', base: {},
+      'gimpo-hagun4-1': { svg: '/park/gimpo-hagun4-1-lots.svg?v=20261230h', side: true, tidy: true, pre: '학운리 ', base: {},
         note: '업종은 김포시청 고시(2026.09.23), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 조성 중인 단지입니다. 업종별 면적 합계가 고시 표와 맞습니다. 4044는 복합용지입니다. 4052는 창고업(H52)을 필지 면적의 30%까지만 할 수 있습니다.',
         imgs: [['업종배치계획도', '/images/parks/gimpo-hagun4-1-industry.jpg']] },
-      'gimpo-hagun5': { svg: '/park/gimpo-hagun5-lots.svg?v=20261230h', side: true, key: 'auto', pre: '학운리 ', base: {},
+      'gimpo-hagun5': { svg: '/park/gimpo-hagun5-lots.svg?v=20261230h', side: true, tidy: true, pre: '학운리 ', base: {},
         note: '업종은 김포시청 고시(2026.11.02), 면적은 토지대장, 필지선은 토지이음 확인도면(모두 2026.12.30 조회) 기준이고 그림은 약도입니다. 업종별 면적 합계가 고시 표와 맞습니다. 4334, 4335, 4378~4380, 4386~4391은 복합용지(산업 70% 이상, 지원 30% 이하)입니다. 4291~4293의 화학(C20)은 화장품만 됩니다. 도금(25922)과 타이어 재생(22112)은 안 됩니다. 4296은 유보지(폐기물처리시설)입니다.',
         imgs: [['업종배치계획도', '/images/parks/gimpo-hagun5-industry.jpg'], ['토지이용계획도', '/images/parks/gimpo-hagun5-landuse.jpg']] },
-      'gimpo-hagun6': { svg: '/park/gimpo-hagun6-lots.svg?v=20261230h', side: true, key: 'auto', pre: '학운리 ', base: {},
-        note: '업종은 김포시청 고시(2025.09.12), 면적은 토지대장, 필지선은 토지이음 확인도면(모두 2026.12.30 조회) 기준이고 그림은 약도입니다. 업종별 면적 합계가 고시 표와 맞습니다. 회색은 업종배치계획을 생략한 필지로, 필지를 누르면 도면에 적힌 업종이 나옵니다. 흰 필지는 지원시설, 연회색은 주차장입니다.',
+      'gimpo-hagun6': { svg: '/park/gimpo-hagun6-lots.svg?v=20261230h', side: true, tidy: true, pre: '학운리 ', base: {},
+        note: '업종은 김포시청 고시(2025.09.12), 면적은 토지대장, 필지선은 토지이음 확인도면(모두 2026.12.30 조회) 기준이고 그림은 약도입니다. 업종별 면적 합계가 고시 표와 맞습니다. 업종배치계획을 생략한 필지는 도면에 적힌 업종을 모두 넣었습니다.',
         imgs: [['업종배치계획도', '/images/parks/gimpo-hagun6-industry.jpg']] },
-      'gimpo-hagun7': { svg: '/park/gimpo-hagun7-lots.svg?v=20261230h', side: true, key: 'auto', pre: '', base: {},
+      'gimpo-hagun7': { svg: '/park/gimpo-hagun7-lots.svg?v=20261230h', side: true, tidy: true, pre: '', base: {},
         note: '업종은 김포시청 업종배치계획도 기준입니다. 새 지번을 확인하지 못해 C25-1 같은 번호는 지번이 아니라 이 지도에서만 쓰는 번호이고, 면적은 도면으로 잰 추정이라 계약에 쓸 수 없습니다. 준공 여부는 김포시(031-980-2808)에 확인이 필요합니다.',
         imgs: [['업종배치계획도', '/images/parks/gimpo-hagun7-industry.jpg']] },
-      'gimpo-hagun3-1': { svg: '/park/gimpo-hagun3-1-lots.svg?v=20261230h', side: true, key: 'auto', pre: '학운리 ', base: { 산업시설: '건폐율 70%, 용적률 350%, 35m 이하(구역에 따라 5층 또는 6층)', 주차장: '건폐율 90%, 용적률 450%, 7층 이하' },
+      'gimpo-hagun3-1': { svg: '/park/gimpo-hagun3-1-lots.svg?v=20261230h', side: true, tidy: true, pre: '학운리 ', base: { 산업시설: '건폐율 70%, 용적률 350%, 35m 이하(구역에 따라 5층 또는 6층)', 주차장: '건폐율 90%, 용적률 450%, 7층 이하' },
         note: '업종은 김포시청 고시(2026.09.29), 면적은 토지대장, 필지선은 토지이음 확인도면(모두 2026.12.30 조회) 기준이고 그림은 약도입니다. 업종별 면적 합계가 고시 표와 맞습니다. 화학(C20)은 화장품만 됩니다. 4464~4467은 복합구역입니다. 고시에는 2026년 9월 기준 미분양이 11,548.6㎡로 나오고, 4457과 4463 두 필지 면적을 더한 값과 같습니다. 지금 남았는지는 확인이 필요합니다.',
         imgs: [['업종배치계획도', '/images/parks/gimpo-hagun3-1-industry.jpg']] },
-      'gimpo-daepo': { svg: '/park/gimpo-daepo-lots.svg?v=20261230h', side: true, key: 'auto', pre: '대포리 ', base: {},
+      'gimpo-daepo': { svg: '/park/gimpo-daepo-lots.svg?v=20261230h', side: true, tidy: true, pre: '대포리 ', base: {},
         note: '업종은 김포시청 고시(2025.10.24), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 업종별 면적 합계가 고시 표와 맞습니다. 숫자는 대포리 지번입니다. 453~455는 창고업(H52)과 비주거용 건물 임대업(68112) 필지입니다. 도면 북쪽에 따로 떨어진 구역은 업종 표시가 없어 그리지 않았습니다.',
         imgs: [['업종배치계획도', '/images/parks/gimpo-daepo-industry.jpg']] },
-      'gimpo-hanggong': { svg: '/park/gimpo-hanggong-lots.svg?v=20261230h', side: true, key: 'auto', pre: '대벽리 ', base: {},
+      'gimpo-hanggong': { svg: '/park/gimpo-hanggong-lots.svg?v=20261230h', side: true, tidy: true, pre: '대벽리 ', base: {},
         note: '업종은 김포시청 고시(2024.12.19), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 숫자는 대벽리 지번입니다. 산업용지는 모두 운송장비 제조(C31)와 항공 운송(H51)만 됩니다. 분양은 끝난 단지입니다(고시 기준).',
         imgs: [['업종배치계획도', '/images/parks/gimpo-hanggong-industry.jpg']] },
-      'gimpo-cinepolis': { svg: '/park/gimpo-cinepolis-lots.svg?v=20261230h', side: true, key: 'auto', pre: '', base: {},
+      'gimpo-cinepolis': { svg: '/park/gimpo-cinepolis-lots.svg?v=20261230h', side: true, tidy: true, pre: '', base: {},
         note: '김포시청 토지이용계획도(2023.06)로 그린 구역 약도입니다. 조성 중이라 지번, 필지 면적, 업종은 아직 공개된 자료가 없습니다. 작은 근린생활·단독주택 필지는 구역으로만 표시했습니다. 최신 계획은 김포시(031-980-5092)에 확인이 필요합니다.',
         imgs: [['토지이용계획도', '/images/parks/gimpo-cinepolis-landuse.jpg']] },
       'beobwon2': { svg: '/park/beobwon2-lots.svg?v=20261229d', wide: true, over: true,
@@ -367,8 +367,15 @@
     const ZB = '<div class="zb" role="group" aria-label="지도 확대·축소"><button type="button" data-z="in" aria-label="확대">+</button><button type="button" data-z="out" aria-label="축소">−</button><button type="button" data-z="all">전체</button></div>';
     const ZMAX = 10, zst = {}; let zdrag = null, zmoved = false; const zpt = new Map();
     const zbase = (v) => (v._b ||= v.getAttribute('viewBox').split(/[\s,]+/).map(Number));
+    // 정리된 지도의 지번: 화면에서 읽을 만한 크기로 필지 안에 들어갈 때만 보인다
+    const zlabel = (v) => {
+      if (!v.closest('.mg-td')) return; const c = v.getAttribute('viewBox').split(/[\s,]+/).map(Number), q = v.getBoundingClientRect(), k = Math.min(q.width / c[2], q.height / c[3]); if (!k) return;
+      v.style.setProperty('--z', `${(12.5 / k).toFixed(2)}px`); v.style.setProperty('--w', `${(1.3 / k).toFixed(2)}px`);
+      v.querySelectorAll('.lot').forEach((g) => g.classList.toggle('lb', Number(g.dataset.g) * k >= 8.5));
+    };
+    addEventListener('resize', () => { const v = document.querySelector('.mg-td .lmap'); if (v) zlabel(v); });
     const zcur = (v) => v.getAttribute('viewBox').split(/[\s,]+/).map(Number);
-    const zset = (v, x, y, w) => { const b = zbase(v), W = Math.min(b[2], Math.max(b[2] / ZMAX, w)), H = W * b[3] / b[2]; x = Math.min(Math.max(x, b[0]), b[0] + b[2] - W); y = Math.min(Math.max(y, b[1]), b[1] + b[3] - H); v.setAttribute('viewBox', [x, y, W, H].map((n) => +n.toFixed(2)).join(' ')); const on = W < b[2] - .5; v.classList.toggle('z-on', on); v.classList.toggle('z-lb', W < b[2] * .62); if (v._k) zst[v._k] = on ? [x, y, W] : null; };
+    const zset = (v, x, y, w) => { const b = zbase(v), W = Math.min(b[2], Math.max(b[2] / ZMAX, w)), H = W * b[3] / b[2]; x = Math.min(Math.max(x, b[0]), b[0] + b[2] - W); y = Math.min(Math.max(y, b[1]), b[1] + b[3] - H); v.setAttribute('viewBox', [x, y, W, H].map((n) => +n.toFixed(2)).join(' ')); const on = W < b[2] - .5; v.classList.toggle('z-on', on); zlabel(v); if (v._k) zst[v._k] = on ? [x, y, W] : null; };
     const zat = (v, cx, cy, k) => { const r = v.getBoundingClientRect(), c = zcur(v), s = Math.min(r.width / c[2], r.height / c[3]), ox = (r.width - c[2] * s) / 2, oy = (r.height - c[3] * s) / 2, px = c[0] + (cx - r.left - ox) / s, py = c[1] + (cy - r.top - oy) / s, w = Math.min(zbase(v)[2], Math.max(zbase(v)[2] / ZMAX, c[2] / k)), q = w / c[2]; zset(v, px - (px - c[0]) * q, py - (py - c[1]) * q, w); };
     const zoomKeep = (v, k) => { if (!v) return; zbase(v); v._k = k; const s = zst[k]; if (s) zset(v, ...s); };
     const zsvg = (t) => t.closest?.('.zm') && !t.closest('.zb') ? t.closest('.zm svg') : null;
@@ -485,27 +492,71 @@
       const show = L.filter((l) => inU(l) && inS(l)), uses = [...new Set([...USES, ...L.map((l) => l.land_use)])].filter((u) => L.some((l) => l.land_use === u));
       const want = filt || '가능', ok = L.filter((l) => inU(l) && l.status === want), sum = (t) => { const a = ok.filter((l) => l.deal_type === t), w = a.reduce((s, l) => s + (Number(l.price_won) || 0), 0), z = a.filter((l) => !l.price_won).length; return a.length ? `${t} <b>${a.length}필지${w ? `, ${eok(w)}` : ''}</b>${z ? ` (금액 미정 ${z}필지${w ? ' 제외' : ''})` : ''}` : ''; };
       const fb = (k, v, t, n, on, c) => `<button type="button" data-${k}="${esc(v)}" aria-pressed="${on}"${n || on ? '' : ' disabled'}>${c ? `<i style="background:${c}"></i>` : ''}${esc(t)} ${n}</button>`;
-      const dates = L.map((l) => l.as_of).filter(Boolean).sort(), plan = PLAN[cur] || {}, map = mapHtml = mapOf[cur] || '';
+      const dates = L.map((l) => l.as_of).filter(Boolean).sort(), plan = PLAN[cur] || {}, map = mapHtml = plan.tidy && mapOf[cur] ? (plan.done ||= tidyMap(mapOf[cur])) : mapOf[cur] || '';
       const keep = [...box.querySelectorAll('.fs,.fs .fl')].map((x) => x.scrollLeft); // 다시 그려도 옆으로 민 버튼 줄은 그 자리에
       const tidy = plan.tidy && map, bare = tidy && !L.length; // 가격표가 없으면 빈 칸을 숨긴다
       box.innerHTML = L.length || map ? `${bare ? '' : `<div class="hd fb"><div class="fs"><div class="fl" role="group" aria-label="상태로 골라 보기">${fb('fl', '', '전체', L.filter(inU).length, !filt)}${ORD.filter((i) => L.some((l) => l.status === ST[i])).map((i) => fb('fl', ST[i], ST[i], L.filter((l) => inU(l) && l.status === ST[i]).length, filt === ST[i], COLOR[i])).join('')}</div>${uses.length > 1 ? `<div class="fl fu" role="group" aria-label="용지 종류로 골라 보기"><b>용지</b>${fb('us', '', '전체', L.filter(inS).length, !useF)}${uses.map((u) => fb('us', u, u, L.filter((l) => inS(l) && l.land_use === u).length, useF === u)).join('')}</div>` : ''}</div><button type="button" class="bt" data-add>필지 추가</button></div>
         <p class="sm mut">${useF || filt ? `${esc([useF, want].filter(Boolean).join(' '))}: ` : ''}${[sum('분양'), sum('매매')].filter(Boolean).join(' · ') || `${want === '가능' ? '가능한' : want} 필지가 없습니다.`}${dates.length ? ` · ${dot(dates[dates.length - 1])} 자료 · 손님에게 보이지 않습니다` : ''}</p>${ruleBox()}`}${tidy ? indBar() : ''}
-        ${map ? `<div class="mg${plan.wide ? ' mg-w' : ''}${plan.over ? ' mg-o' : ''}${plan.slim ? ' mg-n' : ''}${plan.side ? ' mg-sd' : ''}${plan.corner ? ' mg-br' : ''}${tidy ? ' mg-td' : ''}"><div class="zm">${plan.wide || plan.side ? `<div class="mg-s">${mapHtml}</div>` : mapHtml}${ZB}</div>${plan.note && tidy ? `<details class="mp-d"><summary>자료 기준과 원본 도면</summary><p class="mut">${plan.note}</p><p>${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p></details>` : plan.note ? `<p class="mut mp-l">${plan.note}${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>` : ''}<div>${plan.key ? `<ul class="ky">${(plan.key === 'auto' ? [...new Map([...mapHtml.matchAll(/--c:\s?(#\w+)[^>]*?data-ind="([^"]+)"/g)].map((m) => [m[2], m[1]]))].sort((a, b) => a[0].split(' ').length - b[0].split(' ').length || a[0].localeCompare(b[0])).map(([k, c]) => [c, k.split(' ').map((x) => IND[x]).join('+')]) : plan.key).map(([c, t]) => `<li><i style="background:${c}"></i>${t}</li>`).join('')}</ul>` : ''}<div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
+        ${map ? `<div class="mg${plan.wide ? ' mg-w' : ''}${plan.over ? ' mg-o' : ''}${plan.slim ? ' mg-n' : ''}${plan.side ? ' mg-sd' : ''}${plan.corner ? ' mg-br' : ''}${tidy ? ' mg-td' : ''}"><div class="zm">${plan.wide || plan.side ? `<div class="mg-s">${mapHtml}</div>` : mapHtml}${ZB}</div>${plan.note && tidy ? `<details class="mp-d"><summary>자료 기준과 원본 도면</summary><p class="mut">${plan.note}</p><p>${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p></details>` : plan.note ? `<p class="mut mp-l">${plan.note}${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>` : ''}<div>${plan.key || tidy ? `<ul class="ky">${(tidy ? tidyKey() : plan.key === 'auto' ? [...new Map([...mapHtml.matchAll(/--c:\s?(#\w+)[^>]*?data-ind="([^"]+)"/g)].map((m) => [m[2], m[1]]))].sort((a, b) => a[0].split(' ').length - b[0].split(' ').length || a[0].localeCompare(b[0])).map(([k, c]) => [c, k.split(' ').map((x) => IND[x]).join('+')]) : plan.key).map(([c, t]) => `<li><i style="background:${c}"></i>${t}</li>`).join('')}</ul>` : ''}<div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
         ${bare ? '' : `<table class="tb"><thead><tr><th>상태</th><th>필지</th><th class="r">면적</th><th class="r">금액</th><th class="r">이전 가격</th><th>메모</th></tr></thead><tbody>${show.map(lotRow).join('') || '<tr><td colspan="6" class="mut">조건에 맞는 필지가 없습니다.</td></tr>'}</tbody></table>`}`
         : '<p class="mut">등록한 필지가 없습니다.</p><p><button type="button" class="bt" data-add>필지 추가</button></p>';
       box.querySelectorAll('.fs,.fs .fl').forEach((x, i) => { x.scrollLeft = keep[i] || 0; });
       const by = new Map(L.map((l) => [mapKey(l.lot_name), l]));
       document.querySelectorAll('.mg .lot').forEach((g) => { const l = by.get(g.dataset.lot); if (l) { g.classList.add('has', `m${ST.indexOf(l.status)}`); g.classList.toggle('dim', !(inU(l) && inS(l))); } });
-      zoomKeep($('.mg .lmap'), cur); applyInd(); card(); drawBrief();
+      zoomKeep($('.mg .lmap'), cur); if (tidy) zlabel($('.mg .lmap')); applyInd(); card(); drawBrief();
+    };
+    // 도면 그림에서 따 온 필지선 다듬기: 가까운 점을 하나로 묶어 옆 필지와 선을 같이 쓰게 하고, 흔들린 선을 곧게 편다. 면적 숫자(data-m2)는 건드리지 않는다
+    const areaOf = (q) => Math.abs(q.reduce((t, p, i) => { const w = q[(i + 1) % q.length]; return t + p[0] * w[1] - w[0] * p[1]; }, 0) / 2);
+    const straighten = (raw, T) => {
+      const S = T * .77, V = [], cl = (r) => r.filter((v, i) => v !== r[(i + 1) % r.length]);
+      const id = (p) => { let b = -1, bd = S; V.forEach((v, i) => { const d = Math.hypot(v[0] / v[2] - p[0], v[1] / v[2] - p[1]); if (d < bd) { bd = d; b = i; } }); if (b < 0) { V.push([p[0], p[1], 1]); return V.length - 1; } const v = V[b]; v[0] += p[0]; v[1] += p[1]; v[2]++; return b; };
+      let R = raw.map((r) => r.map(id)); const P = V.map((v) => [v[0] / v[2], v[1] / v[2]]); R = R.map(cl);
+      const sd = (p, a, b) => { const x = b[0] - a[0], y = b[1] - a[1], L = x * x + y * y; if (!L) return [Math.hypot(p[0] - a[0], p[1] - a[1]), 0]; const t = ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / L, u = Math.max(0, Math.min(1, t)); return [Math.hypot(p[0] - a[0] - u * x, p[1] - a[1] - u * y), t]; };
+      R = R.map((r) => { const s = new Set(r), o = []; r.forEach((a, i) => { const b = r[(i + 1) % r.length], m = []; o.push(a); P.forEach((p, k) => { if (s.has(k)) return; const [d, t] = sd(p, P[a], P[b]); if (d < S && t > 0 && t < 1) m.push([t, k]); }); m.sort((x, y) => x[0] - y[0]).forEach((x) => { o.push(x[1]); s.add(x[1]); }); }); return cl(o); });
+      const own = {}, K = (a, b) => a < b ? `${a}_${b}` : `${b}_${a}`; R.forEach((r, i) => r.forEach((a, j) => { const k = K(a, r[(j + 1) % r.length]); (own[k] ||= new Set()).add(i); }));
+      const rdp = (c, tol) => { if (c.length < 3) return c; let m = 0, x = 0; for (let i = 1; i < c.length - 1; i++) { const d = sd(P[c[i]], P[c[0]], P[c[c.length - 1]])[0]; if (d > m) { m = d; x = i; } } return m <= tol ? [c[0], c[c.length - 1]] : [...rdp(c.slice(0, x + 1), tol).slice(0, -1), ...rdp(c.slice(x), tol)]; };
+      const far = (c) => { let f = 0, fd = 0; c.forEach((v, i) => { const d = Math.hypot(P[v][0] - P[c[0]][0], P[v][1] - P[c[0]][1]); if (d > fd) { fd = d; f = i; } }); return f; };
+      const ring = (c, tol) => { const f = far(c); return [...rdp(c.slice(0, f + 1), tol).slice(0, -1), ...rdp([...c.slice(f), c[0]], tol).slice(0, -1)]; };
+      const nx = {}, seen = new Set(); R.forEach((r) => r.forEach((a, j) => { const b = r[(j + 1) % r.length]; if (own[K(a, b)].size === 1) (nx[a] ||= []).push(b); }));
+      Object.keys(nx).map(Number).forEach((s) => { // 블록 바깥선
+        if (seen.has(s)) return; const c = [s]; seen.add(s); let q = nx[s][0]; while (q !== undefined && q !== s && !seen.has(q)) { c.push(q); seen.add(q); q = nx[q]?.[0]; }
+        if (q !== s || c.length < 4) return; const keep = ring(c, T), ks = new Set(keep); let k = 0;
+        c.forEach((v) => { if (ks.has(v)) { k = keep.indexOf(v); return; } const A = P[keep[k]], B = P[keep[(k + 1) % keep.length]], t = Math.max(0, Math.min(1, sd(P[v], A, B)[1])); P[v] = [A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])]; });
+      });
+      return R.map((r) => { // 필지 사이 선: 갈림점은 두고 그 사이만 편다
+        const n = r.length; if (n < 3) return null; const os = (j) => [...own[K(r[j], r[(j + 1) % n])]].sort().join(), pin = r.map((v, j) => os((j + n - 1) % n) !== os(j) ? j : -1).filter((j) => j >= 0); let o = [];
+        if (pin.length < 2) o = ring(r, T * .4);
+        else pin.forEach((a, i) => { const b = pin[(i + 1) % pin.length], c = []; let j = a; do { c.push(r[j]); j = (j + 1) % n; } while (j !== b); c.push(r[b]); const rev = c[0] > c[c.length - 1], q = rdp(rev ? c.slice().reverse() : c, own[K(c[0], c[1])].size > 1 ? T : T * .4); o.push(...(rev ? q.slice().reverse() : q).slice(0, -1)); });
+        return (o.length >= 3 ? o : r).map((v) => P[v]);
+      });
+    };
+    const tidyMap = (html) => {
+      const v = new DOMParser().parseFromString(html, 'text/html').querySelector('svg.lmap'); if (!v) return html;
+      v.classList.remove('lmap-b1'); v.classList.add('lmap-ch');
+      const E = [...v.querySelectorAll('.lot polygon, polygon.cg, polygon.cw, polygon.cs')], raw = E.map((e) => e.getAttribute('points').trim().split(/\s+/).map((q) => q.split(',').map(Number))), A = raw.map(areaOf), lot = E.map((e) => !!e.closest('.lot'));
+      const med = A.filter((x, i) => lot[i]).sort((a, b) => a - b)[Math.floor(lot.filter(Boolean).length / 2)] || 0; let T = Math.min(6.5, Math.max(1.5, Math.sqrt(med) * .16)), best = null;
+      try { for (let i = 0; i < 5 && !best; i++, T *= .7) { const Q = straighten(raw, T), D = Q.map((q, k) => q ? Math.abs(areaOf(q) / A[k] - 1) : 1), L = D.filter((x, k) => lot[k]); if (Math.max(...D) <= .2 && L.filter((x) => x > .1).length <= Math.max(1, L.length * .04)) best = Q; } } catch (_) { best = null; } // 모양이 많이 바뀌면 덜 편다. 그래도 크면 원래 선을 쓴다
+      if (best) E.forEach((e, i) => e.setAttribute('points', best[i].map((q) => q.map((x) => +x.toFixed(1)).join(',')).join(' ')));
+      v.dataset.tidy = best ? (T / .7).toFixed(1) : '0';
+      E.forEach((e, i) => { const g = e.closest('.lot'); if (!g) return; const q = best ? best[i] : raw[i], t = g.querySelector('text'), n = (t?.textContent || '').trim() || g.dataset.lot.split(' ').pop();
+        const hit = (x, y) => { let c = false; for (let a = 0, b = q.length - 1; a < q.length; b = a++) if (q[a][1] > y !== q[b][1] > y && x < (q[b][0] - q[a][0]) * (y - q[a][1]) / (q[b][1] - q[a][1]) + q[a][0]) c = !c; return c; };
+        const xs = q.map((z) => z[0]), ys = q.map((z) => z[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), st = Math.max(x1 - x0, y1 - y0) / 60; let bx = 0, by = 0, bs = 0;
+        for (let a = 1; a < 12; a++) for (let b = 1; b < 12; b++) { const x = x0 + (x1 - x0) * a / 12, y = y0 + (y1 - y0) * b / 12; if (!hit(x, y)) continue; let w = 0, h = 0; while (w < 60 && hit(x + st * (w + 1), y) && hit(x - st * (w + 1), y)) w++; while (h < 60 && hit(x, y + st * (h + 1)) && hit(x, y - st * (h + 1))) h++; const f = Math.min(2 * w * st * .86 / (n.length * .6), 2 * h * st * .62) - Math.hypot(a - 6, b - 6) * st * .02; if (f > bs) { bs = f; bx = x; by = y; } }
+        if (!t) return; g.dataset.g = bs.toFixed(1); t.setAttribute('style', `--g:${bs.toFixed(1)}px`); t.innerHTML = `<tspan x="${(bs ? bx : (x0 + x1) / 2).toFixed(1)}" y="${(bs ? by : (y0 + y1) / 2).toFixed(1)}" dy=".36em">${esc(n)}</tspan>`; });
+      return v.outerHTML;
+    };
+    const tidyKey = () => { // 범례: 이 지도에 있는 용지만
+      const U = new Set([...mapHtml.matchAll(/data-use="([^"]+)"/g)].map((m) => m[1])), S = [...U].filter((u) => !['산업시설', '물류시설', '복합용지'].includes(u)).map((u) => u.replace(/업무용지$|시설용지$|시설$|용지$/, '')); if (/>주택</.test(mapHtml)) S.push('주거');
+      return [U.has('산업시설') && ['#c9d9ee', '산업용지'], U.has('복합용지') && ['#f2c49b', '복합용지'], S.length && ['#dccdea', S.join('·')], /class="cg"/.test(mapHtml) && ['#c3dcb4', '공원·녹지'], /class="cw"/.test(mapHtml) && ['#c9e6ee', '물']].filter(Boolean);
     };
     // 업종 버튼: 그 업종이 들어올 수 있는 필지만 켠다
     let indF = '';
-    const indBar = () => { const n = {}; [...mapHtml.matchAll(/data-ind="([^"]+)"/g)].forEach((m) => m[1].split(' ').forEach((c) => { n[c] = (n[c] || 0) + 1; })); return `<div class="ix" role="group" aria-label="업종으로 필지 찾기"><b>업종으로 찾기</b>${Object.keys(IND).filter((c) => n[c]).map((c) => `<button type="button" data-ix="${c}" aria-pressed="false">${IND[c]} <small>${n[c]}</small></button>`).join('')}${lotsOf(cur).length ? '' : '<button type="button" class="bt" data-add>필지 추가</button>'}</div><p class="ix-n mut" id="ixn" role="status"></p>`; };
+    const indBar = () => { const n = {}; [...mapHtml.matchAll(/data-ind="([^"]+)"/g)].forEach((m) => m[1].split(' ').forEach((c) => { n[c] = (n[c] || 0) + 1; })); const K = Object.keys(IND).filter((c) => n[c]); return `<div class="ix" role="group" aria-label="업종으로 필지 찾기">${K.length ? '<b>업종으로 찾기</b>' : ''}${K.map((c) => `<button type="button" data-ix="${c}" aria-pressed="false">${IND[c]} <small>${n[c]}</small></button>`).join('')}${lotsOf(cur).length ? '' : '<button type="button" class="bt" data-add>필지 추가</button>'}</div>${K.length ? '<p class="ix-n mut" id="ixn" role="status"></p>' : ''}`; };
     const applyInd = () => {
-      const v = $('.mg-td .lmap'); if (!v) return; let n = 0, a = 0;
-      v.querySelectorAll('.lot').forEach((g) => { const y = !!indF && (g.dataset.ind || '').split(' ').includes(indF); g.classList.toggle('ix-y', y); if (y) { n++; a += (g.dataset.m2 || '').split(',').reduce((t, m) => t + (Number(m) || 0), 0); } });
+      const v = $('.mg-td .lmap'); if (!v) return; let n = 0, a = 0, z = 0;
+      v.querySelectorAll('.lot').forEach((g) => { const y = !!indF && (g.dataset.ind || '').split(' ').includes(indF); g.classList.toggle('ix-y', y); if (y) { const m = (g.dataset.m2 || '').split(',').reduce((t, x) => t + (Number(x) || 0), 0) || (Number(g.dataset.py) || 0) / PY; n++; a += m; if (!m) z++; } });
       v.classList.toggle('ix-on', !!indF); document.querySelectorAll('.ix [data-ix]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ix === indF));
-      $('#ixn').innerHTML = indF ? `<strong>${IND[indF]}(${indF})</strong> 공장이 들어올 수 있는 필지는 <strong>${n}곳, 약 ${num(Math.round(a * PY / 100) * 100)}평</strong>입니다. 지도의 초록색이며, 비어 있거나 매물이라는 뜻은 아닙니다.` : '업종을 누르면 들어올 수 있는 필지만 초록색으로 켜집니다.';
+      if ($('#ixn')) $('#ixn').innerHTML = indF ? `<strong>${IND[indF]}(${indF})</strong> 공장이 들어올 수 있는 필지는 <strong>${n}곳${a ? `, 약 ${num(Math.round(a * PY / 100) * 100)}평` : ''}</strong>입니다${a && z ? ` (면적 자료가 없는 ${z}곳은 평수에서 뺌)` : ''}. 지도의 초록색이며, 비어 있거나 매물이라는 뜻은 아닙니다.` : '업종을 누르면 들어올 수 있는 필지만 초록색으로 켜집니다.';
     };
     const drawBrief = () => {
       const box = $('#rc'); if (!box || !rec || rec.error) return;
