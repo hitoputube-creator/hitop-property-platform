@@ -35,6 +35,8 @@
   inp.addEventListener('focus',function(){if(inp.value)draw()});
   form.addEventListener('submit',function(e){e.preventDefault();draw();var a=res.querySelector('ul a');if(a)a.focus();else inp.focus()});
   box.querySelectorAll('.hot button').forEach(function(b){b.addEventListener('click',function(){inp.value=b.textContent;inp.focus({preventScroll:true});draw()})});
+  var go=document.querySelector('.band-go h2 a');
+  if(go)go.addEventListener('click',function(e){if(!res.hidden)e.preventDefault()}); /* 결과가 열려 있으면 첫 클릭은 닫기만 */
   document.addEventListener('click',function(e){if(!box.contains(e.target))res.hidden=true});
   box.addEventListener('keydown',function(e){
     if(e.key==='Escape'){res.hidden=true;inp.focus();res.hidden=true;return}
