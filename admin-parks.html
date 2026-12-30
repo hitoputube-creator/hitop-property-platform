@@ -37,7 +37,9 @@
     .vw-b{flex:1;min-height:0;background:#eef1f4}.vw-b svg{display:block;width:100%;height:100%}.vw-b p{padding:24px}
     @media(max-width:700px){.vw-h span{display:none}}
     .ap h1{margin:0;font-size:21px;letter-spacing:-.03em;color:#13294b}
-    .ap-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:16px}
+    .ap-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:12px}
+    .ap-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}.ap-q button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1px solid #d3dce6;border-radius:9px;background:#fff;color:#33435a;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}.ap-q button:hover{background:#f1f5f3}.ap-q button[aria-current=true]{border-color:#13294b;background:#13294b;color:#fff}.ap-q .n{color:#0c6b45;font-size:12px;font-weight:800}.ap-q button[aria-current=true] .n{color:#cfe6da}
+    .ap-q .lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-left:8px;font-size:12px;color:#56657a}.ap-q .lg span{display:flex;align-items:center;gap:5px;white-space:nowrap}
     .ct-t{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:#e3e9ee}.ct-t button{min-height:36px;padding:0 18px;border:0;border-radius:9px;background:none;color:#4b5a6d;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.ct-t button[aria-pressed=true]{background:#13294b;color:#fff}
     .ap-l .cty{padding:1px 6px;border-radius:5px;background:#eef2f6;color:#3d4c60;font-size:11px}
     .ap-top input{flex:1 1 260px;max-width:460px;min-height:42px;padding:0 15px;border:1px solid #c3cedb;border-radius:11px;background:#fff;font:inherit;font-size:14.5px}
@@ -46,11 +48,11 @@
     /* 분류 색 띠: --gb 바탕, --gl 막대, --gt 글자 */
     .ap-l h2{margin:12px 0 4px;padding:7px 10px;border-left:4px solid var(--gl,#5d6b7c);border-radius:6px;background:var(--gb,#eef1f5);font-size:13px;font-weight:700;color:var(--gt,#33435a)}
     .ap-l li[class*=g-]:not(.g-h){box-shadow:inset 2px 0 0 color-mix(in srgb,var(--gl) 35%,#fff)}
-    .g-guide{--gb:#eef1f5;--gl:#5d6b7c;--gt:#33435a}.g-go{--gb:#fdebdd;--gl:#e07b39;--gt:#8f4311}.g-nat{--gb:#e3edfb;--gl:#3b76c9;--gt:#1f4e91}.g-lcd{--gb:#ede8f8;--gl:#8167be;--gt:#533c8c}.g-gen{--gb:#e0f2ec;--gl:#2f9478;--gt:#17604c}.g-plan{--gb:#f1efea;--gl:#a2978a;--gt:#635a4e}
+    .g-go{--gb:#fdebdd;--gl:#e07b39;--gt:#8f4311}.g-nat{--gb:#e3edfb;--gl:#3b76c9;--gt:#1f4e91}.g-lcd{--gb:#ede8f8;--gl:#8167be;--gt:#533c8c}.g-gen{--gb:#e0f2ec;--gl:#2f9478;--gt:#17604c}.g-plan{--gb:#f1efea;--gl:#a2978a;--gt:#635a4e}
     .ap-l button{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:13.5px;font-weight:700;color:#26354a;text-align:left;cursor:pointer}
     .dt{flex:none;display:inline-block;width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:2px solid #b3bdc9}.dt.d2{border-color:#17855a;background:#17855a}.dt.d1{border-color:#e0a32a;background:#e0a32a}
     .ap-l .lnm{line-height:1.4}.ap-l button[aria-current=true] .d2{border-color:#4fd09a;background:#4fd09a}
-    .ap-l .lg{display:flex;flex-direction:column;gap:3px;margin:0 4px 6px;padding:8px 8px 10px;border-bottom:1px solid #e3e9e6;font-size:12.5px;color:#56657a}.ap-l .lg span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+    .ap-l li:first-child h2{margin-top:0}
     .ap-l button:hover{background:#f1f5f3}.ap-l button[aria-current=true]{background:#13294b;color:#fff}
     .ap-l small{margin-left:auto;font-size:11.5px;font-weight:600;color:#5d6b7c;white-space:nowrap}.ap-l .n{color:#0c6b45;font-weight:800}
     .ap-l button[aria-current=true] small,.ap-l button[aria-current=true] .n{color:#cfe6da}
@@ -122,11 +124,11 @@
     @media(min-width:701px){.mg-o .pk1{position:absolute;left:18px;top:18px;width:42%;max-height:380px;overflow:auto;background:#fff}.mg-n .pk1{width:35%;max-height:300px;padding:14px 16px}.mg-n .pk1 dl div{font-size:13px;gap:10px;padding:6px 0}}
     @media(max-width:700px){.mg-o .lmap{min-width:560px}.mg-w>div:last-child{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:1000px){.cl,.mg{grid-template-columns:minmax(0,1fr)}.mg:not(.mg-w) .lmap{max-width:420px;margin:0 auto}}
-    @media(max-width:900px){.ap-l .lg{border-bottom:0;margin:0;padding:6px 8px}.ap-in{padding:0 12px}.ap-g{grid-template-columns:minmax(0,1fr);gap:12px}.ap-l{position:static;display:flex;gap:4px;max-height:none;overflow-x:auto}.ap-l h2{display:none}.ap-l li{flex:none}.ap-l li[class*=g-]:not(.g-h){box-shadow:inset 0 3px 0 var(--gl)}.ap-l button{white-space:nowrap}.in{grid-template-columns:minmax(0,1fr)}
+    @media(max-width:900px){.ap-q button{min-height:36px}.ap-q .lg{margin-left:0;width:100%}.ap-in{padding:0 12px}.ap-g{grid-template-columns:minmax(0,1fr);gap:12px}.ap-l{position:static;display:flex;gap:4px;max-height:none;overflow-x:auto}.ap-l h2{display:none}.ap-l li{flex:none}.ap-l li[class*=g-]:not(.g-h){box-shadow:inset 0 3px 0 var(--gl)}.ap-l button{white-space:nowrap}.in{grid-template-columns:minmax(0,1fr)}
       .top{padding:16px 16px 0}.pn{padding:16px 16px 22px}.tb-n button{flex:1;padding:0 6px;font-size:14px}.rl li{grid-template-columns:minmax(0,1fr);gap:2px}
       .tb thead{display:none}.tb,.tb tbody{display:block}.tb tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #dbe3ee}.tb td{padding:0;border:0;background:none!important}.tb .r{text-align:left}.tb .c-p{text-align:right}.tb .c-s{order:-1}.tb .c-n{order:-2}.tb .c-s{justify-self:end}.tb .me,.tb .c-o{grid-column:1/-1}.tb .me:empty,.tb .c-o:empty{display:none}.tb .c-o small{display:inline;margin-right:7px}.tb tr.hit,.tb tr.hit td{background:#fdf1ea!important}}
     /* 확인할 필지 */
-    .ap-l .ckb{border:1px solid #dbe3ee;margin-bottom:6px}.ck-t{display:flex;flex-direction:column;gap:10px;margin:16px 0 14px}
+    .ck-t{display:flex;flex-direction:column;gap:10px;margin:16px 0 14px}
     .ck{margin:0;padding:0;list-style:none;border-top:2px solid #13294b}.ck li{display:grid;grid-template-columns:minmax(150px,1.1fr) 84px minmax(150px,1.2fr) 118px minmax(170px,1.6fr);gap:6px 14px;align-items:center;padding:11px 4px;border-bottom:1px solid #e3e8ee;font-size:14px}
     .ck .nmb{text-align:left}.ck small{display:block;font-size:12.5px;line-height:1.5;color:#5d6b7c}.ck .a{text-align:right;white-space:nowrap;font-weight:800;color:#13294b;font-variant-numeric:tabular-nums}
     .ck select{min-height:38px;width:100%}.ck input{width:100%;min-height:38px;box-sizing:border-box;padding:0 11px;border:1px solid #c3cedb;border-radius:9px;font:inherit;font-size:14px}.ck .cp{padding:0;border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:#0c6b45;cursor:pointer}
@@ -165,6 +167,7 @@
 
   <main class="ap hidden" id="adminMain"><div class="ap-in">
     <div class="ap-top"><h1>산업단지 상세자료</h1><div class="ct-t" id="city" role="group" aria-label="지역 고르기"></div><input type="search" id="q" aria-label="자료 찾기" placeholder="단지, 업종, 회사명, 지번, 메모로 찾기" autocomplete="off" /></div>
+    <div class="ap-q" id="quick" role="group" aria-label="산업단지 안내와 확인할 필지"></div>
     <div class="ap-g"><ul class="ap-l" id="parkList" aria-label="산업단지 목록"></ul><div class="ap-d" id="detail"></div></div>
   </div></main>
   <dialog id="dlg"></dialog>
@@ -452,7 +455,8 @@
       const GC = { 국가산업단지: 'nat', LCD클러스터산업단지: 'lcd', 일반산업단지: 'gen' }; // 분류별 색 띠
       const sec = (k, t, l) => l.length ? `<li class="g-h g-${k}"><h2>${t} ${l.length}</h2></li>${l.map((p) => li(p, k)).join('')}` : '';
       const ckN = ckLots().filter((x) => ckOf(x).result === CK[0]).length;
-      $('#parkList').innerHTML = `${city === '파주' || w.length ? `<li><button type="button" class="ckb" data-ckopen aria-current="${view === 'ck'}"><span class="lnm">확인할 필지</span><small>${ckN ? `<span class="n">남음 ${ckN}</span>` : '모두 확인'}</small></button></li>` : ''}${w.length ? '' : `<li class="g-h g-guide"><h2>산업단지 안내</h2></li>${GD.map(([k, n]) => `<li class="g-guide"><button type="button" data-gd="${k}" aria-current="${view === k}"><span class="lnm">${n}</span></button></li>`).join('')}`}<li class="lg">${[2, 1, 0].map((i) => `<span><i class="dt d${i}"></i>${LV[i]} ${hit.filter((p) => lv(p) === i).length}</span>`).join('')}</li>${sec('go', '진행 중', a)}${GRP.map(([g]) => [g, b.filter((p) => grpOf(p) === g).sort((x, y) => gpos(x) - gpos(y))]).map(([g, l]) => sec(GC[g], g, l)).join('')}${sec('plan', '계획 중', c)}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
+      $('#quick').innerHTML = `${GD.map(([k, n]) => `<button type="button" data-gd="${k}" aria-current="${view === k}">${n}</button>`).join('')}${city === '파주' || w.length ? `<button type="button" data-ckopen aria-current="${view === 'ck'}">확인할 필지 <span class="n">${ckN ? `남음 ${ckN}` : '모두 확인'}</span></button>` : ''}<div class="lg">${[2, 1, 0].map((i) => [i, hit.filter((p) => lv(p) === i).length]).filter(([, n]) => n).map(([i, n]) => `<span><i class="dt d${i}"></i>${LV[i]} ${n}</span>`).join('')}</div>`;
+      $('#parkList').innerHTML = `${sec('go', '진행 중', a)}${GRP.map(([g]) => [g, b.filter((p) => grpOf(p) === g).sort((x, y) => gpos(x) - gpos(y))]).map(([g, l]) => sec(GC[g], g, l)).join('')}${sec('plan', '계획 중', c)}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       if (!hit.length) $('#parkList').innerHTML = '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       return hit;
     };
@@ -640,7 +644,8 @@
     };
     $('#detail').addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); open(a.dataset.go); scrollTo({ top: 0 }); });
     $('#q').addEventListener('input', () => { const h = drawList(); if (h.length === 1 && h[0].s !== cur) { cur = h[0].s; view = ''; setCity(h[0].city); drawList(); draw(); } });
-    $('#parkList').addEventListener('click', (e) => { if (e.target.closest('[data-ckopen]')) { if (view !== 'ck' && leaveOk()) { openCk(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } const gd = e.target.closest('[data-gd]'); if (gd) { if (view !== gd.dataset.gd && leaveOk()) { openGd(gd.dataset.gd); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } const b = e.target.closest('button[data-s]'); if (b && leaveOk()) { open(b.dataset.s); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } });
+    $('#quick').addEventListener('click', (e) => { if (e.target.closest('[data-ckopen]')) { if (view !== 'ck' && leaveOk()) { openCk(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } const gd = e.target.closest('[data-gd]'); if (gd) { if (view !== gd.dataset.gd && leaveOk()) { openGd(gd.dataset.gd); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } });
+    $('#parkList').addEventListener('click', (e) => { const b = e.target.closest('button[data-s]'); if (b && leaveOk()) { open(b.dataset.s); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } });
     const leaveOk = () => { const rt = $('#recText'); if (rt && rt.value.trim() && !confirm('저장하지 않은 통화 메모가 있습니다. 그대로 이동할까요?')) return false; draft = ''; found = null; recMore = false; recTab = 'call'; const t = $('#note'); return !t || t.value === (notes[cur] || '') || confirm('저장하지 않은 메모가 있습니다. 그대로 이동할까요?'); };
     // ── 확인할 필지: 산업용지인데 등록공장이 없는 필지. 결과와 메모는 park_private_checks 에 저장한다(관리자만) ──
     // 등록 자료가 적거나 한 공장이 여러 지번을 쓰는 단지(문발1·2, LCD, 월롱)는 빈 필지를 가릴 수 없어 넣지 않는다
