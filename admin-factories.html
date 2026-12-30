@@ -20,17 +20,15 @@
     .af-top .r{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
     .bt{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border:1px solid #c3cedb;border-radius:10px;background:#fff;color:#13294b!important;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
     .bt:hover{background:#f1f5f3}.bt.m{background:#157a52;border-color:#157a52;color:#fff!important}.bt.m:hover{background:#0f6644}
-    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
-    .card{background:#fff;border-radius:14px;padding:14px 18px}.card b{display:block;font-size:24px;color:#13294b;font-variant-numeric:tabular-nums}.card span{font-size:13px;color:#5d6b7c}
-    .card.w b{color:#a4600f}
-    .box{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
-    .flt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-    .flt label{display:block;font-size:12.5px;font-weight:700;color:#5d6b7c}
-    .flt select,.flt input{display:block;width:100%;box-sizing:border-box;min-height:40px;margin-top:4px;padding:0 11px;border:1px solid #c3cedb;border-radius:10px;background:#fff;font:inherit;font-size:14px;color:#26354a}
-    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-    .chips button{min-height:32px;padding:0 11px;border:1px solid #d5dde6;border-radius:9px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#26354a;cursor:pointer}
-    .chips button[aria-pressed=true]{background:#13294b;border-color:#13294b;color:#fff}
-    .chips .lb{align-self:center;font-size:12.5px;font-weight:700;color:#5d6b7c;margin-right:4px}
+    .tot{padding:4px 11px;border-radius:8px;background:#e3efe8;color:#0c5b3b;font-size:13.5px;font-weight:700;white-space:nowrap}.tot b{font-variant-numeric:tabular-nums}
+    .box{background:#fff;border-radius:16px;padding:14px 18px;margin-bottom:12px}
+    .flt{display:grid;grid-template-columns:150px 130px 130px minmax(200px,1fr) auto;gap:8px;align-items:center}
+    .flt select,.flt input{width:100%;box-sizing:border-box;min-height:36px;padding:0 10px;border:1px solid #c3cedb;border-radius:9px;background:#fff;font:inherit;font-size:13.5px;color:#26354a}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}.chips.k{gap:5px;margin-top:10px}
+    .chips button{min-height:36px;padding:0 11px;border:1px solid #d5dde6;border-radius:9px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#26354a;cursor:pointer}
+    .chips.k button{min-height:28px;padding:0 8px;border-color:#e3e8ee;border-radius:7px;font-size:12.5px;font-weight:600}
+    #fCheck b{color:#a4600f}
+    .chips button[aria-pressed=true],.chips button[aria-pressed=true] b{background:#13294b;border-color:#13294b;color:#fff!important}
     .tabs{display:flex;gap:4px;border-bottom:1px solid #dbe3ee;margin:-4px 0 12px}
     .tabs button{min-height:42px;padding:0 16px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font:inherit;font-size:15px;font-weight:700;color:#5d6b7c;cursor:pointer}
     .tabs button[aria-selected=true]{color:#13294b;border-color:#157a52}
@@ -67,7 +65,7 @@
     .msg.er{background:#a02c1c}.msg[hidden]{display:none}
     @media(min-width:901px){.tb.ls{table-layout:fixed}.tb.ls th:nth-child(1){width:22%}.tb.ls th:nth-child(2){width:16%}.tb.ls th:nth-child(3){width:7%}.tb.ls th:nth-child(4){width:23%}.tb.ls th:nth-child(5){width:6%}.tb.ls th:nth-child(6){width:15%}.tb.ls th:nth-child(7){width:11%}
       .tb.ls td{overflow-wrap:anywhere}.tb.ls .eum{min-height:20px;line-height:18px;vertical-align:top}.tb.ls .r{padding-right:20px}.tb.ls td:nth-child(4) a{display:inline-block;max-width:100%}.tb.ls td:nth-child(6) a,.tb.ls td:nth-child(6) small{white-space:nowrap}}
-    @media(max-width:900px){.af-in{padding:0 12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.flt{grid-template-columns:1fr 1fr}
+    @media(max-width:900px){.af-in{padding:0 12px}.flt{grid-template-columns:repeat(3,minmax(0,1fr))}.flt input,.flt .chips{grid-column:1/-1}
       .tb.ls thead{display:none}.tb.ls,.tb.ls tbody{display:block}.tb.ls tr{display:block;padding:12px 0;border-bottom:1px solid #dbe3ee}.tb.ls td{display:block;padding:2px 0;border:0}}
   </style>
 </head>
@@ -102,6 +100,7 @@
     <div class="af-top">
       <h1>공장자료 · 산업단지 밖 등록공장</h1>
       <div class="ct-t" id="city" role="group" aria-label="지역 고르기"></div>
+      <span class="tot" id="tot" hidden><b id="cTotal">0</b>곳</span>
       <span class="sub" id="src">손님에게 보이지 않는 관리자 전용 자료입니다.</span>
       <div class="r">
         <a class="bt" id="sheet" href="https://docs.google.com/spreadsheets/d/1NKB_We4UFTJTe5Q63bm59_W5-IgbeLmqrs6gCX8UmWE/edit" target="_blank" rel="noopener">구글 시트</a>
@@ -119,22 +118,15 @@
     </section>
 
     <div id="body" hidden>
-      <div class="cards">
-        <div class="card"><b id="cTotal">-</b><span>산업단지 밖 등록공장</span></div>
-        <div class="card w"><b id="cCheck">-</b><span>단지 경계 확인 필요</span></div>
-        <div class="card"><b id="cShown">-</b><span>지금 조건에 맞는 공장</span></div>
-        <div class="card"><b id="cDate">-</b><span>명부 기준일</span></div>
-      </div>
-
       <section class="box">
         <div class="flt">
-          <div><label for="fRegion">읍면동</label><select id="fRegion"></select></div>
-          <div><label for="fRi">리</label><select id="fRi"></select></div>
-          <div><label for="fSize">규모(종업원)</label><select id="fSize"></select></div>
-          <div><label for="fQ">찾기</label><input type="search" id="fQ" placeholder="회사명, 생산품, 대표, 전화, 지번" autocomplete="off" /></div>
+          <select id="fRegion" aria-label="읍면동"></select>
+          <select id="fRi" aria-label="리"></select>
+          <select id="fSize" aria-label="규모(종업원)"></select>
+          <input type="search" id="fQ" aria-label="찾기" placeholder="회사명, 생산품, 대표, 전화, 지번" autocomplete="off" />
+          <div class="chips"><button type="button" id="fCheck" aria-pressed="false" title="산업단지 안인지 밖인지 확인이 필요한 공장만 봅니다">경계 확인 <b id="cCheck">0</b></button><button type="button" id="fMemo" aria-pressed="false">메모 있는 곳</button><button type="button" id="fReset">조건 지우기</button></div>
         </div>
-        <div class="chips" id="fKind"></div>
-        <div class="chips"><span class="lb">보기</span><button type="button" id="fCheck" aria-pressed="false">단지 경계 확인 필요만</button><button type="button" id="fMemo" aria-pressed="false">메모 있는 곳만</button><button type="button" id="fReset">조건 지우기</button></div>
+        <div class="chips k" id="fKind" role="group" aria-label="업종"></div>
       </section>
 
       <section class="box">
@@ -212,14 +204,14 @@
 
     function fillFilters() {
       const rs = regions(), cnt = (k, v) => all.filter((x) => x[k] === v).length;
-      $('#fRegion').innerHTML = '<option value="">전체</option>' + rs.map((r) => `<option value="${esc(r)}">${esc(r)} (${num(cnt('region', r))})</option>`).join('');
-      $('#fSize').innerHTML = '<option value="">전체</option>' + F.SIZES.map((s) => `<option>${s}</option>`).join('');
-      $('#fKind').innerHTML = '<span class="lb">업종</span>' + F.KINDS.map((k) => `<button type="button" data-kind="${esc(k)}" aria-pressed="false">${esc(k)} ${num(cnt('kind', k))}</button>`).join('');
+      $('#fRegion').innerHTML = '<option value="">읍면동 전체</option>' + rs.map((r) => `<option value="${esc(r)}">${esc(r)} (${num(cnt('region', r))})</option>`).join('');
+      $('#fSize').innerHTML = '<option value="">규모 전체</option>' + F.SIZES.map((s) => `<option>${s}</option>`).join('');
+      $('#fKind').innerHTML = F.KINDS.map((k) => `<button type="button" data-kind="${esc(k)}" aria-pressed="false">${esc(k)} ${num(cnt('kind', k))}</button>`).join('');
       fillRi();
     }
     function fillRi() {
       const ris = [...new Set(all.filter((x) => x.region === st.region && x.ri).map((x) => x.ri))].sort((a, b) => a.localeCompare(b, 'ko'));
-      $('#fRi').innerHTML = '<option value="">전체</option>' + ris.map((r) => `<option value="${esc(r)}">${esc(r)} (${num(all.filter((x) => x.region === st.region && x.ri === r).length)})</option>`).join('');
+      $('#fRi').innerHTML = '<option value="">리 전체</option>' + ris.map((r) => `<option value="${esc(r)}">${esc(r)} (${num(all.filter((x) => x.region === st.region && x.ri === r).length)})</option>`).join('');
       $('#fRi').disabled = !ris.length; if (!ris.includes(st.ri)) st.ri = ''; $('#fRi').value = st.ri;
     }
     function match(x, skipRegion) {
@@ -234,7 +226,7 @@
     }
     function draw() {
       shown = all.filter((x) => match(x));
-      $('#cShown').textContent = num(shown.length); $('#nShown').textContent = num(shown.length);
+      $('#nShown').textContent = num(shown.length);
       const pages = Math.max(1, Math.ceil(shown.length / PER)); if (page >= pages) page = pages - 1;
       const tel = (p) => (p ? `<a href="tel:${esc(p.replace(/[^0-9]/g, ''))}">${esc(p)}</a>` : '');
       $('#rows').innerHTML = shown.slice(page * PER, page * PER + PER).map((x) => {
@@ -264,10 +256,10 @@
     }
     function showData() {
       drawCity();
-      const has = all.length > 0; $('#empty').hidden = has; $('#body').hidden = !has; if (!has) { $('#src').textContent = '손님에게 보이지 않는 관리자 전용 자료입니다.'; return; }
+      const has = all.length > 0; $('#empty').hidden = has; $('#body').hidden = !has; $('#tot').hidden = !has; if (!has) { $('#src').textContent = '손님에게 보이지 않는 관리자 전용 자료입니다.'; return; }
       $('#cTotal').textContent = num(all.length); $('#cCheck').textContent = num(all.filter((x) => x.check_note).length);
-      const d = all[0].data_date || ''; $('#cDate').textContent = d.replace(/-/g, '.');
-      $('#src').textContent = `공공데이터포털 ${CITY[city][0].replace('경기도 ', '').replace('_', ' ')} ${d.replace(/-/g, '.')} 기준 · 손님에게 보이지 않는 관리자 전용 자료`;
+      const d = all[0].data_date || '';
+      $('#src').textContent = `${d.replace(/-/g, '.')} 명부 · 관리자만 볼 수 있습니다`;
       fillFilters(); draw();
     }
     async function loadAll() {
@@ -309,14 +301,14 @@
     $('#fSize').addEventListener('change', (e) => { st.size = e.target.value; page = 0; draw(); });
     $('#fQ').addEventListener('input', (e) => { st.q = e.target.value.trim(); page = 0; draw(); });
     $('#fKind').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (!b) return; const k = b.dataset.kind; st.kinds.has(k) ? st.kinds.delete(k) : st.kinds.add(k); b.setAttribute('aria-pressed', String(st.kinds.has(k))); page = 0; draw(); });
-    $('#fCheck').addEventListener('click', (e) => { st.check = !st.check; e.target.setAttribute('aria-pressed', String(st.check)); page = 0; draw(); });
+    $('#fCheck').addEventListener('click', (e) => { st.check = !st.check; e.currentTarget.setAttribute('aria-pressed', String(st.check)); page = 0; draw(); });
     $('#fMemo').addEventListener('click', (e) => { st.memo = !st.memo; e.target.setAttribute('aria-pressed', String(st.memo)); page = 0; draw(); });
     const reset = () => { Object.assign(st, { region: '', ri: '', size: '', q: '', check: false, memo: false }); st.kinds.clear(); $('#fQ').value = ''; $('#fCheck').setAttribute('aria-pressed', 'false'); $('#fMemo').setAttribute('aria-pressed', 'false'); page = 0; fillFilters(); $('#fRegion').value = ''; $('#fSize').value = ''; draw(); };
     $('#fReset').addEventListener('click', reset);
     async function pick(c, only) {
       city = c; try { localStorage.setItem('hitopCity', c); } catch (_) {} drawCity(); if (only) return;
       deals = []; $('#dOut').hidden = true; $('#dGuide').hidden = true; $('#dRegion').innerHTML = '<option value="">전체</option>';
-      all = []; $('#body').hidden = true; $('#empty').hidden = true; say(`${c} 자료를 불러오는 중입니다.`);
+      all = []; $('#body').hidden = true; $('#tot').hidden = true; $('#empty').hidden = true; say(`${c} 자료를 불러오는 중입니다.`);
       await loadAll(); if (c !== city) return; reset(); showData(); $('#msg').hidden = true;
     }
     $('#city').addEventListener('click', (e) => { const c = e.target.closest('[data-city]')?.dataset.city; if (c && c !== city) pick(c).catch(() => say('자료를 불러오지 못했습니다. 새로고침해 주세요.', 1)); });
