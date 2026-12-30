@@ -125,7 +125,7 @@
     /* 정리된 지도(PLAN 의 tidy): 색은 용지 4가지, 업종은 버튼으로 켠다, 지번은 확대했을 때만 */
     .ix{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 8px}.ix b{margin-right:5px;font-size:13px;color:#13294b}.ix button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border:1px solid #d5dde6;border-radius:9px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#26354a;cursor:pointer}.ix button:hover{background:#f1f5f3}.ix small{font-size:11.5px;font-weight:600;color:#5d6b7c}.ix button[aria-pressed=true]{border-color:#17855a;background:#17855a;color:#fff}.ix button[aria-pressed=true] small{color:#dff3ea}.ix .bt{margin-left:auto;min-height:32px;font-size:12.5px}
     .ix-n{margin:0 0 12px!important;font-size:13.5px!important}.ix-n strong{color:#0c6b45}
-    .mg.mg-td .lmap .cb{fill:#eef3ee;stroke:none}.mg-td .lmap .cs{fill:#dccdea}
+    .mg.mg-td .lmap .cb{fill:#eef3ee;stroke:none}.mg-td .lmap .cs{fill:#dccdea}.mg-ot .lmap .cs{fill:#dfe3e8}
     .mg.mg-td .lmap-ch .lot polygon{fill:#c9d9ee;stroke:#fff;stroke-width:var(--w,2px);stroke-linejoin:round}.mg.mg-td .lmap-ch .lot.u-s:not([data-use=복합용지]) polygon,.mg.mg-td .lmap-ch .lot.u-p polygon{fill:#dccdea}.mg.mg-td .lmap-ch .lot[data-use=복합용지] polygon{fill:#f2c49b}
     .mg.mg-td .lmap-ch.ix-on .lot.lot:not(.ix-y) polygon{fill:#e1e6ec}.mg.mg-td .lmap-ch.ix-on .lot.ix-y.ix-y polygon{fill:#45ad80}.mg.mg-td .lmap-ch.ix-on .lot.ix-y text{fill:#0b3d29}
     .mg.mg-td .lmap-ch .lot.sel polygon,.mg.mg-td .lmap-ch .lot:focus-visible polygon{stroke:#e0562f;stroke-width:calc(var(--w,2px)*2.6)}
@@ -269,11 +269,11 @@
         note: '업종은 파주시 고시 제2026-264호(2026.06.26), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 가구(C32)는 영상 제작용만 됩니다. 관리기본계획(2025-84호)에는 목재(C16)로 적혀 있어 입주 전 파주시 확인이 필요합니다. 2025.02 고시 때 미분양은 1660, 지원시설 3필지, 주차장이었습니다(면적으로 확인).',
         base: { 산업시설: '건폐율 70%, 용적률 200%, 5층 30m', 지원시설: '건폐율 50%, 용적률 200%, 7층 30m (1656 호텔은 10층)', 주차장: '건폐율 20%, 용적률 20%, 1층' },
         imgs: [['가구 및 획지 결정도', '/images/parks/studio-city-plan.jpg']] },
-      'moonbal1': { svg: '/park/moonbal1-lots.svg?v=20261230a', side: true, thin: true, tidy: true, pre: (n) => { const b = parseInt(n, 10); return b >= 900 ? '다율동 ' : b >= 695 ? '신촌동 ' : '문발동 '; },
+      'moonbal1': { svg: '/park/moonbal1-lots.svg?v=20261230a', side: true, thin: true, tidy: true, other: '다른 단지(문발2)', pre: (n) => { const b = parseInt(n, 10); return b >= 900 ? '다율동 ' : b >= 695 ? '신촌동 ' : '문발동 '; },
         note: '업종은 경기도 고시 제2026-109호(2026.04.24), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 회색은 문발Ⅱ입니다. 484(643.4㎡), 487-1(597.5㎡), 481(88.1㎡)은 괄호 안 면적만 문발Ⅰ이고 나머지는 문발Ⅱ입니다(고시 면적으로 계산). 등록공장 자료에는 이 단지로 분류된 공장이 1곳뿐이라 다른 필지의 업체는 나오지 않습니다.',
         base: {},
         imgs: [['업종배치도', '/images/parks/moonbal-industry.jpg'], ['토지이용계획도', '/images/parks/moonbal2-landuse.jpg']] },
-      'moonbal2': { svg: '/park/moonbal2-lots.svg?v=20261230a', side: true, thin: true, tidy: true, pre: (n) => { const b = parseInt(n, 10); return b >= 900 ? '다율동 ' : b >= 695 ? '신촌동 ' : '문발동 '; },
+      'moonbal2': { svg: '/park/moonbal2-lots.svg?v=20261230a', side: true, thin: true, tidy: true, other: '다른 단지(문발1)', pre: (n) => { const b = parseInt(n, 10); return b >= 900 ? '다율동 ' : b >= 695 ? '신촌동 ' : '문발동 '; },
         note: '업종은 경기도 고시 제2026-109호 배치도와 제2026-43호(2026.02.04), 면적은 토지대장(2026.12.30 조회) 기준이고 그림은 약도입니다. 회색은 문발Ⅰ입니다. 484(4,219.5㎡), 487-1(1,783.5㎡), 481(3,540.9㎡)은 괄호 안 면적만 문발Ⅱ입니다(고시 면적으로 계산). 등록공장 자료에는 이 단지로 분류된 공장이 1곳뿐이라 다른 필지의 업체는 나오지 않습니다.',
         base: {},
         imgs: [['업종배치도', '/images/parks/moonbal-industry.jpg'], ['토지이용계획도', '/images/parks/moonbal2-landuse.jpg']] },
@@ -371,7 +371,8 @@
     const zlabel = (v) => {
       if (!v.closest('.mg-td')) return; const c = v.getAttribute('viewBox').split(/[\s,]+/).map(Number), q = v.getBoundingClientRect(), k = Math.min(q.width / c[2], q.height / c[3]); if (!k) return;
       v.style.setProperty('--z', `${(12.5 / k).toFixed(2)}px`); v.style.setProperty('--w', `${(1.3 / k).toFixed(2)}px`);
-      v.querySelectorAll('.lot').forEach((g) => g.classList.toggle('lb', Number(g.dataset.g) * k >= 8.5));
+      const G = [...v.querySelectorAll('.lot')], fit = G.filter((g) => Number(g.dataset.g) * k >= 8.5), few = !v.classList.contains('z-on') && G.length > 60 && fit.length < G.length * .7; // 큰 단지는 전체 화면에서 일부만 보이면 어지러우니 확대할 때부터
+      G.forEach((g) => g.classList.toggle('lb', !few && Number(g.dataset.g) * k >= 8.5));
     };
     addEventListener('resize', () => { const v = document.querySelector('.mg-td .lmap'); if (v) zlabel(v); });
     const zcur = (v) => v.getAttribute('viewBox').split(/[\s,]+/).map(Number);
@@ -497,7 +498,7 @@
       const tidy = plan.tidy && map, bare = tidy && !L.length; // 가격표가 없으면 빈 칸을 숨긴다
       box.innerHTML = L.length || map ? `${bare ? '' : `<div class="hd fb"><div class="fs"><div class="fl" role="group" aria-label="상태로 골라 보기">${fb('fl', '', '전체', L.filter(inU).length, !filt)}${ORD.filter((i) => L.some((l) => l.status === ST[i])).map((i) => fb('fl', ST[i], ST[i], L.filter((l) => inU(l) && l.status === ST[i]).length, filt === ST[i], COLOR[i])).join('')}</div>${uses.length > 1 ? `<div class="fl fu" role="group" aria-label="용지 종류로 골라 보기"><b>용지</b>${fb('us', '', '전체', L.filter(inS).length, !useF)}${uses.map((u) => fb('us', u, u, L.filter((l) => inS(l) && l.land_use === u).length, useF === u)).join('')}</div>` : ''}</div><button type="button" class="bt" data-add>필지 추가</button></div>
         <p class="sm mut">${useF || filt ? `${esc([useF, want].filter(Boolean).join(' '))}: ` : ''}${[sum('분양'), sum('매매')].filter(Boolean).join(' · ') || `${want === '가능' ? '가능한' : want} 필지가 없습니다.`}${dates.length ? ` · ${dot(dates[dates.length - 1])} 자료 · 손님에게 보이지 않습니다` : ''}</p>${ruleBox()}`}${tidy ? indBar() : ''}
-        ${map ? `<div class="mg${plan.wide ? ' mg-w' : ''}${plan.over ? ' mg-o' : ''}${plan.slim ? ' mg-n' : ''}${plan.side ? ' mg-sd' : ''}${plan.corner ? ' mg-br' : ''}${tidy ? ' mg-td' : ''}"><div class="zm">${plan.wide || plan.side ? `<div class="mg-s">${mapHtml}</div>` : mapHtml}${ZB}</div>${plan.note && tidy ? `<details class="mp-d"><summary>자료 기준과 원본 도면</summary><p class="mut">${plan.note}</p><p>${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p></details>` : plan.note ? `<p class="mut mp-l">${plan.note}${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>` : ''}<div>${plan.key || tidy ? `<ul class="ky">${(tidy ? tidyKey() : plan.key === 'auto' ? [...new Map([...mapHtml.matchAll(/--c:\s?(#\w+)[^>]*?data-ind="([^"]+)"/g)].map((m) => [m[2], m[1]]))].sort((a, b) => a[0].split(' ').length - b[0].split(' ').length || a[0].localeCompare(b[0])).map(([k, c]) => [c, k.split(' ').map((x) => IND[x]).join('+')]) : plan.key).map(([c, t]) => `<li><i style="background:${c}"></i>${t}</li>`).join('')}</ul>` : ''}<div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
+        ${map ? `<div class="mg${plan.wide ? ' mg-w' : ''}${plan.over ? ' mg-o' : ''}${plan.slim ? ' mg-n' : ''}${plan.side ? ' mg-sd' : ''}${plan.corner ? ' mg-br' : ''}${tidy ? ` mg-td${plan.other ? ' mg-ot' : ''}` : ''}"><div class="zm">${plan.wide || plan.side ? `<div class="mg-s">${mapHtml}</div>` : mapHtml}${ZB}</div>${plan.note && tidy ? `<details class="mp-d"><summary>자료 기준과 원본 도면</summary><p class="mut">${plan.note}</p><p>${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p></details>` : plan.note ? `<p class="mut mp-l">${plan.note}${(plan.imgs || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>` : ''}<div>${plan.key || tidy ? `<ul class="ky">${(tidy ? tidyKey() : plan.key === 'auto' ? [...new Map([...mapHtml.matchAll(/--c:\s?(#\w+)[^>]*?data-ind="([^"]+)"/g)].map((m) => [m[2], m[1]]))].sort((a, b) => a[0].split(' ').length - b[0].split(' ').length || a[0].localeCompare(b[0])).map(([k, c]) => [c, k.split(' ').map((x) => IND[x]).join('+')]) : plan.key).map(([c, t]) => `<li><i style="background:${c}"></i>${t}</li>`).join('')}</ul>` : ''}<div class="pk1" id="pk1"></div><div class="rc" id="rc"></div></div></div>` : ''}
         ${bare ? '' : `<table class="tb"><thead><tr><th>상태</th><th>필지</th><th class="r">면적</th><th class="r">금액</th><th class="r">이전 가격</th><th>메모</th></tr></thead><tbody>${show.map(lotRow).join('') || '<tr><td colspan="6" class="mut">조건에 맞는 필지가 없습니다.</td></tr>'}</tbody></table>`}`
         : '<p class="mut">등록한 필지가 없습니다.</p><p><button type="button" class="bt" data-add>필지 추가</button></p>';
       box.querySelectorAll('.fs,.fs .fl').forEach((x, i) => { x.scrollLeft = keep[i] || 0; });
@@ -507,8 +508,8 @@
     };
     // 도면 그림에서 따 온 필지선 다듬기: 가까운 점을 하나로 묶어 옆 필지와 선을 같이 쓰게 하고, 흔들린 선을 곧게 편다. 면적 숫자(data-m2)는 건드리지 않는다
     const areaOf = (q) => Math.abs(q.reduce((t, p, i) => { const w = q[(i + 1) % q.length]; return t + p[0] * w[1] - w[0] * p[1]; }, 0) / 2);
-    const straighten = (raw, T) => {
-      const S = T * .77, V = [], cl = (r) => r.filter((v, i) => v !== r[(i + 1) % r.length]);
+    const straighten = (raw, T, soft) => { // soft: 녹지처럼 바깥선을 더 많이 펴도 되는 것
+      const soft1 = (o) => [...o].every((i) => soft[i]), S = T * .77, V = [], cl = (r) => r.filter((v, i) => v !== r[(i + 1) % r.length]);
       const id = (p) => { let b = -1, bd = S; V.forEach((v, i) => { const d = Math.hypot(v[0] / v[2] - p[0], v[1] / v[2] - p[1]); if (d < bd) { bd = d; b = i; } }); if (b < 0) { V.push([p[0], p[1], 1]); return V.length - 1; } const v = V[b]; v[0] += p[0]; v[1] += p[1]; v[2]++; return b; };
       let R = raw.map((r) => r.map(id)); const P = V.map((v) => [v[0] / v[2], v[1] / v[2]]); R = R.map(cl);
       const sd = (p, a, b) => { const x = b[0] - a[0], y = b[1] - a[1], L = x * x + y * y; if (!L) return [Math.hypot(p[0] - a[0], p[1] - a[1]), 0]; const t = ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / L, u = Math.max(0, Math.min(1, t)); return [Math.hypot(p[0] - a[0] - u * x, p[1] - a[1] - u * y), t]; };
@@ -517,26 +518,27 @@
       const rdp = (c, tol) => { if (c.length < 3) return c; let m = 0, x = 0; for (let i = 1; i < c.length - 1; i++) { const d = sd(P[c[i]], P[c[0]], P[c[c.length - 1]])[0]; if (d > m) { m = d; x = i; } } return m <= tol ? [c[0], c[c.length - 1]] : [...rdp(c.slice(0, x + 1), tol).slice(0, -1), ...rdp(c.slice(x), tol)]; };
       const far = (c) => { let f = 0, fd = 0; c.forEach((v, i) => { const d = Math.hypot(P[v][0] - P[c[0]][0], P[v][1] - P[c[0]][1]); if (d > fd) { fd = d; f = i; } }); return f; };
       const ring = (c, tol) => { const f = far(c); return [...rdp(c.slice(0, f + 1), tol).slice(0, -1), ...rdp([...c.slice(f), c[0]], tol).slice(0, -1)]; };
-      const nx = {}, seen = new Set(); R.forEach((r) => r.forEach((a, j) => { const b = r[(j + 1) % r.length]; if (own[K(a, b)].size === 1) (nx[a] ||= []).push(b); }));
+      const nx = {}, seen = new Set(); R.forEach((r) => r.forEach((a, j) => { const b = r[(j + 1) % r.length]; if (own[K(a, b)].size === 1) (nx[a] ||= []).push(b); })); const softV = new Set(R.flatMap((r, i) => soft[i] ? r : [])); R.forEach((r, i) => { if (!soft[i]) r.forEach((v) => softV.delete(v)); });
       Object.keys(nx).map(Number).forEach((s) => { // 블록 바깥선
         if (seen.has(s)) return; const c = [s]; seen.add(s); let q = nx[s][0]; while (q !== undefined && q !== s && !seen.has(q)) { c.push(q); seen.add(q); q = nx[q]?.[0]; }
-        if (q !== s || c.length < 4) return; const keep = ring(c, T), ks = new Set(keep); let k = 0;
+        if (q !== s || c.length < 4) return; const keep = ring(c, c.every((v) => softV.has(v)) ? T * 2 : T), ks = new Set(keep); let k = 0;
         c.forEach((v) => { if (ks.has(v)) { k = keep.indexOf(v); return; } const A = P[keep[k]], B = P[keep[(k + 1) % keep.length]], t = Math.max(0, Math.min(1, sd(P[v], A, B)[1])); P[v] = [A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])]; });
       });
-      return R.map((r) => { // 필지 사이 선: 갈림점은 두고 그 사이만 편다
+      return R.map((r, me) => { // 필지 사이 선: 갈림점은 두고 그 사이만 편다
         const n = r.length; if (n < 3) return null; const os = (j) => [...own[K(r[j], r[(j + 1) % n])]].sort().join(), pin = r.map((v, j) => os((j + n - 1) % n) !== os(j) ? j : -1).filter((j) => j >= 0); let o = [];
-        if (pin.length < 2) o = ring(r, T * .4);
-        else pin.forEach((a, i) => { const b = pin[(i + 1) % pin.length], c = []; let j = a; do { c.push(r[j]); j = (j + 1) % n; } while (j !== b); c.push(r[b]); const rev = c[0] > c[c.length - 1], q = rdp(rev ? c.slice().reverse() : c, own[K(c[0], c[1])].size > 1 ? T : T * .4); o.push(...(rev ? q.slice().reverse() : q).slice(0, -1)); });
+        if (pin.length < 2) o = ring(r, soft[me] ? T * 2 : T * .4);
+        else pin.forEach((a, i) => { const b = pin[(i + 1) % pin.length], c = []; let j = a; do { c.push(r[j]); j = (j + 1) % n; } while (j !== b); c.push(r[b]); const rev = c[0] > c[c.length - 1], q = rdp(rev ? c.slice().reverse() : c, own[K(c[0], c[1])].size > 1 ? T : soft1(own[K(c[0], c[1])]) ? T * 2 : T * .4); o.push(...(rev ? q.slice().reverse() : q).slice(0, -1)); });
         return (o.length >= 3 ? o : r).map((v) => P[v]);
       });
     };
     const tidyMap = (html) => {
       const v = new DOMParser().parseFromString(html, 'text/html').querySelector('svg.lmap'); if (!v) return html;
       v.classList.remove('lmap-b1'); v.classList.add('lmap-ch');
-      const E = [...v.querySelectorAll('.lot polygon, polygon.cg, polygon.cw, polygon.cs')], raw = E.map((e) => e.getAttribute('points').trim().split(/\s+/).map((q) => q.split(',').map(Number))), A = raw.map(areaOf), lot = E.map((e) => !!e.closest('.lot'));
+      const E = [...v.querySelectorAll('.lot polygon, polygon.cg, polygon.cw, polygon.cs')], raw = E.map((e) => e.getAttribute('points').trim().split(/\s+/).map((q) => q.split(',').map(Number))), A = raw.map(areaOf), lot = E.map((e) => !!e.closest('.lot')), soft = E.map((e) => e.classList.contains('cg'));
       const med = A.filter((x, i) => lot[i]).sort((a, b) => a - b)[Math.floor(lot.filter(Boolean).length / 2)] || 0; let T = Math.min(6.5, Math.max(1.5, Math.sqrt(med) * .16)), best = null;
-      try { for (let i = 0; i < 5 && !best; i++, T *= .7) { const Q = straighten(raw, T), D = Q.map((q, k) => q ? Math.abs(areaOf(q) / A[k] - 1) : 1), L = D.filter((x, k) => lot[k]); if (Math.max(...D) <= .2 && L.filter((x) => x > .1).length <= Math.max(1, L.length * .04)) best = Q; } } catch (_) { best = null; } // 모양이 많이 바뀌면 덜 편다. 그래도 크면 원래 선을 쓴다
+      try { for (let i = 0; i < 5 && !best; i++, T *= .7) { const Q = straighten(raw, T, soft), D = Q.map((q, k) => q ? Math.abs(areaOf(q) / A[k] - 1) : 1), L = D.filter((x, k) => lot[k]); if (Math.max(...L) <= .2 && Q.every(Boolean) && L.filter((x) => x > .1).length <= Math.max(1, L.length * .04)) best = Q; } } catch (_) { best = null; } // 모양이 많이 바뀌면 덜 편다. 그래도 크면 원래 선을 쓴다
       if (best) E.forEach((e, i) => e.setAttribute('points', best[i].map((q) => q.map((x) => +x.toFixed(1)).join(',')).join(' ')));
+      const vb = v.getAttribute('viewBox').split(/[\s,]+/).map(Number), W = Math.max(vb[2], vb[3] * 1.19), H = Math.max(vb[3], vb[2] / 1.19); v.setAttribute('viewBox', [vb[0] - (W - vb[2]) / 2, vb[1] - (H - vb[3]) / 2, W, H].map((n) => +n.toFixed(1)).join(' ')); // 길쭉한 단지도 확대하면 칸을 꽉 채우게
       v.dataset.tidy = best ? (T / .7).toFixed(1) : '0';
       E.forEach((e, i) => { const g = e.closest('.lot'); if (!g) return; const q = best ? best[i] : raw[i], t = g.querySelector('text'), n = (t?.textContent || '').trim() || g.dataset.lot.split(' ').pop();
         const hit = (x, y) => { let c = false; for (let a = 0, b = q.length - 1; a < q.length; b = a++) if (q[a][1] > y !== q[b][1] > y && x < (q[b][0] - q[a][0]) * (y - q[a][1]) / (q[b][1] - q[a][1]) + q[a][0]) c = !c; return c; };
@@ -546,8 +548,8 @@
       return v.outerHTML;
     };
     const tidyKey = () => { // 범례: 이 지도에 있는 용지만
-      const U = new Set([...mapHtml.matchAll(/data-use="([^"]+)"/g)].map((m) => m[1])), S = [...U].filter((u) => !['산업시설', '물류시설', '복합용지'].includes(u)).map((u) => u.replace(/업무용지$|시설용지$|시설$|용지$/, '')); if (/>주택</.test(mapHtml)) S.push('주거');
-      return [U.has('산업시설') && ['#c9d9ee', '산업용지'], U.has('복합용지') && ['#f2c49b', '복합용지'], S.length && ['#dccdea', S.join('·')], /class="cg"/.test(mapHtml) && ['#c3dcb4', '공원·녹지'], /class="cw"/.test(mapHtml) && ['#c9e6ee', '물']].filter(Boolean);
+      const U = new Set([...mapHtml.matchAll(/data-use="([^"]+)"/g)].map((m) => m[1])), S = [...U].filter((u) => !['산업시설', '물류시설', '복합용지'].includes(u)).map((u) => u.replace(/업무용지$|시설용지$|시설$|용지$/, '')); const cs = /class="cs"/.test(mapHtml), oth = PLAN[cur].other; if (cs && !oth) { const N = [...mapHtml.matchAll(/class="nt"[^>]*>([^<]+)/g)].map((m) => m[1]).join(' '); if (/주거|주택|택지/.test(N) && !S.includes('주거')) S.push('주거'); if (/지원|폐수|폐기물|변전|학교/.test(N) && !S.includes('지원')) S.push('지원'); }
+      return [U.has('산업시설') && ['#c9d9ee', '산업용지'], U.has('복합용지') && ['#f2c49b', '복합용지'], S.length && ['#dccdea', S.join('·')], /class="cg"/.test(mapHtml) && ['#c3dcb4', '공원·녹지'], cs && oth && ['#dfe3e8', oth]].filter(Boolean);
     };
     // 업종 버튼: 그 업종이 들어올 수 있는 필지만 켠다
     let indF = '';
