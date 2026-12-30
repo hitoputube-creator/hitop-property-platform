@@ -143,7 +143,7 @@
   <dialog id="dlg"></dialog>
   <div class="msg" id="msg" role="status" hidden></div>
 
-  <script src="app.js?v=20261228-land1"></script>
+  <script src="app.js?v=20261230-gimpo2"></script>
   <!-- 하이탑 공통 아래 메뉴: 관리자에게만 보인다. 메뉴 내용은 업무센터 저장소의 hitop-nav.js 에서 고친다 -->
   <script src="https://hitoputube-creator.github.io/hitop-ai-workcenter/hitop-nav.js?v=20261225-back1" defer></script>
   <script type="module">
@@ -355,8 +355,30 @@
     const safeExternal = (u) => { try { const a = new URL(u); return a.protocol === 'https:' || a.protocol === 'http:' ? esc(a.href) : '#'; } catch { return '#'; } };
     const renderGimpoCompanies = (p) => {
       const P = p.P, rows = p.co || [];
-      return `<details><summary>공장등록현황 ${rows.length.toLocaleString('ko-KR')}건</summary><div><p class="mut">${esc(P.companiesSourceDate || '기준일 확인 필요')} · ${esc(P.companiesNote || '관리자 상세자료 연결 대기')}</p>${rows.length ? `<div class="co-filter"><input type="search" id="gimpoCompanyQuery" aria-label="등록공장 검색" placeholder="회사명 · 업종 · 주소 · 전화번호"><span id="gimpoCompanyCount" aria-live="polite">${rows.length.toLocaleString('ko-KR')}건</span></div><div class="co co-gimpo"><table><thead><tr><th>회사명</th><th>업종</th><th>주소</th><th>대표자</th><th>전화번호</th></tr></thead><tbody>${rows.map(c => `<tr data-gimpo-company><td><b>${esc(c.name)}</b></td><td>${esc(c.industry)} <span class="mut">${esc(c.industryCode)}</span></td><td>${esc(c.address || c.lotAddress || '확인 필요')}</td><td>${esc(c.representative || '확인 필요')}</td><td>${esc(c.phone || '확인 필요')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="mut">확인된 등록공장 없음. 실제 미입주로 단정하지 않습니다.</p>'}</div></details>`;
+      return `<details><summary>공장등록현황 ${rows.length.toLocaleString('ko-KR')}건</summary><div><p class="mut">${esc(P.companiesSourceDate || '기준일 확인 필요')} · ${esc(P.companiesNote || '관리자 상세자료 연결 대기')} ${P.companiesSourceUrl ? `<a href="${safeExternal(P.companiesSourceUrl)}" target="_blank" rel="noopener noreferrer">공식 원본</a>` : ""}</p>${rows.length ? `<div class="co-filter"><input type="search" id="gimpoCompanyQuery" aria-label="등록공장 검색" placeholder="회사명 · 업종 · 주소 · 전화번호"><span id="gimpoCompanyCount" aria-live="polite">${rows.length.toLocaleString('ko-KR')}건</span></div><div class="co co-gimpo"><table><thead><tr><th>회사명</th><th>업종</th><th>주소</th><th>대표자</th><th>전화번호</th></tr></thead><tbody>${rows.map(c => `<tr data-gimpo-company><td><b>${esc(c.name)}</b></td><td>${esc(c.industry)} <span class="mut">${esc(c.industryCode)}</span></td><td>${esc(c.address || c.lotAddress || '확인 필요')}</td><td>${esc(c.representative || '확인 필요')}</td><td>${esc(c.phone || '확인 필요')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="mut">확인된 등록공장 없음. 실제 미입주로 단정하지 않습니다.</p>'}</div></details>`;
     };
+    const renderGimpoPlans = (P) => {
+      const plans = Array.isArray(P.planImages) ? P.planImages : [];
+      return plans.map((a) => `<details data-private-plan="${esc(a.path)}"><summary>${esc(a.label)}</summary><div><p class="mut">${esc(P.landUseCredit || '')}</p><div data-private-image><p class="mut">도면을 펼치면 비공개 저장소에서 불러옵니다.</p></div><p><a href="${safeExternal(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">공식 원본</a></p></div></details>`).join('');
+    };
+    // RLS on private Storage enforces access independently of the UI.
+    document.addEventListener('toggle', async (e) => {
+      const el=e.target, path=el.dataset?.privatePlan;
+      if(!el.open||!path||!sb||el.dataset.loading==='true') return;
+      if(!/^images\/parks\/gimpo-[a-z0-9-]+\.jpg$/.test(path)) return;
+      const target=el.querySelector('[data-private-image]'); if(!target) return;
+      el.dataset.loading='true'; target.textContent='도면 불러오는 중…';
+      try{
+        const {data,error}=await sb.storage.from('park-private-plans').createSignedUrl(path,1200);
+        if(error||!data?.signedUrl) throw error||new Error('No signed URL');
+        if(!el.isConnected) return;
+        const a=document.createElement('a');a.href=data.signedUrl;a.target='_blank';a.rel='noopener noreferrer';
+        const img=document.createElement('img');img.src=data.signedUrl;img.alt=el.querySelector('summary').textContent+' 크게 보기';img.className='lu';img.loading='lazy';
+        a.append(img);target.replaceChildren(a);
+        img.addEventListener('error',()=>{target.textContent='도면을 불러오지 못했습니다. 공식 원본 링크를 이용해 주세요.';},{once:true});
+      } catch {if(el.isConnected) target.textContent='비공개 도면 연결 대기 또는 권한 확인 필요. 공식 원본 링크를 이용해 주세요.';}
+      finally{el.dataset.loading='false';}
+    },true);
     const draw = () => {
       const p = parks.find((q) => q.s === cur); if (!p) { $('#detail').innerHTML = ''; return; }
       const P = p.P, d = (a, b) => b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : '', stage = P.progress?.stage || (P.region === '김포' ? P.status : P.status.split(' ')[0]), land = Object.entries(P.landUse || {}).filter(([, v]) => v);
@@ -370,8 +392,9 @@
           <div><h3>진행 경과</h3><ul class="ul">${(P.history || []).map((h) => `<li><time>${esc(h.date)}</time> ${esc(h.text)} <span class="mut">${h.url ? `<a href="${safeExternal(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.notice || '원문')}</a>` : esc(h.notice || '')}</span></li>`).join('')}</ul></div></div>
           <div style="margin-top:26px">
           ${(PLAN[cur]?.imgs || []).map(([t, u], i) => `<details${i ? '' : ' open'}><summary>${t}</summary><div><a href="${u}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="${u}" alt="${t} 크게 보기"></a></div></details>`).join('')}
-          ${P.landUseImage ? `<details><summary>${P.landSale ? '지구단위계획도' : '토지이용계획도'}</summary><div><a href="/${P.landUseImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.landUseImage}" alt="${P.landSale ? '지구단위계획도' : '토지이용계획도'} 크게 보기"></a></div></details>` : ''}
-          ${P.industryPlanImage ? `<details><summary>업종별 배치계획도</summary><div><a href="/${P.industryPlanImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.industryPlanImage}" alt="업종별 배치계획도 크게 보기"></a></div></details>` : ''}
+          ${P.region !== '김포' && P.landUseImage ? `<details><summary>${P.landSale ? '지구단위계획도' : '토지이용계획도'}</summary><div><a href="/${P.landUseImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.landUseImage}" alt="${P.landSale ? '지구단위계획도' : '토지이용계획도'} 크게 보기"></a></div></details>` : ''}
+          ${P.region !== '김포' && P.industryPlanImage ? `<details><summary>업종별 배치계획도</summary><div><a href="/${P.industryPlanImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.industryPlanImage}" alt="업종별 배치계획도 크게 보기"></a></div></details>` : ''}
+          ${P.region === "김포" ? renderGimpoPlans(P) : ""}
           ${P.region === "김포" && P.planLinks?.length ? `<details open><summary>공식 도면·고시 원문</summary><div><p class="mut">${esc(P.landUseCredit || '')}</p><ul class="ul">${P.planLinks.map(s=>`<li><a href="${safeExternal(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul></div></details>` : ''}
           ${(P.rules || []).map((r) => `<details><summary>${esc(r.title)}</summary><div><dl class="dl">${r.rows.map((t) => d(esc(t.label), esc(t.text))).join('')}</dl>${r.note ? `<p class="mut">${esc(r.note)}</p>` : ''}</div></details>`).join('')}
           ${P.region === "김포" && P.landUseNote ? `<p class="mut">${esc(P.landUseNote)}</p>` : ""}${land.length ? `<details><summary>용지 면적</summary><div><dl class="dl">${land.map(([a, v]) => d(esc(a), `${num(Math.round(v))}㎡`)).join('')}</dl></div></details>` : ''}
@@ -548,18 +571,21 @@
     const start = async () => {
       if (window.__hitopSsoPending) await window.__hitopSsoPending;
       if (sessionStorage.getItem('hitopAdminLoggedIn') !== 'true') return;
-      sb = window.__hitopSupabase = window.__TEST_SB || (await import('./supabase-config.js')).supabase; // 아래 공통 메뉴도 이 로그인으로 관리자인지 확인한다
+      sb = window.__hitopSupabase = (await import('./supabase-config.js')).supabase; // 아래 공통 메뉴도 이 로그인으로 관리자인지 확인한다
       const { data: s } = await sb.auth.getSession();
       if (!s.session) { sessionStorage.removeItem('hitopAdminLoggedIn'); location.reload(); return; }
+      const {data: adminAllowed,error: adminError}=await sb.rpc('is_admin');
+      if(adminError||adminAllowed!==true){ $('#adminMain').classList.add('hidden'); $('#loginOverlay').classList.remove('hidden'); sessionStorage.removeItem('hitopAdminLoggedIn'); if(typeof requireAdminLogin==='function') requireAdminLogin(); say('관리자 권한이 확인되지 않았습니다.',1); return; }
+
       await Promise.all(Object.entries(PLAN).map(async ([k, v]) => { mapOf[k] = await fetch(v.svg).then((r) => r.ok ? r.text() : '').then((t) => new DOMParser().parseFromString(t, 'text/html').querySelector('svg.lmap')?.outerHTML || '').catch(() => ''); }));
       const [a, b, rj, l, n, k] = await Promise.all([fetch('/data/parks.json').then((r) => r.json()), fetch('/data/park-companies.json').then((r) => r.json()), fetch('/data/road-jibun.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})), sb.from('park_private_lots').select('*'), sb.from('park_private_notes').select('*'), sb.from('park_private_checks').select('*')]);
       ckErr = !!k.error; (k.data || []).forEach((x) => { checks[ckKey(x.park_slug, x.lot_name)] = x; });
       roads = rj; coDate = b.date;
       parks = Object.entries(a.parks).map(([k, P]) => ({ n: k, s: P.slug, P: { industries: [], ...P }, co: b.items.filter((c) => (ALIAS[k] || [k]).map(norm).includes(norm(c.park))).map((c) => ({ ...c, jibun: rj[P.slug] ? rj[P.slug][c.address.replace(/^경기도 파주시 /, '')] || c.address.match(/리 ([\d-]+)$/)?.[1] || '' : '' })).sort((x, y) => x.name.localeCompare(y.name, 'ko')) }));
-      const [gp, gd] = await Promise.all([fetch('/data/gimpo-parks.json?v=20261230').then(r=>r.ok?r.json():null).catch(()=>null), sb.from('park_private_details').select('park_slug,detail').in('park_slug', ["gimpo-yangchon","gimpo-hakun","gimpo-hakun2","gimpo-hakun3","gimpo-hakun4","gimpo-hakun5","gimpo-hakun6","gimpo-daepo","gimpo-hakun31","gimpo-hakun41","gimpo-sangma","gimpo-yulsaeng","gimpo-tongjin","gimpo-aviation","gimpo-cinepolis","gimpo-hakun7"])]);
+      const [gp, gd] = await Promise.all([fetch('/data/gimpo-parks.json?v=20261230-gimpo2').then(r=>r.ok?r.json():null).catch(()=>null), sb.from('park_private_details').select('park_slug,detail').in('park_slug', ["gimpo-yangchon","gimpo-hakun","gimpo-hakun2","gimpo-hakun3","gimpo-hakun4","gimpo-hakun5","gimpo-hakun6","gimpo-daepo","gimpo-hakun31","gimpo-hakun41","gimpo-sangma","gimpo-yulsaeng","gimpo-tongjin","gimpo-aviation","gimpo-cinepolis","gimpo-hakun7"])]);
       const gMap = new Map((gd.data || []).map(x=>[x.park_slug,x.detail]));
       if(gp?.parks) for(const [n,P] of Object.entries(gp.parks)){const D=gMap.get(P.slug);parks.push({n,s:P.slug,P:{industries:[],...P,...(D||{}),region:'김포',detailsStatus:D?D.detailsStatus:'관리자 상세자료 연결 대기 · 확인 필요'},co:Array.isArray(D?.companies)?D.companies:[]})}
-      if(gd.error) console.warn('김포 상세자료를 불러올 수 없습니다.');
+      if(gd.error) console.warn('김포 상세자료 연결 대기');
       const rank = (p) => (p.P.progress ? 0 : 1);
       if (l.error || n.error) say('가격과 메모를 불러오지 못했습니다. 새로고침해 주세요.', 1);
       lots = l.data || []; (n.data || []).forEach((x) => { notes[x.park_slug] = x.memo; });
@@ -572,3 +598,4 @@
   </script>
 </body>
 </html>
+
