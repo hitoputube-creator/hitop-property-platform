@@ -158,7 +158,7 @@
     const norm = (s) => String(s || '').normalize('NFKC').replace(/\s|[()·-]/g, '').replace(/^파주(시)?/, '').replace(/일반산업단지|국가산업단지|산업단지|산단/g, '');
     const ALIAS = { '탄현 국가산단': ['탄현중소기업전용', '탄현국가', '탄현중소기업전용국가'], 선유: ['첨단선유지구'], 탄현: ['탄현', '탄현일반', '탄현통일'], 월롱: ['월롱첨단', '월롱'], 문발1: ['문발1', '문발제1'], 문발2: ['문발2', '문발제2'], '출판문화정보 국가산단': ['출판문화정보', '출판문화정보국가', '출판도시'], 스튜디오시티: ['스튜디오시티', '월롱2'], 콘텐츠월드: ['콘텐츠월드', '파평'], 당동: ['당동', '당동임대'], LCD: ['LCD', '엘씨디'] };
     // 지역: 새 지역은 CITY에 이름과 자료 파일을 더하면 탭이 생긴다. 마지막에 본 지역은 이 브라우저에만 기억한다
-    const CITY = { 파주: '/data/parks.json', 김포: '/data/parks-gimpo.json' };
+    const CITY = { 파주: '/data/parks.json', 김포: '/data/parks-gimpo-full.json' };
     let city = '파주'; try { const c = new URLSearchParams(location.search).get('city') || localStorage.getItem('hitopCity'); if (CITY[c]) city = c; } catch (_) {}
     const drawCity = () => { $('#city').innerHTML = Object.keys(CITY).map((c) => `<button type="button" data-city="${c}" aria-pressed="${c === city}">${c}</button>`).join(''); };
     const setCity = (c) => { city = c; try { localStorage.setItem('hitopCity', c); } catch (_) {} drawCity(); };
@@ -325,12 +325,17 @@
     const maxPy = (l, pct) => l.area_m2 ? `약 ${num(Math.round(l.area_m2 * PY * pct / 100))}평` : '';
     const ruleBox = () => { const R = useF ? (RULES[cur] || []).filter((r) => r[2] === useF) : []; return R.length ? `<div class="rb">${R.map((r) => `<p><b>${r[0]}</b><strong>건폐율 ${r[3]}%, 용적률 ${r[4]}%, ${r[5]}층 이하, 고도 ${r[8]}</strong><span>${r[6]}</span><span class="no">${r[7]}</span></p>`).join('')}</div>` : ''; };
     const mapOf = {};
+    // 김포·콘텐츠월드 도면과 상세자료는 공개 폴더에 두지 않고 비공개 저장소(park-files, 관리자만)에서 읽는다. 저장 경로는 예전 파일 경로와 같다
+    const PV = /gimpo|contents-world|road-jibun/, bare = (u) => u.replace(/^\//, '').replace(/\?.*$/, '');
+    const readText = async (u) => { if (!PV.test(u)) { const r = await fetch(u, { cache: 'no-cache' }); return r.ok ? r.text() : ''; } const { data, error } = await sb.storage.from('park-files').download(bare(u)); if (error) throw error; return data.text(); };
+    const readJson = async (u) => JSON.parse(await readText(u));
+    const signImgs = async (lists) => { const L = lists.flat().filter((x) => PV.test(x[1])); if (!L.length) return; const { data, error } = await sb.storage.from('park-files').createSignedUrls([...new Set(L.map((x) => bare(x[1])))], 21600); if (error) throw error; const m = Object.fromEntries(data.map((d) => [d.path, d.signedUrl])); L.forEach((x) => { if (m[bare(x[1])]) x[1] = m[bare(x[1])]; }); };
     let roads = {}, coDate = '', gpDate = '';
     const coDay = () => dot(parks.find((p) => p.s === cur)?.city === '김포' ? gpDate : coDate);
     // 김포 등록공장: 관리자만 읽는 outside_factories를 불러와 도로명주소를 지번으로 바꾸고, 지번으로 단지를 정한다
     const GP = [['gimpo-hagun', '학운리', 878, 913], ['gimpo-yangchon', '학운리', 2693, 3172], ['gimpo-hagun2', '학운리', 3211, 3450], ['gimpo-hagun4', '학운리', 3453, 3655], ['gimpo-hagun3', '학운리', 3656, 4027], ['gimpo-hagun4-1', '학운리', 4028, 4064], ['gimpo-hagun6', '학운리', 4066, 4280], ['gimpo-hagun5', '학운리', 4290, 4447], ['gimpo-hagun3-1', '학운리', 4450, 4480], ['gimpo-daepo', '대포리', 444, 503], ['gimpo-yulsaeng', '율생리', 836, 857], ['gimpo-sangma', '고양리', 949, 984], ['gimpo-tongjin', '옹정리', 335, 335], ['gimpo-hanggong', '대벽리', 1380, 1456]];
     const gimpoCo = async (list) => {
-      const t = (await fetch('/data/road-jibun-gimpo.json', { cache: 'no-cache' }).then((r) => r.json())).roads, RI = { d: '대포리', y: '율생리', g: '고양리', b: '대벽리' }, at = {}, rows = [];
+      const t = (await readJson('/data/road-jibun-gimpo.json')).roads, RI = { d: '대포리', y: '율생리', g: '고양리', b: '대벽리' }, at = {}, rows = [];
       Object.entries(t).forEach(([r, v]) => v.split(' ').forEach((x) => { const [n, j] = x.split(':'); at[`${r} ${n}`] = RI[j[0]] ? `${RI[j[0]]} ${j.slice(1)}` : `학운리 ${j}`; }));
       for (let i = 0; i < 9; i++) { const { data, error } = await sb.from('outside_factories').select('id,name,industry,road_address,jibun_address,data_date').eq('city', '김포').or('park.not.is.null,road_address.like.*고양로117번길*,road_address.like.*삼도*').order('id').range(i * 1000, i * 1000 + 999); if (error) throw error; rows.push(...(data || [])); if (!data || data.length < 1000) break; }
       const by = Object.fromEntries(list.map((p) => [p.s, p]));
@@ -615,12 +620,13 @@
       sb = window.__hitopSupabase = window.__TEST_SB || (await import('./supabase-config.js')).supabase; // 아래 공통 메뉴도 이 로그인으로 관리자인지 확인한다
       const { data: s } = await sb.auth.getSession();
       if (!s.session) { sessionStorage.removeItem('hitopAdminLoggedIn'); location.reload(); return; }
-      await Promise.all(Object.entries(PLAN).map(async ([k, v]) => { mapOf[k] = await fetch(v.svg).then((r) => r.ok ? r.text() : '').then((t) => new DOMParser().parseFromString(t, 'text/html').querySelector('svg.lmap')?.outerHTML || '').catch(() => ''); }));
-      const [a, b, rj, l, n, k] = await Promise.all([Promise.all(Object.entries(CITY).map(([c, u]) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).then((j) => Object.entries(j.parks).map(([k, P]) => [k, P, c])))).then((x) => x.flat()), fetch('/data/park-companies.json').then((r) => r.json()), fetch('/data/road-jibun.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})), sb.from('park_private_lots').select('*'), sb.from('park_private_notes').select('*'), sb.from('park_private_checks').select('*')]);
+      await Promise.all(Object.entries(PLAN).map(async ([k, v]) => { mapOf[k] = await readText(v.svg).then((t) => new DOMParser().parseFromString(t, 'text/html').querySelector('svg.lmap')?.outerHTML || '').catch(() => ''); }));
+      const [a, b, rj, l, n, k] = await Promise.all([Promise.all(Object.entries(CITY).map(([c, u]) => readJson(u).then((j) => Object.entries(j.parks).map(([k, P]) => [k, P, c])))).then((x) => x.flat()), fetch('/data/park-companies.json').then((r) => r.json()), readJson('/data/road-jibun.json').catch(() => ({})), sb.from('park_private_lots').select('*'), sb.from('park_private_notes').select('*'), sb.from('park_private_checks').select('*')]);
       ckErr = !!k.error; (k.data || []).forEach((x) => { checks[ckKey(x.park_slug, x.lot_name)] = x; });
       roads = rj; coDate = b.date;
       parks = a.map(([k, P, c0]) => ({ n: k, s: P.slug, city: c0, P: { industries: [], ...P }, co: c0 !== '파주' ? [] : b.items.filter((c) => (ALIAS[k] || [k]).map(norm).includes(norm(c.park))).map((c) => ({ ...c, jibun: rj[P.slug] ? rj[P.slug][c.address.replace(/^경기도 파주시 /, '')] || c.address.match(/리 ([\d-]+)$/)?.[1] || '' : '' })).sort((x, y) => x.name.localeCompare(y.name, 'ko')) }));
       await gimpoCo(parks.filter((p) => p.city === '김포')).catch(() => say('김포 등록공장을 불러오지 못했습니다. 새로고침해 주세요.', 1));
+      await signImgs([...Object.values(PLAN).map((v) => v.imgs || []), ...parks.map((p) => p.P.planImages || [])]).catch(() => say('도면 그림을 불러오지 못했습니다. 새로고침해 주세요.', 1));
       const rank = (p) => (p.P.progress ? 0 : 1);
       if (l.error || n.error) say('가격과 메모를 불러오지 못했습니다. 새로고침해 주세요.', 1);
       lots = l.data || []; (n.data || []).forEach((x) => { notes[x.park_slug] = x.memo; });
