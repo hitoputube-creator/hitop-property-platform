@@ -10,7 +10,7 @@ const read = (f) => readFile(path.join(root, f), 'utf8');
 const SITE = 'https://hitoprealty.com';
 const TEL = '031-949-8969';
 const KAKAO = 'https://open.kakao.com/o/snAYglwi';
-const V = '20261230d';
+const V = '20261230e';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ko-KR');
@@ -200,11 +200,11 @@ const landScript = `
 
 // ── 필지를 눌러 보는 지도(업종 안내) ── P.lotMap에 SVG 경로가 있는 단지만. 평수 추정값(data-py)은 손님 화면에서 뺀다.
 const LOT_IND = { C10: '식품', C11: '음료', C13: '섬유', C14: '의복', C16: '목재', C17: '종이', C18: '인쇄', C20: '화학', C21: '의약품', C22: '플라스틱·고무', C23: '유리·비금속', C24: '1차 금속', C25: '금속가공', C26: '전자부품', C27: '의료·정밀기기', C28: '전기장비', C29: '기계', C30: '자동차', C31: '운송장비', C32: '가구', C33: '기타 제품', C34: '기계 수리', E38: '폐기물·재활용', H52: '창고·물류', J58: '출판', J59: '영상·오디오', J60: '방송', J582: '소프트웨어', J63: '정보서비스', R90: '공연·전시' };
-const lotSection = (P, svg) => {
+const lotSection = (P, svg, name) => {
   const rule = Object.fromEntries((P.rules.find((r) => r.title === '건축 기준')?.rows || []).map((r) => [r.label, r.text]));
   const ind = rule['산업시설·물류시설'] || rule['산업시설'];
   const ok = rule['지원시설 허용용도'] || P.rules.find((r) => r.title === '지원시설')?.rows.find((r) => r.label === '지을 수 있는 건물')?.text;
-  const info = { ind: LOT_IND, 산업시설: ind, 물류시설: ind, 지원시설: rule['지원시설'], 주차장: rule['주차장'], ok };
+  const info = { ind: LOT_IND, 산업시설: ind, 물류시설: ind, 지원시설: rule['지원시설'], 주차장: rule['주차장'], ok, name, ask: P.lotAsk ? '' : P.status === '준공' ? '지금 거래할 수 있는 자리가 있는지 확인해 드립니다.' : '분양 일정이 나올 때 알려 드립니다.' }; // 살 수 있는 필지가 없는 단지(lotAsk)는 업종별 문의 문구를 쓰지 않는다
   const col = Object.fromEntries([...svg.matchAll(/style="--c:(#\w+)"[^>]*data-ind="([^"]+)"/g)].map((m) => [m[2], m[1]])); // 업종별로 칠한 지도만
   const one = Object.keys(LOT_IND).every((c) => !svg.includes(c) || col[c]); // 업종마다 자기 색이 있으면 버튼에도 색을 붙인다
   const mix = svg.includes('#86de5c'); // 법원1: 네 업종 함께 가능한 블록을 한 색으로 칠한 지도
@@ -216,7 +216,7 @@ const lotSection = (P, svg) => {
         <div class="lc" role="group" aria-label="업종으로 필지 찾기">${Object.entries(LOT_IND).filter(([c]) => has.has(c)).map(([c, t]) => `<button type="button" data-c="${c}" aria-pressed="false">${one ? `<i style="background:${col[c]}"></i>` : ''}${t}</button>`).join('')}</div>
         <div class="land-g"><figure><div class="lots-m">${svg.replace(/ data-py="[^"]*"/g, '')}</div><p class="lots-h">지도를 옆으로 밀면 나머지 필지가 보입니다.</p><figcaption>${esc(P.lotMapNote)}</figcaption></figure>
         <div><p class="lots-k">${one && mix ? '<span class="k-m">식품·금속가공·기계·가구 함께 가능</span>' : ''}${/u-s"/.test(svg) ? '<span class="k-w">지원시설</span>' : ''}${/u-p"/.test(svg) ? '<span class="k-p">주차장</span>' : ''}</p><div class="lots-i" id="lot-info" aria-live="polite"><h3>필지를 눌러 보세요</h3><p>필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.</p></div>
-          <div class="land-c"><b>${P.lotAsk ? esc(P.lotAsk[0]) : P.status === '준공' ? '매물과 가격은 연락 주세요' : '분양 소식은 연락 주세요'}</b><p id="lot-say">${P.lotAsk ? esc(P.lotAsk[1]) : `필지 번호나 업종을 알려주시면 ${P.status === '준공' ? '지금 거래할 수 있는 자리를 확인해' : '분양 일정이 나올 때 알려'} 드립니다.`}</p><div class="g-btns"><a class="b1" href="tel:${TEL}">전화 ${TEL}</a><a class="b2" href="${KAKAO}" target="_blank" rel="noopener noreferrer">카카오 상담</a></div></div>${key.length ? `
+          <div class="land-c" id="lot-ask"><b>${P.lotAsk ? esc(P.lotAsk[0]) : P.status === '준공' ? '매물과 가격은 연락 주세요' : '분양 소식은 연락 주세요'}</b><p id="lot-say">${P.lotAsk ? esc(P.lotAsk[1]) : `필지 번호나 업종을 알려주시면 ${P.status === '준공' ? '지금 거래할 수 있는 자리를 확인해' : '분양 일정이 나올 때 알려'} 드립니다.`}</p><div class="g-btns"><a class="b1" href="tel:${TEL}">전화 ${TEL}</a><a class="b2" href="${KAKAO}" target="_blank" rel="noopener noreferrer">카카오 상담</a></div><p class="ask-m" id="ask-m" hidden></p></div>${key.length ? `
           <h4 class="lots-ch">지도 색 안내</h4><ul class="lots-c">${key.map(([k, c]) => `<li><i style="background:${c}"></i>${k.split(' ').map((x) => LOT_IND[x]).join(', ')}</li>`).join('')}</ul>` : ''}
         </div></div>
         <p class="p-note">업종은 ${P.status === '준공' ? '관리기본계획' : '산업단지계획'} 기준이며, 세부 업종과 배출 조건에 따라 입주가 제한될 수 있습니다. 계약 전에 파주시에서 다시 확인해야 합니다.</p>
@@ -226,22 +226,26 @@ const lotSection = (P, svg) => {
 const lotScript = `
     <script>
       (function(){
-        var D=JSON.parse(document.getElementById('lot-data').textContent),A=function(s){return [].slice.call(document.querySelectorAll(s))},T=A('.lots .lot'),B=A('.lc button'),I=document.getElementById('lot-info'),say=document.getElementById('lot-say'),base=say.textContent,code='';
+        var D=JSON.parse(document.getElementById('lot-data').textContent),A=function(s){return [].slice.call(document.querySelectorAll(s))},T=A('.lots .lot'),B=A('.lc button'),I=document.getElementById('lot-info'),say=document.getElementById('lot-say'),base=say.textContent,code='',C=document.getElementById('lot-ask'),ct=C.firstElementChild,ctb=ct.textContent,M=document.getElementById('ask-m'),msg='';
+        // 고른 업종·필지에 맞춰 상담 칸을 바꾸고, 카카오를 누르면 문의 글을 복사해 둔다
+        function ask(t,p,m){ct.textContent=t||ctb;say.textContent=p||base;msg=m||'';M.hidden=!msg;M.textContent='';if(msg)M.append(el('span','카카오를 누르면 이 문의 글이 복사됩니다'),el('q',msg));C.classList.toggle('on',!!msg)}
+        C.querySelector('.b2').addEventListener('click',function(){if(msg&&navigator.clipboard)navigator.clipboard.writeText(msg).then(function(){M.firstElementChild.textContent='문의 글을 복사했습니다. 채팅창에 붙여넣어 주세요'}).catch(function(){})});
         function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
         function has(t){return code&&t.dataset.ind.split(' ').indexOf(code)>-1}
         function paint(sel){T.forEach(function(t){t.classList.toggle('hit',!!has(t));t.classList.toggle('dim',!!code&&!has(t));t.classList.toggle('sel',t===sel)});B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===code)})}
         // 지도가 길어 설명이 화면 밖에 있으면 아래에 짧게 띄운다
         var K=null;function hide(){if(K){K.remove();K=null}}
-        function tip(n,ind,m){hide();var r=I.getBoundingClientRect();if(r.top>=0&&r.top<innerHeight-120)return;K=el('button','');K.type='button';K.className='lots-t';K.append(el('b',n),el('span',[m&&m.split(',').length===1?'약 '+Math.round(m*.3025).toLocaleString()+'평':'',ind.map(function(c){return D.ind[c]}).join(', ')].filter(Boolean).join(' · ')||'자세히 보기'));K.addEventListener('click',function(){hide();I.scrollIntoView({block:'center'})});document.body.append(K)}
+        function pop(h,x,to){hide();var r=I.getBoundingClientRect();if(r.top>=0&&r.top<innerHeight-120)return;K=el('button','');K.type='button';K.className='lots-t';K.append(el('b',h),el('span',x));K.addEventListener('click',function(){hide();to.scrollIntoView({block:'center'})});document.body.append(K)}
+        function tip(n,ind,m){pop(n,[m&&m.split(',').length===1?'약 '+Math.round(m*.3025).toLocaleString()+'평':'',ind.map(function(c){return D.ind[c]}).join(', ')].filter(Boolean).join(' · ')||'자세히 보기',I)}
         addEventListener('scroll',function(){if(K){var r=I.getBoundingClientRect();if(r.top>=0&&r.top<innerHeight-120)hide()}},{passive:true});
         function show(t){if(code&&!has(t))code='';var u=t.dataset.use,n=t.dataset.lot,ind=t.dataset.ind?t.dataset.ind.split(' '):[];I.innerHTML='';I.append(el('h3',n),el('p',u+'용지'.replace(u==='주차장'?'용지':'','')));
           if(ind.length){I.append(el('h4','들어올 수 있는 업종'));var ul=el('ul','');ind.forEach(function(c){ul.append(el('li',D.ind[c]))});I.append(ul)}
           if(t.dataset.m2){var m=t.dataset.m2.split(',');I.append(el('h4',m.length>1?'획지 '+m.length+'개':'면적'));var o=el('ol','');o.className='lots-a';m.forEach(function(v,i){o.append(el('li',(m.length>1?n.replace(/^산업/,'')+'-'+(i+1)+'  ':'')+'약 '+Math.round(v*.3025).toLocaleString()+'평 ('+(+v).toLocaleString()+'㎡)'))});I.append(o)}
           if(u==='지원시설'&&D.ok){I.append(el('h4','지을 수 있는 건물'),el('p',D.ok))}
           if(D[u]){I.append(el('h4','건축 기준'),el('p',D[u]))}
-          say.textContent='고르신 필지는 '+n+'입니다. 전화하실 때 이 번호를 말씀해 주세요.';paint(t);tip(n,ind,t.dataset.m2);if(t!==t.parentNode.lastElementChild&&document.activeElement!==t)t.parentNode.appendChild(t)}
-        B.forEach(function(b){b.addEventListener('click',function(){code=code===b.dataset.c?'':b.dataset.c;I.innerHTML='';say.textContent=base;
-          if(code){var L=T.filter(has).map(function(t){return t.dataset.lot});I.append(el('h3',D.ind[code]+' '+L.length+(T[0].dataset.lot.indexOf(' ')<0&&T[0].dataset.m2?'개 블록':'개 필지')),el('p',L.join(', ')))}else{I.append(el('h3','필지를 눌러 보세요'),el('p','필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.'))}paint()})});
+          ask(n+' 필지가 궁금하세요?',D.ask?'전화하실 때 이 번호를 말씀해 주세요. '+D.ask:'고르신 필지는 '+n+'입니다. 전화하실 때 이 번호를 말씀해 주세요.',D.name+' '+n+' 필지 문의드립니다.');paint(t);tip(n,ind,t.dataset.m2);if(t!==t.parentNode.lastElementChild&&document.activeElement!==t)t.parentNode.appendChild(t)}
+        B.forEach(function(b){b.addEventListener('click',function(){code=code===b.dataset.c?'':b.dataset.c;I.innerHTML='';hide();ask();
+          if(code){var L=T.filter(has).map(function(t){return t.dataset.lot});I.append(el('h3',D.ind[code]+' '+L.length+(T[0].dataset.lot.indexOf(' ')<0&&T[0].dataset.m2?'개 블록':'개 필지')),el('p',L.join(', ')));var w=L.length+(T[0].dataset.lot.indexOf(' ')<0&&T[0].dataset.m2?'개 블록':'개 필지'),d=D.ind[code];if(D.ask){ask(d+' 자리 찾으세요?',d+' 업종이 들어갈 수 있는 곳은 '+w+'입니다. '+D.ask,D.name+'에서 '+d+' 업종이 들어갈 자리를 찾습니다.');pop(d+' 가능 '+w,'눌러서 필지 보고 문의하기',C)}}else{I.append(el('h3','필지를 눌러 보세요'),el('p','필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.'))}paint()})});
         T.forEach(function(t){t.addEventListener('click',function(){show(t)});t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(t)}})});
       })();
     </script>`;
@@ -277,7 +281,7 @@ const page = (k) => {
     <main class="g-main">
       <section class="p-say"><h2>하이탑이 보는 ${esc(SHORT[n] || n)}</h2><p>${esc(P.hitopComment)}</p></section>
 ${P.landSale ? landSection() : ''}
-${P.lotMap ? lotSection(P, k.lotSvg) : ''}
+${P.lotMap ? lotSection(P, k.lotSvg, full) : ''}
 ${P.progress && !P.landSale ? `
       <section class="split"><h2>지금 단계</h2><div>${dl([['단계', P.progress.stage], ['최근 소식', `${P.progress.news}${P.progress.date ? ` (${P.progress.date})` : ''}`], ['다음 일정', P.progress.next]])}</div></section>` : ''}
 
