@@ -428,6 +428,10 @@
       const on = document.querySelector('.mg .lot.sel'); if (on && on !== document.activeElement) { const t = on.parentNode.querySelector('.nt'); on.parentNode.insertBefore(on, t); } // 고른 필지 테두리가 옆 필지에 가리지 않게
       document.querySelectorAll('.tb tr[data-id]').forEach((r) => r.classList.toggle('hit', !!l && Number(r.dataset.id) === l.id));
     };
+    // 단지 종류: 파주시 홈페이지 분류와 순서를 따른다. 여기 없는 단지는 일반산업단지
+    const GRP = [...Object.entries({ 국가산업단지: ['출판문화정보 국가산단', '탄현 국가산단'], LCD클러스터산업단지: ['LCD', '월롱', '당동', '선유'] }), ['일반산업단지', ['문발1', '문발2', '오산', '탄현', '신촌', '축현', '축현2', '금파', '법원1', '법원2', '적성', '스튜디오시티', '콘텐츠월드', '센트럴밸리']]];
+    const grpOf = (p) => (p.city === '파주' && GRP.slice(0, 2).find(([, l]) => l.includes(p.n))?.[0]) || '일반산업단지';
+    const gpos = (p) => { const l = GRP.find(([g]) => g === grpOf(p))[1], i = l.indexOf(p.n); return p.city === '파주' && i >= 0 ? i : 99; };
     const drawList = () => {
       const w = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       const hit = parks.filter((p) => { if (!w.length) return p.city === city; const h = `${p.city} ${hay(p)}`; return w.every((v) => h.includes(v)); }); // 찾을 때는 전 지역에서 찾는다
@@ -436,7 +440,7 @@
       const li = (p) => { const n = lotsOf(p.s).filter((l) => l.status === '가능').length; return `<li><button type="button" data-s="${p.s}" aria-current="${p.s === cur}" title="${LV[lv(p)]}"><i class="dt d${lv(p)}" role="img" aria-label="${LV[lv(p)]}"></i><span class="lnm">${esc(p.n === '희망프로젝트 2단계' ? '희망프로젝트 2' : p.n === '출판문화정보 국가산단' ? '출판문화정보' : p.n)}${AKA[p.n] ? `<br>(${AKA[p.n]})` : ''}${w.length ? ` <span class="cty">${p.city}</span>` : ''}</span><small>${n ? `<span class="n">가능 ${n}</span>` : p.P.progress ? esc(p.P.progress.stage) : ''}</small></button></li>`; };
       const plan = (p) => p.P.progress?.stage === '계획 중', a = hit.filter((p) => p.P.progress && !plan(p)), b = hit.filter((p) => !p.P.progress), c = hit.filter(plan); // 계획 중인 단지는 맨 아래
       const ckN = ckLots().filter((x) => ckOf(x).result === CK[0]).length;
-      $('#parkList').innerHTML = `${city === '파주' || w.length ? `<li><button type="button" class="ckb" data-ckopen aria-current="${!cur}"><span class="lnm">확인할 필지</span><small>${ckN ? `<span class="n">남음 ${ckN}</span>` : '모두 확인'}</small></button></li>` : ''}<li class="lg">${[2, 1, 0].map((i) => `<span><i class="dt d${i}"></i>${LV[i]} ${hit.filter((p) => lv(p) === i).length}</span>`).join('')}</li>${a.length ? `<li><h2>진행 중 ${a.length}</h2></li>${a.map(li).join('')}` : ''}${b.length ? `<li><h2>준공 ${b.length}</h2></li>${b.map(li).join('')}` : ''}${c.length ? `<li><h2>계획 중 ${c.length}</h2></li>${c.map(li).join('')}` : ''}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
+      $('#parkList').innerHTML = `${city === '파주' || w.length ? `<li><button type="button" class="ckb" data-ckopen aria-current="${!cur}"><span class="lnm">확인할 필지</span><small>${ckN ? `<span class="n">남음 ${ckN}</span>` : '모두 확인'}</small></button></li>` : ''}<li class="lg">${[2, 1, 0].map((i) => `<span><i class="dt d${i}"></i>${LV[i]} ${hit.filter((p) => lv(p) === i).length}</span>`).join('')}</li>${a.length ? `<li><h2>진행 중 ${a.length}</h2></li>${a.map(li).join('')}` : ''}${GRP.map(([g]) => [g, b.filter((p) => grpOf(p) === g).sort((x, y) => gpos(x) - gpos(y))]).filter(([, l]) => l.length).map(([g, l]) => `<li><h2>${g} ${l.length}</h2></li>${l.map(li).join('')}`).join('')}${c.length ? `<li><h2>계획 중 ${c.length}</h2></li>${c.map(li).join('')}` : ''}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       if (!hit.length) $('#parkList').innerHTML = '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       return hit;
     };

@@ -10,7 +10,7 @@ const read = (f) => readFile(path.join(root, f), 'utf8');
 const SITE = 'https://hitoprealty.com';
 const TEL = '031-949-8969';
 const KAKAO = 'https://open.kakao.com/o/snAYglwi';
-const V = '20261230p';
+const V = '20261230q';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ko-KR');
@@ -299,6 +299,10 @@ const gimpoSvg = () => {
 const cnt = (s) => parks.filter((p) => p.state === s).length;
 const totalM2 = parks.reduce((a, p) => a + p.P.areaM2, 0);
 const ALL = parks.length + gimpo.length;
+// 단지 종류: 파주시 홈페이지 분류와 순서를 따른다. 계획 중인 단지는 맨 아래
+const GRP = [...Object.entries({ 국가산업단지: ['출판문화정보 국가산단', '탄현 국가산단'], LCD클러스터산업단지: ['LCD', '월롱', '당동', '선유'] }), ['일반산업단지', ['문발1', '문발2', '오산', '탄현', '신촌', '축현', '축현2', '금파', '법원1', '법원2', '적성', '스튜디오시티', '콘텐츠월드', '센트럴밸리']]];
+const grpOf = (p) => p.state === '계획 중' ? '계획 중인 단지' : GRP.slice(0, 2).find(([, l]) => l.includes(p.n))?.[0] || '일반산업단지';
+const byGroup = (city, list, of, row) => [...new Set([...GRP.map(([t]) => t), '계획 중인 단지'])].map((t) => { const ord = GRP.find(([x]) => x === t)?.[1] || [], at = (p) => { const i = city === '파주' ? ord.indexOf(p.n) : -1; return i < 0 ? 99 : i; }, l = list.filter((p) => of(p) === t).sort((a, b) => at(a) - at(b)); return l.length ? `<li class="l-h" data-c="${city}" data-g="${t}"><h3>${t} <b>${l.length}</b></h3></li>${l.map((p) => row(p).replace('<li ', `<li data-g="${t}" `)).join('')}` : ''; }).join('');
 const listRow = (p) => `<li data-c="파주" data-n="${p.n}" data-k="${p.kinds.join('|')}" data-a="${p.area}" data-s="${p.state}"><a href="${p.url}"><b>${esc(SHORT[p.n] || p.n)}</b><span class="l-w">${esc(p.area || '구역 미정')}</span><span class="l-a">${pyText(p.P.areaM2)}</span><span class="l-k">${p.n === '오산' ? '인쇄 관련업 전용' : p.kinds.length ? p.kinds.map((x) => `<span class="nw">${x}</span>`).join(', ') : p.state === '계획 중' ? '승인 후 결정' : '업종 확인 중'}</span><span class="l-s s${['준공', '조성 중', '계획 중'].indexOf(p.state)}">${p.state}</span></a></li>`;
 const gimpoRow = (p) => `<li id="${p.P.slug}" data-c="김포" data-n="김포 ${p.n}" data-k="${p.kinds.join('|')}" data-a="${p.area}" data-s="${p.state}"><div class="l-r"><b>${p.n}</b><span class="l-w">${p.area}</span><span class="l-a">${pyText(p.P.areaM2)}</span><span class="l-k">${p.any ? '제한업종을 뺀 모든 제조업, 창고·물류' : p.n === '항공' ? '항공 등 운송장비 제조, 항공 운송' : p.kinds.length ? p.kinds.map((x) => `<span class="nw">${x}</span>`).join(', ') : '업종 확인 중'}</span><span class="l-s s${p.state === '준공' ? 0 : p.state === '조성 중' ? 1 : 2}">${p.state}</span></div></li>`;
 const hub = shell({
@@ -326,7 +330,7 @@ const hub = shell({
         <div class="h-head"><h2>단지 목록</h2>
           <div class="h-f"><label><span>지역</span><select id="fa"><option value="">전체 지역</option></select></label><label><span>상태</span><select id="fs"><option value="">전체 상태</option></select></label></div>
         </div>
-        <ul id="list">${parks.map(listRow).join('')}${gimpo.map(gimpoRow).join('')}</ul>
+        <ul id="list">${byGroup('파주', parks, grpOf, listRow)}${byGroup('김포', gimpo, () => '일반산업단지', gimpoRow)}</ul>
         <p class="l-note" data-c="김포" hidden>가능 업종은 관리기본계획의 유치업종을 묶어 적은 것입니다. 세부 업종, 필지, 현재 매물은 <a href="tel:031-949-8969">031-949-8969</a>로 물어보시면 확인해 드립니다.</p>
         <p class="p-wait" id="none" hidden>조건에 맞는 단지가 없습니다. 지역이나 상태를 바꿔 보세요.</p>
       </section>
@@ -349,7 +353,7 @@ const hub = shell({
     <script>
       (function(){
         var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
-        var tabs=all('.h-tabs .tab'),items=all('#list li'),pins=all('.gmap .pin'),fa=$('#fa'),fs=$('#fs'),cb=all('.h-city button'),kind='',city='파주';
+        var tabs=all('.h-tabs .tab'),items=all('#list li:not(.l-h)'),heads=all('#list .l-h'),pins=all('.gmap .pin'),fa=$('#fa'),fs=$('#fs'),cb=all('.h-city button'),kind='',city='파주';
         function uniq(k){var c={};items.forEach(function(li){if(li.dataset.c===city&&li.dataset[k])c[li.dataset[k]]=(c[li.dataset[k]]||0)+1});return c}
         function fill(sel,first,c,keys,num){sel.replaceChildren(new Option(first,''));keys.forEach(function(k){sel.add(new Option(num?k+' '+c[k]:k,k))})}
         function setCity(c){
@@ -364,6 +368,7 @@ const hub = shell({
         function run(){
           var ok={},n=0;
           items.forEach(function(li){var d=li.dataset,m=d.c===city&&(!kind||d.k.split('|').indexOf(kind)>=0)&&(!fa.value||d.a===fa.value)&&(!fs.value||d.s===fs.value);li.hidden=!m;li.classList.remove('hit');if(m){n++;ok[d.n]=1}});
+          heads.forEach(function(h){var c=items.filter(function(li){return !li.hidden&&li.dataset.g===h.dataset.g&&li.dataset.c===h.dataset.c}).length;h.hidden=!c;h.querySelector('b').textContent=c});
           var any=kind||fa.value||fs.value;
           pins.forEach(function(p){p.classList.toggle('on',!!any&&!!ok[p.dataset.n]);p.classList.toggle('off',!!any&&!ok[p.dataset.n])});
           tabs.forEach(function(t){t.setAttribute('aria-pressed',t.dataset.k===kind)});

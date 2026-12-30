@@ -205,3 +205,4 @@
 .g-zoom text{font-size:30px;font-weight:700;fill:#0c5b3b}
 #list li.hit .l-r{background:#fff6df;box-shadow:inset 4px 0 #C9A84C}
 .l-note{margin:14px 0 0!important;font-size:13.5px;line-height:1.7;color:#56657a}.l-note a{color:#0c6b45;font-weight:700}
+#list .l-h h3{margin:0;padding:22px 8px 8px;border-bottom:1px solid #c5d6cd;font-size:15px;font-weight:800;color:#157a52;letter-spacing:-.02em}#list .l-h b{margin-left:3px;font-size:14px;color:#56657a}#list .l-h:first-child h3{padding-top:14px}
