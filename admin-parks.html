@@ -83,7 +83,7 @@
     .dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 24px;margin:0}.dl dt{font-size:12.5px;color:#5d6b7c}.dl dd{margin:2px 0 0;font-size:14px;font-weight:600;line-height:1.55}
     .ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.6}.ul li{padding:6px 0;border-top:1px solid #edf1f4}.ul time{display:inline-block;min-width:88px;font-weight:700;color:#157a52}
     .ap details{border-top:1px solid #dbe3ee}.ap summary{padding:13px 2px;font-size:15.5px;font-weight:800;color:#13294b;cursor:pointer}.ap details>div{padding-bottom:16px}
-    .co{max-height:420px;overflow:auto}.co table{width:100%;border-collapse:collapse;font-size:13.5px}.co td{padding:7px 8px 7px 0;border-bottom:1px solid #edf1f4}
+    .co{max-height:420px;overflow:auto}.co table{width:100%;border-collapse:collapse;font-size:13.5px}.co td,.co th{padding:7px 8px 7px 0;border-bottom:1px solid #edf1f4;text-align:left;vertical-align:top}.co th{position:sticky;top:0;background:#f7f9fc;white-space:nowrap}.co-gimpo table{min-width:650px}.co-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.co-filter input{min-width:180px;max-width:100%;padding:8px;border:1px solid #ccd6e0;border-radius:6px}
     .lu{display:block;width:100%;border:1px solid #dbe3ee;border-radius:10px}
     #dlg{width:min(520px,calc(100vw - 32px));padding:22px 24px;border:0;border-radius:16px;color:#26354a;box-sizing:border-box}#dlg::backdrop{background:rgba(19,41,75,.45)}
     #dlg h3{margin:0 0 14px;font-size:19px;color:#13294b}.fm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fm label{font-size:12.5px;font-weight:700;color:#5d6b7c}.fm .w{grid-column:1/-1}
@@ -352,6 +352,11 @@
       ['lots', 'rec', 'info'].forEach((k) => { $(`#pn-${k}`).hidden = tab !== k; });
     };
     const drawWho = () => { const w = $('#who'); if (w) w.innerHTML = rec && rec.contacts ? rec.contacts.map((c) => `<span>${esc(short(c.name))}<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></span>`).join('') : ''; };
+    const safeExternal = (u) => { try { const a = new URL(u); return a.protocol === 'https:' || a.protocol === 'http:' ? esc(a.href) : '#'; } catch { return '#'; } };
+    const renderGimpoCompanies = (p) => {
+      const P = p.P, rows = p.co || [];
+      return `<details><summary>공장등록현황 ${rows.length.toLocaleString('ko-KR')}건</summary><div><p class="mut">${esc(P.companiesSourceDate || '기준일 확인 필요')} · ${esc(P.companiesNote || '관리자 상세자료 연결 대기')}</p>${rows.length ? `<div class="co-filter"><input type="search" id="gimpoCompanyQuery" aria-label="등록공장 검색" placeholder="회사명 · 업종 · 주소 · 전화번호"><span id="gimpoCompanyCount" aria-live="polite">${rows.length.toLocaleString('ko-KR')}건</span></div><div class="co co-gimpo"><table><thead><tr><th>회사명</th><th>업종</th><th>주소</th><th>대표자</th><th>전화번호</th></tr></thead><tbody>${rows.map(c => `<tr data-gimpo-company><td><b>${esc(c.name)}</b></td><td>${esc(c.industry)} <span class="mut">${esc(c.industryCode)}</span></td><td>${esc(c.address || c.lotAddress || '확인 필요')}</td><td>${esc(c.representative || '확인 필요')}</td><td>${esc(c.phone || '확인 필요')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="mut">확인된 등록공장 없음. 실제 미입주로 단정하지 않습니다.</p>'}</div></details>`;
+    };
     const draw = () => {
       const p = parks.find((q) => q.s === cur); if (!p) { $('#detail').innerHTML = ''; return; }
       const P = p.P, d = (a, b) => b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : '', stage = P.progress?.stage || (P.region === '김포' ? P.status : P.status.split(' ')[0]), land = Object.entries(P.landUse || {}).filter(([, v]) => v);
@@ -362,15 +367,16 @@
         <div class="pn" id="pn-info" role="tabpanel" aria-labelledby="tab-info">${P.detailsStatus ? `<p class="mut">${esc(P.detailsStatus)}</p>` : ''}<div class="in">
           <div class="w"><h3>${esc(P.officialName)}</h3><dl class="dl">${d('위치', esc(P.location))}${d('면적', P.areaM2 ? `${num(Math.round(P.areaM2))}㎡` : '확인 필요')}${d('사업기간', esc(P.period))}${d('시행자', esc(P.developer))}${(P.contacts || []).map((c) => d(esc(c.label), `<a href="tel:${esc(c.tel)}">${esc(c.tel)}</a>`)).join('')}${(P.occupancy || []).filter((o) => !['단계', '사업시행자'].includes(o.label)).map((o) => d(esc(o.label), esc(o.value))).join('')}</dl>${P.occupancyNote ? `<p class="mut">${esc(P.occupancyNote)}</p>` : ''}</div>
           <div><h3>들어올 수 있는 업종</h3><ul class="ul">${P.industries.map((i) => `<li>${esc(i.name)} <span class="mut">${esc(i.code || '')}</span></li>`).join('') || '<li class="mut">확인된 자료가 없습니다.</li>'}</ul>${P.industriesNote ? `<p class="mut">${esc(P.industriesNote)}</p>` : ''}${P.hitopComment ? `<p class="mut">${esc(P.hitopComment)}</p>` : ''} </div>
-          <div><h3>진행 경과</h3><ul class="ul">${(P.history || []).map((h) => `<li><time>${esc(h.date)}</time> ${esc(h.text)} <span class="mut">${esc(h.notice || '')}</span></li>`).join('')}</ul></div></div>
+          <div><h3>진행 경과</h3><ul class="ul">${(P.history || []).map((h) => `<li><time>${esc(h.date)}</time> ${esc(h.text)} <span class="mut">${h.url ? `<a href="${safeExternal(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.notice || '원문')}</a>` : esc(h.notice || '')}</span></li>`).join('')}</ul></div></div>
           <div style="margin-top:26px">
           ${(PLAN[cur]?.imgs || []).map(([t, u], i) => `<details${i ? '' : ' open'}><summary>${t}</summary><div><a href="${u}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="${u}" alt="${t} 크게 보기"></a></div></details>`).join('')}
           ${P.landUseImage ? `<details><summary>${P.landSale ? '지구단위계획도' : '토지이용계획도'}</summary><div><a href="/${P.landUseImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.landUseImage}" alt="${P.landSale ? '지구단위계획도' : '토지이용계획도'} 크게 보기"></a></div></details>` : ''}
           ${P.industryPlanImage ? `<details><summary>업종별 배치계획도</summary><div><a href="/${P.industryPlanImage}" target="_blank" rel="noopener"><img class="lu" loading="lazy" src="/${P.industryPlanImage}" alt="업종별 배치계획도 크게 보기"></a></div></details>` : ''}
+          ${P.region === "김포" && P.planLinks?.length ? `<details open><summary>공식 도면·고시 원문</summary><div><p class="mut">${esc(P.landUseCredit || '')}</p><ul class="ul">${P.planLinks.map(s=>`<li><a href="${safeExternal(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul></div></details>` : ''}
           ${(P.rules || []).map((r) => `<details><summary>${esc(r.title)}</summary><div><dl class="dl">${r.rows.map((t) => d(esc(t.label), esc(t.text))).join('')}</dl>${r.note ? `<p class="mut">${esc(r.note)}</p>` : ''}</div></details>`).join('')}
           ${P.region === "김포" && P.landUseNote ? `<p class="mut">${esc(P.landUseNote)}</p>` : ""}${land.length ? `<details><summary>용지 면적</summary><div><dl class="dl">${land.map(([a, v]) => d(esc(a), `${num(Math.round(v))}㎡`)).join('')}</dl></div></details>` : ''}
           ${P.traffic || P.infra ? `<details><summary>교통·기반시설</summary><div><dl class="dl">${[...(P.traffic || []), ...(P.infra || [])].map((t) => d(esc(t.label), esc(t.text))).join('')}</dl></div></details>` : ''}
-          ${p.co.length ? `<details><summary>등록공장 ${p.co.length}곳</summary><div class="co"><table>${p.co.map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.industry)}</td><td>${esc(c.address.replace(/^경기도 파주시 /, ''))}</td></tr>`).join('')}</table></div></details>` : ''}
+          ${P.region === "김포" ? renderGimpoCompanies(p) : p.co.length ? `<details><summary>등록공장 ${p.co.length}곳</summary><div class="co"><table>${p.co.map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.industry)}</td><td>${esc(c.address.replace(/^경기도 파주시 /, ''))}</td></tr>`).join('')}</table></div></details>` : ''}
           <details><summary>자료 출처</summary><div><ul class="ul">${(P.sources || []).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul></div></details></div></div>`;
       drawTabs(); drawLots(); drawRec();
     };
@@ -537,6 +543,7 @@
       const tr = t.closest('.tb tr[data-id]'); if (tr && !t.closest('select')) { const l = lots.find((q) => q.id === Number(tr.dataset.id)); picked = mapKey(l.lot_name); card(); edit(l); }
     });
     $('#detail').addEventListener('click', recClick); $('#detail').addEventListener('input', recFind);
+    $('#detail').addEventListener('input', (e) => { if(e.target.id !== 'gimpoCompanyQuery') return; const q=e.target.value.trim().toLowerCase(); let count=0; document.querySelectorAll('[data-gimpo-company]').forEach(r=>{r.hidden=!!q&&!r.textContent.toLowerCase().includes(q); if(!r.hidden)count++}); const n=$('#gimpoCompanyCount');if(n)n.textContent=count.toLocaleString('ko-KR')+'건'; });
     $('#detail').addEventListener('keydown', (e) => { const g = e.target.closest?.('.mg .lot'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); picked = g.dataset.lot; card(); } });
     const start = async () => {
       if (window.__hitopSsoPending) await window.__hitopSsoPending;
