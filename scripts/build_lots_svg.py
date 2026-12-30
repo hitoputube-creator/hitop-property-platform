@@ -36,7 +36,7 @@ def build(slug):
         fs=max(6,int(one)); c='i' if u in('산업시설','물류시설') else 'p' if u=='주차장' else 's'
         if one<5.5: ls=[] # 자투리 필지는 번호 생략(누르면 나온다)
         tx=''.join(f'<tspan x="{x:.0f}" y="{y+fs*.36+(i-(len(ls)-1)/2)*fs*1.02:.0f}">{v}</tspan>' for i,v in enumerate(ls))
-        fill=col[k] if k else '#dfe3e8' if c=='p' else '#fbfbfa'
+        fill=col[k] if k else d.get('col',{}).get(u) or ('#dfe3e8' if c=='p' else '#fbfbfa')
         o.append(f'<g class="lot u-{c}" style="--c:{fill}" data-lot="{n}" data-use="{u}" data-ind="{k}"'+(f' data-m2="{m}"' if m else '')+f' tabindex="0" role="button" aria-label="{n}"><polygon points="{t(p)}"/><text style="--f:{fs}px;font-size:{fs}px">{tx}</text></g>')
     for x,y,s in d.get('texts',[]): o.append(f'<text class="nt" x="{(x-X)*K:.0f}" y="{(y-Y)*K:.0f}">{s}</text>')
     open(f'park/{slug}-lots.svg','w',encoding='utf-8').write('\n'.join(o+['</svg>'])+'\n'); print(slug,len(d['lots']),'필지, 업종 조합',len(ks))
