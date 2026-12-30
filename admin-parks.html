@@ -126,6 +126,21 @@
     .mg .lot[data-use]{cursor:pointer}.mg-w .ky{grid-column:1/-1}.mg .lmap-ch.lmap .lot text{font-size:min(var(--f),15px)!important}.mg .lmap-ch .lot polygon{fill:var(--c);stroke:#7d8a99;stroke-width:1.2}.mg .lmap-ch .lot.sel polygon{stroke:#e0562f;stroke-width:5}.mg .lmap-b1 .lot polygon{fill:var(--c)}.mg .lmap-b1 .lot.sel polygon{stroke:#e0562f;stroke-width:8}.ky{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;padding:0;list-style:none;font-size:13px;font-weight:600;color:#26354a}.ky i{display:inline-block;width:13px;height:13px;margin-right:6px;border-radius:4px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(19,41,75,.25)}.mg:not(.mg-w) .mp-l{order:3;grid-column:1/-1;margin:0}.mg-o{position:relative}.mg-o .lot{cursor:pointer}.mg-o .lmap{min-width:0;width:100%}.mg-o .mg-s{aspect-ratio:auto}
     /* 정리된 지도(PLAN 의 tidy): 색은 용지 4가지, 업종은 버튼으로 켠다, 지번은 확대했을 때만 */
     .ix{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 8px}.ix b{margin-right:5px;font-size:13px;color:#13294b}.ix button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border:1px solid #d5dde6;border-radius:9px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#26354a;cursor:pointer}.ix button:hover{background:#f1f5f3}.ix small{font-size:11.5px;font-weight:600;color:#5d6b7c}.ix button[aria-pressed=true]{border-color:#17855a;background:#17855a;color:#fff}.ix button[aria-pressed=true] small{color:#dff3ea}.ix .bt{margin-left:auto;min-height:32px;font-size:12.5px}
+    /* 손님용 브리핑 용지 (A4 한 장에 한 필지) */
+    .pk1 .shb{display:flex;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid #dfe7e2}.pk1 .shb .bt{margin:0;flex:1}.bt.g{background:#157a52;border-color:#157a52;color:#fff!important}.bt.g:hover{background:#0f6644}
+    #sheet{position:fixed;inset:0;z-index:3000;display:grid;grid-template-columns:270px minmax(0,1fr);background:#e4e8ea}#sheet[hidden]{display:none}
+    .sh-c{padding:20px 18px;background:#fff;overflow:auto;box-shadow:2px 0 14px rgba(19,41,75,.1);font-size:13.5px;color:#26354a}.sh-c h2{margin:0 0 4px;font-size:18px;color:#13294b}.sh-c p{margin:0 0 14px;color:#5d6b7c;line-height:1.6}.sh-c .bt{width:100%;margin-bottom:7px}.sh-c label{display:flex;align-items:center;gap:8px;padding:7px 0;font-weight:700;cursor:pointer}.sh-c input{width:17px;height:17px;margin:0;accent-color:#157a52}.sh-c ul{margin:0 0 14px;padding:0;list-style:none}.sh-c li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #e3e9e6;font-weight:700}.sh-c li button{border:0;background:none;color:#a02c1c;font:inherit;font-size:12.5px;cursor:pointer}
+    .sh-p{padding:24px;overflow:auto}.a4{display:flex;flex-direction:column;box-sizing:border-box;width:210mm;height:297mm;margin:0 auto 24px;padding:13mm 14mm 10mm;background:#fff;color:#22303f;font-size:13px;line-height:1.55;overflow:hidden;box-shadow:0 4px 20px rgba(19,41,75,.14);word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .a4 header{display:flex;justify-content:space-between;align-items:center;padding-bottom:9px;border-bottom:2px solid #157a52}.a4 header img{height:34px}.a4 header span{font-size:12px;color:#5d6b7c}
+    .a4 h1{margin:14px 0 0;font-size:25px;line-height:1.3;letter-spacing:-.03em;color:#13294b}.a4 .sb{margin:2px 0 12px;font-size:13.5px;color:#4b5a6d}
+    .a4 .mp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.a4 figure{margin:0;border:1px solid #dbe3e0;border-radius:10px;overflow:hidden}.a4 figcaption{padding:6px 11px;background:#eef4f1;font-size:12px;font-weight:700;color:#0c5b3b}.a4 .shm{display:block;width:100%;height:74mm;background:#f1f5f2}
+    .a4 .shm .lot polygon,.a4 .shm .lot path{fill:#d3dfec!important;stroke:#fff;stroke-width:var(--w)!important;opacity:1!important}.a4 .shm .lot.sel polygon,.a4 .shm .lot.sel path{fill:#e0562f!important}.a4 .shm .cb{fill:#f1f5f2;stroke:none}.a4 .shm .cs{fill:#dfe3ea}.a4 .shm text{fill:#33435a;font-weight:600}.a4 .shm .lot.sel text{fill:#fff!important;font-weight:800}.a4 .shm .rg{fill:none;stroke:#e0562f}
+    .a4 table{width:100%;margin-top:12px;border-collapse:collapse}.a4 th,.a4 td{padding:7px 10px;border-bottom:1px solid #dfe6e3;text-align:left;vertical-align:top}.a4 tr:first-child>*{border-top:1px solid #aebfb7}.a4 th{width:92px;background:#f6f9f7;font-size:12.5px;color:#4b5a6d;white-space:nowrap}.a4 td{font-weight:600}.a4 td b{font-size:17px;color:#0c5b3b}.a4 td small{display:block;font-size:11.5px;font-weight:500;color:#5d6b7c}
+    .a4 .me{flex:1;min-height:20mm;margin-top:12px;padding:10px 13px;border:1px solid #dbe3e0;border-radius:10px;overflow:hidden;outline:none;white-space:pre-wrap;font-size:13.5px}.a4 .me:focus{border-color:#157a52}.a4 .me:empty::before{content:"안내 말씀을 여기에 바로 적을 수 있습니다. 비워 두면 메모 칸으로 인쇄됩니다.";color:#9aa6b4}
+    .a4 .dc{margin:9px 0 0;font-size:10.5px;line-height:1.55;color:#5d6b7c}.a4 footer{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:9px;padding:11px 16px;border-radius:10px;background:#13294b;color:#fff}.a4 footer b{font-size:16px}.a4 footer .tl{font-size:23px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}.a4 footer small{display:block;margin-top:2px;font-size:10.5px;color:#cfd9e6}
+    @media(max-width:900px){#sheet{display:block;overflow:auto}.sh-p{padding:12px}.a4{zoom:.45}}
+    @page{size:A4;margin:0}
+    @media print{body.shp>*:not(#sheet){display:none!important}body.shp,html{margin:0;padding:0;background:#fff}body.shp #sheet{position:static;display:block;background:none}body.shp .sh-c{display:none}body.shp .sh-p{padding:0;overflow:visible}body.shp .a4{zoom:1;margin:0;box-shadow:none;break-after:page;break-inside:avoid}body.shp .a4:last-child{break-after:auto}body.shp .me:empty::before{content:"메모"!important}}
     .ap-q .ixa{border-color:#17855a;background:#17855a;color:#fff}.ap-q .ixa:hover{background:#0f6b48}
     .xi-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:20px 0 10px}.xi-h h3{font-size:18px}.xi-h span{font-size:13.5px;color:#5d6b7c}
     .xi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}.xi h4{margin:0 0 6px;font-size:14px;color:#13294b}.xi h4 small{margin-left:6px;font-weight:600;color:#5d6b7c}
@@ -192,6 +207,7 @@
   </div></main>
   <dialog id="dlg"></dialog>
   <dialog id="vw" aria-label="도면 크게 보기"></dialog>
+  <div id="sheet" role="dialog" aria-modal="true" aria-label="손님용 용지 만들기" hidden></div>
   <div class="msg" id="msg" role="status" hidden></div>
 
   <script src="app.js?v=20261228-land1"></script>
@@ -436,6 +452,7 @@
       });
       list.forEach((p) => p.co.sort((x, y) => x.name.localeCompare(y.name, 'ko')));
     };
+    let cart = []; // 손님용 용지에 담은 필지
     let mapHtml = '', picked = '', tab = 'lots', filt = '', useF = '';
     const short = (s) => nm(s).replace(/\(.*$/, '').replace(/^파주센트럴밸리\s+/, '').trim() || nm(s);
     const useName = (l) => l.land_use === '주차장' ? '주차장용지' : `${l.land_use}용지`;
@@ -462,6 +479,7 @@
       box.innerHTML = !picked ? PLAN[cur]?.tidy ? '<h4>필지를 눌러 보세요</h4><p class="mut">면적과 들어올 수 있는 업종, 등록공장이 나옵니다. 지번은 지도를 확대하면 보입니다.</p>' : '<h4>필지를 눌러 보세요</h4><p class="mut">지도에서 필지를 누르면 면적과 가격이 나옵니다. 아래 표에서는 필지를 누르면 바로 고칠 수 있습니다.</p>'
         : !l ? `<h4>${esc(picked)}</h4>${lotInfo()}${coBox()}${((c) => c ? `<p><b>${esc(c.result)}</b>${c.memo ? ` ${esc(c.memo)}` : ''}</p>` : '')(checks[ckKey(cur, picked)])}${PLAN[cur]?.tidy && !lotsOf(cur).length ? '' : '<p class="mut">가격표에 없는 필지입니다.</p>'}`
         : `<h4>${esc(l.lot_name)}${l.deal_type === '매매' ? '<span class="sale">매매</span>' : ''}</h4><span class="big">${eok(l.price_won) || '금액 미정'}</span><dl>${d('상태', esc(l.status))}${d('면적', l.area_m2 ? `${pyung(l)}평 (${num(l.area_m2)}㎡)` : '')}${d('평당', perPy(l))}${d('지번', l.jibun ? `${cur === 'central-valley' ? '봉암리 ' : PLAN[cur]?.dong ? `${PLAN[cur].dong(l.jibun)} ` : ''}${esc(l.jibun)}` : '')}${rr ? d('건폐율', `${rr[3]}% 이하${l.area_m2 ? `<small>건축면적 ${maxPy(l, rr[3])}</small>` : ''}`) + d('용적률', `${rr[4]}% 이하${l.area_m2 ? `<small>지상 연면적 ${maxPy(l, farMax(rr))}</small>` : ''}`) + d('층수', `${rr[5]}층 이하`) + d('고도', highOf(l) ? `${highOf(l)}m 이하<small>넘으면 군부대 협의</small>` : '확인 필요') : ''}${d('이전 가격', l.prior_price_won ? `${eok(l.prior_price_won)}${rate(l)}` : '')}${d('소유주 연락처', (rec?.contacts || []).filter((c) => ownLots(c).includes(l.lot_name)).map((c) => `${esc(short(c.name))} <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>`).join('<br>'))}${d('자료 기준일', l.as_of ? dot(l.as_of) : '')}${lotInfo(1)}${d('메모', esc(l.memo))}</dl>${rr ? `<p class="mut rn">${farMax(rr) < rr[4] ? `${rr[5]}층까지만 지을 수 있어 연면적은 ${farMax(rr)}%로 계산했습니다. ` : ''}면적은 최대치이며 주차·높이 제한에 따라 줄 수 있습니다.${HIGH_NOTE[cur]?.[l.lot_name] ? ` <b class="wn">${HIGH_NOTE[cur][l.lot_name]}</b>` : ''}</p>` : ''}${coBox()}<button type="button" class="bt" data-edit="${l.id}">고치기</button>`;
+      if (picked) box.insertAdjacentHTML('beforeend', `<div class="shb"><button type="button" class="bt g" data-sheet>손님용 용지</button><button type="button" class="bt" data-cart>용지에 담기</button></div>`);
       document.querySelectorAll('.mg .lot').forEach((g) => g.classList.toggle('sel', g.dataset.lot === picked));
       const on = document.querySelector('.mg .lot.sel'); if (on && on !== document.activeElement) { const t = on.parentNode.querySelector('.nt'); on.parentNode.insertBefore(on, t); } // 고른 필지 테두리가 옆 필지에 가리지 않게
       document.querySelectorAll('.tb tr[data-id]').forEach((r) => r.classList.toggle('hit', !!l && Number(r.dataset.id) === l.id));
@@ -482,7 +500,7 @@
       const GC = { 국가산업단지: 'nat', LCD클러스터산업단지: 'lcd', 일반산업단지: 'gen' }; // 분류별 색 띠
       const sec = (k, t, l) => l.length ? `<li class="g-h g-${k}"><h2>${t} ${l.length}</h2></li>${l.map((p) => li(p, k)).join('')}` : '';
       const ckN = ckLots().filter((x) => ckOf(x).result === CK[0]).length;
-      $('#quick').innerHTML = `<button type="button" class="ixa" data-ixall aria-current="${view === 'ind'}">업종으로 단지 찾기</button>${GD.map(([k, n]) => `<button type="button" data-gd="${k}" aria-current="${view === k}">${n}</button>`).join('')}${city === '파주' || w.length ? `<button type="button" data-ckopen aria-current="${view === 'ck'}">확인할 필지 <span class="n">${ckN ? `남음 ${ckN}` : '모두 확인'}</span></button>` : ''}<div class="lg">${[2, 1, 0].map((i) => [i, hit.filter((p) => lv(p) === i).length]).filter(([, n]) => n).map(([i, n]) => `<span><i class="dt d${i}"></i>${LV[i]} ${n}</span>`).join('')}</div>`;
+      $('#quick').innerHTML = `<button type="button" class="ixa" data-ixall aria-current="${view === 'ind'}">업종으로 단지 찾기</button>${GD.map(([k, n]) => `<button type="button" data-gd="${k}" aria-current="${view === k}">${n}</button>`).join('')}${city === '파주' || w.length ? `<button type="button" data-ckopen aria-current="${view === 'ck'}">확인할 필지 <span class="n">${ckN ? `남음 ${ckN}` : '모두 확인'}</span></button>` : ''}${cart.length ? `<button type="button" data-cartopen>손님용 용지 <span class="n">${cart.length}장 담음</span></button>` : ''}<div class="lg">${[2, 1, 0].map((i) => [i, hit.filter((p) => lv(p) === i).length]).filter(([, n]) => n).map(([i, n]) => `<span><i class="dt d${i}"></i>${LV[i]} ${n}</span>`).join('')}</div>`;
       $('#parkList').innerHTML = `${sec('go', '분양·조성 중', a)}${GRP.map(([g]) => [g, b.filter((p) => grpOf(p) === g).sort((x, y) => gpos(x) - gpos(y))]).map(([g, l]) => sec(GC[g], g, l)).join('')}${sec('plan', '계획 중', c)}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       if (!hit.length) $('#parkList').innerHTML = '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       return hit;
@@ -731,7 +749,7 @@
     };
     $('#detail').addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); open(a.dataset.go); scrollTo({ top: 0 }); });
     $('#q').addEventListener('input', () => { const h = drawList(); if (h.length === 1 && h[0].s !== cur) { cur = h[0].s; view = ''; setCity(h[0].city); drawList(); draw(); } });
-    $('#quick').addEventListener('click', (e) => { if (e.target.closest('[data-ixall]')) { if (view !== 'ind' && leaveOk()) { openInd(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } if (e.target.closest('[data-ckopen]')) { if (view !== 'ck' && leaveOk()) { openCk(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } const gd = e.target.closest('[data-gd]'); if (gd) { if (view !== gd.dataset.gd && leaveOk()) { openGd(gd.dataset.gd); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } });
+    $('#quick').addEventListener('click', (e) => { if (e.target.closest('[data-cartopen]')) return openSheet(); if (e.target.closest('[data-ixall]')) { if (view !== 'ind' && leaveOk()) { openInd(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } if (e.target.closest('[data-ckopen]')) { if (view !== 'ck' && leaveOk()) { openCk(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } const gd = e.target.closest('[data-gd]'); if (gd) { if (view !== gd.dataset.gd && leaveOk()) { openGd(gd.dataset.gd); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } });
     $('#parkList').addEventListener('click', (e) => { const b = e.target.closest('button[data-s]'); if (b && leaveOk()) { open(b.dataset.s); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } });
     $('.pg-t').addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && !a.hasAttribute('aria-current') && !leaveOk()) e.preventDefault(); });
     const leaveOk = () => { const rt = $('#recText'); if (rt && rt.value.trim() && !confirm('저장하지 않은 통화 메모가 있습니다. 그대로 이동할까요?')) return false; draft = ''; found = null; recMore = false; recTab = 'call'; const t = $('#note'); return !t || t.value === (notes[cur] || '') || confirm('저장하지 않은 메모가 있습니다. 그대로 이동할까요?'); };
@@ -764,6 +782,52 @@
         <ul class="ck">${show.map((x) => { const c = ckOf(x), id = esc(ckKey(x.s, x.n)); return `<li data-ck="${id}"><div><button type="button" class="nmb" data-ckgo>${esc(x.n)}</button><small>${esc(x.park)} · <button type="button" class="cp" data-ckcp>주소 복사</button></small></div><div class="a">${x.py ? `${x.est ? '약 ' : ''}${num(x.py)}평` : '면적 미정'}</div><div class="h"><small>${x.used ? '이제 등록공장이 있습니다' : x.addr ? '건물 주소 있음, 등록공장 없음' : '건물 주소 없음, 빈 땅이거나 옆 필지와 함께 사용'}</small><small>${esc(x.ind)}</small></div><select class="ss k${CK.indexOf(c.result)}" data-ckr aria-label="${esc(x.n)} 확인 결과"${ckErr ? ' disabled' : ''}>${CK.map((v) => `<option${v === c.result ? ' selected' : ''}>${v}</option>`).join('')}</select><input data-ckm value="${esc(c.memo)}" placeholder="소유자, 통화 내용" aria-label="${esc(x.n)} 메모" autocomplete="off"${ckErr ? ' disabled' : ''}></li>`; }).join('') || '<li class="mut">조건에 맞는 필지가 없습니다.</li>'}</ul>
         <p class="mut">${dot(coDate)} 등록공장 자료 기준입니다. 문발1, 문발2, LCD, 월롱은 등록 자료가 적거나 한 공장이 여러 지번을 함께 써서 넣지 않았습니다. "약"이 붙은 평수는 도면에서 잰 값입니다.</p></div>`;
     };
+    // ── 손님용 브리핑 용지. 담는 순간의 필지 정보만 적는다: 소유주, 내부 메모, 판매 상태, 등록공장은 넣지 않는다 ──
+    const sheetItem = () => {
+      const p = parks.find((x) => x.s === cur), v = $('.mg .lmap'), g = v && [...v.querySelectorAll('.lot')].find((x) => x.dataset.lot === picked), l = lotsOf(cur).find((q) => mapKey(q.lot_name) === picked), rr = l && ruleOf(l), emd = (p.P.location.match(/[가-힣]+[읍면](?=\s|$)/) || [''])[0];
+      const jb = l?.jibun ? `${cur === 'central-valley' ? '봉암리 ' : PLAN[cur]?.dong ? `${PLAN[cur].dong(l.jibun)} ` : preOf(l.jibun)}${l.jibun}` : /^[가-힣]+[리동]\s\S*\d/.test(picked) ? picked : '';
+      const ms = l?.area_m2 ? Number(l.area_m2) : (g?.dataset.m2 || '').split(',').reduce((a, x) => a + (Number(x) || 0), 0), ind = (g?.dataset.ind || '').split(' ').filter(Boolean), use = l ? useName(l) : (g?.dataset.use || '').replace(/^(산업|지원)시설$/, '$1시설용지'), base = !rr && g?.dataset.use ? (PLAN[cur]?.base || BASE)[g.dataset.use] : '';
+      const F = [['소재지', jb ? `경기도 ${p.city}시 ${jb.startsWith(emd) ? '' : `${emd} `}${jb}` : p.P.location], ['용지', use], ['면적', ms ? `<b>${num((ms * PY).toFixed(1))}평</b> (${num(ms)}㎡)` : g?.dataset.py ? `<b>약 ${num(g.dataset.py)}평</b><small>도면으로 잰 추정 면적입니다. 정확한 면적은 상담 때 확인해 드립니다.</small>` : ''],
+        ['가능 업종', ind.map((k) => k === 'C' ? '제한업종을 뺀 모든 제조업' : IND[k]).join(', ')], ['건축 기준', rr ? `건폐율 ${rr[3]}%, 용적률 ${rr[4]}%, ${rr[5]}층 이하${highOf(l) ? `, 높이 ${highOf(l)}m 이하` : ''}` : base], ['지을 수 있는 용도', rr ? `${esc(rr[6])}${rr[7] ? `<small>${esc(rr[7])}</small>` : ''}` : '']].map(([a, b], i) => [a, [0, 1, 3, 4].includes(i) ? esc(b || '') : b]).filter((x) => x[1]);
+      let maps = null;
+      if (v && g) {
+        const b = zbase(v), q = [...g.querySelectorAll('polygon,path')].map((e) => e.getBBox()), x0 = Math.min(...q.map((t) => t.x)), y0 = Math.min(...q.map((t) => t.y)), x1 = Math.max(...q.map((t) => t.x + t.width)), y1 = Math.max(...q.map((t) => t.y + t.height)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, side = Math.max(x1 - x0, y1 - y0), tidy = !!PLAN[cur]?.tidy;
+        const mk = (vb, near) => { const n = v.cloneNode(true), k = Math.min(332 / vb[2], 280 / vb[3]); n.setAttribute('class', `lmap shm${near ? ' nr' : ''}`); n.removeAttribute('style'); n.setAttribute('viewBox', vb.map((t) => +t.toFixed(1)).join(' ')); n.style.setProperty('--w', `${(1.1 / k).toFixed(2)}px`);
+          n.querySelectorAll('.lot').forEach((h) => { const s1 = h.dataset.lot === picked, t = h.querySelector('text'); h.setAttribute('class', `lot${s1 ? ' sel' : ''}`); h.removeAttribute('tabindex'); h.removeAttribute('role'); if (!t || !tidy) return; const f = Number(h.dataset.g) || 0; if (!near || f * k < 6.5) { if (!(near && s1)) t.remove(); else t.style.fontSize = `${9 / k}px`; } else t.style.fontSize = `${Math.min(f, 11 / k).toFixed(1)}px`; });
+          if (tidy) n.querySelectorAll('.nt').forEach((t) => { t.style.fontSize = `${10 / k}px`; });
+          if (!near) { const o = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); o.setAttribute('class', 'rg'); o.setAttribute('cx', cx); o.setAttribute('cy', cy); o.setAttribute('r', Math.max(side * .72, 13 / k)); o.setAttribute('stroke-width', 2.2 / k); n.append(o); }
+          return n.outerHTML; };
+        const w = Math.min(b[2], Math.max(side * 3.4, b[2] * .16)), h = w * 280 / 332; maps = [mk(b, false), mk([cx - w / 2, cy - h / 2, w, h], true)];
+      }
+      return { id: `${cur}|${picked}`, park: p.P.officialName, short: `${p.n} ${l ? l.lot_name : picked.replace(/^[가-힣]+[리동]\s/, '')}`, title: l ? l.lot_name : jb || picked, stage: p.P.progress?.stage || '', F, price: l?.price_won ? `<b>${eok(l.price_won)}</b>${perPy(l) ? ` (평당 ${perPy(l)}원)` : ''}<small>${l.as_of ? `${dot(l.as_of)} 기준이며 바뀔 수 있습니다.` : '바뀔 수 있습니다.'} 부가세와 세금은 별도입니다.</small>` : '', maps, memo: '' };
+    };
+    const cartAdd = () => { const i = sheetItem(), k = cart.findIndex((x) => x.id === i.id); if (k >= 0) { i.memo = cart[k].memo; cart[k] = i; } else cart.push(i); drawList(); return i; };
+    let shPrice = false, shBack = null;
+    const today = () => { const d = new Date(); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; };
+    const a4 = (x) => `<article class="a4" data-id="${esc(x.id)}"><header><img src="/images/hitop-logo-gold.png" alt="하이탑부동산"><span>산업단지 필지 안내 · ${today()}</span></header>
+      <h1>${esc(x.title)}</h1><p class="sb">${esc(x.park)}</p>
+      ${x.maps ? `<div class="mp"><figure><figcaption>단지 안 위치</figcaption>${x.maps[0]}</figure><figure><figcaption>필지 확대</figcaption>${x.maps[1]}</figure></div>` : ''}
+      <table>${x.F.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}${shPrice && x.price ? `<tr><th>금액</th><td>${x.price}</td></tr>` : ''}</table>
+      <div class="me" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="${esc(x.title)} 안내 말씀">${esc(x.memo)}</div>
+      <p class="dc">지도는 위치를 보여 드리는 약도이며 실제 경계와 다를 수 있습니다. 업종과 건축 기준은 고시와 관리기관 자료를 정리한 것으로, 세부 업종·배출시설·규모에 따라 입주가 제한될 수 있어 계약 전에 관리기관 확인이 필요합니다. 거래 가능 여부와 조건은 상담 때 안내해 드립니다.</p>
+      <footer><div><b>하이탑부동산공인중개사사무소</b><small>대표 공인중개사 주현희 · 등록번호 41480-2016-00026<br>경기도 파주시 책향기로 830, 1층 · hitoprealty.com</small></div><div class="tl">031-949-8969</div></footer></article>`;
+    const drawSheet = () => {
+      const has = cart.some((x) => x.price);
+      $('#sheet').innerHTML = `<div class="sh-c"><h2>손님용 용지</h2><p>한 필지가 A4 한 장입니다. 소유주 연락처, 내부 메모, 판매 상태, 등록공장은 들어가지 않습니다.</p><ul>${cart.map((x) => `<li><span>${esc(x.short)}</span><button type="button" data-shdel="${esc(x.id)}">빼기</button></li>`).join('')}</ul>${has ? `<label><input type="checkbox" id="shPrice"${shPrice ? ' checked' : ''}>금액 넣기</label><p>금액은 확인하고 켜세요. 꺼져 있으면 인쇄되지 않습니다.</p>` : ''}<button type="button" class="bt g" data-shprint>인쇄 · PDF 저장</button><button type="button" class="bt" data-shclose>필지 더 담기</button><button type="button" class="bt" data-shclear>모두 비우고 닫기</button></div><div class="sh-p">${cart.map(a4).join('')}</div>`;
+    };
+    const openSheet = () => { if (!cart.length) return; shBack ||= document.activeElement; drawSheet(); $('#sheet').hidden = false; document.body.classList.add('shp'); document.body.style.overflow = 'hidden'; $('[data-shprint]').focus(); };
+    const closeSheet = () => { $('#sheet').hidden = true; $('#sheet').innerHTML = ''; document.body.classList.remove('shp'); document.body.style.overflow = ''; drawList(); if (shBack?.isConnected) shBack.focus(); shBack = null; };
+    $('#sheet').addEventListener('input', (e) => { const m = e.target.closest('.me'); if (m) { if (!m.textContent.trim()) m.textContent = ''; const x = cart.find((q) => q.id === m.closest('.a4').dataset.id); if (x) x.memo = m.innerText; } });
+    $('#sheet').addEventListener('change', (e) => { if (e.target.id === 'shPrice') { shPrice = e.target.checked; drawSheet(); $('#shPrice').focus(); } });
+    $('#sheet').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if ('shprint' in b.dataset) { const t = document.title; document.title = `하이탑부동산_${cart.map((x) => x.short).slice(0, 3).join('_').replace(/[^가-힣A-Za-z0-9_-]+/g, '')}`; print(); document.title = t; }
+      else if ('shclose' in b.dataset) closeSheet(); else if ('shclear' in b.dataset) { cart = []; shPrice = false; closeSheet(); }
+      else if (b.dataset.shdel) { cart = cart.filter((x) => x.id !== b.dataset.shdel); cart.length ? drawSheet() : closeSheet(); }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
+    $('#detail').addEventListener('click', (e) => { const b = e.target.closest('[data-sheet],[data-cart]'); if (!b) return; const i = cartAdd(); if ('sheet' in b.dataset) openSheet(); else say(`${i.short} 필지를 담았습니다. (${cart.length}장)`); });
+
     // ── 업종으로 단지 찾기: 파주·김포 모든 단지의 필지 업종을 한 번에 본다 ──
     let indA = '', IX = null;
     const parkCodes = (p) => new Set(p.P.industries.flatMap((i) => i.code ? [i.code] : /모든 제조업/.test(i.name) ? ['C'] : /물류/.test(i.name) ? ['H52'] : /전자·전기/.test(i.name) ? ['C26', 'C28'] : /출판·인쇄/.test(i.name) ? ['J58', 'C18'] : /영상/.test(i.name) ? ['J59'] : []));
