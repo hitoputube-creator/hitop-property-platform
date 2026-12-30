@@ -79,19 +79,31 @@
   }
   // 김포시 공장등록현황: 산업단지명·지번·대표자·좌표가 없다. 도로명으로 단지 안팎을 가른다.
   // 단지 안 공장도 park 이름을 붙여 돌려준다(화면에서는 빼고, 나중에 규칙을 고칠 때 다시 쓴다).
-  const GIMPO_IN = [[/산단\d*로|산업단지로|골드밸리/, ''], [/양촌읍 황금\d*로/, '양촌·학운 산업단지']];
-  const GIMPO_NEAR = /양촌읍 (학운리|대포리)|월곶면 고양리|대곶면 (율생리|대벽리)|통진읍 옹정리/;
-  const uniq = (v) => [...new Set(String(v || '').split(/,\s*/).map((x) => x.trim()).filter(Boolean))].join(', ');
+  const GIMPO_NAMED = /(양촌|학운\d?(?:-1)?|대포|율생|상마|통진|항공)(?:일반|지방)?산업단지/;
+  function gimpoPark(a) {
+    const m = a.match(GIMPO_NAMED), bon = Number((a.match(/학운리 (\d+)/) || [])[1]);
+    if (m) return m[1];
+    if (/대포산단\d*로/.test(a)) return '대포';
+    if (/학운공단로/.test(a)) return '학운';
+    if (/대명항로403번길/.test(a)) return '율생';
+    if (/천호로 210(\D|$)/.test(a)) return '항공';
+    if (/산단\d*로|황금\d*로/.test(a) || bon >= 1559) return '양촌·학운 일대'; // 학운리 1559번지부터는 단지를 만들며 새로 매긴 지번
+    return /고양리 9(49|[5-7]\d)/.test(a) ? '상마' : null;
+  }
+  const gimpoCheck = (a, name) => !a ? '주소 없음' : /^(서울|인천)/.test(a) ? '주소가 김포가 아님' : /삼도공단로|양촌읍 삼도로|고양로117번길|천호로/.test(a) ? '산업단지와 이어진 도로' : /학운리|대포리|고양리|율생리|대벽리|옹정리/.test(a) ? '산업단지와 같은 리' : /산업단지|산단/.test(a + name) ? '주소·이름에 산업단지 표기' : '';
+  const gimpoRegion = (a) => { if (/^(서울|인천)/.test(a)) return '확인 필요'; const m = a.match(/김포시 ([가-힣]+[읍면])(?:\s|$)/) || a.match(/\(([가-힣]+[읍면])[,)]/) || a.match(/\(([가-힣]+\d*동)[,)]/) || a.match(/김포시 ([가-힣]+\d*동)(?:\s|$)/); return m ? m[1].replace('양촌면', '양촌읍') : ''; };
+  const roadOf = (a) => (a.match(/(?:^|\s)([가-힣]+\d*로(?:\d+번길|[가-힣]길)?|[가-힣]+\d*길)(?=[\s,])/) || [])[1] || '';
+  const uniq = (v) => [...new Set(String(v || '').split(/,\s*/).map((x) => x.trim()).filter((x) => x && x !== '.'))].join(', ');
   function classifyGimpo(rows) {
-    const items = [], inPark = [], date = (rows.find((r) => r['데이터기준일자']) || {})['데이터기준일자'] || '';
-    rows.forEach((r) => {
-      const a = (r['공장대표주소(도로명)'] || '').replace(/\s+/g, ' ').trim(); if (!r['회사명']) return;
-      const eup = a.match(/김포시 ([가-힣0-9]+[읍면])(?: ([가-힣0-9]+리))?/), dong = a.match(/\(([가-힣0-9]+동)[,)]/) || a.match(/김포시 ([가-힣0-9]+동)(?:\s|$)/);
-      const hit = GIMPO_IN.find(([re]) => re.test(a)), e = (r['종업원수'] || '').replace(/\D/g, ''), emp = Number(e) || null;
-      const jibun = /김포시 (?:\S+[읍면] )?\S+[리동] (?:산\s?)?\d/.test(a);
-      const x = { data_date: r['데이터기준일자'] || date, region: eup ? eup[1] : dong ? dong[1] : '확인 필요', ri: eup && eup[2] || '', name: r['회사명'], ceo: '', phone: phone(r['전화번호']), fax: phone(r['팩스번호']), kind: kindOf(r['업종명']), industry: r['업종명'], industry_code: (r['업종번호'] || '').replace(/[,\s]+$/, ''), product: uniq(r['생산품']), material: uniq(r['주원자재']), employees: emp, size: sizeOf(emp), road_address: jibun ? '' : a, jibun_address: jibun ? a : '', lat: null, lng: null, kic: (a.match(/([가-힣A-Za-z0-9]*지식산업센터[가-힣A-Za-z0-9]*)/) || [])[1] || '', check_note: '', park: null };
-      if (hit) { x.park = hit[1] || (a.match(/([가-힣]+\d?)산단/) || [])[1] || '산업단지'; inPark.push(x); }
-      else { if (GIMPO_NEAR.test(a)) x.check_note = '산업단지와 같은 리'; else if (/산업단지|산단/.test(a + r['회사명'])) x.check_note = '주소·이름에 산업단지 표기'; items.push(x); }
+    const items = [], inPark = [], roads = {}, date = (rows.find((r) => r['데이터기준일자']) || {})['데이터기준일자'] || '';
+    const L = rows.filter((r) => r['회사명']).map((r) => { const a = (r['공장대표주소(도로명)'] || '').replace(/\s+/g, ' ').trim(); return { r, a, g: gimpoRegion(a), k: roadOf(a) }; });
+    L.forEach((x) => { if (x.k && x.g && x.g !== '확인 필요') { const c = roads[x.k] = roads[x.k] || {}; c[x.g] = (c[x.g] || 0) + 1; } });
+    // 읍면동이 안 적힌 주소는 같은 도로의 다른 공장(90% 이상 한 곳)을 보고 채운다
+    const guess = (k) => { const c = Object.entries(roads[k] || {}).sort((p, q) => q[1] - p[1]), t = c.reduce((s, v) => s + v[1], 0); return c.length && c[0][1] >= 3 && c[0][1] >= t * 0.9 ? c[0][0] : ''; };
+    L.forEach(({ r, a, g, k }) => {
+      const e = (r['종업원수'] || '').replace(/\D/g, ''), emp = Number(e) || null, park = gimpoPark(a), jibun = /김포시 (?:\S+[읍면] )?\S+[리동] (?:산\s?)?\d/.test(a);
+      const x = { data_date: r['데이터기준일자'] || date, region: g || guess(k) || '확인 필요', ri: (a.match(/김포시 [가-힣]+[읍면] ([가-힣0-9]+리)/) || [])[1] || '', name: r['회사명'], ceo: '', phone: phone(r['전화번호']), fax: phone(r['팩스번호']), kind: kindOf(r['업종명']), industry: r['업종명'], industry_code: (r['업종번호'] || '').replace(/[,\s]+$/, ''), product: uniq(r['생산품']), material: uniq(r['주원자재']), employees: emp, size: sizeOf(emp), road_address: jibun ? '' : a, jibun_address: jibun ? a : '', lat: null, lng: null, kic: (a.match(/([가-힣A-Za-z0-9]+ ?지식산업센터)/) || [])[1] || '', check_note: park ? '' : gimpoCheck(a, r['회사명']), park };
+      (park ? inPark : items).push(x);
     });
     const order = { 읍: 0, 면: 1, 동: 2 };
     items.sort((p, q) => (order[p.region.slice(-1)] ?? 3) - (order[q.region.slice(-1)] ?? 3) || p.region.localeCompare(q.region, 'ko') || p.name.localeCompare(q.name, 'ko'));
