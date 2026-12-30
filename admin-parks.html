@@ -22,6 +22,11 @@
     .gmap .ic rect{fill:#13294b}.gmap .ic text{font-size:24px;font-weight:700;fill:#13294b}
     .pin circle{fill:#94a89d;transition:r .25s,fill .25s}
     .pin text{display:none;font-size:36px;font-weight:800;fill:#0c5b3b;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}
+    .gd{font-size:14px;line-height:1.7;word-break:keep-all}.gd .nmb{text-align:left}.gd section{padding:18px 0;border-bottom:1px solid #e3e9e6}.gd section:first-child{padding-top:4px}.gd h4{margin:14px 0 0;font-size:14px;color:#13294b}.gd-l{margin:8px 0 0;padding-left:18px}.gd-l li{margin:3px 0}
+    .gd section.gd-k:first-child{padding:16px 20px;border:0;border-radius:14px;background:#fff6df}.gd .gd-w{margin-top:12px;padding:10px 14px;border-radius:10px;background:#fdeeea;color:#7d2a1c;font-size:13.5px}.gd .gd-src{margin-top:16px;font-size:12.5px}
+    .gd-s{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none;counter-reset:s}.gd-s li{counter-increment:s;display:flex;flex-direction:column;flex:0 1 132px;padding:9px 12px;border-radius:10px;background:#eef3f0;line-height:1.4}.gd-s li::before{content:counter(s);font-size:12px;font-weight:800;color:#157a52}.gd-s b{font-size:13.5px;color:#13294b}.gd-s span{font-size:12.5px;color:#5d6b7c}
+    .gd-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.gd-n{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}.gd-n div{flex:1 1 130px;padding:12px 16px;border-radius:12px;background:#eef3f0}.gd-n span,.gd-n small{display:block;font-size:12.5px;color:#5d6b7c}.gd-n b{font-size:20px;color:#13294b}.gd-t .gh th{padding-top:16px;text-align:left;color:#157a52;font-size:13.5px}.gd-t td{font-size:13.5px}
+    @media(max-width:700px){.gd-2{grid-template-columns:minmax(0,1fr)}.gd-s li{flex-basis:calc(50% - 4px)}.gd{overflow-x:auto}.gd-t{min-width:640px}}
     .zm{position:relative;min-width:0}.zm svg{touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}.zm svg.z-on{cursor:grab;touch-action:none}.zm svg.z-on.z-mv,.zm svg.z-on.z-mv *{cursor:grabbing!important}
     .zb{position:absolute;right:12px;top:12px;z-index:3;display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(19,41,75,.16)}
     .zb button{min-width:36px;height:36px;padding:0 10px;border:0;border-radius:9px;background:none;color:#13294b;font:inherit;font-size:19px;font-weight:700;line-height:1;cursor:pointer}.zb button:last-child{font-size:13px}.zb button:hover{background:#eef2f6}.zb button:focus-visible{outline:3px solid #2f6fed}
@@ -432,6 +437,8 @@
     const GRP = [...Object.entries({ 국가산업단지: ['출판문화정보 국가산단', '탄현 국가산단'], LCD클러스터산업단지: ['LCD', '월롱', '당동', '선유'] }), ['일반산업단지', ['문발1', '문발2', '오산', '탄현', '신촌', '축현', '축현2', '금파', '법원1', '법원2', '적성', '스튜디오시티', '콘텐츠월드', '센트럴밸리']]];
     const grpOf = (p) => (p.city === '파주' && GRP.slice(0, 2).find(([, l]) => l.includes(p.n))?.[0]) || '일반산업단지';
     const gpos = (p) => { const l = GRP.find(([g]) => g === grpOf(p))[1], i = l.indexOf(p.n); return p.city === '파주' && i >= 0 ? i : 99; };
+    let view = ''; // 단지가 아닌 화면: ck 확인할 필지, ov 위치 지도, intro·contract·status 산업단지 안내
+    const GD = [['intro', '산업단지 소개'], ['contract', '입주계약·공장등록'], ['status', '산업단지 현황']];
     const drawList = () => {
       const w = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       const hit = parks.filter((p) => { if (!w.length) return p.city === city; const h = `${p.city} ${hay(p)}`; return w.every((v) => h.includes(v)); }); // 찾을 때는 전 지역에서 찾는다
@@ -440,7 +447,7 @@
       const li = (p) => { const n = lotsOf(p.s).filter((l) => l.status === '가능').length; return `<li><button type="button" data-s="${p.s}" aria-current="${p.s === cur}" title="${LV[lv(p)]}"><i class="dt d${lv(p)}" role="img" aria-label="${LV[lv(p)]}"></i><span class="lnm">${esc(p.n === '희망프로젝트 2단계' ? '희망프로젝트 2' : p.n === '출판문화정보 국가산단' ? '출판문화정보' : p.n)}${AKA[p.n] ? `<br>(${AKA[p.n]})` : ''}${w.length ? ` <span class="cty">${p.city}</span>` : ''}</span><small>${n ? `<span class="n">가능 ${n}</span>` : p.P.progress ? esc(p.P.progress.stage) : ''}</small></button></li>`; };
       const plan = (p) => p.P.progress?.stage === '계획 중', a = hit.filter((p) => p.P.progress && !plan(p)), b = hit.filter((p) => !p.P.progress), c = hit.filter(plan); // 계획 중인 단지는 맨 아래
       const ckN = ckLots().filter((x) => ckOf(x).result === CK[0]).length;
-      $('#parkList').innerHTML = `${city === '파주' || w.length ? `<li><button type="button" class="ckb" data-ckopen aria-current="${!cur}"><span class="lnm">확인할 필지</span><small>${ckN ? `<span class="n">남음 ${ckN}</span>` : '모두 확인'}</small></button></li>` : ''}<li class="lg">${[2, 1, 0].map((i) => `<span><i class="dt d${i}"></i>${LV[i]} ${hit.filter((p) => lv(p) === i).length}</span>`).join('')}</li>${a.length ? `<li><h2>진행 중 ${a.length}</h2></li>${a.map(li).join('')}` : ''}${GRP.map(([g]) => [g, b.filter((p) => grpOf(p) === g).sort((x, y) => gpos(x) - gpos(y))]).filter(([, l]) => l.length).map(([g, l]) => `<li><h2>${g} ${l.length}</h2></li>${l.map(li).join('')}`).join('')}${c.length ? `<li><h2>계획 중 ${c.length}</h2></li>${c.map(li).join('')}` : ''}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
+      $('#parkList').innerHTML = `${city === '파주' || w.length ? `<li><button type="button" class="ckb" data-ckopen aria-current="${view === 'ck'}"><span class="lnm">확인할 필지</span><small>${ckN ? `<span class="n">남음 ${ckN}</span>` : '모두 확인'}</small></button></li>` : ''}${w.length ? '' : `<li><h2>산업단지 안내</h2></li>${GD.map(([k, n]) => `<li><button type="button" data-gd="${k}" aria-current="${view === k}"><span class="lnm">${n}</span></button></li>`).join('')}`}<li class="lg">${[2, 1, 0].map((i) => `<span><i class="dt d${i}"></i>${LV[i]} ${hit.filter((p) => lv(p) === i).length}</span>`).join('')}</li>${a.length ? `<li><h2>진행 중 ${a.length}</h2></li>${a.map(li).join('')}` : ''}${GRP.map(([g]) => [g, b.filter((p) => grpOf(p) === g).sort((x, y) => gpos(x) - gpos(y))]).filter(([, l]) => l.length).map(([g, l]) => `<li><h2>${g} ${l.length}</h2></li>${l.map(li).join('')}`).join('')}${c.length ? `<li><h2>계획 중 ${c.length}</h2></li>${c.map(li).join('')}` : ''}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       if (!hit.length) $('#parkList').innerHTML = '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       return hit;
     };
@@ -563,13 +570,60 @@
     let ctTimer; const recFind = (e) => { if (e.target.id !== 'ctq') return; clearTimeout(ctTimer); const q = e.target.value.trim().replace(/[%"\\,()]/g, ''); ctTimer = setTimeout(async () => {
       if (q.length < 2) return; const { data } = await sb.from('customers').select('id,name,phone').ilike('name', `%${q}%`).limit(8); if (!$('#ctq')) return;
       draft = $('#recText')?.value || ''; whoSel = $('#recWho')?.value || ''; found = data || []; drawRec(); $('#ctq').value = q; $('#ctq').focus(); }, 350); };
-    const open = (s) => { cur = s; const c = parks.find((p) => p.s === s)?.city; if (c && c !== city) setCity(c); picked = ''; filt = ''; useF = ''; rec = null; whoSel = ''; tab = lotsOf(s).length || mapOf[s] ? 'lots' : 'info'; loadRec(); drawList(); draw(); history.replaceState(null, '', `#${s}`); };
+    const open = (s) => { cur = s; view = ''; const c = parks.find((p) => p.s === s)?.city; if (c && c !== city) setCity(c); picked = ''; filt = ''; useF = ''; rec = null; whoSel = ''; tab = lotsOf(s).length || mapOf[s] ? 'lots' : 'info'; loadRec(); drawList(); draw(); history.replaceState(null, '', `#${s}`); };
 
     $('#city').addEventListener('click', (e) => { const c = e.target.closest('[data-city]')?.dataset.city; if (!c || !parks.length || (c === city && !cur && $('#ovMap')) || !leaveOk()) return; $('#q').value = ''; openOv(c); });
+    // ── 산업단지 안내: 파주시 홈페이지 안내를 옮기고, 벌칙·처분 규정은 현행 산업집적법(2026.9.18 시행)으로 고쳤다(2026.12.30 확인) ──
+    const LAW = 'https://www.law.go.kr/법령/산업집적활성화및공장설립에관한법률', PJ = 'https://www.paju.go.kr/www/www_02/city/city_indus/city_indus_00/';
+    const steps = (l) => `<ol class="gd-s">${l.map(([a, b]) => `<li><b>${a}</b>${b ? `<span>${b}</span>` : ''}</li>`).join('')}</ol>`;
+    const warn = (x) => `<p class="gd-w">${x}</p>`;
+    const gdSrc = (a) => `<p class="mut gd-src">출처: ${a.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join(' · ')} (2026.12.30 확인)</p>`;
+    const gdIntro = () => `
+      <section><h3>산업단지란</h3><p>「산업입지 및 개발에 관한 법률」에 따라 지정·개발한 국가산업단지, 일반산업단지, 도시첨단산업단지, 농공단지를 말합니다. 공장을 짓고 운영할 때는 「산업집적활성화 및 공장설립에 관한 법률」을 따릅니다.</p></section>
+      <section><h3>누가 들어올 수 있나</h3><p>단지마다 정해 둔 <b>관리기본계획</b>의 입주대상 업종이거나, 입주기업을 지원하는 사업이어야 합니다. 그리고 관리기관과 <b>입주계약</b>을 맺어야 합니다.</p>
+        <ul class="gd-l"><li>가능한 업종은 단지만이 아니라 <b>필지마다</b> 다를 수 있습니다.</li><li>그 필지에 없는 업종을 하거나 추가하려면 관리기관과 협의해 관리기본계획을 바꿔야 합니다.</li></ul></section>
+      <section><h3>관리기본계획에 들어 있는 것</h3><ul class="gd-l"><li>관리할 산업단지의 면적</li><li>입주대상 업종과 입주기업의 자격</li><li>산업용지의 용도별 구역</li><li>업종별 공장 배치</li><li>지원시설의 설치와 운영</li><li>그 밖에 단지 관리에 필요한 사항</li></ul></section>
+      ${gdSrc([['파주시 산업단지 안내', PJ + 'city_indus_00_01.jsp'], ['산업집적법', LAW]])}`;
+    const gdContract = () => `
+      <section class="gd-k"><h3>중개할 때 먼저 볼 것</h3><ul class="gd-l"><li><b>매매:</b> 파는 분이 공장설립 완료신고를 한 뒤 <b>5년</b>이 지났는지 확인합니다. 안 지났으면 마음대로 팔 수 없고 관리기관에 처분신청을 해야 하며, 땅값도 취득가격에 이자와 비용을 더한 금액으로 묶입니다.</li><li><b>매수인·임차인:</b> 업종코드가 그 필지에서 가능한지 보고, 기존 입주기업이 아니면 <b>미리 입주계약</b>을 맺어야 합니다.</li><li><b>임대:</b> 공장등록이나 사업개시 신고를 마친 뒤에 할 수 있습니다. 임대사업의 계약기간은 5년 이상이고, 임차인이 요청하면 1년 이상으로 할 수 있습니다.</li></ul></section>
+      <section><h3>1. 입주계약과 공장등록</h3><p>분양·매매·경매로 산업용지를 취득한 분, 입주기업의 공장 일부를 빌린 분이 신청합니다.</p>
+        ${steps([['입주계약 신청서 제출'], ['입주계약 체결', '처리 5일'], ['공장 신축·증축·대수선'], ['건축물 사용승인'], ['제조시설 설치 완료', '2개월 이내'], ['공장설립등 완료신고서 제출', '처리 3일'], ['담당공무원 현장실사'], ['공장등록 통보']])}
+        ${warn('입주계약 없이 사업하면 3년 이하 징역 또는 3천만원 이하 벌금(제52조). 완료신고 없이 공장을 돌리면 <b>200만원 이하 과태료</b>(제55조). 파주시 안내에는 500만원으로 적혀 있으나 현행법은 200만원입니다.')}</section>
+      <section><h3>2. 계약 변경</h3><p>회사명·대표자, 업종, 공장·사무실·창고 시설이 바뀔 때 신청합니다.</p>
+        <h4>업종 추가, 공장 증설 등</h4>${steps([['변경계약 신청'], ['변경계약 체결', '처리 5일'], ['변경한 공사·설치 완료'], ['공장설립등 완료신고', '처리 3일'], ['현장실사'], ['변경등록 통보']])}
+        <h4>회사명, 대표자 변경</h4>${steps([['변경계약 신청'], ['변경계약과 공장등록 변경', '처리 5일']])}
+        ${warn('변경계약 없이 사업하면 1천500만원 이하 벌금(제53조). 가벼운 변경이면 200만원 이하 과태료(제55조).')}</section>
+      <section><h3>3. 임대신고</h3><p>단지에서 제조업을 하면서 공장 일부를 빌려주려는 분이 신청합니다.</p>
+        ${steps([['임대신고'], ['검토·승인', '처리 5일'], ['임대신고와 공장등록변경 통보'], ['임차인 입주계약 신청']])}
+        <ul class="gd-l"><li>공장 <b>전체 임대</b>는 관리기본계획에서 임대사업을 허용한 단지만 됩니다.</li><li>공장등록이나 사업개시 신고 전에는 임대할 수 없습니다.</li></ul>
+        ${warn('규정을 어기고 임대사업을 하면 500만원 이하 과태료(제55조).')}</section>
+      <section><h3>4. 팔 때: 처분신청과 처분신고</h3>
+        <div class="gd-2"><div><h4>5년이 안 지났으면 <b>처분신청</b></h4><p>완료신고 전이거나, 신고 후 5년 이내인 경우입니다. 분양받은 분이 대상입니다.</p>${steps([['관리기관에 처분신청'], ['처분공고로 매수자 선정'], ['매매계약'], ['매수자 입주계약']])}</div>
+        <div><h4>5년이 지났으면 <b>처분신고</b></h4><p>완료신고 후 5년 이상 운영한 경우입니다. 이런 분에게 산 공장을 다시 팔 때도 같습니다.</p>${steps([['소유권 이전 전에 처분신고'], ['매수자 입주계약'], ['소유권 이전']])}</div></div>
+        <ul class="gd-l"><li>5년이 지났고, 사는 분이 기존 입주기업이거나 같은 입주대상 업종을 하면 처분신고를 하지 않아도 됩니다. 이때도 입주계약 해지와 공장등록 말소 신청서는 냅니다.</li></ul>
+        ${warn('처분신청 규정을 어기고 팔면 5년 이하 징역 또는 5천만원 이하 벌금(제52조). 처분신고 없이 팔면 500만원 이하 과태료(제55조).')}</section>
+      <section><h3>5. 나갈 때: 입주계약 해지와 공장등록 말소</h3><p>다른 지역으로 이전, 폐업, 임대기간 만료 때 관리기관에 "입주계약해지 및 공장등록 말소 신청서"를 냅니다.</p></section>
+      <section><h3>문의와 서식</h3><p>${city === '파주' ? '파주시 평화경제과 산단관리팀 <a href="tel:031-940-5335">031-940-5335</a>, <a href="tel:031-940-5336">5336</a>' : '김포시 미래산업과 <a href="tel:031-980-2813">031-980-2813</a>. 단지마다 관리기관이 김포시 또는 (사)김포산업단지관리공단으로 다르니, 단지의 "단지 자료"에서 확인하세요. 위 처리 일수는 파주시 안내 기준입니다.'}</p>
+        <p><a href="https://www.paju.go.kr/webcontent/ckeditor/2023/9/20/cb93e0a5-7a79-4a84-b60b-5a08b7b1b85f.pdf" target="_blank" rel="noopener noreferrer">신청·신고서 작성 예시(PDF)</a> · <a href="https://www.paju.go.kr/webcontent/ckeditor/2023/9/20/2adb5f24-28d1-481d-9dae-481c36314bd7.jpg" target="_blank" rel="noopener noreferrer">산업단지 주의사항</a></p></section>
+      ${gdSrc([['파주시 입주계약 및 공장등록', PJ + 'city_indus_00_02.jsp'], ['산업집적법 제15조·제38조~제39조·제52조~제55조', LAW]])}`;
+    const gdStatus = () => {
+      const st = (p) => /계획/.test(p.P.status) ? '계획 중' : /조성/.test(p.P.status) ? '조성 중' : '준공', L = parks.filter((p) => p.city === city), py = (m) => num(Math.round(m * PY / 100) * 100), sum = (l) => l.reduce((a, p) => a + p.P.areaM2, 0);
+      const box = (n, l) => `<div><span>${n}</span><b>${l.length}곳</b><small>${py(sum(l))}평</small></div>`, by = (s) => L.filter((p) => st(p) === s);
+      const G = [...GRP.map(([g]) => g), '계획 중'].map((g) => [g, L.filter((p) => (st(p) === '계획 중' ? '계획 중' : grpOf(p)) === g).sort((a, b) => gpos(a) - gpos(b))]).filter(([, l]) => l.length);
+      return `<div class="gd-n">${box('전체', L)}${['준공', '조성 중', '계획 중'].map((s) => by(s).length ? box(s, by(s)) : '').join('')}</div>
+      <table class="tb gd-t"><thead><tr><th>단지명</th><th>상태</th><th class="r">면적</th><th>시행자</th><th>사업기간</th></tr></thead><tbody>${G.map(([g, l]) => `<tr class="gh"><th colspan="5">${g} ${l.length}곳, ${py(sum(l))}평</th></tr>${l.map((p) => `<tr><td><button type="button" class="nmb" data-go="${p.s}">${esc(p.n)}</button></td><td>${esc(p.P.status)}</td><td class="r">${py(p.P.areaM2)}평<small>${num(Math.round(p.P.areaM2))}㎡</small></td><td>${esc(p.P.developer || '')}</td><td>${esc(p.P.period || '')}</td></tr>`).join('')}`).join('')}</tbody></table>
+      <p class="mut">단지명을 누르면 상세자료가 열립니다. ${city === '파주' ? '파주시 홈페이지 현황표는 2024년 6월 기준(23곳)이라, 그 뒤 바뀐 내용을 반영한 우리 자료로 만들었습니다.' : '김포시 산업단지 안내를 정리한 자료입니다.'} 단지 자료를 고치면 이 표도 함께 바뀝니다.</p>
+      ${gdSrc([city === '파주' ? ['파주시 산업단지 현황', PJ + 'city_indus_00_03.jsp'] : ['김포시 산업단지 현황', 'https://www.gimpo.go.kr/portal/contents.do?key=12207']])}`;
+    };
+    const openGd = (k) => {
+      cur = ''; view = k; rec = null; picked = ''; drawList(); history.replaceState(null, '', `#guide-${k}`);
+      $('#detail').innerHTML = `<div class="top"><div class="top-r"><h2>산업단지 안내</h2><span class="mut">${k === 'status' ? city : '파주·김포 공통 규정'}</span></div><div class="tb-n" role="tablist">${GD.map(([x, n]) => `<button type="button" role="tab" aria-selected="${x === k}" data-gdt="${x}">${n}</button>`).join('')}</div></div><div class="pn gd">${{ intro: gdIntro, contract: gdContract, status: gdStatus }[k]()}</div>`;
+    };
+    $('#detail').addEventListener('click', (e) => { const b = e.target.closest('[data-gdt]'); if (b) openGd(b.dataset.gdt); });
     // ── 지역 위치 지도: 손님용 산업단지 페이지의 약도를 그대로 가져와, 단지를 누르면 그 단지 자료를 연다 ──
     let ovDoc = null;
     const openOv = async (c) => {
-      setCity(c); cur = ''; rec = null; picked = ''; drawList(); $('#parkList [data-ckopen]')?.setAttribute('aria-current', 'false'); history.replaceState(null, '', `#map-${c === '김포' ? 'gimpo' : 'paju'}`);
+      setCity(c); cur = ''; view = 'ov'; rec = null; picked = ''; drawList(); history.replaceState(null, '', `#map-${c === '김포' ? 'gimpo' : 'paju'}`);
       const L = parks.filter((p) => p.city === c);
       $('#detail').innerHTML = `<div class="top"><div class="top-r"><h2>${c} 산업단지 위치</h2><span class="mut">${L.length}곳</span></div></div><div class="pn" style="padding-top:10px"><p class="mut">단지를 누르면 상세자료가 열립니다. 마우스 휠로 확대하고, 끌어서 옮깁니다.</p><div class="zm ov" id="ovMap"><p class="mut">지도를 불러오는 중입니다.</p></div><p class="mut" id="ovOff"></p></div>`;
       try { ovDoc ||= new DOMParser().parseFromString(await fetch('/industrial-parks.html', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }), 'text/html'); } catch (_) { if ($('#ovMap')) $('#ovMap').innerHTML = '<p class="mut">지도를 불러오지 못했습니다. 새로고침해 주세요.</p>'; return; }
@@ -580,8 +634,8 @@
       const off = L.filter((p) => !on.has(p.s)); $('#ovOff').innerHTML = off.length ? `아직 위치가 정해지지 않은 단지: ${off.map((p) => `<button type="button" class="bt" data-go="${p.s}">${esc(p.n)}</button>`).join(' ')}` : '';
     };
     $('#detail').addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); open(a.dataset.go); scrollTo({ top: 0 }); });
-    $('#q').addEventListener('input', () => { const h = drawList(); if (h.length === 1 && h[0].s !== cur) { cur = h[0].s; setCity(h[0].city); drawList(); draw(); } });
-    $('#parkList').addEventListener('click', (e) => { if (e.target.closest('[data-ckopen]')) { if (cur && leaveOk()) { openCk(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } const b = e.target.closest('button[data-s]'); if (b && leaveOk()) { open(b.dataset.s); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } });
+    $('#q').addEventListener('input', () => { const h = drawList(); if (h.length === 1 && h[0].s !== cur) { cur = h[0].s; view = ''; setCity(h[0].city); drawList(); draw(); } });
+    $('#parkList').addEventListener('click', (e) => { if (e.target.closest('[data-ckopen]')) { if (view !== 'ck' && leaveOk()) { openCk(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } const gd = e.target.closest('[data-gd]'); if (gd) { if (view !== gd.dataset.gd && leaveOk()) { openGd(gd.dataset.gd); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } const b = e.target.closest('button[data-s]'); if (b && leaveOk()) { open(b.dataset.s); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } });
     const leaveOk = () => { const rt = $('#recText'); if (rt && rt.value.trim() && !confirm('저장하지 않은 통화 메모가 있습니다. 그대로 이동할까요?')) return false; draft = ''; found = null; recMore = false; recTab = 'call'; const t = $('#note'); return !t || t.value === (notes[cur] || '') || confirm('저장하지 않은 메모가 있습니다. 그대로 이동할까요?'); };
     // ── 확인할 필지: 산업용지인데 등록공장이 없는 필지. 결과와 메모는 park_private_checks 에 저장한다(관리자만) ──
     // 등록 자료가 적거나 한 공장이 여러 지번을 쓰는 단지(문발1·2, LCD, 월롱)는 빈 필지를 가릴 수 없어 넣지 않는다
@@ -612,7 +666,7 @@
         <ul class="ck">${show.map((x) => { const c = ckOf(x), id = esc(ckKey(x.s, x.n)); return `<li data-ck="${id}"><div><button type="button" class="nmb" data-ckgo>${esc(x.n)}</button><small>${esc(x.park)} · <button type="button" class="cp" data-ckcp>주소 복사</button></small></div><div class="a">${x.py ? `${x.est ? '약 ' : ''}${num(x.py)}평` : '면적 미정'}</div><div class="h"><small>${x.used ? '이제 등록공장이 있습니다' : x.addr ? '건물 주소 있음, 등록공장 없음' : '건물 주소 없음, 빈 땅이거나 옆 필지와 함께 사용'}</small><small>${esc(x.ind)}</small></div><select class="ss k${CK.indexOf(c.result)}" data-ckr aria-label="${esc(x.n)} 확인 결과"${ckErr ? ' disabled' : ''}>${CK.map((v) => `<option${v === c.result ? ' selected' : ''}>${v}</option>`).join('')}</select><input data-ckm value="${esc(c.memo)}" placeholder="소유자, 통화 내용" aria-label="${esc(x.n)} 메모" autocomplete="off"${ckErr ? ' disabled' : ''}></li>`; }).join('') || '<li class="mut">조건에 맞는 필지가 없습니다.</li>'}</ul>
         <p class="mut">${dot(coDate)} 등록공장 자료 기준입니다. 문발1, 문발2, LCD, 월롱은 등록 자료가 적거나 한 공장이 여러 지번을 함께 써서 넣지 않았습니다. "약"이 붙은 평수는 도면에서 잰 값입니다.</p></div>`;
     };
-    const openCk = () => { cur = ''; picked = ''; rec = null; drawList(); drawCk(); history.replaceState(null, '', '#check'); };
+    const openCk = () => { cur = ''; view = 'ck'; picked = ''; rec = null; drawList(); drawCk(); history.replaceState(null, '', '#check'); };
     // 메모와 결과를 잇달아 고쳐도 순서대로 저장한다
     const ckSave = (key, part) => ckQ = ckQ.then(async () => {
       const [park_slug, lot_name] = key.split('|'), was = checks[key], v = { park_slug, lot_name, result: was?.result || CK[0], memo: was?.memo || '', ...part, updated_at: new Date().toISOString() };
@@ -700,7 +754,7 @@
       if (l.error || n.error) say('가격과 메모를 불러오지 못했습니다. 새로고침해 주세요.', 1);
       lots = l.data || []; (n.data || []).forEach((x) => { notes[x.park_slug] = x.memo; });
       parks.sort((x, y) => (lotsOf(y.s).length > 0) - (lotsOf(x.s).length > 0) || rank(x) - rank(y) || x.n.localeCompare(y.n, 'ko'));
-      const h = decodeURIComponent(location.hash.slice(1)); const at = parks.find((p) => p.s === h); if (at || h === 'check') setCity(at ? at.city : '파주'); else drawCity(); if (h === 'check') return openCk(); if (/^map-/.test(h)) return openOv(h === 'map-gimpo' ? '김포' : '파주'); open(at ? h : parks.find((p) => p.city === city).s);
+      const h = decodeURIComponent(location.hash.slice(1)); const at = parks.find((p) => p.s === h); if (at || h === 'check') setCity(at ? at.city : '파주'); else drawCity(); if (h === 'check') return openCk(); if (GD.some(([k]) => h === `guide-${k}`)) return openGd(h.slice(6)); if (/^map-/.test(h)) return openOv(h === 'map-gimpo' ? '김포' : '파주'); open(at ? h : parks.find((p) => p.city === city).s);
     };
     start().catch(() => say('자료를 불러오지 못했습니다. 새로고침해 주세요.', 1));
   </script>
