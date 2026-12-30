@@ -457,7 +457,7 @@
       const sec = (k, t, l) => l.length ? `<li class="g-h g-${k}"><h2>${t} ${l.length}</h2></li>${l.map((p) => li(p, k)).join('')}` : '';
       const ckN = ckLots().filter((x) => ckOf(x).result === CK[0]).length;
       $('#quick').innerHTML = `${GD.map(([k, n]) => `<button type="button" data-gd="${k}" aria-current="${view === k}">${n}</button>`).join('')}${city === '파주' || w.length ? `<button type="button" data-ckopen aria-current="${view === 'ck'}">확인할 필지 <span class="n">${ckN ? `남음 ${ckN}` : '모두 확인'}</span></button>` : ''}<div class="lg">${[2, 1, 0].map((i) => [i, hit.filter((p) => lv(p) === i).length]).filter(([, n]) => n).map(([i, n]) => `<span><i class="dt d${i}"></i>${LV[i]} ${n}</span>`).join('')}</div>`;
-      $('#parkList').innerHTML = `${sec('go', '진행 중', a)}${GRP.map(([g]) => [g, b.filter((p) => grpOf(p) === g).sort((x, y) => gpos(x) - gpos(y))]).map(([g, l]) => sec(GC[g], g, l)).join('')}${sec('plan', '계획 중', c)}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
+      $('#parkList').innerHTML = `${sec('go', '분양·조성 중', a)}${GRP.map(([g]) => [g, b.filter((p) => grpOf(p) === g).sort((x, y) => gpos(x) - gpos(y))]).map(([g, l]) => sec(GC[g], g, l)).join('')}${sec('plan', '계획 중', c)}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       if (!hit.length) $('#parkList').innerHTML = '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       return hit;
     };
