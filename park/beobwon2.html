@@ -251,6 +251,10 @@
         function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
         function has(t){return code&&t.dataset.ind.split(' ').indexOf(code)>-1}
         function paint(sel){T.forEach(function(t){t.classList.toggle('hit',!!has(t));t.classList.toggle('dim',!!code&&!has(t));t.classList.toggle('sel',t===sel)});B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===code)})}
+        // 휴대폰에서는 지도가 화면보다 넓어, 고른 업종의 필지가 가장 많이 보이는 쪽으로 옮긴다
+        function slide(){var W=document.querySelector('.lots-m'),w=W.clientWidth;if(W.scrollWidth<=w+4)return;var x0=W.getBoundingClientRect().left-W.scrollLeft,R=T.filter(has).map(function(t){var r=t.getBoundingClientRect();return[r.left-x0,r.right-x0]}),best=null;
+          R.forEach(function(a){var s=a[0]-12,In=R.filter(function(b){return b[0]>=s&&b[1]<=s+w});if(!best||In.length>best.length)best=In});
+          if(best&&best.length){var l=Math.min.apply(0,best.map(function(b){return b[0]})),h=Math.max.apply(0,best.map(function(b){return b[1]}));W.scrollTo({left:(l+h-w)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
         // 지도가 길어 설명이 화면 밖에 있으면 아래에 짧게 띄운다
         var K=null;function hide(){if(K){K.remove();K=null}}
         function pop(h,x,to){hide();var r=I.getBoundingClientRect();if(r.top>=0&&r.top<innerHeight-120)return;K=el('button','');K.type='button';K.className='lots-t';K.append(el('b',h),el('span',x));K.addEventListener('click',function(){hide();to.scrollIntoView({block:'center'})});document.body.append(K)}
@@ -263,7 +267,7 @@
           if(D[u]){I.append(el('h4','건축 기준'),el('p',D[u]))}
           ask(n+' 필지가 궁금하세요?',D.ask?'전화하실 때 이 번호를 말씀해 주세요. '+D.ask:'고르신 필지는 '+n+'입니다. 전화하실 때 이 번호를 말씀해 주세요.',D.name+' '+n+' 필지 문의드립니다.');paint(t);tip(n,ind,t.dataset.m2);if(t!==t.parentNode.lastElementChild&&document.activeElement!==t)t.parentNode.appendChild(t)}
         B.forEach(function(b){b.addEventListener('click',function(){code=code===b.dataset.c?'':b.dataset.c;I.innerHTML='';hide();ask();
-          if(code){var L=T.filter(has).map(function(t){return t.dataset.lot});I.append(el('h3',D.ind[code]+' '+L.length+(T[0].dataset.lot.indexOf(' ')<0&&T[0].dataset.m2?'개 블록':'개 필지')),el('p',L.join(', ')));var w=L.length+(T[0].dataset.lot.indexOf(' ')<0&&T[0].dataset.m2?'개 블록':'개 필지'),d=D.ind[code];if(D.ask){ask(d+' 자리 찾으세요?',d+' 업종이 들어갈 수 있는 곳은 '+w+'입니다. '+D.ask,D.name+'에서 '+d+' 업종이 들어갈 자리를 찾습니다.');pop(d+' 가능 '+w,'눌러서 필지 보고 문의하기',C)}}else{I.append(el('h3','필지를 눌러 보세요'),el('p','필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.'))}paint()})});
+          if(code){var L=T.filter(has).map(function(t){return t.dataset.lot});I.append(el('h3',D.ind[code]+' '+L.length+(T[0].dataset.lot.indexOf(' ')<0&&T[0].dataset.m2?'개 블록':'개 필지')),el('p',L.join(', ')));var w=L.length+(T[0].dataset.lot.indexOf(' ')<0&&T[0].dataset.m2?'개 블록':'개 필지'),d=D.ind[code];if(D.ask){ask(d+' 자리 찾으세요?',d+' 업종이 들어갈 수 있는 곳은 '+w+'입니다. '+D.ask,D.name+'에서 '+d+' 업종이 들어갈 자리를 찾습니다.');pop(d+' 가능 '+w,'눌러서 필지 보고 문의하기',C)}}else{I.append(el('h3','필지를 눌러 보세요'),el('p','필지 번호와 들어올 수 있는 업종, 건축 기준이 나옵니다.'))}paint();if(code)slide()})});
         T.forEach(function(t){t.addEventListener('click',function(){show(t)});t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(t)}})});
       })();
     </script>
