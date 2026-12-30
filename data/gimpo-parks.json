@@ -24,7 +24,7 @@
       "group": "골드밸리",
       "status": "준공",
       "location": "김포시 양촌읍 학운리 881번지 일원",
-      "areaM2": 55628,
+      "areaM2": 55628.2,
       "verified": "2026-12-30",
       "sourceUrl": "https://www.gimpo.go.kr/portal/contents.do?key=1308"
     },
@@ -63,7 +63,7 @@
       "group": "골드밸리",
       "status": "준공",
       "location": "김포시 양촌읍 학운리 3453번지 일원",
-      "areaM2": 492000,
+      "areaM2": 492000.2,
       "verified": "2026-12-30",
       "sourceUrl": "https://gimpo.go.kr/portal/contents.do?key=1311"
     },
@@ -180,7 +180,7 @@
       "group": "기타 산업단지",
       "status": "준공",
       "location": "김포시 대곶면 대벽리 662-1번지 일원",
-      "areaM2": 335512,
+      "areaM2": 335512.4,
       "verified": "2026-12-30",
       "sourceUrl": "https://gimpo.go.kr/portal/contents.do?key=1316"
     },
