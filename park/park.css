@@ -25,7 +25,7 @@
 .h-f span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .h-f select{min-height:40px;padding:0 14px;border:1px solid #c5d6cd;border-radius:12px;background:#fff;color:#13294b;font:inherit;font-size:14px;font-weight:700}
 #list{margin:0;padding:0;list-style:none;border-top:2px solid #13294b}
-#list a{display:grid;grid-template-columns:200px 88px 104px minmax(0,1fr) 78px;gap:12px;align-items:center;min-height:44px;padding:8px 8px;border-bottom:1px solid #dbe3ee;color:#26354a;font-size:13px;line-height:1.5;text-decoration:none}
+#list a,#list .l-r{display:grid;grid-template-columns:200px 88px 104px minmax(0,1fr) 78px;gap:12px;align-items:center;min-height:44px;padding:8px 8px;border-bottom:1px solid #dbe3ee;color:#26354a;font-size:13px;line-height:1.5;text-decoration:none}
 #list a:hover{background:#f4f9f6}
 #list b{font-size:14px;color:#13294b}#list a:hover b{color:#157a52}
 .l-s{justify-self:end;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;background:#e4f1ea;color:#0f6441}
@@ -102,7 +102,7 @@
 .h-f{width:100%}.h-f label{flex:1}.h-f select{width:100%}
 .gmap.fmap{width:calc(100% + 28px);max-width:none;margin:0 -14px}.fmap .zl text{font-size:36px}.fmap .zl .zn{font-size:36px}
 .f-zones article{grid-template-columns:1fr;gap:8px;padding:19px 0}.f-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}.f-2{grid-template-columns:1fr;gap:15px}
-#list a{grid-template-columns:1fr auto;gap:2px 8px;padding:10px 0}
+#list a,#list .l-r{grid-template-columns:1fr auto;gap:2px 8px;padding:10px 0}
 #list b{grid-column:1;grid-row:1}.l-s{grid-column:2;grid-row:1}
 .l-w,.l-a{display:inline}.l-w{grid-column:1;grid-row:2;font-size:12.5px;color:#56657a}.l-a{grid-column:2;grid-row:2;justify-self:end;font-size:12.5px;color:#56657a}.l-k{grid-column:1/-1;font-size:13px}
 .g-main .h-guide{padding:18px 22px}.h-guide a{width:100%;justify-content:center}
@@ -195,3 +195,13 @@
 .lmap .cs{fill:#ebe8e0}
 @media(min-width:981px){.lots .land-g>div:last-child{position:sticky;top:84px}}
 .lots-t{position:fixed;left:14px;right:14px;bottom:104px;z-index:60;max-width:460px;margin:0 auto;padding:12px 18px;border:0;border-radius:14px;background:#13294b;color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 10px 28px rgba(10,25,50,.28)}.lots-t b{display:block;font-size:16.5px}.lots-t span{display:block;margin-top:2px;font-size:13.5px;line-height:1.5;color:#d5e2f2}.lots-t:focus-visible{outline:3px solid #ffb089;outline-offset:2px}
+/* 파주·김포 선택 */
+.h-city{display:flex;gap:4px;max-width:420px;margin-top:18px;padding:4px;border-radius:14px;background:#d3e3da}
+.h-city button{flex:1;min-height:44px;border:0;border-radius:11px;background:none;color:#3d4c60;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
+.h-city button b{margin-left:3px;font-weight:800}
+.h-city button[aria-pressed=true]{background:#13294b;color:#fff}
+.h-city button:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+.g-zoom .bg{fill:#d3e3da}.g-zoom .sm{fill:#157a52;fill-opacity:.14;stroke:#157a52;stroke-width:4}.g-zoom .ln{fill:none;stroke:#8fb3a1;stroke-width:3;stroke-dasharray:8 8}
+.g-zoom text{font-size:30px;font-weight:700;fill:#0c5b3b}
+#list li.hit .l-r{background:#fff6df;box-shadow:inset 4px 0 #C9A84C}
+.l-note{margin:14px 0 0!important;font-size:13.5px;line-height:1.7;color:#56657a}.l-note a{color:#0c6b45;font-weight:700}

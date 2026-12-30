@@ -1,4 +1,4 @@
-# 김포 산업단지 기본 정보 → data/parks-gimpo.json (관리자 화면 admin-parks.html 전용)
+# 김포 산업단지 기본 정보 → data/parks-gimpo.json (관리자 화면 admin-parks.html + 손님 화면 industrial-parks.html의 기본 정보)
 # 출처: 김포시청 단지별 페이지(2026.12.30 확인). 손님용 페이지에는 아직 쓰지 않는다.
 import json,re,pathlib
 N={'10':'식료품 제조업','13':'섬유제품 제조업(의복 제외)','16':'목재 및 나무제품 제조업(가구 제외)','17':'펄프, 종이 및 종이제품 제조업','18':'인쇄 및 기록매체 복제업','19':'코크스, 연탄 및 석유정제품 제조업','20':'화학물질 및 화학제품 제조업(의약품 제외)','21':'의료용 물질 및 의약품 제조업','22':'고무 및 플라스틱제품 제조업','23':'비금속 광물제품 제조업','24':'1차 금속 제조업','25':'금속가공제품 제조업(기계·가구 제외)','26':'전자부품, 컴퓨터, 영상, 음향 및 통신장비 제조업','27':'의료, 정밀, 광학기기 및 시계 제조업','28':'전기장비 제조업','29':'기타 기계 및 장비 제조업','30':'자동차 및 트레일러 제조업','31':'기타 운송장비 제조업','32':'가구 제조업','33':'기타 제품 제조업','35':'전기, 가스, 증기 및 공기조절 공급업','51':'항공 운송업','52':'창고 및 운송관련 서비스업'}
@@ -48,6 +48,6 @@ for n,s,k,st,loc,m2,per,cost,dev,mng,ind,ban,env,gosi,land in P:
     if rows: o['rules']=[{'title':'들어올 수 없는 업종','rows':rows,'note':'시청 안내를 줄여 옮긴 것입니다. 입주 가능 여부는 관리기관에 업종코드로 확인하세요.'}]
     if st=='조성 중': o['progress']={'stage':'조성 중'}
     out[n]=o
-d={'updated':'2026-12-30','note':'김포 산업단지 기본 정보. 관리자 화면 전용. scripts/build_parks_gimpo.py 로 만든다.','parks':out}
+d={'updated':'2026-12-30','note':'김포 산업단지 기본 정보. 손님 화면에는 이름·읍면·면적·업종·상태만 쓴다. scripts/build_parks_gimpo.py 로 만든다.','parks':out}
 pathlib.Path('data/parks-gimpo.json').write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding='utf-8')
 print(len(out),sum(p['areaM2'] for p in out.values()))
