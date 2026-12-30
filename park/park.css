@@ -161,8 +161,8 @@
 .lots .lot.hit polygon{fill:#1f6fb2}.lots .lot.hit text{fill:#fff}
 .lots .lot.sel polygon,.lots .lot:focus-visible polygon{stroke:#e0562f;stroke-width:8}
 .lots .lmap{max-width:none}
-.lc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
-.lc button{min-height:30px;padding:0 11px;border:1px solid #c6d2e0;border-radius:15px;background:#fff;color:#13294b;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.lc{display:flex;flex-wrap:wrap;gap:6px 5px;margin:0 0 16px}
+.lc button{min-height:30px;padding:0 10px;border:1px solid #c6d2e0;border-radius:15px;background:#fff;color:#13294b;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
 @media(pointer:coarse){.lc{gap:7px}.lc button{min-height:34px;border-radius:17px}}
 .lc button[aria-pressed=true]{border-color:#1f6fb2;background:#1f6fb2;color:#fff}
 .lots-i{padding:4px 0 18px;border-bottom:1px solid #dbe3ee}
