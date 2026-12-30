@@ -342,6 +342,7 @@ const hub = shell({
   ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: '파주 산업단지 종합정보', url: `${SITE}/industrial-parks.html` }, { '@type': 'ItemList', itemListElement: parks.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: FULL(p.n), url: SITE + p.url })) }, crumbLd([['홈', `${SITE}/`], ['부동산정보', `${SITE}/info.html`], ['산업단지', `${SITE}/industrial-parks.html`]])] },
   body: `    <div class="g-hero"><div class="g-in">
       <nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/maps.html">파주 지도</a> › 산업단지</nav>
+      <nav class="g-crumb" aria-label="산업단지 지역"><a href="/industrial-parks.html" aria-current="page"><b>파주 산업단지</b></a> · <a href="/gimpo-industrial-parks.html">김포 산업단지</a></nav>
       <div class="g-top">
         <div>
           <h1>파주 산업단지<br>${parks.length}곳, 지도에서<br>찾으세요</h1>
@@ -582,6 +583,8 @@ console.log('[factory-map]', fTotal, allOut, zones.map((z) => `${z.name} ${z.tot
 await mkdir(path.join(root, 'park'), { recursive: true });
 await writeFile(path.join(root, 'industrial-parks.html'), hub);
 for (const k of parks) { if (!k.P.slug) throw new Error(`slug 없음: ${k.n}`); await writeFile(path.join(root, 'park', `${k.P.slug}.html`), page(k)); }
-await writeFile(path.join(root, 'park', 'urls.json'), `${JSON.stringify(['/industrial-parks.html', '/factory-map.html', '/maps.html', ...parks.map((p) => p.url)])}\n`);
+await writeFile(path.join(root, 'park', 'urls.json'), `${JSON.stringify(['/industrial-parks.html', '/gimpo-industrial-parks.html', '/factory-map.html', '/maps.html', ...parks.map((p) => p.url)])}\n`);
 console.log(`[parks] ${parks.length} pages, ${(totalM2 / 1e6).toFixed(1)}km2`);
 for (const p of parks) console.log(p.n, p.state, p.area, p.kinds.join(','), p.co.length);
+
+await import('./build-gimpo-park-page.mjs');
