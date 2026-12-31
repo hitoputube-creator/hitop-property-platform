@@ -8327,3 +8327,20 @@ body .hc-panel { max-height: calc(100dvh - 118px - var(--chat-lift, 0px)); }
   body[data-page="listings"] .lp-body.map-open { grid-template-columns: 270px minmax(0, 1fr) clamp(780px, 45vw, 1180px) !important; }
   body[data-page="listings"] .lp-body.map-open .lp-panel-section-body { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
+
+/* 공장·창고 지도 메뉴 추가: 기존 간격과 모바일 햄버거 메뉴 유지 */
+.nav-menu > .nav-factory-map { white-space: nowrap; }
+.nav-menu > .nav-factory-map[aria-current="page"] { color: var(--navy); }
+@media (min-width: 1101px) and (max-width: 1250px) {
+  .site-header .nav-menu:has(> .nav-factory-map) { gap: 9px; }
+  .site-header .nav-menu:has(> .nav-factory-map) a { font-size: .85rem; white-space: nowrap; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .site-header .nav-wrap:has(.nav-factory-map) .nav-toggle { display: inline-flex; }
+  .site-header .nav-menu:has(> .nav-factory-map) { display: none; position: absolute; left: 4%; right: 4%; top: 100%; background: var(--white); border: 1px solid var(--gray-200); border-radius: 12px; padding: 10px; flex-direction: column; align-items: flex-start; z-index: 9999; }
+  .site-header .nav-menu:has(> .nav-factory-map).open { display: flex; }
+  .site-header .nav-menu:has(> .nav-factory-map) .nav-group { width: 100%; }
+  .site-header .nav-menu:has(> .nav-factory-map) .nav-parent::after { display: none; }
+  .site-header .nav-menu:has(> .nav-factory-map) .nav-drop { position: static; min-width: 0; padding: 4px 0 4px 12px; margin-top: 6px; border: 0; border-left: 2px solid #cbd5e1; border-radius: 0; box-shadow: none; transform: none; visibility: visible; opacity: 1; }
+  .site-header .nav-menu:has(> .nav-factory-map) .nav-drop a { padding: 8px 6px; }
+}
