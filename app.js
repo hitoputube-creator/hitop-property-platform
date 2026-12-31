@@ -2298,6 +2298,26 @@ const setupMobileNav = () => {
   const toggle = document.querySelector('.nav-toggle');
   const menu   = document.querySelector('.nav-menu');
   if (!toggle || !menu) return;
+  // 공개 페이지 공통 메뉴: 산업단지 바로 뒤에 공장·창고 분포 지도 링크를 둔다.
+  if (!/^(admin|login|print-listing)/.test(location.pathname.split('/').pop()) && document.documentElement.dataset.office !== 'ktop') {
+    const directLinks = Array.from(menu.children).filter(el => el.tagName === 'A');
+    const parksLink = directLinks.find(el => /(?:^|\/)industrial-parks\.html$/.test(el.getAttribute('href') || ''));
+    let mapLink = directLinks.find(el => /(?:^|\/)factory-map\.html(?:[?#].*)?$/.test(el.getAttribute('href') || ''));
+    if (parksLink && !mapLink) {
+      mapLink = document.createElement('a');
+      mapLink.className = 'nav-factory-map';
+      mapLink.href = '/factory-map.html';
+      mapLink.textContent = '공장·창고 지도';
+      parksLink.after(mapLink);
+    }
+    if (mapLink) {
+      mapLink.classList.add('nav-factory-map');
+      if (location.pathname === '/factory-map.html') {
+        mapLink.setAttribute('aria-current', 'page');
+        menu.querySelector('.nav-parent[aria-current="page"]')?.removeAttribute('aria-current');
+      }
+    }
+  }
   toggle.addEventListener('click', () => menu.classList.toggle('open'));
 };
 
