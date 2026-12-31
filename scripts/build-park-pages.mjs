@@ -1,3 +1,4 @@
+import { primaryNav, subNav, navAssets } from './site-nav.mjs';
 // 산업단지 종합정보(industrial-parks.html)와 단지별 페이지(park/*.html)를 만든다.
 // 자료: data/parks.json, data/park-companies.json · 머리글/바닥글: info.html
 // 실행: node scripts/build-park-pages.mjs
@@ -21,10 +22,9 @@ const jsonLd = (o) => `<script type="application/ld+json">${JSON.stringify(o).re
 const data = JSON.parse(await read('data/parks.json'));
 const comp = JSON.parse(await read('data/park-companies.json'));
 const info = await read('info.html');
-const cut = (a, b) => info.slice(info.indexOf(a), info.indexOf(b));
 const abs = (s) => s.replace(/href="(listings|info|forms|write-consult|admin)\.html/g, 'href="/$1.html');
-const header = abs(cut('    <header class="site-header">', '    <section class="info-hero-v2">'));
-const parkHeader = header.replace(/ aria-current="page"/g, '').replace('<a href="/industrial-parks.html">', '<a href="/industrial-parks.html" aria-current="page">');
+const header = abs(info.match(/<header class="site-header hitop-header">[\s\S]*?<\/header>/)?.[0] || '');
+const parkHeader = header.replace(/<button class="hitop-menu-toggle"[\s\S]*?<\/nav>\s*<nav class="hitop-subnav"[\s\S]*?<\/nav>/, primaryNav('parks') + '\n' + subNav('map', 'parks'));
 if (parkHeader === header) throw new Error('info.html 상단 메뉴에서 산업단지를 찾지 못했습니다');
 const footer = abs(info.slice(info.indexOf('    <footer class="site-footer-v2">'), info.indexOf('    </footer>') + 14));
 if (header.length < 500 || footer.length < 500) throw new Error('info.html 머리글/바닥글을 찾지 못했습니다');
@@ -111,7 +111,8 @@ const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype
     <link rel="stylesheet" href="/style.css?v=20261224-side1" />
     <link rel="stylesheet" href="/guide/guide.css?v=${V}" />
     <link rel="stylesheet" href="/park/park.css?v=${V}" />
-  </head>
+  ${navAssets}
+</head>
   <body class="guide-page">
 ${/\/(industrial-parks\.html|park\/)/.test(url) ? parkHeader : header}
 ${body}

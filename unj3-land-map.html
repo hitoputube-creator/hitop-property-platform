@@ -32,15 +32,38 @@
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
     <link rel="stylesheet" href="style.css?v=20261224-side1" />
     <link rel="stylesheet" href="unj3-land-map.css?v=20261206-fix1" />
-  </head>
+  <link rel="stylesheet" href="/site-nav.css?v=20261231-1" />
+<script defer src="/site-nav.js?v=20261231-1"></script>
+</head>
   <body data-page="unj3-land-map">
 
     <!-- 헤더 -->
-    <header class="site-header">
-      <div class="container nav-wrap">
+    <header class="site-header hitop-header">
+      <div class="container nav-wrap hitop-nav-wrap">
         <a class="brand" href="/">
           <img src="/images/hitop-logo-gold.png" alt="하이탑부동산" class="brand-logo" />
         </a>
+        <button class="hitop-menu-toggle" type="button" aria-controls="hitop-main-nav" aria-expanded="false"><span aria-hidden="true">☰</span> 메뉴</button>
+        <nav id="hitop-main-nav" class="hitop-main-nav" aria-label="메인 메뉴">
+          <a href="/listings.html">매물보기</a>
+          <a href="/industrial-parks.html">산업단지</a>
+          <a href="/factory-map.html">공장·창고 지도</a>
+          <a href="/library.html" aria-current="page">계약·자료실</a>
+          <div class="hitop-mobile-resources" aria-label="계약·자료실 바로가기">
+            <a href="/guides.html">계약 가이드</a>
+            <a href="/forms.html">서식모음</a>
+            <a href="/calculator.html">계산기</a>
+            <a href="/info.html">부동산 소식</a>
+            <a href="/maps.html" aria-current="page">파주 지도</a>
+          </div>
+          <a href="/#about">하이탑소개</a>
+          <a href="/write-consult.html?type=sell" class="hitop-consult-link">상담의뢰</a>
+        </nav>
+        <nav class="hitop-subnav" aria-label="지도 바로가기">
+          <a href="/industrial-parks.html">산업단지</a>
+          <a href="/factory-map.html">공장·창고 지도</a>
+          <a href="/maps.html" aria-current="page">파주 지도</a>
+        </nav>
       </div>
     </header>
 

@@ -33,35 +33,42 @@
     <link rel="stylesheet" href="style.css?v=20261224-side1" />
     <link rel="stylesheet" href="/modal-pro.css?v=7" />
     <script type="text/javascript" src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=0cf11ac4a1f56654aa6b7f66b7b0d05f&libraries=services,clusterer&autoload=false"></script>
-  </head>
+  <link rel="stylesheet" href="/site-nav.css?v=20261231-1" />
+<script defer src="/site-nav.js?v=20261231-1"></script>
+</head>
   <body data-page="listings">
 
     <!-- 헤더 -->
-<header class="site-header">
-  <div class="container nav-wrap">
+<header class="site-header hitop-header">
+  <div class="container nav-wrap hitop-nav-wrap">
     <a class="brand" href="/">
           <img src="/images/hitop-logo-gold.png" alt="하이탑부동산" class="brand-logo" />
         </a>
 
-    <button class="nav-toggle" aria-label="메뉴 열기">☰</button>
-
-    <nav class="nav-menu" aria-label="메인 메뉴">
-      <a href="/#about">하이탑소개</a>
-      <a href="listings.html" aria-current="page">매물보기</a>
-      <a href="/industrial-parks.html">산업단지</a>
-      <div class="nav-group">
-        <a href="/info.html" class="nav-parent">부동산정보</a>
-        <div class="nav-drop">
-          <a href="/guides.html">계약 가이드</a>
-          <a href="/maps.html">파주 지도</a>
-          <a href="/info.html">부동산 소식</a>
-          <a href="/forms.html">서식모음</a>
-        </div>
-      </div>
-      <a href="https://blog.naver.com/newpajucity" target="_blank" rel="noopener noreferrer">블로그</a>
-      <a href="https://www.youtube.com/@hitop_ai" target="_blank" rel="noopener noreferrer">유튜브</a>
-      <a href="write-consult.html?type=sell">매도·매수 상담의뢰</a>
-    </nav>
+    <button class="hitop-menu-toggle" type="button" aria-controls="hitop-main-nav" aria-expanded="false"><span aria-hidden="true">☰</span> 메뉴</button>
+        <nav id="hitop-main-nav" class="hitop-main-nav" aria-label="메인 메뉴">
+          <a href="/listings.html" aria-current="page">매물보기</a>
+          <a href="/industrial-parks.html">산업단지</a>
+          <a href="/factory-map.html">공장·창고 지도</a>
+          <a href="/library.html">계약·자료실</a>
+          <div class="hitop-mobile-resources" aria-label="계약·자료실 바로가기">
+            <a href="/guides.html">계약 가이드</a>
+            <a href="/forms.html">서식모음</a>
+            <a href="/calculator.html">계산기</a>
+            <a href="/info.html">부동산 소식</a>
+            <a href="/maps.html">파주 지도</a>
+          </div>
+          <a href="/#about">하이탑소개</a>
+          <a href="/write-consult.html?type=sell" class="hitop-consult-link">상담의뢰</a>
+        </nav>
+        <nav class="hitop-subnav" aria-label="매물 종류">
+          <a href="/listings.html" aria-current="page">전체</a>
+          <a href="/factory-warehouse.html">공장·창고</a>
+          <a href="/commercial-office.html">상가·사무실</a>
+          <a href="/land.html">토지</a>
+          <a href="/residential.html">아파트·오피스텔</a>
+          <a href="/building.html">건물·빌딩</a>
+        </nav>
 
     <form id="filterForm" class="lp-header-search" novalidate>
       <input type="text" name="keyword" id="kwInput" placeholder="매물명 / 위치 검색" autocomplete="off" />

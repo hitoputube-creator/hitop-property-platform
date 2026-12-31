@@ -1,3 +1,4 @@
+import { primaryNav, subNav, navAssets } from './site-nav.mjs';
 // 매물 소개 페이지(정적 HTML) 디자인. build-listing-pages.mjs가 계산한 값만 받아서 그린다.
 // 비공개 정보(동·호수, 소유주·임차인, 연락처)는 여기까지 오지 않는다. public_listings 뷰에서 이미 빠진다.
 
@@ -184,6 +185,7 @@ body{padding-bottom:76px}}
 @media(max-width:480px){.bar{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:6.8em minmax(0,1fr)}.brand span{display:none}}
 @media print{.top,.dock,.cta .btns,#map,.thumbs,.photo button{display:none!important}.hero{background:none;color:var(--ink)}.price{color:var(--blue)}body{padding:0}}
 </style>
+${navAssets}
 </head>`;
 
 const heroMedia = (p) => {
@@ -220,9 +222,10 @@ const infoRows = (rows) => rows.map(([k, v, ask]) => `<dt>${esc(k)}</dt><dd${ask
 
 export const renderListingPage = (p) => `${head(p)}
 <body>
-<header class="top"><div class="wrap">
+<header class="top hitop-header hitop-detail-header"><div class="wrap hitop-nav-wrap">
 <a class="brand" href="/"><img src="/images/hitop-mark-gold.png" alt="" width="38" height="38" /><span>하이탑부동산</span></a>
-<nav aria-label="바로가기"><a class="list" href="/listings.html">매물 목록</a><a class="call" href="tel:${TEL}">${ICON.tel}${TEL}</a></nav>
+${primaryNav('listings')}
+${subNav('listings','all')}
 </div></header>
 
 <main>

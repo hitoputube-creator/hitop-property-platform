@@ -44,19 +44,20 @@
   function apply() {
     document.title = swap(document.title);
     // 상단 메뉴: 하이탑 홈페이지 메뉴 대신 케이탑 메뉴
-    document.querySelectorAll('.site-nav,.nav-menu').forEach(function (nav) {
+    document.querySelectorAll('.site-nav,.nav-menu,.hitop-main-nav').forEach(function (nav) {
       nav.innerHTML = '<a href="' + K.home + '">홈페이지</a><a href="' + K.home + 'unjeong-info.html">부동산정보</a><a href="' + K.blog + '" target="_blank" rel="noopener">블로그</a><a href="' + K.home + 'maemul.html">상담·매물접수</a><a class="nav-cta" href="' + K.work + '">업무센터</a>';
       nav.setAttribute('aria-label', '케이탑부동산 바로가기');
     });
+    document.querySelectorAll('.hitop-header .hitop-subnav').forEach(function (nav) { nav.remove(); });
     document.querySelectorAll('header a.brand').forEach(function (a) {
       a.href = K.home;
       if (a.querySelector('img')) { a.textContent = K.name; a.style.cssText += ';font-weight:700;font-size:20px;color:inherit;text-decoration:none'; }
     });
     // 휴대폰에서는 메뉴가 접히므로 업무센터 버튼을 메뉴 밖에 따로 보인다
-    document.querySelectorAll('.nav-toggle').forEach(function (t) {
+    document.querySelectorAll('.nav-toggle,.hitop-menu-toggle').forEach(function (t) {
       if (getComputedStyle(t).display === 'none') return;
       var a = document.createElement('a');
-      a.href = K.work; a.textContent = '업무센터';
+      a.href = K.work; a.textContent = '업무센터'; a.className = 'ktop-mobile-work';
       a.style.cssText = 'margin-left:auto;margin-right:8px;padding:7px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-weight:600;color:#152960;text-decoration:none;white-space:nowrap';
       t.before(a);
     });

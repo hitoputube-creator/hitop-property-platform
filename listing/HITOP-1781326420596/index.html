@@ -125,11 +125,36 @@ body{padding-bottom:76px}}
 @media(max-width:480px){.bar{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:6.8em minmax(0,1fr)}.brand span{display:none}}
 @media print{.top,.dock,.cta .btns,#map,.thumbs,.photo button{display:none!important}.hero{background:none;color:var(--ink)}.price{color:var(--blue)}body{padding:0}}
 </style>
+<link rel="stylesheet" href="/site-nav.css?v=20261231-1" />
+<script defer src="/site-nav.js?v=20261231-1"></script>
 </head>
 <body>
-<header class="top"><div class="wrap">
+<header class="top hitop-header hitop-detail-header"><div class="wrap hitop-nav-wrap">
 <a class="brand" href="/"><img src="/images/hitop-mark-gold.png" alt="" width="38" height="38" /><span>하이탑부동산</span></a>
-<nav aria-label="바로가기"><a class="list" href="/listings.html">매물 목록</a><a class="call" href="tel:031-949-8969"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.47 11.47 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>031-949-8969</a></nav>
+<button class="hitop-menu-toggle" type="button" aria-controls="hitop-main-nav" aria-expanded="false"><span aria-hidden="true">☰</span> 메뉴</button>
+        <nav id="hitop-main-nav" class="hitop-main-nav" aria-label="메인 메뉴">
+          <a href="/listings.html" aria-current="page">매물보기</a>
+          <a href="/industrial-parks.html">산업단지</a>
+          <a href="/factory-map.html">공장·창고 지도</a>
+          <a href="/library.html">계약·자료실</a>
+          <div class="hitop-mobile-resources" aria-label="계약·자료실 바로가기">
+            <a href="/guides.html">계약 가이드</a>
+            <a href="/forms.html">서식모음</a>
+            <a href="/calculator.html">계산기</a>
+            <a href="/info.html">부동산 소식</a>
+            <a href="/maps.html">파주 지도</a>
+          </div>
+          <a href="/#about">하이탑소개</a>
+          <a href="/write-consult.html?type=sell" class="hitop-consult-link">상담의뢰</a>
+        </nav>
+        <nav class="hitop-subnav" aria-label="매물 종류">
+          <a href="/listings.html" aria-current="page">전체</a>
+          <a href="/factory-warehouse.html">공장·창고</a>
+          <a href="/commercial-office.html">상가·사무실</a>
+          <a href="/land.html">토지</a>
+          <a href="/residential.html">아파트·오피스텔</a>
+          <a href="/building.html">건물·빌딩</a>
+        </nav>
 </div></header>
 
 <main>
