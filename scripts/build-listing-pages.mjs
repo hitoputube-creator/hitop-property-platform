@@ -469,8 +469,6 @@ const buildSitemap = (listings, parkPages = []) => {
     '/building.html',
     '/info.html',
     '/library.html',
-    '/maps.html',
-    '/factory-map.html',
     '/guides.html',
     '/forms.html',
     '/calculator.html',

@@ -24,8 +24,14 @@ const comp = JSON.parse(await read('data/park-companies.json'));
 const info = await read('info.html');
 const abs = (s) => s.replace(/href="(listings|info|forms|write-consult|admin)\.html/g, 'href="/$1.html');
 const header = abs(info.match(/<header class="site-header hitop-header">[\s\S]*?<\/header>/)?.[0] || '');
-const parkHeader = header.replace(/<button class="hitop-menu-toggle"[\s\S]*?<\/nav>\s*<nav class="hitop-subnav"[\s\S]*?<\/nav>/, primaryNav('parks') + '\n' + subNav('map', 'parks'));
-if (parkHeader === header) throw new Error('info.html 상단 메뉴에서 산업단지를 찾지 못했습니다');
+const navHeader = (primary, group, active) => {
+  const next = header.replace(/<button class="hitop-menu-toggle"[\s\S]*?<\/nav>\s*<nav class="hitop-subnav"[\s\S]*?<\/nav>/, primaryNav(primary, active === 'maps' ? 'maps' : '') + '\n' + subNav(group, active));
+  if (next === header) throw new Error('info.html 상단 메뉴에서 공통 메뉴를 찾지 못했습니다');
+  return next;
+};
+const parkHeader = navHeader('parks', 'map', 'parks');
+const factoryHeader = navHeader('factory', 'map', 'factory');
+const mapsHeader = navHeader('library', 'map', 'maps');
 const footer = abs(info.slice(info.indexOf('    <footer class="site-footer-v2">'), info.indexOf('    </footer>') + 14));
 if (header.length < 500 || footer.length < 500) throw new Error('info.html 머리글/바닥글을 찾지 못했습니다');
 
@@ -114,7 +120,7 @@ const shell = ({ title, desc, url, image, body, ld, script = '' }) => `<!doctype
   ${navAssets}
 </head>
   <body class="guide-page">
-${/\/(industrial-parks\.html|park\/)/.test(url) ? parkHeader : header}
+${/\/(industrial-parks\.html|park\/)/.test(url) ? parkHeader : url.endsWith('/factory-map.html') ? factoryHeader : url.endsWith('/maps.html') ? mapsHeader : header}
 ${body}
 ${footer}
     <script src="/app.js?v=20261228-land1"></script>${script}
@@ -491,12 +497,18 @@ const factoryMap = shell({
       })();
     </script>`,
 });
-await writeFile(path.join(root, 'factory-map.html'), factoryMap);
+// 창고 분포가 추가된 수동 통합 지도는 이전 공장 전용 생성기로 덮어쓰지 않는다.
+const currentFactoryMap = await read('factory-map.html').catch(() => '');
+if (currentFactoryMap.includes('id="warehouse-hero"') && currentFactoryMap.includes('id="map-mode"')) {
+  console.log('[factory-map] 공장·창고 통합 지도 유지 (구형 공장 전용 생성기 제외)');
+} else {
+  await writeFile(path.join(root, 'factory-map.html'), factoryMap);
+}
 // ── 자료 찾기 띠 (첫 화면·계약 가이드·부동산 소식과 같은 모양) ──
 const findBox = `<div class="find"><form role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input type="search" aria-label="자료 찾기" placeholder="예: 권리금, 식품 공장" autocomplete="off" enterkeyhint="search" /><button type="submit">찾기</button></form>
           <div class="res" aria-live="polite" hidden></div>
           <p class="hot">많이 찾는 자료 <button type="button">권리금</button><button type="button">산업단지</button><button type="button">수익률</button><button type="button">토지</button><button type="button">중개보수</button></p></div>`;
-const hubNav = (on) => `<nav class="hub" aria-label="부동산정보 구분">${[['/guides.html', '계약 가이드'], ['/maps.html', '파주 지도'], ['/unj3-land-map.html', '운정 단독택지'], ['/info.html', '부동산 소식'], ['/forms.html', '서식모음']].map(([u, t]) => `<a href="${u}"${u === on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
+const hubNav = () => '<a class="hitop-context-link" href="/unj3-land-map.html">운정 단독택지 지도 보기 →</a>';
 const bandHtml = (on, h, lead) => `<div class="band"><div class="band-map" aria-hidden="true"><i></i></div><div class="band-in">
         ${hubNav(on)}
         ${h}
