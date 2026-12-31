@@ -606,6 +606,19 @@
     const ORG = { 'central-valley': '파주센트럴밸리 조합' };
     const who1 = (c) => `${ORG[cur] ? `${ORG[cur]} ` : ''}${short(c.name)}`;
     const drawWho = () => { const w = $('#who'); if (w) w.innerHTML = rec && rec.contacts ? rec.contacts.filter((c) => !ownLots(c).length).map((c) => `<span>${esc(who1(c))}<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></span>`).join('') : ''; };
+const PRIVATE_INDUSTRY_GROUP = [
+  ['인쇄·제책', /인쇄(?!잉크)(?!용)|제책|제판|신문 발행/], ['종이', /종이|골판지|판지|원지/], ['화장품', /화장품/],
+  ['화학', /화학|접착제|잉크|염료|세제|합성수지|도료|의약|가스 제조|수소|살균|광택제|연료/], ['식품', /식품|육류|곡물|장류|식료|과자|커피|빵|수산/],
+  ['플라스틱·고무', /플라스틱|고무|폴리스티렌/], ['가구·목재', /가구|목재|제재업/], ['금속', /금속|주물|주조|압연|금형|철물|도장|피막|스프링|철강|제련|야금/],
+  ['기계·장비', /기계|펌프|여과기|승강기|송풍기|열교환기|밸브|로봇|장비 제조|공기 조화|분사기|공구/],
+  ['전자·전기', /반도체|디스플레이|전자|음향|통신|주변기기|컴퓨터|조명|전기|액정|표시장치/],
+];
+const privateIndustryGroups = (list) => {
+  const m = new Map();
+  for (const c of list) { const s = String(c.industry || '').replace(/ 외 \d+ 종/, ''); const g = (PRIVATE_INDUSTRY_GROUP.find(([, r]) => r.test(s)) || ['기타'])[0]; m.set(g, (m.get(g) || 0) + 1); }
+  return [...m].sort((a, b) => (a[0] === '기타') - (b[0] === '기타') || b[1] - a[1]);
+};
+    const privateIndustrySummary = (p) => { const groups = privateIndustryGroups(p.co); if (!groups.length) return ""; const max = Math.max(...groups.map(([,n])=>n)); return `<details open><summary>실제로 많은 업종 · 등록공장 ${p.co.length}곳 (관리자 전용)</summary><div><ul style="list-style:none;padding:0;margin:8px 0">${groups.map(([k,n])=>`<li style="display:grid;grid-template-columns:minmax(80px,120px) 1fr 58px;gap:10px;align-items:center;margin:7px 0"><span>${esc(k)}</span><span style="background:#e8efeb;border-radius:8px;height:11px;overflow:hidden"><i style="display:block;background:#198964;width:${Math.round(n/max*100)}%;height:100%;border-radius:8px"></i></span><b style="text-align:right">${num(n)}곳</b></li>`).join("")}</ul><p class="mut">비공개 등록공장 명단에서 업종명 기준으로 집계 · ${coDay()} 기준. 실제 가동 여부는 별도 확인.</p></div></details>`; };
     const draw = () => {
       const p = parks.find((q) => q.s === cur); if (!p) { $('#detail').innerHTML = ''; return; }
       const P = p.P, d = (a, b) => b ? `<div><dt>${a}</dt><dd>${b}</dd></div>` : '', stage = P.progress?.stage || P.status.split(' ')[0], land = Object.entries(P.landUse || {}).filter(([, v]) => v);
@@ -624,6 +637,7 @@
           ${(P.rules || []).map((r) => `<details><summary>${esc(r.title)}</summary><div><dl class="dl">${r.rows.map((t) => d(esc(t.label), esc(t.text))).join('')}</dl>${r.note ? `<p class="mut">${esc(r.note)}</p>` : ''}</div></details>`).join('')}
           ${land.length ? `<details><summary>용지 면적</summary><div><dl class="dl">${land.map(([a, v]) => d(esc(a), `${num(Math.round(v))}㎡`)).join('')}</dl></div></details>` : ''}
           ${P.traffic || P.infra ? `<details><summary>교통·기반시설</summary><div><dl class="dl">${[...(P.traffic || []), ...(P.infra || [])].map((t) => d(esc(t.label), esc(t.text))).join('')}</dl></div></details>` : ''}
+          ${privateIndustrySummary(p)}
           ${p.co.length ? `<details><summary>등록공장 ${p.co.length}곳</summary><div class="co"><table>${p.co.map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.industry)}</td><td>${esc(c.address.replace(/^경기도 (파주|김포)시 /, ''))}</td></tr>`).join('')}</table></div></details>` : ''}
           <details><summary>자료 출처</summary><div><ul class="ul">${(P.sources || []).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul></div></details></div></div>`;
       drawTabs(); drawLots(); drawRec();
