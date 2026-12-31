@@ -173,6 +173,26 @@
     .k0{background:#eef2f6;color:#3d4c60}.k1{background:#fdf0c8;color:#7a5200}.k2{background:#d9f0e4;color:#0c5b3b}.k3,.k4{background:#e6e9ed;color:#56657a}
     @media(max-width:1100px){.ck li{grid-template-columns:minmax(0,1fr) auto}.ck .h{grid-column:1/-1}.ck li>select{grid-column:1/-1}.ck input{grid-column:1/-1}}
     body.hitop-has-nav .msg{bottom:calc(82px + env(safe-area-inset-bottom))}
+
+    /* 관리자 전용 분포도 아카이브: 수치와 지도는 인증 후 DB에서만 내려온다. */
+    .pa-board{color:#26354a;font-size:14px;line-height:1.6}
+    .pa-board h2,.pa-board h3,.pa-board h4{color:#13294b;letter-spacing:-.02em}
+    .pa-board h2{font-size:18px;margin:0 0 12px}.pa-board h3{font-size:16px;margin:0 0 8px}.pa-board h4{font-size:13px;margin:0 0 8px}
+    .pa-note{font-size:13px!important;color:#617080;margin:0 0 16px!important}
+    .pa-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .pa-card,.pa-mapbox,.pa-board .f-zones article,.pa-board .cmp{padding:18px;border:1px solid #dce5e1;border-radius:12px;min-width:0;background:#fff}
+    .pa-card h3{padding-bottom:10px;border-bottom:1px solid #e6ece9}.pa-card .split{display:block;padding:0;border:0;margin:0}.pa-card .split h2{font-size:13px;font-weight:600;color:#657382;margin:8px 0}
+    .pa-board ul.p-bars{list-style:none;margin:0;padding:0;display:grid;gap:7px}.pa-board .p-bars li{display:grid;grid-template-columns:minmax(84px,1fr) minmax(48px,1.8fr) minmax(44px,auto);gap:9px;align-items:center;font-size:13px;line-height:1.35}
+    .pa-board .p-bars li b{text-align:right;white-space:nowrap;color:#13294b;font-weight:700}.pa-board .p-bars li i{height:10px;display:block;background:#e7eeeb;border-radius:99px;overflow:hidden}.pa-board .p-bars li em{height:100%;display:block;background:#19855d;border-radius:99px}.pa-board .p-note{font-size:12px;color:#6b7886;margin-top:14px}
+    .pa-board .pa-mapbox{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,1.3fr);gap:18px;margin-bottom:18px;background:#f8faf9;align-items:start}.pa-board .g-map{margin:0;min-width:0}.pa-board .g-map svg{display:block;width:100%;height:auto;max-height:620px}.pa-board figcaption{color:#617080;font-size:12px;margin-top:8px}
+    .pa-board .fmap .cells circle{fill:#168455;fill-opacity:.72}.pa-board .fmap .zl text{font-size:29px;fill:#13294b;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}.pa-board .fmap .zn{fill:#0b6b47}
+    .pa-board .tabs,.pa-board .f-jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pa-board .tab,.pa-board .f-jump a{font:inherit;font-size:13px;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;gap:5px;border:1px solid #d9e3df;border-radius:8px;padding:8px 10px;background:#fff;color:#26354a;text-decoration:none}.pa-board .tab[aria-pressed=true]{background:#157a52;color:white;border-color:#157a52}.pa-board .f-jump a b{color:#157a52}.pa-board .f-res{background:#fff;border:1px solid #dce5e1;border-radius:10px;padding:12px;margin-top:14px}.pa-board .h-res b{font-size:23px;color:#157a52}
+    .pa-board .f-zones article{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;margin:0 0 12px;scroll-margin-top:24px}.pa-board .f-h b{font-size:24px;color:#157a52}.pa-board .f-h small{font-size:12px;color:#617080}.pa-board .f-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}.pa-board .f-zones article p{font-size:13px;margin-top:0}.pa-board .f-zones article .f-h p{margin:6px 0}
+    .pa-board .panels .ans{background:#fff;border:1px solid #dce5e1;border-radius:10px;padding:14px;margin:10px 0}.pa-board .ans ol{padding-left:22px;margin:8px 0}.pa-board .pin.pa-active circle{fill:#17855a;r:20}.pa-board .pin.pa-active text{display:block}
+    .pa-board .cmp .tbl{overflow:auto}.pa-board .cmp table{width:100%;min-width:720px;border-collapse:collapse;font-size:13px}.pa-board .cmp td,.pa-board .cmp th{padding:10px 8px;border-bottom:1px solid #dce5e1;text-align:left;vertical-align:top}.pa-board .cmp thead th{background:#edf3f0}.pa-board .cmp .nm,.pa-board .cmp .tot{display:block}.pa-board .cmp .tot{font-size:11px;color:#617080}.pa-board .cmp .bar{display:block;background:#e7eeeb;height:7px;border-radius:99px;margin:5px 0}.pa-board .cmp .bar i{display:block;background:#19855d;height:100%;border-radius:99px}.pa-board .cmp .g-more{display:none}
+    .pa-private{padding:4px 8px;border-radius:5px;background:#e9f4ee;color:#176744;font-size:12px;font-weight:700}
+    @media(max-width:1050px){.pa-board .f-zones article{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:660px){.pa-cards,.pa-board .pa-mapbox,.pa-board .f-2{grid-template-columns:minmax(0,1fr)}.pa-card,.pa-mapbox,.pa-board .f-zones article,.pa-board .cmp{padding:13px}.pa-board .g-map svg{max-height:none}.pa-board .p-bars li{grid-template-columns:102px minmax(30px,1fr) 47px;gap:7px}.pa-tabs button{font-size:12px!important;padding:0 3px!important}}
   </style>
 </head>
 <body data-page="admin-parks">
@@ -503,7 +523,7 @@
       const GC = { 국가산업단지: 'nat', LCD클러스터산업단지: 'lcd', 일반산업단지: 'gen' }; // 분류별 색 띠
       const sec = (k, t, l) => l.length ? `<li class="g-h g-${k}"><h2>${t} ${l.length}</h2></li>${l.map((p) => li(p, k)).join('')}` : '';
       const ckN = ckLots().filter((x) => ckOf(x).result === CK[0]).length;
-      $('#quick').innerHTML = `<button type="button" class="ixa" data-ixall aria-current="${view === 'ind'}">업종으로 단지 찾기</button>${GD.map(([k, n]) => `<button type="button" data-gd="${k}" aria-current="${view === k}">${n}</button>`).join('')}${city === '파주' || w.length ? `<button type="button" data-ckopen aria-current="${view === 'ck'}">확인할 필지 <span class="n">${ckN ? `남음 ${ckN}` : '모두 확인'}</span></button>` : ''}${cart.length ? `<button type="button" data-cartopen>선택인쇄 <span class="n">${cart.length}필지</span></button>` : ''}<div class="lg">${[2, 1, 0].map((i) => [i, hit.filter((p) => lv(p) === i).length]).filter(([, n]) => n).map(([i, n]) => `<span><i class="dt d${i}"></i>${LV[i]} ${n}</span>`).join('')}</div>`;
+      $('#quick').innerHTML = `<button type="button" data-pa-open aria-current="${view === 'analysis'}">업종·지역 분포도</button><button type="button" class="ixa" data-ixall aria-current="${view === 'ind'}">업종으로 단지 찾기</button>${GD.map(([k, n]) => `<button type="button" data-gd="${k}" aria-current="${view === k}">${n}</button>`).join('')}${city === '파주' || w.length ? `<button type="button" data-ckopen aria-current="${view === 'ck'}">확인할 필지 <span class="n">${ckN ? `남음 ${ckN}` : '모두 확인'}</span></button>` : ''}${cart.length ? `<button type="button" data-cartopen>선택인쇄 <span class="n">${cart.length}필지</span></button>` : ''}<div class="lg">${[2, 1, 0].map((i) => [i, hit.filter((p) => lv(p) === i).length]).filter(([, n]) => n).map(([i, n]) => `<span><i class="dt d${i}"></i>${LV[i]} ${n}</span>`).join('')}</div>`;
       $('#parkList').innerHTML = `${sec('go', '분양·조성 중', a)}${GRP.map(([g]) => [g, b.filter((p) => grpOf(p) === g).sort((x, y) => gpos(x) - gpos(y))]).map(([g, l]) => sec(GC[g], g, l)).join('')}${sec('plan', '계획 중', c)}` || '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       if (!hit.length) $('#parkList').innerHTML = '<li class="mut" style="padding:12px">찾는 자료가 없습니다.</li>';
       return hit;
@@ -746,6 +766,47 @@ const privateIndustryGroups = (list) => {
       <p class="mut">단지명을 누르면 상세자료가 열립니다. ${city === '파주' ? '파주시 홈페이지 현황표는 2024년 6월 기준(23곳)이라, 그 뒤 바뀐 내용을 반영한 우리 자료로 만들었습니다.' : '김포시 산업단지 안내를 정리한 자료입니다.'} 단지 자료를 고치면 이 표도 함께 바뀝니다.</p>
       ${gdSrc([city === '파주' ? ['파주시 산업단지 현황', PJ + 'city_indus_00_03.jsp'] : ['김포시 산업단지 현황', 'https://www.gimpo.go.kr/portal/contents.do?key=12207']])}`;
     };
+    async function openAnalysis() {
+  cur = ''; view = 'analysis'; picked = ''; rec = null; drawList(); history.replaceState(null, '', '#analysis');
+  const detail = $('#detail');
+  detail.innerHTML = '<div class="top"><div class="top-r"><h2>업종·지역 분포도</h2><span class="pa-private">관리자 전용</span></div></div><div class="pn pa-board"><p class="mut" role="status">비공개 분포도 자료를 불러오는 중입니다.</p></div>';
+  let response;
+  try { response = await sb.from('park_private_analysis').select('snapshot').eq('id','original-2026-12-31').single(); } catch (error) { response={error}; }
+  if (view !== 'analysis') return;
+  const S=response?.data?.snapshot;
+  if (response?.error || !S?.parkCharts || !S?.factory || !S?.guide) {
+    detail.querySelector('.pa-board').innerHTML='<p class="mut" role="alert">비공개 자료를 열 수 없습니다. 관리자 로그인 여부를 확인하고 다시 시도해 주세요.</p><button type="button" class="bt" data-pa-retry>다시 불러오기</button>';
+    detail.querySelector('[data-pa-retry]').addEventListener('click',openAnalysis);
+    return;
+  }
+  const F=S.factory,G=S.guide;
+  detail.innerHTML=`<div class="top"><div class="top-r"><h2>업종·지역 분포도</h2><span class="pa-private">관리자 전용</span></div><p class="mut">기존 공개 화면의 그래프와 집계 원본을 보관한 자료실입니다.</p><div class="tb-n pa-tabs" role="tablist" aria-label="분포도 종류"><button type="button" role="tab" data-pa-tab="parks" aria-selected="true">산업단지별 업종 (${S.parkCharts.length})</button><button type="button" role="tab" data-pa-tab="regions" aria-selected="false">지역별 분포 (${F.Z.length})</button><button type="button" role="tab" data-pa-tab="guide" aria-selected="false">단지 비교·추천</button></div></div><div class="pn pa-board"><section data-pa-panel="parks" role="tabpanel"><h2>산업단지별 실제로 많은 업종</h2><p class="pa-note">등록공장 자료 ${esc(S.rawPark?.date)} 기준 · 기존 그래프와 동일한 집계</p><div class="pa-cards">${S.parkCharts.map(p=>`<article class="pa-card"><h3>${esc(p.title)}</h3>${p.html}</article>`).join('')}</div></section><section data-pa-panel="regions" role="tabpanel" hidden><h2>산업단지 밖 공장 분포 지도</h2><p class="pa-note">등록공장 ${num(F.N)}곳 · ${esc(S.rawFactory?.date)} 기준 · 업종 선택 시 지도와 지역별 수치가 변경됩니다.</p><div class="pa-mapbox"><div>${F.tabs}${F.result}</div>${F.map}</div>${F.regions}</section><section data-pa-panel="guide" role="tabpanel" hidden><h2>업종별 추천 산업단지</h2><p class="pa-note">기존 업종별 단지 비교 자료 · 과거 집계이므로 현재 입주·분양 여부는 별도 확인</p><div class="pa-mapbox"><div>${G.tabs}${G.panels}</div>${G.map}</div>${G.table}</section></div>`;
+  const board=detail.querySelector('.pa-board');
+  const showPanel=(key)=>{
+    detail.querySelectorAll('[data-pa-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.paTab===key)));
+    board.querySelectorAll('[data-pa-panel]').forEach(p=>p.hidden=p.dataset.paPanel!==key);
+  };
+  detail.querySelectorAll('[data-pa-tab]').forEach(b=>b.addEventListener('click',()=>showPanel(b.dataset.paTab)));
+  const regions=board.querySelector('[data-pa-panel="regions"]'),dots=Array.from(regions.querySelectorAll('.cells circle')), tabs=Array.from(regions.querySelectorAll('.h-tabs .tab')), labs=new Map(Array.from(regions.querySelectorAll('.zl')).map(a=>[a.dataset.z,a.querySelector('.zn')]));
+  const fr=regions.querySelector('#fr'),ft=regions.querySelector('#ft'),t0=ft.textContent;
+  function showFactory(i){
+    dots.forEach((c,j)=>{const n=F.D[j]?.[i+1]||0;c.setAttribute('r',n?Math.min(24,(i<0?3.2:5.2)*Math.pow(n,.62)).toFixed(1):0);});
+    tabs.forEach(t=>t.setAttribute('aria-pressed',String(+t.dataset.i===i)));
+    F.Z.forEach(z=>{const label=labs.get(z[0]);if(label)label.textContent=num(i<0?z[1]:z[2][i]);});
+    const k=i<0?{k:'전체',n:F.N}:F.K[i];fr.innerHTML=esc(k.k)+' <b>'+num(k.n)+'곳</b>';
+    ft.textContent=i<0?t0:k.top.map(x=>x[0]+' '+num(x[1])+'곳').join(', ')+' 순으로 많습니다.';
+    const svg=regions.querySelector('.fmap'); if(svg) svg.setAttribute('aria-label',k.k+' 공장 분포, '+num(k.n)+'곳');
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>showFactory(+t.dataset.i)));
+  regions.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const href=a.getAttribute('href').slice(1);Array.from(regions.querySelectorAll('article[id]')).find(p=>p.id===href)?.scrollIntoView({behavior:'smooth',block:'start'});}));
+  const guide=board.querySelector('[data-pa-panel="guide"]'),gtabs=Array.from(guide.querySelectorAll('.tabs .tab')),answers=Array.from(guide.querySelectorAll('.ans')),pins=Array.from(guide.querySelectorAll('.pin'));
+  function showGuide(b){
+    const id=b.getAttribute('aria-controls'),answer=answers.find(a=>a.id===id),active=new Set((answer?.dataset.p||'').split(' '));
+    gtabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));answers.forEach(a=>a.hidden=a!==answer);pins.forEach(p=>p.classList.toggle('pa-active',active.has(p.dataset.p)));
+  }
+  gtabs.forEach(b=>b.addEventListener('click',()=>showGuide(b)));if(gtabs[0])showGuide(gtabs[0]);
+  guide.querySelectorAll('a[href^="/park/"]').forEach(a=>{const slug=a.getAttribute('href').split('/').pop().replace(/\.html$/,'');a.href='admin-parks.html#'+slug; a.addEventListener('click',e=>{const p=parks.find(x=>x.s===slug);if(p&&leaveOk()){e.preventDefault();setCity(p.city);open(p.s);}});});
+}
     const openGd = (k) => {
       cur = ''; view = k; rec = null; picked = ''; drawList(); history.replaceState(null, '', `#guide-${k}`);
       $('#detail').innerHTML = `<div class="top"><div class="top-r"><h2>산업단지 안내</h2><span class="mut">${k === 'status' ? city : '파주·김포 공통 규정'}</span></div><div class="tb-n" role="tablist">${GD.map(([x, n]) => `<button type="button" role="tab" aria-selected="${x === k}" data-gdt="${x}">${n}</button>`).join('')}</div></div><div class="pn gd">${{ intro: gdIntro, contract: gdContract, status: gdStatus }[k]()}</div>`;
@@ -766,7 +827,7 @@ const privateIndustryGroups = (list) => {
     };
     $('#detail').addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); open(a.dataset.go); scrollTo({ top: 0 }); });
     $('#q').addEventListener('input', () => { const h = drawList(); if (h.length === 1 && h[0].s !== cur) { cur = h[0].s; view = ''; setCity(h[0].city); drawList(); draw(); } });
-    $('#quick').addEventListener('click', (e) => { if (e.target.closest('[data-cartopen]')) return openSheet(); if (e.target.closest('[data-ixall]')) { if (view !== 'ind' && leaveOk()) { openInd(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } if (e.target.closest('[data-ckopen]')) { if (view !== 'ck' && leaveOk()) { openCk(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } const gd = e.target.closest('[data-gd]'); if (gd) { if (view !== gd.dataset.gd && leaveOk()) { openGd(gd.dataset.gd); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } });
+    $('#quick').addEventListener('click', (e) => { if (e.target.closest('[data-pa-open]')) { if (view !== 'analysis' && leaveOk()) { openAnalysis(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } if (e.target.closest('[data-cartopen]')) return openSheet(); if (e.target.closest('[data-ixall]')) { if (view !== 'ind' && leaveOk()) { openInd(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } if (e.target.closest('[data-ckopen]')) { if (view !== 'ck' && leaveOk()) { openCk(); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } const gd = e.target.closest('[data-gd]'); if (gd) { if (view !== gd.dataset.gd && leaveOk()) { openGd(gd.dataset.gd); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } return; } });
     $('#parkList').addEventListener('click', (e) => { const b = e.target.closest('button[data-s]'); if (b && leaveOk()) { open(b.dataset.s); if (innerWidth <= 900) $('#detail').scrollIntoView({ behavior: 'smooth' }); } });
     $('.pg-t').addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && !a.hasAttribute('aria-current') && !leaveOk()) e.preventDefault(); });
     const leaveOk = () => { const rt = $('#recText'); if (rt && rt.value.trim() && !confirm('저장하지 않은 통화 메모가 있습니다. 그대로 이동할까요?')) return false; draft = ''; found = null; recMore = false; recTab = 'call'; const t = $('#note'); return !t || t.value === (notes[cur] || '') || confirm('저장하지 않은 메모가 있습니다. 그대로 이동할까요?'); };
@@ -991,7 +1052,7 @@ const privateIndustryGroups = (list) => {
       if (l.error || n.error) say('가격과 메모를 불러오지 못했습니다. 새로고침해 주세요.', 1);
       lots = l.data || []; (n.data || []).forEach((x) => { notes[x.park_slug] = x.memo; });
       parks.sort((x, y) => (lotsOf(y.s).length > 0) - (lotsOf(x.s).length > 0) || rank(x) - rank(y) || x.n.localeCompare(y.n, 'ko'));
-      const h = decodeURIComponent(location.hash.slice(1)); const at = parks.find((p) => p.s === h); if (at || h === 'check') setCity(at ? at.city : '파주'); else drawCity(); if (h === 'check') return openCk(); if (/^industry/.test(h)) { const k = h.split('-')[1]; indA = IND[k] ? k : ''; return openInd(); } if (GD.some(([k]) => h === `guide-${k}`)) return openGd(h.slice(6)); if (/^map-/.test(h)) return openOv(h === 'map-gimpo' ? '김포' : '파주'); open(at ? h : parks.find((p) => p.city === city).s);
+      const h = decodeURIComponent(location.hash.slice(1)); const at = parks.find((p) => p.s === h); if (at || h === 'check') setCity(at ? at.city : '파주'); else drawCity(); if (h === 'analysis') return openAnalysis(); if (h === 'check') return openCk(); if (/^industry/.test(h)) { const k = h.split('-')[1]; indA = IND[k] ? k : ''; return openInd(); } if (GD.some(([k]) => h === `guide-${k}`)) return openGd(h.slice(6)); if (/^map-/.test(h)) return openOv(h === 'map-gimpo' ? '김포' : '파주'); open(at ? h : parks.find((p) => p.city === city).s);
     };
     start().catch(() => say('자료를 불러오지 못했습니다. 새로고침해 주세요.', 1));
   </script>
