@@ -309,7 +309,7 @@ const hub = shell({
           <p class="g-lead" data-c="파주">만드시는 것을 고르면 들어갈 수 있는 단지가 지도에 켜집니다. 단지를 누르면 자세한 자료가 열립니다.</p>
           <div class="tabs h-tabs" role="group" aria-label="업종 선택"><button type="button" class="tab" data-k="" aria-pressed="true">전체</button>${KIND.map(([k]) => `<button type="button" class="tab" data-k="${k}" aria-pressed="false">${k}</button>`).join('')}</div>
           <p class="h-res" id="res" aria-live="polite">전체 <b>${parks.length}곳</b></p>
-          <p class="h-go"><a href="/factory-warehouse.html">공장·창고 매물 보기</a><a data-c="파주" href="/factory-map.html">산업단지 밖 공장 지도</a></p>
+          <p class="h-go"><a href="/factory-warehouse.html">공장·창고 매물 보기</a><a data-c="파주" href="/factory-map.html">산업단지 밖 공장 지도</a><a data-c="김포" href="/gimpo-factory-map.html" hidden>공장·창고 지도</a></p>
         </div>
         <figure class="g-map" data-c="파주">${mapSvg(parks, { link: true, cls: 'hub' })}<figcaption>파주시 산업단지 위치도를 바탕으로 그린 약도입니다. 계획 중인 ${cnt('계획 중')}곳은 구역이 확정되면 표시합니다.</figcaption></figure>
         <figure class="g-map" data-c="김포" hidden>${gimpoSvg()}<figcaption>단지 대표 지번으로 위치를 표시한 약도입니다. 주황 점은 조성 중인 단지입니다.</figcaption></figure>
