@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김포 공장·창고 분포 지도 | 하이탑부동산</title>
+<meta name="description" content="김포 산업단지 밖 등록공장과 연면적 100평 이상 창고 현황을 준비 중입니다.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://hitoprealty.com/gimpo-factory-map.html">
+<link rel="icon" href="/favicon.ico?v=gold1">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=20261231-factorynav"><link rel="stylesheet" href="/guide/guide.css?v=20261230q"><link rel="stylesheet" href="/park/park.css?v=20261230q"><link rel="stylesheet" href="/site-nav.css?v=20261231-1">
+<script defer src="/site-nav.js?v=20261231-1"></script>
+<style>
+.map-city{display:flex;gap:3px;padding:3px;background:#e3e9ee;border-radius:10px;flex:none}.map-city a{display:flex;align-items:center;justify-content:center;min-height:37px;padding:0 22px;border-radius:7px;color:#4b5a6d;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}.map-city a[aria-current=page]{background:#13294b;color:#fff}.map-city a:not([aria-current]):hover{background:#fff;color:#13294b}.map-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}@media(max-width:640px){.map-controls{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.map-city a{flex:1;padding:0 12px}}
+.map-toolbar{background:#fff;border-bottom:1px solid #e2e8e5}.map-toolbar .g-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}.map-toolbar .g-crumb{font-size:12px;margin:0}
+#map-mode{display:flex;gap:3px;padding:3px;background:#edf2ee;border:1px solid #dce6df;border-radius:10px;margin:0}#map-mode button{min-width:100px;min-height:37px;border:0;border-radius:7px;background:transparent;font:inherit;font-size:14px;font-weight:700;color:#43566b;cursor:pointer}#map-mode button[aria-pressed=true]{background:#157a52;color:#fff}
+.gm-hero{background:#f8faf9;padding:26px 20px 32px}.gm-grid{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:26px;align-items:start;max-width:1100px;margin:auto}.gm-copy h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.045em;line-height:1.25;margin:0;color:#13294b}.gm-copy p{font-size:14px;line-height:1.7;color:#43566b;margin:12px 0}.gm-status{background:#edf3ef;border:1px solid #dce8df;border-radius:10px;padding:16px;margin:20px 0}.gm-status strong{display:block;font-size:22px;color:#157a52}.gm-map{background:#edf4f0;border:1px solid #dce8df;border-radius:14px;padding:16px;margin:0;text-align:center}.gm-map svg{width:100%;height:auto;max-height:420px;display:block;margin:auto}.gm-map .land{fill:#d3e3da;stroke:#9cb4a7;stroke-width:3}.gm-map figcaption{font-size:12px;color:#52645e;margin-top:8px}.gm-map text{font-size:32px;font-weight:800;fill:#50685a}
+.gm-main{max-width:1100px;margin:auto;padding:25px 20px 40px}.gm-main h2{font-size:21px;color:#13294b;margin:0 0 12px}.gm-regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.gm-regions button{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #d3e3da;border-radius:8px;background:#fff;color:#13294b;min-height:44px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer;text-align:left}.gm-regions button small{font-size:11px;font-weight:500;color:#687a70;white-space:nowrap}.gm-regions button[aria-pressed=true]{background:#13294b;color:white;border-color:#13294b}.gm-regions button[aria-pressed=true] small{color:white}.gm-detail{border:1px solid #dce8df;border-radius:12px;margin:16px 0 25px;padding:18px;background:#f8faf9}.gm-detail h3{margin:0;color:#13294b}.gm-detail p{margin:10px 0;color:#43566b;font-size:14px;line-height:1.6}.gm-sizes{padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gm-sizes li{display:flex;justify-content:space-between;padding:10px;border-radius:6px;background:#fff;font-size:13px}.gm-sizes b{color:#687a70}.gm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.gm-actions a{background:#13294b;color:white!important;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}.gm-actions a+a{background:#157a52}.gm-source{border-top:1px solid #dce8df;margin-top:24px;padding-top:18px;color:#43566b;font-size:13px;line-height:1.7}.gm-source a{color:#157a52}
+[hidden]{display:none!important}
+@media(max-width:900px){.gm-grid{grid-template-columns:1fr;gap:16px}.gm-map svg{max-height:340px}}@media(max-width:640px){.map-toolbar .g-in{padding:10px 16px;align-items:flex-start;flex-direction:column;gap:9px}#map-mode button{min-width:0;flex:1}.gm-hero{padding:20px 16px}.gm-main{padding:20px 16px}.gm-regions{grid-template-columns:repeat(2,minmax(0,1fr))}.gm-sizes{grid-template-columns:1fr}.gm-map svg{max-height:290px}}
+</style></head><body class="guide-page">
+<header class="site-header hitop-header">
+      <div class="container nav-wrap hitop-nav-wrap">
+        <a class="brand" href="/">
+          <img src="/images/hitop-logo-gold.png" alt="하이탑부동산" class="brand-logo" />
+        </a>
+        <button class="hitop-menu-toggle" type="button" aria-controls="hitop-main-nav" aria-expanded="false"><span aria-hidden="true">☰</span> 메뉴</button>
+        <nav id="hitop-main-nav" class="hitop-main-nav" aria-label="메인 메뉴">
+          <a href="/listings.html">매물보기</a>
+          <a href="/industrial-parks.html">산업단지</a>
+          <a href="/gimpo-factory-map.html" aria-current="page">공장·창고 지도</a>
+          <a href="/library.html">계약·자료실</a>
+          <div class="hitop-mobile-resources" aria-label="계약·자료실 바로가기">
+            <a href="/guides.html">계약 가이드</a>
+            <a href="/forms.html">서식모음</a>
+            <a href="/calculator.html">계산기</a>
+            <a href="/info.html">부동산 소식</a>
+            <a href="/maps.html">파주 지도</a>
+          </div>
+          <a href="/#about">하이탑소개</a>
+          <a href="/write-consult.html?type=sell" class="hitop-consult-link">상담의뢰</a>
+        </nav>
+        <nav class="hitop-subnav" aria-label="지도 바로가기">
+          <a href="/industrial-parks.html">산업단지</a>
+          <a href="/gimpo-factory-map.html" aria-current="page">공장·창고 지도</a>
+          <a href="/maps.html">파주 지도</a>
+        </nav>
+      </div>
+    </header>
+<div class="g-hero map-toolbar"><div class="g-in"><nav class="g-crumb" aria-label="현재 위치"><a href="/">홈</a> › 공장·창고 지도</nav><div class="map-controls"><div class="map-city" role="group" aria-label="지역 선택"><a id="paju-map-link" href="/factory-map.html">파주</a><a href="/gimpo-factory-map.html" aria-current="page">김포</a></div><div id="map-mode" role="group" aria-label="분포 지도 선택"><button type="button" data-mode="factory" aria-pressed="true">공장</button><button type="button" data-mode="warehouse" aria-pressed="false">창고</button></div></div></div></div>
+<main><section class="gm-hero"><div class="gm-grid"><div class="gm-copy"><h1 id="gm-title">김포 공장 분포 지도</h1><p id="gm-lead">산업단지 밖 등록공장의 지역별 현황을 준비하고 있습니다.</p><div class="gm-status" role="status"><strong>자료 집계 준비 중</strong><p id="gm-status">김포시 공장등록 전체 현황은 2026년 11월 30일 기준 자료가 공개되어 있습니다. 산업단지 안팎을 구분해 집계한 뒤 표시합니다.</p></div><p>등록 현황을 제공하는 지도이며 매매·임대 매물 목록이 아닙니다.</p><div class="gm-actions"><a href="/industrial-parks.html#gimpo">김포 산업단지 보기</a><a href="/factory-warehouse.html">공장·창고 매물 보기</a></div></div>
+<figure class="gm-map"><svg viewBox="40 0 1060 960" role="img" aria-label="김포시 위치 약도, 공장과 창고의 실제 분포는 아직 미표시"><path class="land" d="M280,147L342,154L471,70L574,71L632,278L599,475L617,523L815,638L853,685L1042,812L1024,843L1037,884L1012,911L925,883L873,919L847,865L784,868L745,817L714,823L717,783L606,691L544,672L516,714L488,721L449,823L411,807L335,863L336,837L301,832L289,812L271,838L249,817L229,829L212,799L197,715L133,602L176,568L161,541L118,520L142,473L140,437L129,386L101,342L132,206L89,147L110,123L85,112L104,32L211,84L280,147Z"/><text x="465" y="485" text-anchor="middle">김포시</text></svg><figcaption>김포시 위치 약도 · 공장·창고 분포는 집계 검증 후 표시합니다.</figcaption></figure></div></section>
+<section class="gm-main"><h2>지역별 현황</h2><div class="gm-regions" aria-label="지역 선택"><button type="button" data-region="김포 전체" aria-pressed="true">김포 전체<small>집계 전</small></button><button type="button" data-region="통진읍" aria-pressed="false">통진읍<small>집계 전</small></button><button type="button" data-region="고촌읍" aria-pressed="false">고촌읍<small>집계 전</small></button><button type="button" data-region="양촌읍" aria-pressed="false">양촌읍<small>집계 전</small></button><button type="button" data-region="대곶면" aria-pressed="false">대곶면<small>집계 전</small></button><button type="button" data-region="월곶면" aria-pressed="false">월곶면<small>집계 전</small></button><button type="button" data-region="하성면" aria-pressed="false">하성면<small>집계 전</small></button><button type="button" data-region="동 지역" aria-pressed="false">동 지역<small>집계 전</small></button></div><div class="gm-detail" aria-live="polite"><h3 id="gm-region">김포 전체</h3><p id="gm-region-note">산업단지 밖 등록공장 수: 미집계</p><ul class="gm-sizes" id="gm-sizes" hidden><li>100~300평 미만<b>미집계</b></li><li>300~500평 미만<b>미집계</b></li><li>500~1,000평 미만<b>미집계</b></li><li>1,000평 이상<b>미집계</b></li></ul></div><aside class="gm-source"><h2>자료 출처 및 집계 기준</h2><p id="gm-source-factory"><a href="https://gimpo.go.kr/portal/selectBbsNttList.do?bbsNo=276&amp;key=1299" target="_blank" rel="noopener">김포시청 공장등록현황</a> · 2026년 11월 30일 기준 공개 자료. 산업단지 밖 등록공장만 집계할 예정입니다.</p><p id="gm-source-warehouse" hidden>건축물대장의 주용도가 창고시설인 연면적 100평 이상 건물을 동 단위로 집계할 예정입니다. 공장으로 등록해 창고로 사용하는 시설과 미확인 건물은 집계하지 않습니다.</p></aside></section></main>
+<footer class="site-footer-v2">
+      <div class="footer-v2-inner">
+        <div class="footer-v2-company">
+          <p class="footer-v2-name">하이탑부동산공인중개사사무소</p>
+          <div class="footer-v2-info">
+            <span>대표: 주현희</span>
+            <span>주소: 경기도 파주시 책향기로 830, 1층</span>
+            <span>전화: 031-949-8969</span>
+            <span>팩스: 031-944-1108</span>
+          </div>
+          <div class="footer-v2-info">
+            <span>사업자등록번호: 305-48-62183</span>
+            <span>중개사무소 등록번호: 41480-2016-00026</span>
+            <span>이메일: newpajucity@naver.com</span>
+          </div>
+          <p class="footer-v2-copy">© 2026 하이탑부동산</p>
+        </div>
+        <div class="footer-v2-divider"></div>
+        <div class="footer-v2-right">
+          <div class="footer-v2-btns">
+            <a class="fv2-btn fv2-tel" href="tel:031-949-8969"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.47 11.47 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>전화상담</a>
+            <a class="fv2-btn fv2-blog" href="https://blog.naver.com/newpajucity" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>블로그</a>
+            <a class="fv2-btn fv2-kakao" href="https://open.kakao.com/o/snAYglwi" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 3C7.03 3 3 6.36 3 10.5c0 2.64 1.57 4.96 3.94 6.35L5.98 20l3.7-2.15c.74.12 1.52.18 2.32.18 4.97 0 9-3.36 9-7.5S16.97 3 12 3z"/></svg>카카오톡</a>
+            <a class="fv2-btn fv2-inquiry" href="/write-consult.html?type=sell"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>상담의뢰</a>
+            <a class="fv2-btn fv2-youtube" href="https://www.youtube.com/@hitop_ai" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 00-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 00-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 002.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 002.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>유튜브</a>
+          </div>
+          <a class="fv2-admin-btn" href="/admin.html">관리자</a>
+        </div>
+      </div>
+    </footer>
+<script src="/app.js?v=20261231-factorynav"></script><script>
+(function(){var mode='factory',region='김포 전체';var $=function(s){return document.getElementById(s)};var modes=document.querySelectorAll('#map-mode button'),regions=document.querySelectorAll('[data-region]');function render(){var wh=mode==='warehouse';$('gm-title').textContent='김포 '+(wh?'창고':'공장')+' 분포 지도';$('gm-lead').textContent=wh?'연면적 100평 이상 창고시설의 지역별 현황을 준비하고 있습니다.':'산업단지 밖 등록공장의 지역별 현황을 준비하고 있습니다.';$('gm-status').textContent=wh?'건축물대장 원본을 확보하고 창고시설의 연면적을 검증한 뒤 표시합니다.':'김포시 공장등록 전체 현황은 2026년 11월 30일 기준 자료가 공개되어 있습니다. 산업단지 안팎을 구분해 집계한 뒤 표시합니다.';$('gm-region').textContent=region;$('gm-region-note').textContent=wh?'창고시설 동수: 미집계':'산업단지 밖 등록공장 수: 미집계';$('gm-sizes').hidden=!wh;$('gm-source-factory').hidden=wh;$('gm-source-warehouse').hidden=!wh;$('paju-map-link').href='/factory-map.html'+(wh?'?view=warehouse':'');modes.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===mode))});regions.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.region===region))})}modes.forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.mode;var url=new URL(location.href);if(mode==='warehouse')url.searchParams.set('view','warehouse');else url.searchParams.delete('view');history.replaceState(null,'',url);render()})});regions.forEach(function(b){b.addEventListener('click',function(){region=b.dataset.region;render()})});if(new URLSearchParams(location.search).get('view')==='warehouse')mode='warehouse';render()})();
+</script></body></html>
