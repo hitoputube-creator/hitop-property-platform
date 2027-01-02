@@ -325,7 +325,7 @@ const hub = shell({
         <p class="p-wait" id="none" hidden>조건에 맞는 단지가 없습니다. 지역이나 상태를 바꿔 보세요.</p>
       </section>
 
-      <section class="h-guide" data-c="파주"><div><h2>공장은 산업단지 밖에 더 많습니다</h2><p>파주 등록공장의 약 90%는 산업단지 밖에 있습니다. 지역별 전체 공장 현황을 확인하세요.</p></div><a href="/factory-map.html">공장 분포 지도 보기</a></section>
+      <section class="h-guide" data-c="파주"><div><h2>공장·창고 광역 분포</h2><p>파주·김포 주요 권역의 공장·창고 분포를 확인하세요.</p></div><a href="/factory-map.html">공장 분포 지도 보기</a></section>
 
       <section class="h-guide" data-c="파주"><div><h2>어느 단지가 맞는지 모르시겠다면</h2><p>업종별로 먼저 볼 단지와 입주계약 전에 확인할 5가지를 정리했습니다.</p></div><a href="/guide/paju-industrial-park-by-industry.html">업종별 추천 보기</a></section>
 
@@ -383,28 +383,10 @@ const hub = shell({
 });
 
 // ── 산업단지 밖 공장 분포 지도 (회사명·지번 없이 약 400m 칸별 숫자만) ──
-const FR = JSON.parse(await read('data/factory-regions.json'));
-const toXY = (la, lo) => [Math.round((lo - 126.8) * 3571.93 - (la - 37.8) * 9.76 + 521.2), Math.round((lo - 126.8) * -5.67 - (la - 37.8) * 4446.85 + 984.6)];
-const UNJ = ['신촌동', '상지석동', '연다산동', '동패동', '오도동', '산남동', '야당동', '송촌동', '하지석동', '문발동', '교하동', '와동동', '다율동', '목동동', '서패동', '당하동'];
-const GCH = ['맥금동', '야동동', '검산동', '금촌동', '아동동', '금릉동'];
-const ZONE = [
-  ['gyoha', '교하·운정 주변', UNJ, [300, 1262]],
-  ['gwangtan', '광탄면', ['광탄면'], [775, 1010]],
-  ['jori', '조리읍', ['조리읍'], [560, 1330]],
-  ['tanhyeon', '탄현면', ['탄현면'], [235, 1080]],
-  ['wollong', '월롱면', ['월롱면'], [425, 1012]],
-  ['paju', '파주읍', ['파주읍'], [600, 885]],
-  ['beobwon', '법원읍', ['법원읍'], [835, 700]],
-  ['geumchon', '금촌 주변', GCH, [400, 1160]],
-  ['north', '문산·파평·적성', ['문산읍', '파평면', '적성면', '군내면'], [560, 520]],
-];
-
-const zones = ZONE.map(([id,name,list,xy]) => ({id,name,list,xy,total:list.reduce((n,a)=>n+(FR.regions[a]?.outside||0),0)})).sort((a,b)=>b.total-a.total);
-const fTotal=zones.reduce((a,z)=>a+z.total,0);
-const allOut=Object.values(FR.regions).reduce((a,x)=>a+x.outside,0);
-if (allOut - fTotal > 20) throw new Error(`지역 묶음에서 빠진 공장 ${allOut-fTotal}곳`);
-const cells=FR.grid.map(([a,la,lo,n])=>[...toXY(la,lo),typeof n==='number'?n:Object.values(n).reduce((x,y)=>x+y,0)]);
-const rad=(n)=>(n?Math.min(24,3.2*n**0.62):0).toFixed(1);
+// Public page uses broad region labels only. Exact counts and source grid are private.
+const zones = [
+['gyoha','교하·운정 주변'],['gwangtan','광탄면'],['jori','조리읍'],['tanhyeon','탄현면'],['wollong','월롱면'],['paju','파주읍'],['beobwon','법원읍'],['geumchon','금촌 주변'],['north','문산·파평·적성']
+].map(([id,name])=>({id,name}));
 // 창고 통합 지도는 수동 관리한다. 공장 업종별 데이터나 지도는 공개 파일로 생성하지 않는다.
 const currentFactoryMap=await read('factory-map.html');
 if (!currentFactoryMap.includes('id="warehouse-hero"') || !currentFactoryMap.includes('id="map-mode"')) throw new Error('공장·창고 통합 지도 확인 필요');
@@ -425,10 +407,10 @@ const addHub = (html) => html.replace(/(<link rel="stylesheet" href="\/park\/par
 const hubScript = `
     <script src="/data/find.js?v=${HUBV}"></script>
     <script src="/hub.js?v=${HUBV}"></script>`;
-const zMax = zones[0].total;
+
 const KINDTAB = ['인쇄·제책', '식품', '화장품·화학', '금속·주조', '기계·전자', '가구·목재', '창고·물류', '새 공장 부지'];
 const maps = addHub(shell({
-  title: '파주 부동산 지도, 산업단지·공장·단독택지', desc: `파주 산업단지 ${parks.length}곳, 산업단지 밖 공장 ${num(fTotal)}곳의 분포, 운정 단독택지 지도를 한곳에서 바로 찾으세요.`,
+  title: '파주 부동산 지도, 산업단지·공장·단독택지', desc: `파주 산업단지 및 공장·창고 분포, 운정 단독택지 지도를 한곳에서 바로 찾으세요.`,
   url: `${SITE}/maps.html`, image: OG,
   ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: '파주 지도', url: `${SITE}/maps.html` }, crumbLd([['홈', `${SITE}/`], ['파주 지도', `${SITE}/maps.html`]])] },
   body: `    ${bandHtml('/maps.html', '<h1>파주를 지도로 보세요</h1>', '산업단지의 입주 가능 업종과 지역별 공장·창고 현황을 확인할 수 있습니다.')}
@@ -446,10 +428,7 @@ const maps = addHub(shell({
         <ul class="kinds">${KINDTAB.map((k, i) => `<li><a href="/guide/paju-industrial-park-by-industry.html#i${i + 1}">${k}</a></li>`).join('')}</ul>
       </section>
 
-      <section class="m-z"><h2>산업단지 밖 공장 <span class="big">${num(fTotal)}곳</span></h2><p>파주 공장의 대부분은 산업단지 밖에 있습니다. 지역별 전체 등록공장 수를 확인할 수 있습니다.</p>
-        <ul class="zs">${zones.map((z) => `<li><a href="/factory-map.html#${z.id}">${z.name}<i style="width:${(z.total / zMax * 100).toFixed(1)}%"></i><em>${num(z.total)}</em></a></li>`).join('')}</ul>
-        <a class="go" href="/factory-map.html">공장·창고 분포 지도 보기</a>
-      </section>
+      <section class="m-z"><h2>공장·창고 광역 분포</h2><p>주요 권역별 분포를 지도에서 확인하세요.</p><a class="go" href="/factory-map.html">파주시 지도 보기</a> <a class="go" href="/gimpo-factory-map.html">김포시 지도 보기</a></section>
 
       ${cta('원하는 자리를 알려주세요', '업종과 평수, 지역을 알려주시면 맞는 자리와 매물을 함께 찾아 드립니다.')}
     </main>`,
@@ -457,9 +436,7 @@ const maps = addHub(shell({
 }));
 await writeFile(path.join(root, 'maps.html'), maps);
 
-// 어두운 띠에 깔리는 점 지도(실제 공장 분포)
-await writeFile(path.join(root, 'images', 'paju-dots.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 60 1300 1440"><path d="${LAND}Z" fill="#122d6b"/><g fill="none" stroke="#1e3f8a" stroke-width="7" stroke-linecap="round">${ROADS.map((d) => `<path d="${d}"/>`).join('')}</g><g fill="#C9A84C" fill-opacity=".75">${cells.map((c) => `<circle cx="${c[0]}" cy="${c[1]}" r="${rad(c[2])}"/>`).join('')}</g></svg>\n`);
-
+// Public distribution background is maintained as a broad schematic only.
 // 자료 찾기 목록: [제목, 주소, 분류, 설명, 찾는 말]
 const formSrc = await read('forms.html');
 const forms = [...formSrc.slice(formSrc.indexOf('const FORMS = ['), formSrc.indexOf('const CATS')).matchAll(/title:'([^']+)',\s*when:'([^']*)'/g)].map(([, t, w]) => [t, w.replace(/<[^>]+>/g, '')]);
@@ -474,7 +451,7 @@ const find = [
   ['중개보수 계산', '/calculator.html#fee', '계산기', '매매와 임대차 중개보수 상한을 계산합니다.', '복비 중개수수료 수수료 부동산비'],
   ['파주 산업단지 지도', '/industrial-parks.html', '지도', `산업단지 ${parks.length}곳을 업종과 지역으로 골라 봅니다.`, '산단 공단 공장 분양'],
   ['김포 산업단지 지도', '/industrial-parks.html#gimpo', '지도', `산업단지 ${gimpo.length}곳의 위치, 면적, 가능 업종을 봅니다.`, '산단 공단 공장 학운 양촌 분양'],
-  ['산업단지 밖 공장 분포 지도', '/factory-map.html', '지도', `등록공장 ${num(fTotal)}곳이 어느 동네에 모여 있는지 봅니다.`, '개별입지 계획관리 성장관리 제조업소'],
+  ['산업단지 밖 공장 분포 지도', '/factory-map.html', '지도', '지역별 광역 분포를 확인합니다.', '개별입지 계획관리 성장관리 제조업소'],
   ['업종에 맞는 산업단지 고르기', G, '공장 가이드', '업종별로 먼저 볼 단지와 입주계약 주의점을 봅니다.', '산단 입주계약 유치업종 제조업'],
   ...[['인쇄·제책 공장', '출판 인쇄소'], ['식품 공장', '식료품 음식 제조 haccp 해썹'], ['화장품·화학 공장', '플라스틱'], ['금속·주조 공장', '철 용접 창호'], ['기계·전자 공장', '전기 장비'], ['가구·목재 공장', '인테리어'], ['창고·물류', '물류창고 택배'], ['새 공장 부지', '신축 공장용지 분양']].map(([t, w], i) => [`${t}에 맞는 산업단지`.replace('부지에 맞는', '부지가 있는'), `${G}#i${i + 1}`, '공장 가이드', '', w]),
   ['공장·창고 계약 전 확인할 5가지', '/guides.html#paju-factory-check', '공장 가이드', '건축물대장 용도, 업종, 전력과 층고, 대형차 진입, 위반건축물을 확인합니다.', '임대 매매 동력 호이스트 제조업소'],
@@ -485,7 +462,7 @@ const find = [
   ...forms.map(([t, w]) => [t, `/forms.html?q=${encodeURIComponent(t)}`, '서식', w, '양식 서류 계약서'.replace(/계약서/.test(t) ? '' : ' 계약서', '')]),
   ...parks.map((p) => [`${FULL(p.n).replace(/^파주\s?/, '')}`, p.url, '산업단지', [p.area, pyText(p.P.areaM2), p.state === '준공' ? '' : p.state].filter(Boolean).join(', '), `${p.n} 파주 산단 공장 ${p.kinds.join(' ')}`]),
   ...gimpo.map((p) => [`김포 ${p.n} 산업단지`, `/industrial-parks.html#${p.P.slug}`, '산업단지', [p.area, pyText(p.P.areaM2), p.state === '준공' ? '' : p.state].filter(Boolean).join(', '), `산단 공장 ${p.kinds.join(' ')}`]),
-  ...zones.map((z) => [`${z.name} 공장`, `/factory-map.html#${z.id}`, '공장 분포', `등록공장 ${num(z.total)}곳.`, z.list.join(' ')]),
+  ...zones.map((z) => [`${z.name} 공장`, `/factory-map.html#${z.id}`, '공장 분포', '지역별 광역 분포를 확인합니다.', z.name]),
   ['공장·창고 매물', '/factory-warehouse.html', '매물', '', '임대 매매'], ['상가·사무실 매물', '/commercial-office.html', '매물', '', '임대 매매 점포'], ['토지 매물', '/land.html', '매물', '', '땅 매매'], ['아파트·오피스텔 매물', '/residential.html', '매물', '', '전세 월세 매매 주택'], ['건물·빌딩 매물', '/building.html', '매물', '', '매매 투자 꼬마빌딩'],
   ['부동산 최신 소식', '/info.html', '소식', '파주 소식과 시장·정책 뉴스를 봅니다.', '뉴스 정책 금리 세금 GTX 교통'], ['LH 토지공고', '/info.html', '소식', '경기도권 LH 토지 공급 공고를 봅니다.', '청약 분양 공급 땅'],
   ['실거래가 조회', 'https://rt.molit.go.kr/', '공식 조회', '국토교통부 사이트로 이동합니다.', '시세 매매가 아파트'], ['토지이음 (토지이용계획)', 'https://www.eum.go.kr/', '공식 조회', '용도지역과 규제를 확인하는 공식 사이트입니다.', '용도지역 건폐율 토지'], ['팩토리온 (공장설립)', 'https://www.factoryon.go.kr/', '공식 조회', '공장등록과 설립을 확인하는 공식 사이트입니다.', '공장등록'],
@@ -495,7 +472,7 @@ await writeFile(path.join(root, 'data', 'find.js'), `/* 자동 생성: scripts/b
 console.log('[find]', find.length, 'forms', forms.length);
 
 
-console.log('[factory-map]', fTotal, allOut, zones.map((z) => `${z.name} ${z.total}`).join(' / '));
+console.log('[factory-map] public qualitative distribution');
 
 await mkdir(path.join(root, 'park'), { recursive: true });
 await writeFile(path.join(root, 'industrial-parks.html'), hub);
