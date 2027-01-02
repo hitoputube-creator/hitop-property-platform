@@ -79,19 +79,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hitoprealty.com/guide/paju-industrial-park-by-industry.html</loc>
+    <loc>https://hitoprealty.com/unj3-land-info.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hitoprealty.com/guide/new-shop-check.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hitoprealty.com/guide/shop-lease-check.html</loc>
+    <loc>https://hitoprealty.com/maps.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -109,7 +103,25 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hitoprealty.com/maps.html</loc>
+    <loc>https://hitoprealty.com/gimpo-factory-map.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hitoprealty.com/guide/paju-industrial-park-by-industry.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hitoprealty.com/guide/new-shop-check.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hitoprealty.com/guide/shop-lease-check.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -353,17 +365,5 @@
     <lastmod>2026-07-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://hitoprealty.com/unj3-land-info.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hitoprealty.com/gimpo-factory-map.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>
