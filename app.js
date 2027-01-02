@@ -5025,6 +5025,7 @@ document.addEventListener('DOMContentLoaded', () => {
   else if (page === 'admin-info')            requireAdminLogin();
   else if (page === 'admin-parks')           requireAdminLogin();
   else if (page === 'admin-factories')       requireAdminLogin();
+  else if (page === 'admin-warehouses')      requireAdminLogin();
 
   document.getElementById('modalClose')?.addEventListener('click', closeModal);
   document.getElementById('listingModal')?.addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });

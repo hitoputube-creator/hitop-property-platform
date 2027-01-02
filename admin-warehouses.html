@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="/favicon.ico?v=gold1" sizes="any" />
+  <title>하이탑부동산 | 창고자료 (건축물대장)</title>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261224-side1" />
+  <style>
+    .af{background:#f3f5f4;padding:22px 0 64px;min-height:calc(100vh - 180px);color:#26354a}
+    .af [hidden]{display:none!important}
+    .af-in{max-width:1360px;margin:0 auto;padding:0 20px}
+    .af h1{margin:0;font-size:21px;letter-spacing:-.03em;color:#13294b}
+    .property-home-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border:1px solid #c3cedb;border-radius:9px;background:#fff;color:#13294b!important;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}.property-home-link:hover,.property-home-link:focus-visible{background:#eaf0f6;border-color:#13294b}
+    .pg-t{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:#e3e9ee}.pg-t a{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:9px;color:#4b5a6d;font-size:16px;font-weight:800;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}.pg-t a:hover{background:#f3f6f8}.pg-t a[aria-current=page]{background:#13294b;color:#fff}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    @media(max-width:480px){.pg-t{width:100%}.pg-t a{flex:1;justify-content:center;padding:0 8px;font-size:15px}}
+    .ct-t{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:#e3e9ee}.ct-t button{min-height:36px;padding:0 18px;border:0;border-radius:9px;background:none;color:#4b5a6d;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.ct-t button[aria-pressed=true]{background:#13294b;color:#fff}
+    .no-ceo .ls th:nth-child(5),.no-ceo .ls td:nth-child(5){display:none}
+    .af-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+    .af-top .sub{font-size:13.5px;color:#5d6b7c}
+    .af-top .r{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+    .bt{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border:1px solid #c3cedb;border-radius:10px;background:#fff;color:#13294b!important;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+    .bt:hover{background:#f1f5f3}.bt.m{background:#157a52;border-color:#157a52;color:#fff!important}.bt.m:hover{background:#0f6644}
+    .tot{padding:4px 11px;border-radius:8px;background:#e3efe8;color:#0c5b3b;font-size:13.5px;font-weight:700;white-space:nowrap}.tot b{font-variant-numeric:tabular-nums}
+    .box{background:#fff;border-radius:16px;padding:14px 18px;margin-bottom:12px}
+    .flt{display:grid;grid-template-columns:150px 130px 130px minmax(200px,1fr) auto;gap:8px;align-items:center}
+    .flt select,.flt input{width:100%;box-sizing:border-box;min-height:36px;padding:0 10px;border:1px solid #c3cedb;border-radius:9px;background:#fff;font:inherit;font-size:13.5px;color:#26354a}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}.chips.k{gap:5px;margin-top:10px}
+    .chips button{min-height:36px;padding:0 11px;border:1px solid #d5dde6;border-radius:9px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#26354a;cursor:pointer}
+    .chips.k button{min-height:28px;padding:0 8px;border-color:#e3e8ee;border-radius:7px;font-size:12.5px;font-weight:600}
+    #fCheck b{color:#a4600f}
+    .chips button[aria-pressed=true],.chips button[aria-pressed=true] b{background:#13294b;border-color:#13294b;color:#fff!important}
+    .tabs{display:flex;gap:4px;border-bottom:1px solid #dbe3ee;margin:-4px 0 12px}
+    .tabs button{min-height:42px;padding:0 16px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font:inherit;font-size:15px;font-weight:700;color:#5d6b7c;cursor:pointer}
+    .tabs button[aria-selected=true]{color:#13294b;border-color:#157a52}
+    .eum{margin-left:6px;min-height:28px;padding:0 8px;border:1px solid #c9d6e6;border-radius:6px;background:#f4f8fc;font:inherit;font-size:12px;color:#13294b;cursor:pointer;vertical-align:middle}
+    .dl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}.dl label{display:block;font-size:13px;color:#5d6b7c;margin-bottom:4px}
+    .dl select{min-height:40px;padding:0 10px;border:1px solid #c9d6e6;border-radius:8px;font:inherit;background:#fff}
+    .dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 12px}.dcards div{background:#f4f8fc;border-radius:10px;padding:10px 14px}.dcards b{display:block;font-size:20px;color:#13294b;font-variant-numeric:tabular-nums}.dcards span{font-size:13px;color:#5d6b7c}
+    .gd{background:#fff8e6;border:1px solid #f0d48a;border-radius:10px;padding:12px 16px;margin-bottom:12px}.gd ol{margin:6px 0 0 18px;padding:0}.gd li{margin:3px 0}
+    tr.cx td{color:#9aa6b4;text-decoration:line-through}
+    .cnt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:14px}.cnt b{color:#13294b}.cnt .bt{margin-left:auto}
+    .tw{overflow-x:auto}
+    #hd button{display:inline-flex;align-items:center;gap:5px;margin:-4px -7px;padding:4px 7px;border:0;border-radius:6px;background:none;font:inherit;color:inherit;cursor:pointer}#hd button::after{content:"";width:0;height:0;border:4px solid transparent;border-top-color:#8a98a8;margin-top:4px}
+    #hd button:hover,#hd button[aria-expanded=true]{background:#eaf0ed}#hd button.on{background:#e3efe8;color:#0c5b3b}#hd button.up::after{border-color:transparent transparent #157a52;margin:-4px 0 0}#hd button.dn::after,#hd button.on:not(.up)::after{border-top-color:#157a52}
+    .on{display:inline-flex;flex-wrap:wrap;gap:5px}.on button{min-height:26px;padding:0 9px;border:0;border-radius:7px;background:#e3efe8;color:#0c5b3b;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.on button::after{content:" ×"}
+    #mSort{display:none;min-height:34px;padding:0 8px;border:1px solid #c3cedb;border-radius:9px;background:#fff;font:inherit;font-size:13px}
+    .mn{position:fixed;z-index:80;width:230px;max-width:calc(100vw - 24px);padding:8px;border:1px solid #d5dde6;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(19,41,75,.18);box-sizing:border-box;color:#26354a;font-size:13.5px}.mn[hidden]{display:none}
+    .mn .so{display:flex;gap:5px}.mn .so button{flex:1;min-height:32px;padding:0 4px;border:1px solid #d5dde6;border-radius:8px;background:#fff;font:inherit;font-size:12.5px;font-weight:700;color:#26354a;cursor:pointer}.mn .so button[aria-pressed=true]{background:#13294b;border-color:#13294b;color:#fff}
+    .mn .li{max-height:270px;overflow:auto;margin-top:8px;padding-top:4px;border-top:1px solid #e3e8ee}.mn label{display:flex;align-items:center;gap:8px;padding:6px 5px;border-radius:7px;cursor:pointer}.mn label:hover{background:#f3f6f5}.mn input{width:16px;height:16px;margin:0;accent-color:#157a52}.mn small{margin-left:auto;color:#5d6b7c;font-variant-numeric:tabular-nums}
+    .mn .cl{width:100%;min-height:32px;margin-top:6px;border:0;border-radius:8px;background:#f1f4f6;font:inherit;font-size:12.5px;font-weight:700;color:#26354a;cursor:pointer}
+    .tb{width:100%;border-collapse:collapse;font-size:13.5px}
+    .tb th{padding:8px 9px;border-bottom:2px solid #13294b;font-size:12.5px;color:#4b5a6d;text-align:left;white-space:nowrap}
+    .tb td{padding:9px;border-bottom:1px solid #e3e8ee;vertical-align:top;line-height:1.5}
+    .tb td small{display:block;font-size:12.5px;color:#5d6b7c}
+    .tb .nm{font-weight:800;color:#13294b}.tb .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .tb a{color:#0c6b45;font-weight:700;text-decoration:none}.tb a:hover{text-decoration:underline}
+    .ck{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:6px;background:#fdf0c8;color:#7a5200;font-size:12px;font-weight:700}
+    .kd{display:inline-block;padding:1px 7px;border-radius:6px;background:#e7efe9;color:#0c5b3b;font-size:12px;font-weight:700;white-space:nowrap}
+    .mm{display:block;margin-top:4px;font-size:12.5px;color:#953a22;white-space:pre-line}
+    .mb{padding:0;border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:#25549c;cursor:pointer}
+    .pg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+    .pg button{min-width:36px;min-height:34px;border:1px solid #d5dde6;border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.pg button[aria-current=true]{background:#13294b;border-color:#13294b;color:#fff}
+    /* 읍면동 지도: 왼쪽 시 전체, 가운데 동 지역 확대, 오른쪽 요약 */
+    .rm{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) 288px;gap:14px;align-items:start;margin:0 0 18px}.rm[hidden]{display:none}
+    .rm figure{margin:0;padding:12px;border-radius:14px;background:#f3f6f5}.rm figcaption{margin-bottom:6px;font-size:13.5px;font-weight:800;color:#13294b}.rm figcaption small{margin-left:6px;font-size:12px;font-weight:600;color:#5d6b7c}
+    .rm svg{display:block;width:100%;height:auto;max-height:500px}.rm [data-r]{cursor:pointer;outline:none}.rm .sh{stroke:#fff;stroke-width:4;stroke-linejoin:round}.rm [data-r]:hover .sh{stroke:#13294b}.rm [data-r].on .sh,.rm [data-r]:focus-visible .sh{stroke:#e0562f;stroke-width:7}.rm .ds .sh{stroke-width:2}.rm .ds [data-r].on .sh,.rm .ds [data-r]:focus-visible .sh{stroke-width:4}
+    .rm text{text-anchor:middle;fill:#1d3548;font-weight:700;pointer-events:none}.rm text.w{fill:#fff}.rm text .c{font-weight:800}
+    .rm .lgd{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12px;color:#5d6b7c}.rm .lgd i{flex:0 0 110px;height:9px;border-radius:5px;background:linear-gradient(90deg,#deebe5,#0f6b48)}
+    .rc2{padding:16px;border-radius:14px;background:#f5f8f6}.rc2 h3{margin:0;font-size:18px;letter-spacing:-.02em;color:#13294b}.rc2 .big{margin:3px 0 12px;font-size:14px;color:#5d6b7c}.rc2 .big b{font-size:25px;color:#0c5b3b;font-variant-numeric:tabular-nums}.rc2 h4{margin:14px 0 6px;font-size:13px;color:#4b5a6d}
+    .rc2 ol{margin:0;padding:0;list-style:none}.rc2 li{position:relative;display:flex;justify-content:space-between;gap:10px;margin:3px 0;padding:5px 9px;border-radius:7px;font-size:13.5px;overflow:hidden;background:#fff}.rc2 li i{position:absolute;inset:0 auto 0 0;background:#dcece4}.rc2 li>*{position:relative}.rc2 li>i{position:absolute}.rc2 li b{font-variant-numeric:tabular-nums;color:#13294b}
+    .rc2 button.ln{padding:0;border:0;background:none;font:inherit;font-weight:700;color:#13294b;cursor:pointer}.rc2 button.ln:hover{text-decoration:underline}.rc2 .bt{width:100%;margin-top:14px}
+    .rm .un{grid-column:1/-1;margin:0;font-size:13px;color:#5d6b7c}.rm .un button{padding:0;border:0;background:none;font:inherit;font-weight:700;color:#0c6b45;cursor:pointer}
+    @media(max-width:1000px){.rm{grid-template-columns:repeat(2,minmax(0,1fr))}.rc2{grid-column:1/-1}}@media(max-width:640px){.rm{grid-template-columns:minmax(0,1fr)}}
+    .sum td,.sum th{text-align:right}.sum td:first-child,.sum th:first-child{text-align:left}
+    .sum tr.tt td{font-weight:800;border-top:2px solid #13294b}
+    .sum button{padding:0;border:0;background:none;font:inherit;font-weight:800;color:#13294b;cursor:pointer}.sum button:hover{text-decoration:underline}
+    .note{font-size:13px;line-height:1.7;color:#5d6b7c;margin:0}.note b{color:#13294b}
+    .imp{border:2px dashed #b9c6d4;border-radius:14px;padding:22px;text-align:center}
+    .imp p{margin:6px 0;font-size:14px;line-height:1.7}
+    #dlg{width:min(520px,calc(100vw - 32px));padding:22px 24px;border:0;border-radius:16px;color:#26354a;box-sizing:border-box}#dlg::backdrop{background:rgba(19,41,75,.45)}
+    #dlg h3{margin:0 0 6px;font-size:18px;color:#13294b}#dlg textarea{width:100%;min-height:140px;margin-top:10px;padding:11px 14px;border:1px solid #c3cedb;border-radius:11px;font:inherit;font-size:14.5px;line-height:1.65;box-sizing:border-box}
+    #dlg .b{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+    .msg{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);padding:11px 20px;border-radius:11px;background:#13294b;color:#fff;font-size:14px;font-weight:700;z-index:90}
+    .msg.er{background:#a02c1c}.msg[hidden]{display:none}
+    @media(min-width:901px){.tb.ls{table-layout:fixed}.tb.ls th:nth-child(1){width:22%}.tb.ls th:nth-child(2){width:16%}.tb.ls th:nth-child(3){width:7%}.tb.ls th:nth-child(4){width:23%}.tb.ls th:nth-child(5){width:6%}.tb.ls th:nth-child(6){width:15%}.tb.ls th:nth-child(7){width:11%}
+      .tb.ls td{overflow-wrap:anywhere}.tb.ls .eum{min-height:20px;line-height:18px;vertical-align:top}.tb.ls .r{padding-right:20px}.tb.ls td:nth-child(4) a{display:inline-block;max-width:100%}.tb.ls td:nth-child(6) a,.tb.ls td:nth-child(6) small{white-space:nowrap}}
+    @media(max-width:900px){#mSort{display:block}.af-in{padding:0 12px}.flt{grid-template-columns:repeat(3,minmax(0,1fr))}.flt input,.flt .chips{grid-column:1/-1}
+      .tb.ls thead{display:none}.tb.ls,.tb.ls tbody{display:block}.tb.ls tr{display:block;padding:12px 0;border-bottom:1px solid #dbe3ee}.tb.ls td{display:block;padding:2px 0;border:0}}
+    /* 창고 화면에만 쓰는 것 */
+    .flt.w{grid-template-columns:150px 130px 160px 150px minmax(200px,1fr)}
+    .tabs .n{margin-left:5px;padding:1px 7px;border-radius:6px;background:#e3e8ee;font-size:12.5px;color:#4b5a6d;font-variant-numeric:tabular-nums}.tabs button[aria-selected=true] .n{background:#e3efe8;color:#0c5b3b}
+    .na{color:#9a6a12;font-size:12.5px;font-weight:700;white-space:nowrap}
+    .sm{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:6px;background:#eef1f4;color:#5d6b7c;font-size:11.5px;font-weight:700;vertical-align:1px;white-space:nowrap}
+    .sz{display:inline-block;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap}.sz.s0{background:#eef1f4;color:#5d6b7c}.sz.s1{background:#e7efe9;color:#0c5b3b}.sz.s2{background:#dff0ea;color:#0a5a44}.sz.s3{background:#fff0d6;color:#8a5200}.sz.s4{background:#fde2dc;color:#8e2a17}
+    .more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;padding:12px 14px;border:1px dashed #c3cedb;border-radius:12px;background:#f8faf9;font-size:13.5px;color:#4b5a6d}.more .bt{margin-left:auto}
+    .tb.wl td:nth-child(1) b{color:#13294b}.tb.wl td:nth-child(1) small{overflow-wrap:anywhere}
+    @media(min-width:901px){.tb.wl{table-layout:fixed}.tb.wl th:nth-child(1){width:36%}.tb.wl th:nth-child(2){width:12%}.tb.wl th:nth-child(3){width:16%}.tb.wl th:nth-child(4){width:10%}.tb.wl th:nth-child(5){width:10%}.tb.wl th:nth-child(6){width:16%}}
+    @media(max-width:900px){.flt.w{grid-template-columns:repeat(2,minmax(0,1fr))}.flt.w input{grid-column:1/-1}
+      .tb.wl thead{display:none}.tb.wl,.tb.wl tbody{display:block}.tb.wl tr{display:block;padding:12px 0;border-bottom:1px solid #dbe3ee}.tb.wl td{display:block;padding:1px 0;border:0;text-align:left}
+      .tb.wl td:nth-child(2){font-size:12.5px;color:#5d6b7c}.tb.wl td:nth-child(3) small{display:inline;margin-left:6px}
+      .tb.wl td:nth-child(n+4){display:inline-block;margin:3px 12px 0 0;font-size:13px}.tb.wl td[data-l]::before{content:attr(data-l) " ";color:#5d6b7c;font-size:12px;font-weight:600}
+      .more .bt{margin-left:0;width:100%}}
+  </style>
+</head>
+<body data-page="admin-warehouses">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/"><img src="/images/hitop-logo-gold.png" alt="하이탑부동산" class="brand-logo" /></a>
+      <button class="nav-toggle" aria-label="메뉴 열기">☰</button>
+      <nav class="nav-menu">
+        <a href="/">홈</a>
+        <a href="admin.html">관리자</a>
+        <a href="admin-info.html">부동산정보관리</a>
+        <a href="admin-parks.html">산업단지자료</a>
+        <a href="admin-factories.html">산업단지 밖 공장</a>
+        <a href="admin-warehouses.html" aria-current="page">창고자료</a>
+        <a href="/factory-map.html">손님용 공장지도</a>
+        <a href="https://hitoputube-creator.github.io/haitop-realty-system/property-main.html">매물관리 홈</a>
+        <a href="https://hitoputube-creator.github.io/hitop-ai-workcenter/index.html">업무센터</a>
+        <button class="btn btn-outline" id="logoutBtn" type="button" style="font-size:0.85rem;padding:6px 12px;display:none;">로그아웃</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-box">
+      <h2>관리자 로그인</h2>
+      <input type="password" id="loginPw" placeholder="비밀번호 입력" autocomplete="current-password" />
+      <p id="loginError" class="login-error hidden">비밀번호가 올바르지 않습니다.</p>
+      <button class="btn btn-primary" id="loginBtn" type="button">로그인</button>
+    </div>
+  </div>
+
+  <main class="af hidden" id="adminMain"><div class="af-in">
+    <div class="af-top">
+      <h1 class="sr">창고시설 (건축물대장)</h1>
+      <a class="property-home-link" href="https://hitoputube-creator.github.io/haitop-realty-system/property-main.html">← 매물관리 홈</a><nav class="pg-t" aria-label="산업단지·공장·창고 자료 전환"><a href="admin-parks.html">산업단지</a><a href="admin-factories.html">산업단지 밖 공장</a><a href="admin-warehouses.html" aria-current="page">창고</a></nav>
+      <div class="ct-t" id="city" role="group" aria-label="지역 고르기"></div>
+      <span class="tot" id="tot" hidden>100평 이상 <b id="cTotal">0</b>동</span>
+      <span class="sub">손님에게 보이지 않는 관리자 전용 자료입니다.</span>
+    </div>
+
+    <section class="box" id="loading"><p class="note">창고 자료를 불러오는 중입니다…</p></section>
+
+    <div id="body" hidden>
+      <section class="box">
+        <div class="flt w">
+          <select id="fRegion" aria-label="읍면동"></select>
+          <select id="fRi" aria-label="리"></select>
+          <select id="fSize" aria-label="연면적"></select>
+          <select id="fHeight" aria-label="높이"></select>
+          <input type="search" id="fQ" aria-label="찾기" placeholder="지번, 도로명, 건물 이름, 동 이름" autocomplete="off" />
+        </div>
+        <div class="chips k"><button type="button" id="fReset">조건 지우기</button></div>
+      </section>
+
+      <section class="box">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" data-tab="all" aria-selected="true">100평 이상<span class="n" id="n100">0</span></button>
+          <button type="button" role="tab" data-tab="big" aria-selected="false">1,000평 이상<span class="n" id="n1000">0</span></button>
+          <button type="button" role="tab" data-tab="sum" aria-selected="false">읍면동별 요약</button>
+          <button type="button" role="tab" data-tab="info" aria-selected="false">자료 안내</button>
+        </div>
+        <div id="tList">
+          <div class="cnt"><span><b id="nShown">0</b>동</span><select id="mSort" aria-label="정렬"><option value="m2-1">연면적 큰 순</option><option value="m21">연면적 작은 순</option><option value="h-1">높이 높은 순</option><option value="h1">높이 낮은 순</option><option value="ap-1">사용승인 최근 순</option><option value="ap1">사용승인 오래된 순</option><option value="addr1">주소순</option></select></div>
+          <div class="tw"><table class="tb wl"><thead id="hd"><tr><th><button type="button" data-col="addr">주소</button></th><th><button type="button" data-col="addr">읍면동</button></th><th class="r"><button type="button" data-col="m2">연면적</button></th><th class="r"><button type="button" data-col="h">높이</button></th><th class="r">층수</th><th><button type="button" data-col="ap">사용승인일</button></th></tr></thead><tbody id="rows"></tbody></table></div>
+          <div class="pg" id="pg"></div>
+          <div class="more" id="more"></div>
+        </div>
+        <div id="tSum" hidden><div class="tw"><table class="tb sum" id="sum"></table></div><p class="note" style="margin-top:10px">읍면동 이름을 누르면 그 지역 목록으로 바로 갑니다. 위의 높이·찾기 조건이 표에 함께 적용됩니다.</p></div>
+        <div id="tInfo" hidden>
+          <p class="note"><b>출처</b> 국토교통부 건축HUB 건축물대장 표제부(2026년 11월). 주용도가 창고시설인 건물만 동(棟) 단위로 셉니다. 매물 목록이 아니고, 임대·매매 여부는 따로 확인해야 합니다.</p>
+          <p class="note"><b>평수</b> 연면적(㎡)을 3.305785로 나눈 값입니다. 100평은 330.58㎡, 1,000평은 3,305.79㎡부터입니다.</p>
+          <p class="note"><b>빈칸</b> 높이나 사용승인일이 대장에 없으면 '대장에 없음'으로 적고, 비슷한 건물로 추측해 채우지 않습니다. 사용승인일이 연도나 연·월까지만 있는 건물은 있는 그대로 적습니다.</p>
+          <p class="note"><b>100평 미만</b> 평소에는 숨겨 두고, 목록 아래 '100평 미만 펼치기'를 누를 때만 불러옵니다. 같은 지번·동 이름·면적으로 두 번 실린 건물이 몇 곳 있는데 모두 100평 미만입니다.</p>
+          <p class="note"><b>보관</b> 자료는 하이탑 수파베이스 한 곳에만 있고, 로그인한 관리자만 읽을 수 있습니다. 이 화면 코드와 손님용 지도에는 주소가 들어가지 않습니다.</p>
+        </div>
+      </section>
+    </div>
+  </div></main>
+  <div class="msg" id="msg" role="status" hidden></div>
+
+  <script src="app.js?v=20270102-wh1"></script>
+  <script type="module">
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const num = (n) => Number(n || 0).toLocaleString('ko-KR');
+    const say = (t, er) => { const m = $('#msg'); m.textContent = t; m.className = 'msg' + (er ? ' er' : ''); m.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => { m.hidden = true; }, er ? 6000 : 2800); };
+    const PER = 100, PY = 3.305785, M100 = 100 * PY, M1000 = 1000 * PY;
+    const NA = '<span class="na">대장에 없음</span>';
+    const COLS = 'pk,region,ri,jibun_address,road_address,name,dong_name,main_attach,total_m2,height_m,floors,basement,approved_on';
+    const CITY = ['파주', '김포'];
+    const SIZES = [['', '연면적 전체'], ['1', '100~300평 미만'], ['2', '300~500평 미만'], ['3', '500~1,000평 미만'], ['4', '1,000평 이상']];
+    const HEIGHTS = [['', '높이 전체'], ['6', '6m 이상'], ['8', '8m 이상'], ['10', '10m 이상'], ['12', '12m 이상'], ['na', '높이 대장에 없음']];
+    let city = '파주'; try { const c = new URLSearchParams(location.search).get('city') || localStorage.getItem('hitopCity'); if (CITY.includes(c)) city = c; } catch (_) {}
+    let sb, big = [], small = null, smallN = 0, showSmall = false, tab = 'all', page = 1, sort = 'm2-1';
+    const st = { region: '', ri: '', size: '', height: '', q: '' };
+
+    const py = (m2) => (m2 > 0 ? m2 / PY : null);
+    const bin = (m2) => { const p = py(m2); if (p == null || p < 100) return 0; return p < 300 ? 1 : p < 500 ? 2 : p < 1000 ? 3 : 4; };
+    const BIN = ['100평 미만', '100~300평', '300~500평', '500~1,000평', '1,000평 이상'];
+    const addr = (w) => String(w.jibun_address || '').replace(/^경기도\s+\S+시\s+/, '');
+    const road = (w) => String(w.road_address || '').replace(/^경기도\s+\S+시\s+/, '');
+    const hasH = (w) => Number(w.height_m) > 0;
+    const apKey = (w) => { const d = String(w.approved_on || '').replace(/\D/g, ''); return /^\d{4}/.test(d) && d.slice(0, 4) !== '0000' ? d.padEnd(8, '0') : ''; };
+    const apTxt = (w) => { const d = String(w.approved_on || '').replace(/\D/g, ''); if (!/^\d{4}/.test(d) || d.slice(0, 4) === '0000') return NA;
+      const y = d.slice(0, 4), m = d.slice(4, 6), dd = d.slice(6, 8); return y + (m && m !== '00' ? '.' + m + (dd && dd !== '00' ? '.' + dd : '') : ''); };
+
+    const drawCity = () => { $('#city').innerHTML = CITY.map((c) => `<button type="button" data-city="${c}" aria-pressed="${c === city}">${c}</button>`).join(''); };
+    async function fetchAll(q) { const out = []; for (let from = 0; ; from += 1000) { const { data, error } = await q().range(from, from + 999); if (error) throw error; out.push(...data); if (data.length < 1000) return out; } }
+    const base = () => sb.from('warehouses').select(COLS).eq('city', city).ilike('main_purpose', '%창고%');
+    async function loadBig() {
+      const c = city; const rows = await fetchAll(() => base().gte('total_m2', M100).order('total_m2', { ascending: false }).order('pk'));
+      const { count } = await sb.from('warehouses').select('pk', { count: 'exact', head: true }).eq('city', c).ilike('main_purpose', '%창고%').or(`total_m2.lt.${M100},total_m2.is.null`);
+      if (c !== city) return false; big = rows; small = null; smallN = count || 0; showSmall = false; return true;
+    }
+    async function loadSmall() { const c = city; const rows = await fetchAll(() => base().or(`total_m2.lt.${M100},total_m2.is.null`).order('pk')); if (c === city) small = rows; }
+
+    const pool = () => (tab === 'big' ? big.filter((w) => w.total_m2 >= M1000) : showSmall && small ? [...big, ...small] : big);
+    const match = (w, skip) => {
+      if (skip !== 'region' && st.region && w.region !== st.region) return false;
+      if (skip !== 'region' && st.ri && (w.ri || '') !== st.ri) return false;
+      if (skip !== 'size' && st.size && String(bin(w.total_m2)) !== st.size) return false;
+      if (st.height === 'na' && hasH(w)) return false;
+      if (st.height && st.height !== 'na' && !(Number(w.height_m) >= Number(st.height))) return false;
+      if (st.q) { const t = [w.jibun_address, w.road_address, w.name, w.dong_name].join(' ').replace(/\s+/g, ''); if (!t.includes(st.q.replace(/\s+/g, ''))) return false; }
+      return true;
+    };
+    const cmp = { m2: (a, b) => (a.total_m2 || 0) - (b.total_m2 || 0), h: (a, b) => (hasH(a) ? +a.height_m : -1) - (hasH(b) ? +b.height_m : -1), ap: (a, b) => apKey(a).localeCompare(apKey(b)), addr: (a, b) => addr(a).localeCompare(addr(b), 'ko', { numeric: true }) };
+    const sorted = (xs) => { const k = sort.replace(/-?1$/, ''), d = sort.endsWith('-1') ? -1 : 1; const last = (w) => (k === 'h' && !hasH(w)) || (k === 'ap' && !apKey(w));
+      return [...xs].sort((a, b) => (last(a) - last(b)) || d * cmp[k](a, b) || cmp.addr(a, b)); };
+
+    function fillSelects() {
+      const all = pool(); const reg = {}; all.filter((w) => match(w, 'region')).forEach((w) => { reg[w.region] = (reg[w.region] || 0) + 1; });
+      if (st.region && !reg[st.region]) reg[st.region] = 0;
+      $('#fRegion').innerHTML = `<option value="">읍면동 전체</option>` + Object.entries(reg).sort((a, b) => b[1] - a[1]).map(([r, n]) => `<option value="${esc(r)}"${r === st.region ? ' selected' : ''}>${esc(r)} (${n})</option>`).join('');
+      const ris = {}; if (st.region) all.filter((w) => w.region === st.region && match(w, 'region')).forEach((w) => { if (w.ri) ris[w.ri] = (ris[w.ri] || 0) + 1; });
+      $('#fRi').innerHTML = `<option value="">리 전체</option>` + Object.entries(ris).sort((a, b) => b[1] - a[1]).map(([r, n]) => `<option value="${esc(r)}"${r === st.ri ? ' selected' : ''}>${esc(r)} (${n})</option>`).join('');
+      $('#fRi').disabled = !Object.keys(ris).length;
+      const sizes = tab === 'big' ? SIZES.filter((s) => !s[0] || s[0] === '4') : showSmall ? [...SIZES.slice(0, 1), ['0', '100평 미만'], ...SIZES.slice(1)] : SIZES;
+      $('#fSize').innerHTML = sizes.map(([v, t]) => `<option value="${v}"${v === st.size ? ' selected' : ''}>${t}</option>`).join('');
+      $('#fHeight').innerHTML = HEIGHTS.map(([v, t]) => `<option value="${v}"${v === st.height ? ' selected' : ''}>${t}</option>`).join('');
+    }
+
+    const row = (w) => { const p = py(w.total_m2), b = bin(w.total_m2);
+      const bits = [w.name, w.dong_name].filter(Boolean).map(esc).join(' · ');
+      return `<tr><td><b>${esc(addr(w))}</b>${w.main_attach === '부속건축물' ? '<span class="sm">부속</span>' : ''}${bits ? `<small>${bits}</small>` : ''}${road(w) ? `<small>${esc(road(w))}</small>` : ''}</td>
+        <td>${esc(w.region)}${w.ri ? ` ${esc(w.ri)}` : ''}</td>
+        <td class="r">${p == null ? NA : `<b>${p.toLocaleString('ko-KR', { maximumFractionDigits: 1 })}평</b> <span class="sz s${b}">${BIN[b]}</span><small>${num(Math.round(w.total_m2 * 10) / 10)}㎡</small>`}</td>
+        <td class="r" data-l="높이">${hasH(w) ? `${+w.height_m}m` : NA}</td>
+        <td class="r" data-l="층수">${w.floors ? `${w.floors}층${w.basement ? ` · 지하${w.basement}` : ''}` : NA}</td>
+        <td data-l="사용승인">${apTxt(w)}</td></tr>`; };
+
+    function draw() {
+      fillSelects();
+      $('#n100').textContent = num(big.length); $('#n1000').textContent = num(big.filter((w) => w.total_m2 >= M1000).length);
+      $('#cTotal').textContent = num(big.length); $('#tot').hidden = false;
+      document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+      $('#tList').hidden = tab === 'sum' || tab === 'info'; $('#tSum').hidden = tab !== 'sum'; $('#tInfo').hidden = tab !== 'info';
+      $('#mSort').value = sort;
+      document.querySelectorAll('#hd [data-col]').forEach((b) => { const k = b.dataset.col, on = sort.replace(/-?1$/, '') === k; b.classList.toggle('on', on); b.classList.toggle('up', on && !sort.endsWith('-1')); });
+      if (tab === 'sum') return drawSum();
+      const xs = sorted(pool().filter((w) => match(w))); const pages = Math.max(1, Math.ceil(xs.length / PER)); if (page > pages) page = pages;
+      $('#nShown').textContent = num(xs.length);
+      $('#rows').innerHTML = xs.slice((page - 1) * PER, page * PER).map(row).join('') || '<tr><td colspan="6" class="note">조건에 맞는 창고가 없습니다.</td></tr>';
+      $('#pg').innerHTML = pages > 1 ? Array.from({ length: pages }, (_, i) => `<button type="button" data-p="${i + 1}"${i + 1 === page ? ' aria-current="true"' : ''}>${i + 1}</button>`).join('') : '';
+      const more = $('#more'); more.hidden = tab !== 'all';
+      more.innerHTML = showSmall ? `<span>100평 미만 ${num(smallN)}동도 함께 보는 중입니다.</span><button type="button" class="bt" id="tgSmall">100평 미만 다시 숨기기</button>`
+        : `<span>100평 미만 창고 <b>${num(smallN)}동</b>은 숨겨 두었습니다.</span><button type="button" class="bt" id="tgSmall">100평 미만 펼치기</button>`;
+    }
+
+    function drawSum() {
+      const xs = [...big, ...(showSmall && small ? small : [])].filter((w) => match(w, 'region') && match(w, 'size'));
+      const by = {}; xs.forEach((w) => { const r = by[w.region] || (by[w.region] = [0, 0, 0, 0, 0]); r[bin(w.total_m2)]++; });
+      const rows = Object.entries(by).map(([r, a]) => [r, a, a[1] + a[2] + a[3] + a[4]]).filter((x) => x[2] || showSmall).sort((a, b) => b[2] - a[2]);
+      const tt = [0, 0, 0, 0, 0]; rows.forEach(([, a]) => a.forEach((v, i) => { tt[i] += v; }));
+      const cell = (a) => `${showSmall ? `<td>${num(a[0])}</td>` : ''}<td>${num(a[1])}</td><td>${num(a[2])}</td><td>${num(a[3])}</td><td>${num(a[4])}</td><td><b>${num(a[1] + a[2] + a[3] + a[4])}</b></td>`;
+      $('#sum').innerHTML = `<thead><tr><th>읍면동</th>${showSmall ? '<th>100평 미만</th>' : ''}<th>100~300평</th><th>300~500평</th><th>500~1,000평</th><th>1,000평 이상</th><th>100평 이상 합계</th></tr></thead><tbody>`
+        + rows.map(([r, a]) => `<tr><td><button type="button" data-go="${esc(r)}">${esc(r)}</button></td>${cell(a)}</tr>`).join('') + `<tr class="tt"><td>${city} 전체</td>${cell(tt)}</tr></tbody>`;
+    }
+
+    const go = () => { page = 1; draw(); };
+    $('#fRegion').addEventListener('change', (e) => { st.region = e.target.value; st.ri = ''; go(); });
+    $('#fRi').addEventListener('change', (e) => { st.ri = e.target.value; go(); });
+    $('#fSize').addEventListener('change', async (e) => { st.size = e.target.value; go(); });
+    $('#fHeight').addEventListener('change', (e) => { st.height = e.target.value; go(); });
+    let qt; $('#fQ').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value.trim(); go(); }, 200); });
+    $('#fReset').addEventListener('click', () => { Object.keys(st).forEach((k) => { st[k] = ''; }); $('#fQ').value = ''; go(); });
+    $('#mSort').addEventListener('change', (e) => { sort = e.target.value; go(); });
+    $('#hd').addEventListener('click', (e) => { const k = e.target.closest('[data-col]')?.dataset.col; if (!k) return; const cur = sort.replace(/-?1$/, ''); sort = cur === k ? (sort.endsWith('-1') ? k + '1' : k + '-1') : (k === 'addr' ? 'addr1' : k + '-1'); go(); });
+    $('#pg').addEventListener('click', (e) => { const p = e.target.closest('[data-p]')?.dataset.p; if (p) { page = +p; draw(); $('#tList').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    document.querySelector('.tabs').addEventListener('click', (e) => { const t = e.target.closest('[data-tab]')?.dataset.tab; if (!t) return; tab = t; if (t === 'big' && st.size && st.size !== '4') st.size = ''; go(); });
+    $('#sum').addEventListener('click', (e) => { const r = e.target.closest('[data-go]')?.dataset.go; if (!r) return; st.region = r; st.ri = ''; tab = 'all'; go(); });
+    $('#more').addEventListener('click', async (e) => {
+      if (!e.target.closest('#tgSmall')) return;
+      if (showSmall) { showSmall = false; if (st.size === '0') st.size = ''; return go(); }
+      if (!small) { e.target.disabled = true; e.target.textContent = '불러오는 중…'; try { await loadSmall(); } catch (_) { e.target.disabled = false; return say('100평 미만 자료를 불러오지 못했습니다. 다시 눌러 주세요.', 1); } }
+      showSmall = true; go();
+    });
+    $('#city').addEventListener('click', async (e) => {
+      const c = e.target.closest('[data-city]')?.dataset.city; if (!c || c === city) return;
+      city = c; try { localStorage.setItem('hitopCity', c); } catch (_) {} drawCity(); Object.keys(st).forEach((k) => { st[k] = ''; }); $('#fQ').value = ''; tab = 'all';
+      $('#body').hidden = true; $('#loading').hidden = false;
+      try { if (await loadBig()) { $('#loading').hidden = true; $('#body').hidden = false; go(); } } catch (_) { say('자료를 불러오지 못했습니다. 새로고침해 주세요.', 1); }
+    });
+
+    const start = async () => {
+      if (window.__hitopSsoPending) await window.__hitopSsoPending;
+      if (sessionStorage.getItem('hitopAdminLoggedIn') !== 'true') return;
+      sb = window.__hitopSupabase = window.__TEST_SB || (await import('./supabase-config.js')).supabase;
+      const { data: s } = await sb.auth.getSession();
+      if (!s.session) { sessionStorage.removeItem('hitopAdminLoggedIn'); location.reload(); return; }
+      drawCity(); await loadBig(); $('#loading').hidden = true; $('#body').hidden = false; draw();
+    };
+    start().catch(() => say('자료를 불러오지 못했습니다. 새로고침해 주세요.', 1));
+  </script>
+</body>
+</html>
