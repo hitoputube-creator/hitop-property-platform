@@ -316,6 +316,44 @@ const buildMoney = (listing) => {
   };
 };
 
+/* Information card, generated locally from public-only listing data. No property photo is fabricated. */
+function hitopInfoCardSvg(source={}) {
+  const d=source.data&&typeof source.data==='object'?source.data:source;
+  const pick=(...keys)=>{for(const k of keys){const v=source[k]??d[k];if(v!==undefined&&v!==null&&String(v).trim()!=='')return v;}return '';};
+  const safe=v=>String(v??'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/<[^>]*>/g,'').replace(/\b01[016789][-\s]?\d{3,4}[-\s]?\d{4}\b/g,'').replace(/\s+/g,' ').trim();
+  const xml=v=>safe(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+  const short=(v,n)=>{v=safe(v);return [...v].length>n?[...v].slice(0,n-1).join('')+'…':v;};
+  const cat=safe(pick('category2','category1','propertyType','type'))||'부동산';
+  const labels={'공장창고':'공장·창고','상가사무실':'상가·사무실','건물빌딩':'건물·빌딩','단독전원주택':'단독·전원주택','주거용':'주거용','etc':'부동산'};
+  const kind=labels[cat]||short(cat,12);
+  const deal=safe(pick('deal_type','dealType'));
+  const dealLabel=['매매','전세','월세','임대','분양'].includes(deal)?deal:'';
+  const address=safe(pick('publicAddress','display_address','displayAddress','address'));
+  // render only named administrative areas; never show a street, lot, building or unit number
+  const parts=address.match(/[가-힣]+(?:시|군|구|읍|면|동|리)(?=\s|$)/g)||[];
+  const region=parts.slice(0,3).join(' ')||'지역 상담 문의';
+  let title=safe(pick('title'))||[region,kind,dealLabel].filter(Boolean).join(' ');
+  title=short(title,28);const chars=[...title],lines=chars.length>14?[chars.slice(0,14).join(''),chars.slice(14).join('')]:[title];
+  const num=v=>{const s=String(v??'').replace(/[,\s]/g,'');if(!/^\d+(?:\.\d+)?$/.test(s))return null;const x=Number(s);return Number.isFinite(x)&&x>=0?x:null;};
+  const won=(v,large=false)=>{const x=num(v);if(x===null||x===0||(large&&x<100000000))return '문의';let m=x/10000;if(!Number.isInteger(m))return '문의';const e=Math.floor(m/10000),r=m%10000;return e?e+'억'+(r?' '+r.toLocaleString('ko-KR')+'만':'') : m.toLocaleString('ko-KR')+'만';};
+  let amounts=[];
+  if(deal==='월세'||deal==='임대')amounts=[['보증금',won(pick('deposit'))],['월세',won(pick('monthly_rent','monthlyRent'))]];
+  else if(deal==='매매')amounts=[['매매가',won(pick('sale_price','salePrice'),true)]];
+  else if(deal==='전세')amounts=[['전세가',won(pick('deposit'),true)]];
+  else if(deal==='분양')amounts=[['분양가',won(pick('presalePrice','sale_price','salePrice'),true)]];
+  else amounts=[['거래조건','상담 문의']];
+  const akeys=/토지|택지/.test(kind)?[['대지면적','landAreaPy','landAreaM2'],['면적','area_py','area_m2']]:/공장|창고|건물|다가구|상가주택|단독|전원/.test(kind)?[['연면적','totalFloorAreaPy','totalFloorAreaM2'],['건축면적','buildingAreaPy','buildingAreaM2'],['대지면적','landAreaPy','landAreaM2']]:[['전용면적','exclusiveAreaPy','exclusiveAreaM2'],['면적','area_py','area_m2']];
+  let area='면적 상담 문의';for(const [label,py,m2] of akeys){let x=num(pick(py,py==='area_py'?'areaPy':py)),y=num(pick(m2,m2==='area_m2'?'areaM2':m2));if(x>0){area=label+' '+x.toLocaleString('ko-KR',{maximumFractionDigits:2})+'평';break;}if(y>0){area=label+' '+y.toLocaleString('ko-KR',{maximumFractionDigits:2})+'㎡';break;}}
+  const accent=/공장|창고/.test(kind)?'#7ccebb':/토지|택지/.test(kind)?'#b6d493':'#f3b66b';
+  const titleText=lines.map((line,i)=>'<text x="76" y="'+(310+i*92)+'" fill="#ffffff" font-size="64" font-weight="800">'+xml(line)+'</text>').join('');
+  const w=amounts.length===2?446:920;
+  const amountsSvg=amounts.map(([label,value],i)=>{let x=76+i*(w+28);return '<rect x="'+x+'" y="488" width="'+w+'" height="174" rx="24" fill="#ffffff"/><text x="'+(x+w/2)+'" y="546" fill="#557083" font-size="35" text-anchor="middle">'+xml(label)+'</text><text x="'+(x+w/2)+'" y="614" text-anchor="middle" fill="#173a5b" font-size="'+(value.length>11?43:58)+'" font-weight="800">'+xml(short(value,16))+'</text>';}).join('');
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-label="매물 정보 카드, 실제 현장 사진 아님"><rect width="1080" height="1080" fill="#173a5b"/><path d="M832 136h150v150H832Z M870 174h74v74h-74Z" fill="none" stroke="'+accent+'" stroke-width="10" opacity=".45"/><circle cx="1010" cy="58" r="220" fill="none" stroke="#ffffff" stroke-width="44" opacity=".05"/><g font-family="Pretendard,Noto Sans KR,Arial,sans-serif"><text x="76" y="84" font-size="31" font-weight="700" fill="'+accent+'">하이탑부동산 매물 정보 카드</text><rect x="76" y="114" width="650" height="60" rx="30" fill="#ffffff" opacity=".12"/><text x="102" y="154" font-size="29" fill="#ffffff">'+xml(short(region+' · '+kind+(dealLabel?' '+dealLabel:''),25))+'</text>'+titleText+'<text x="76" y="438" fill="'+accent+'" font-size="35" font-weight="700">현장 사진 준비 중 · 실제 사진 아님</text>'+amountsSvg+'<rect x="76" y="708" width="920" height="88" rx="19" fill="#ffffff" opacity=".12"/><text x="112" y="764" fill="#ffffff" font-size="42" font-weight="700">'+xml(short(area,25))+'</text><text x="76" y="856" fill="#c9d6e0" font-size="30">등록된 공개 조건 기준 · 계약 전 확인</text><rect x="0" y="930" width="1080" height="150" fill="#102b46"/><text x="540" y="1009" font-size="44" font-weight="700" fill="#ffffff" text-anchor="middle">하이탑부동산 031-949-8969</text></g></svg>';
+}
+function hitopInfoCardUrl(source={}) {
+  try{return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(hitopInfoCardSvg(source)).replace(/'/g,'%27');}
+  catch(_){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080"><rect width="1080" height="1080" fill="#173a5b"/><text x="540" y="510" fill="white" font-size="48" text-anchor="middle">현장 사진 준비 중</text><text x="540" y="600" fill="white" font-size="36" text-anchor="middle">하이탑부동산 031-949-8969</text></svg>');}
+}
 const buildPageModel = (listing) => {
   const deal = String(listing.dealType || '').trim();
   const place = sanitizeSeoText(listing.address) || '파주시';
@@ -431,6 +469,7 @@ const buildPageModel = (listing) => {
     money,
     infoRows: rows.filter(([, v]) => v && String(v).trim()),
     images: listing.imageUrls.filter((u) => /^https:\/\//.test(String(u))).slice(0, 20),
+    infoCardSvg: hitopInfoCardSvg(listing).replace('<svg ', '<svg class="art" '),
     lat: listing.lat ?? '',
     lng: listing.lng ?? '',
     checkedDate,

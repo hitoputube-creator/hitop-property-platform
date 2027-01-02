@@ -189,7 +189,7 @@ ${navAssets}
 </head>`;
 
 const heroMedia = (p) => {
-  if (!p.images.length) return illustration(p.kind, p.floorNo, p.totalFloors);
+  if (!p.images.length) return `<div aria-label="현장 사진 준비 중">${p.infoCardSvg || '<p>현장 사진 준비 중 · 실제 사진 아님</p>'}<p style="text-align:center;margin:6px 0;font-size:14px">매물 정보 카드 · 현장 사진 준비 중 (실제 사진 아님)</p></div>`;
   const first = p.images[0];
   return `<div>
   <div class="photo"><img id="mainPhoto" src="${esc(first)}" alt="${esc(p.title)} 사진 1" width="800" height="600" fetchpriority="high" />${p.images.length > 1 ? `<button type="button" id="openGallery">사진 ${p.images.length}장 크게 보기</button>` : ''}</div>
