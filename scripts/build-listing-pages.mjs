@@ -541,7 +541,6 @@ const buildSitemap = async (listings, parkPages = []) => {
     '/forms.html',
     '/calculator.html',
     '/unj3-land-map.html',
-    '/unj3-land-info.html',
     '/maps.html',
     '/industrial-parks.html',
     '/factory-map.html',
