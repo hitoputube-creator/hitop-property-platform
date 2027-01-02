@@ -2580,6 +2580,7 @@ const setupListingsPage = () => {
   };
 
   const renderCategoryPanel = (categoryKey) => {
+    if(!_dataReady)return;
     setSidebarSpecialtyTitle(CAT1_TO_LP_GROUP[categoryKey] || categoryKey);
     const lpPanel = document.getElementById('lpPanel');
     if (!lpPanel) return;
@@ -2781,6 +2782,8 @@ const setupListingsPage = () => {
   let map = null, openIw = null, markerClusterer = null, markerRenderSeq = 0;
   let _mapReady = false;   // 지도 초기화 완료 플래그
   let _dataReady = false;  // Supabase 로드 완료 플래그
+  let _dataLoadFailed = false;
+  const listingLoadingMessage=()=>_dataLoadFailed?'현재 매물 목록을 불러올 수 없습니다. 아래 공개 매물 바로가기 또는 전화상담을 이용해 주세요.':'매물 목록을 불러오는 중입니다…';
   const activeMarkers = [];
 
   // 매물종류별 숫자 원형 마커 색상
@@ -3203,6 +3206,7 @@ const setupListingsPage = () => {
   const _areaKey = (i) => (getComparableAreaPy(i) || 0) * M2_PER_PY;
 
   const renderSpecialPanels = () => {
+    if(!_dataReady)return;
     const lpPanel = document.getElementById('lpPanel');
     if (!lpPanel) return;
 
@@ -3352,6 +3356,7 @@ const setupListingsPage = () => {
 
   // ── 전체 그리드 렌더 ──
   const renderAllGrid = () => {
+    if(!_dataReady)return;
     const cardsEl = document.getElementById('listingCards');
     const countEl = document.getElementById('listCount');
     if (!cardsEl) return;
@@ -3391,6 +3396,7 @@ const setupListingsPage = () => {
 
   // ── 필터 실행 ──
   const applyFilters = () => {
+    if(!_dataReady)return; // Loading or failed requests are not zero inventory.
     const effectiveCat  = flt.cat  || flt.formCat;
     const effectiveDeal = flt.deal || flt.formDeal;
     let items = [..._listings];
@@ -3669,16 +3675,14 @@ const setupListingsPage = () => {
     } catch (err) {
       console.error('[Supabase] 매물 조회 오류 — 원인:', err?.code || err?.message || err);
       console.warn('[Supabase] Supabase 보안 규칙에서 비인증 읽기를 허용했는지 확인하세요.');
-      if (cardsEl) cardsEl.innerHTML = '<div class="lp-empty" style="grid-column:1/-1;">매물 정보를 불러오지 못했습니다. (F12 콘솔에서 오류 확인)</div>';
+      _dataLoadFailed=true;
+      if(cardsEl)cardsEl.innerHTML='<div class="lp-empty" role="status" style="grid-column:1/-1;">'+listingLoadingMessage()+'</div>';
+      const panel=document.getElementById('lpPanel');if(panel)panel.textContent=listingLoadingMessage();
       return;
     }
     _dataReady = true;
     console.log('[Supabase] 로드 완료 | 공개 매물수:', _listings.length);
-    if (_listings.length > 0) {
-      const s = _listings[0];
-      console.log('[Supabase] 첫 매물 키 목록:', Object.keys(s).join(', '));
-      console.log('[Supabase] 첫 매물 샘플:', JSON.stringify(s));
-    }
+    // Public inventory loaded successfully; only now calculate counts.
     applyFilters();
     _tryShowMarkers();
     if (urlCat) renderCategoryPanel(urlCat);

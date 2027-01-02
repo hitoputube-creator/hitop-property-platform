@@ -512,7 +512,21 @@ const buildJsonLd = (model, image) => ({
   },
 });
 
-const buildSitemap = (listings, parkPages = []) => {
+const canonicalStaticPaths = async (paths) => {
+  const valid=[];
+  for(const loc of [...new Set(paths)]){
+    if(typeof loc!=='string'||!loc.startsWith('/')||loc.startsWith('//')||/[?#]|\.\./.test(loc))continue;
+    const rel=loc==='/'?'index.html':loc.replace(/^\//,'').replace(/\/$/,'/index.html');
+    let html;try{html=await readFile(path.join(rootDir,rel),'utf8');}catch{continue;}
+    const robots=html.match(/<meta\b[^>]*name=["']robots["'][^>]*content=["']([^"']+)["']/i)?.[1]||'';
+    if(/\bnoindex\b/i.test(robots)||/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html))continue;
+    const canonical=html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
+    if(canonical){try{const u=new URL(canonical,siteOrigin),expected=new URL(loc,siteOrigin);if(u.origin!==expected.origin||u.pathname!==expected.pathname||u.search||u.hash)continue;}catch{continue;}}
+    valid.push(loc);
+  }
+  return valid;
+};
+const buildSitemap = async (listings, parkPages = []) => {
   const staticPages = [
     '/',
     '/listings.html',
@@ -527,6 +541,11 @@ const buildSitemap = (listings, parkPages = []) => {
     '/forms.html',
     '/calculator.html',
     '/unj3-land-map.html',
+    '/unj3-land-info.html',
+    '/maps.html',
+    '/industrial-parks.html',
+    '/factory-map.html',
+    '/gimpo-factory-map.html',
     '/guide/paju-industrial-park-by-industry.html',
     '/guide/new-shop-check.html',
     '/guide/shop-lease-check.html',
@@ -534,7 +553,7 @@ const buildSitemap = (listings, parkPages = []) => {
   ];
 
   const urls = [
-    ...staticPages.map((loc) => ({
+    ...(await canonicalStaticPaths(staticPages)).map((loc) => ({
       loc: `${siteOrigin}${loc}`,
       lastmod: todayKst(),
       priority: loc === '/' ? '1.0' : '0.8',
@@ -581,6 +600,36 @@ const fetchListings = async () => {
   return (await res.json()).map(normalizeListing);
 };
 
+const staticLinkPages=[
+  ['index.html',null,8],['listings.html',null,Infinity],['factory-warehouse.html','공장창고',Infinity],
+  ['commercial-office.html','상가사무실',Infinity],['land.html','토지',Infinity],
+  ['residential.html','주거용',Infinity],['building.html','건물빌딩',Infinity]
+];
+const listingGroup=l=>{
+  const c=String(l.category1||''),sub=String(l.category2||'');
+  if(/상가주택|다가구|단독|전원|타운하우스/.test(sub)||c==='단독전원주택')return '주거용';
+  return c;
+};
+const staticListingLinksHtml=(listings,group,max=Infinity)=>{
+  const entries=listings.filter(l=>l.isPublic===true&&!isCompletedListing(l)&&(!group||listingGroup(l)===group)&&l.id).slice(0,max);
+  if(!entries.length)return '<p>현재 공개된 소개 링크가 없습니다. 위 검색 또는 전화 상담을 이용해 주세요.</p>';
+  return '<p>게시된 소개 페이지입니다. 현재 거래 조건과 가능 여부는 상세에서 확인해 주세요.</p><ul>'+entries.map(l=>{
+    const title=sanitizeSeoText(l.title)||sanitizeSeoText([l.address,l.category2,l.dealType].filter(Boolean).join(' '))||'공개 매물 상세';
+    const meta=[sanitizeSeoText(l.address),sanitizeSeoText(l.category2),sanitizeSeoText(l.dealType)].filter(Boolean).join(' · ');
+    return '<li><a href="/listing/'+encodeURIComponent(String(l.id))+'/">'+escapeHtml(title)+'</a>'+(meta?'<small>'+escapeHtml(meta)+'</small>':'')+'</li>';
+  }).join('')+'</ul>';
+};
+const updateStaticListingLinks=async(listings)=>{
+  for(const [file,group,max] of staticLinkPages){
+    const destination=path.join(rootDir,file),before=await readFile(destination,'utf8');
+    const generated=staticListingLinksHtml(listings,group,max);
+    const marker=/<!-- SEO_PUBLIC_LINKS_START -->[\s\S]*?<!-- SEO_PUBLIC_LINKS_END -->/;
+    if(!marker.test(before))throw new Error('SEO public links marker missing: '+file);
+    const after=before.replace(marker,'<!-- SEO_PUBLIC_LINKS_START -->\n'+generated+'\n<!-- SEO_PUBLIC_LINKS_END -->');
+    if(after!==before)await writeFile(destination,after,'utf8');
+  }
+};
+
 const main = async () => {
   const allListings = await fetchListings();
   const activeListings = allListings.filter((listing) => !isCompletedListing(listing));
@@ -625,7 +674,8 @@ const main = async () => {
   }
 
   const parkPages = JSON.parse(await readFile(path.join(rootDir, 'park', 'urls.json'), 'utf8').catch(() => '["/industrial-parks.html"]'));
-  await writeFile(path.join(rootDir, 'sitemap.xml'), buildSitemap(activeListings, parkPages), 'utf8');
+  await writeFile(path.join(rootDir, 'sitemap.xml'), await buildSitemap(activeListings, parkPages), 'utf8');
+  await updateStaticListingLinks(activeListings);
 
   console.log(`[listing-build] generated ${activeListings.length} listing pages (${ogCount} share images)`);
   console.log(`[listing-build] excluded ${completedCount} completed listings from static pages and sitemap`);

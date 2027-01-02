@@ -54,7 +54,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add listing sitemap.xml
+          git add listing sitemap.xml index.html listings.html factory-warehouse.html commercial-office.html land.html residential.html building.html
           if git diff --cached --quiet; then
             echo "No generated changes."
           else
