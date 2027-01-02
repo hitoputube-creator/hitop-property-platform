@@ -1,4 +1,4 @@
-name: Refresh registered industrial park companies
+name: Validate public industrial park privacy
 on:
   workflow_dispatch:
   schedule:
@@ -8,31 +8,22 @@ on:
       - 'scripts/collect_park_companies.py'
       - 'scripts/build-park-pages.mjs'
       - 'data/parks.json'
+      - 'data/parks-gimpo.json'
+      - 'data/park-companies.json'
+      - 'industrial-parks.html'
+      - 'park/*.html'
       - '.github/workflows/park-companies.yml'
 permissions:
-  contents: write
+  contents: read
 concurrency:
-  group: park-companies
+  group: park-public-privacy
   cancel-in-progress: false
 jobs:
-  collect:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python scripts/collect_park_companies.py
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: node scripts/build-park-pages.mjs
-      - run: |
-          git config user.name "hitop-data-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/park-companies.json data/factory-regions.json industrial-parks.html factory-map.html maps.html data/find.js images/paju-dots.svg park
-          if ! git diff --cached --quiet; then
-            git commit -m "Refresh registered industrial park companies"
-            git pull --rebase
-            git push
-          fi
